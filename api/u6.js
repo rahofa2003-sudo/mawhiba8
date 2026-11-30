@@ -25,6 +25,11 @@ async function isTeacher(s, tok) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    let ping = 'skipped';
+    if (URL_ && TOK) { try { ping = await redis(['PING']); } catch (e) { ping = 'error: ' + String(e.message).slice(0, 80); } }
+    return res.json({ configured: !!(URL_ && TOK), ping });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!URL_ || !TOK) return res.status(500).json({ error: 'storage not configured' });
   let b;
