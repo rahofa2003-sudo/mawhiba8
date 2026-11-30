@@ -1,6 +1,7 @@
 /* Lets the lesson run outside Claude: same db/user calls, backed by /api/db on Vercel. */
 (function(){
   if (window.claude) return;
+  if (/github\.io$/.test(location.hostname)) { location.replace('https://mawhiba8-6vak.vercel.app/unit5/' + location.hash); return; }
   var H = location.hostname;
   if (/github\.io$/.test(H) || location.protocol === 'file:') return; // no backend here
   var API = '/api/db';
