@@ -22,6 +22,26 @@ body{background:#1d2b33;color:var(--ink);font:18px/1.6 Tajawal,"Segoe UI",Tahoma
 button{font:inherit;cursor:pointer}
 .m{unicode-bidi:isolate;display:inline-block;font-weight:700;white-space:nowrap}
 .pi{unicode-bidi:isolate;direction:rtl;font-style:normal}
+.panel .qr{width:170px!important}
+.subs{display:flex;flex-direction:column;gap:5px;overflow:auto;flex:1;min-height:0}
+.sr{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:18px;animation:fi .3s}
+.sr .rk{width:26px;height:26px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sr .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel .live{font-size:20px}
+.ph{flex:1;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:20px;border:3px dashed var(--line);border-radius:16px;padding:16px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;overflow:auto;flex:1;min-height:0;align-content:start}
+.gal .it{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;text-align:center;font-size:16px;color:var(--ink)}
+.gal .it.ok{border-color:var(--ok);background:#eaf7ef}
+.gal .th{display:block;height:100px;background:#eef1f2;border-radius:8px;overflow:hidden}.gal .th img{width:100%;height:100%;object-fit:cover}
+.act:not(.sol) .steps{display:none}
+.act.sol .ph,.act.sol .gal,.act:not(.closed) .gal,.act.closed .ph{display:none}
+.slide:not(.sol) .solonly{display:none!important}
+.act .row>.col:first-child{flex:1}
+#lbox{position:fixed;inset:0;background:#000c;display:none;z-index:55;padding:16px}
+#lbox.on{display:flex}
+#lbox .lbx{margin:auto;max-width:1100px;width:100%;max-height:100%;display:flex;flex-direction:column;gap:10px}
+#lbox .lbh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:10px 14px;font-size:22px}
+#lbox img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;align-self:center;border-radius:12px;background:#fff}
 .steps .hint{color:var(--mut);font-size:18px;border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center}
 /* ---------- top bar ---------- */
 #bar{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#12313f;color:#fff;z-index:20}
@@ -42,6 +62,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:700px){#bar{gap:6px;padding:0 8px}#bar .t,#ctx{display:none}.ib{min-width:34px;height:34px;padding:0 8px}}
 #rot{position:fixed;left:12px;right:12px;bottom:12px;background:#fff6cf;color:#12313f;border-radius:12px;padding:10px 14px;font-size:15px;z-index:30;display:none;text-align:center}
 @media(orientation:portrait) and (max-width:700px){#rot{display:block}}
+.stu #rot{display:none!important}
 #local{position:fixed;left:12px;right:12px;top:60px;background:#e4553b;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;z-index:31;text-align:center}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
@@ -169,10 +190,12 @@ body.stu{overflow:auto;background:var(--bg)}
       <div class="card" style="font-size:19px"><b>الأهداف التعلّمية للوحدة</b><br>• تطوير ثقة أكبر في تحليل الأشكال الهندسية، وتحديد العلاقات بين عناصرها.<br>• تطوير مهارات حل المسألة.</div>
     </div>
     <div class="col" style="align-items:center;gap:14px">
-      <div class="qrbox" style="width:360px">
-        <b style="font-size:22px">افتحوا الدرس على جوالاتكم</b>
-        <div class="qr" data-qr="lesson" style="width:300px"></div>
-        <div class="lnk raw" data-lnk="lesson"></div>
+      <div class="card" style="width:380px;font-size:20px;line-height:1.7">
+        <b style="font-size:24px">طريقة المشاركة</b><br>
+        • في كل نشاط رمز QR خاص به.<br>
+        • تمسح الطالبة الرمز، وتكتب اسمها، وترسل الإجابة أو صورة الحل.<br>
+        • يظهر اسمها ونقاطها فوراً على شريحة النشاط.<br>
+        • تُفتح الحلول بعد انتهاء الجميع.
       </div>
       <div class="note" style="font-size:18px">إعداد المعلمة: هند العديني</div>
     </div>
@@ -341,6 +364,7 @@ body.stu{overflow:auto;background:var(--bg)}
 
 <div id="dlg"><div class="box"><h3 id="dlgT"></h3><div id="dlgB" style="font-size:18px"></div><div class="btns"><button class="btn cor" id="dlgOk"></button><button class="btn alt" id="dlgNo">إلغاء</button></div></div></div>
 <div id="toast"></div>
+<div id="lbox" role="dialog" aria-modal="true"><div class="lbx"><div class="lbh"><b id="lbN"></b><span id="lbT" class="note"></span><span class="sp" style="flex:1"></span><button class="btn alt" id="lbP">السابقة</button><button class="btn alt" id="lbNx">التالية</button><button class="btn" id="lbOk"></button><button class="btn alt" id="lbX">إغلاق</button></div><img id="lbImg" alt="حل الطالبة"></div></div>
 <div id="rot">لعرض أوضح: أديري الجوال أفقياً</div>
 
 <script>//---------------------------------------------------------------------
@@ -2643,9 +2667,6 @@ var qrcode = function() {
 </script>
 <script>
 {
-/* ================= config ================= */
-const TOPIC = 'u6area-lksHxmAXn41BCSgFgf';      // قناة الإجابات على ntfy.sh
-const NTFY = 'https://ntfy.sh/';
 const PI = Math.PI;
 
 /* ================= helpers ================= */
@@ -2919,59 +2940,118 @@ function buildSteps(box, list, onStep) {
 /* ================= mode ================= */
 const prm = new URLSearchParams(location.search);
 const BASE = location.origin + location.pathname;
-const qParam = prm.get('q');
-const MODE = qParam ? 'answer' : (prm.get('view') === 'student' ? 'student' : 'teacher');
+const API = '/api/u6';
+async function api(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error(j.error || 'http'); e.status = r.status; throw e; }
+  return j;
+}
+FIG.Cube10 = () => slabs(1, 10, '10 سم');
+/* كل نشاط له رمز QR خاص: اختيار من متعدد أو صورة للحل */
+const ACTS = [
+  { id: 'e1', k: 'ex1', kind: 'photo', figs: ['U'] },
+  { id: 'e2', k: 'ex2a', kind: 'photo', figs: ['Sq3'] },
+  { id: 'e3', k: 'ex2b', kind: 'photo', figs: ['Hex'] },
+  { id: 'q2', kind: 'mcq', qi: 1 },
+  { id: 'q1', kind: 'mcq', qi: 0 },
+  { id: 'e4', k: 'ex4', kind: 'photo', figs: ['Design', 'PieceA'] },
+  { id: 'q3', kind: 'mcq', qi: 2 },
+  { id: 'e5', k: 'cube', kind: 'photo', figs: ['Cube10'] },
+  { id: 'q4', kind: 'mcq', qi: 3 },
+  { id: 'e6', k: 'qcyl', kind: 'photo', figs: ['QCyl'] },
+  { id: 'e7', k: 'stair', kind: 'photo', figs: ['Stair'] },
+  { id: 'q5', kind: 'mcq', qi: 4 }
+];
+const actById = id => ACTS.find(a => a.id === id);
+const actQ = A => A.kind === 'mcq' ? QS[A.qi].text : (() => { const q = $(`[data-k="${A.k}"] .q`).cloneNode(true); $$('.note', q).forEach(n => n.remove()); return q.textContent.trim(); })();
+const actFig = A => A.kind === 'mcq' ? FIG[QS[A.qi].fig]() : A.figs.map(f => `<div>${FIG[f]()}</div>`).join('');
+const actLabel = A => A.kind === 'mcq' ? `تقويم فردي · السؤال ${A.qi + 1}` : 'نشاط: أرسلي صورة حلّك';
+function points(A, list) {
+  /* list: submissions of this activity sorted by time → Map d → pts */
+  const m = new Map(); let rank = 0;
+  for (const x of list) {
+    if (A.kind === 'mcq') { const ok = x.c === QS[A.qi].ans; m.set(x.d, ok ? 100 + Math.max(0, 50 - 5 * rank++) : 10); }
+    else m.set(x.d, 20 + (x.ok ? 100 : 0));
+  }
+  return m;
+}
 
-if (MODE === 'answer') answerPage(); else deck();
+if (prm.get('a') || prm.get('q') || prm.get('view')) answerPage(); else deck();
 
-/* ================= student answer page ================= */
+/* ================= student activity page ================= */
+async function compress(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    let sc = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+    for (let tries = 0; tries < 6; tries++) {
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      for (const q of [0.72, 0.6, 0.5]) { const d = c.toDataURL('image/jpeg', q); if (d.length < 850000) return d; }
+      sc *= 0.75;
+    }
+    throw new Error('big');
+  } finally { URL.revokeObjectURL(url); }
+}
 function answerPage() {
+  const A = actById(prm.get('a') || prm.get('q') || ''), S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
+  const qText = A ? actQ(A) : '', figHtml = A ? actFig(A) : '';
   document.body.className = 'stu';
   $('#bar').remove(); $('#wrap').remove();
-  const qi = QS.findIndex(q => q.id === qParam), Q = QS[qi], S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12);
   const box = document.createElement('div'); box.className = 'sp-wrap'; document.body.prepend(box);
-  if (!Q || !S) { box.innerHTML = `<div class="sp-hd"><h1>الرابط غير صحيح</h1></div><p>امسح رمز السؤال الظاهر على شاشة المعلمة من جديد.</p>`; return; }
+  if (!A || !S) { box.innerHTML = `<div class="sp-hd"><h1>امسحي رمز النشاط</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة في شريحة النشاط.</p>`; arTree(box); return; }
   let dev = store.get('u6.dev', null); if (!dev) { dev = rid(10); store.set('u6.dev', dev); }
-  const key = `u6.ans.${S}.${Q.id}`;
-  let name = store.get('u6.name', '');
-  const render = () => {
+  const key = `u6.sent.${S}.${A.id}`;
+  let name = store.get('u6.name', ''), pick = -1, photo = null;
+  const render = msgHtml => {
     const sent = store.get(key, null);
-    box.innerHTML = `<div class="sp-hd"><b>الوحدة السادسة · المساحة والحجم</b><h1>السؤال ${qi + 1} من ${QS.length}</h1></div>
-    <label style="display:flex;flex-direction:column;gap:6px;font-weight:700">اسمك<input class="inp" id="nm" maxlength="30" autocomplete="name" placeholder="اكتب اسمك الأول والأخير" value="${esc(name)}"></label>
-    <p class="q">${Q.text}</p><div class="fig">${FIG[Q.fig]()}</div>
-    ${sent ? '' : `<div class="opts">${Q.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></button>`).join('')}</div>
-    <button class="btn" id="send" disabled style="font-size:20px;min-height:54px">إرسال الإجابة</button><div id="msg" class="err" role="status"></div>`}
-    ${sent ? `<div class="done"><div class="ckm"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><b style="font-size:22px">وصلت إجابتك (${LET[sent.c]})</b><p style="margin:6px 0 0">تابع لوحة الصدارة على شاشة المعلمة.</p></div>` : ''}`;
+    box.innerHTML = `<div class="sp-hd"><b>الوحدة السادسة · المساحة والحجم</b><h1>${actLabel(A)}</h1></div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-weight:700">اسمك<input class="inp" id="nm" maxlength="40" autocomplete="name" placeholder="اكتبي اسمك الأول والأخير" value="${esc(name)}"></label>
+    <p class="q">${esc(qText)}</p><div class="fig">${figHtml}</div>
+    ${sent ? `<div class="done"><div class="ckm"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><b style="font-size:22px">وصل حلّك${A.kind === 'mcq' ? ' (' + LET[sent.c] + ')' : ''}</b><p style="margin:6px 0 0">اسمك ونقاطك يظهران الآن على شاشة المعلمة.</p></div>`
+      : (A.kind === 'mcq' ? `<div class="opts">${QS[A.qi].opts.map((o, i) => `<button class="opt${i === pick ? ' sel' : ''}" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></button>`).join('')}</div>`
+        : `<label class="btn alt" style="text-align:center;display:block">${photo ? 'تغيير الصورة' : 'صوّري حلّك أو اختاري صورة'}<input type="file" id="ph" accept="image/*" hidden></label>
+           ${photo ? `<img src="${photo}" alt="صورة الحل" style="width:100%;border-radius:12px;border:2px solid var(--line)">` : ''}
+           <label style="display:flex;flex-direction:column;gap:6px;font-weight:700">الإجابة النهائية (اختياري)<input class="inp" id="tx" maxlength="200" placeholder="مثال: ١٢٥π سم²"></label>`)
+        + `<button class="btn" id="send" style="font-size:20px;min-height:54px">إرسال الحل</button><div id="msg" class="err" role="status">${msgHtml || ''}</div>`}`;
     arTree(box);
-    $$('.hl', box).forEach(g => g.remove());
-    const nm = $('#nm'); nm.addEventListener('input', () => { name = nm.value.trim(); store.set('u6.name', name); upd(); });
+    $$('.hl,.asm', box).forEach(g => g.remove());
+    const nm = $('#nm'), upd = () => { const b = $('#send'); if (b) b.disabled = !name || (A.kind === 'mcq' ? pick < 0 : !photo); };
+    nm.addEventListener('input', () => { name = nm.value.trim(); store.set('u6.name', name); upd(); });
     if (sent) { nm.disabled = true; return; }
-    let pick = -1;
-    const upd = () => { const b = $('#send'); if (b) b.disabled = pick < 0 || !name; };
     $$('.opt', box).forEach(b => b.addEventListener('click', () => { pick = +b.dataset.i; $$('.opt', box).forEach(x => x.classList.toggle('sel', x === b)); upd(); }));
+    const ph = $('#ph');
+    if (ph) ph.addEventListener('change', async () => {
+      const f = ph.files[0]; if (!f) return;
+      $('#msg').textContent = 'جارٍ تجهيز الصورة…';
+      try { photo = await compress(f); render(); } catch (e) { $('#msg').textContent = 'تعذّر قراءة الصورة، جرّبي صورة أخرى.'; }
+    });
     $('#send').addEventListener('click', async () => {
-      const b = $('#send'), msg = $('#msg'); b.disabled = true; b.textContent = 'جارٍ الإرسال…'; msg.textContent = '';
-      const body = JSON.stringify({ v: 1, s: S, q: Q.id, c: pick, n: name.slice(0, 30), d: dev });
-      for (let tr = 0; tr < 6; tr++) {
+      const b = $('#send'), msg = $('#msg'), tx = $('#tx'); b.disabled = true; b.textContent = 'جارٍ الإرسال…'; msg.textContent = '';
+      const body = { op: 'submit', s: S, a: A.id, d: dev, n: name };
+      if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = tx ? tx.value.trim() : ''; }
+      for (let tr = 0; tr < 3; tr++) {
         try {
-          const r = await fetch(NTFY + TOPIC, { method: 'POST', body });
-          if (r.ok) { store.set(key, { c: pick, t: Date.now() }); render(); return; }
-          if (r.status === 429) { const w = (+r.headers.get('Retry-After') || 5) * 1000; msg.textContent = 'ضغط كبير على الإرسال، سنحاول مجدداً بعد لحظات…'; await new Promise(z => setTimeout(z, Math.min(w, 15000) + Math.random() * 2000)); continue; }
-        } catch (e) { await new Promise(z => setTimeout(z, 1500 + tr * 1500)); }
+          const j = await api(body);
+          if (j.ok || j.dup) { store.set(key, { c: pick, t: Date.now() }); render(); return; }
+          if (j.closed) { msg.textContent = 'أغلقت المعلمة استقبال الإجابات لهذا النشاط.'; b.textContent = 'إرسال الحل'; return; }
+          if (j.error === 'nosession') { msg.textContent = 'انتهت هذه الجلسة. امسحي الرمز الجديد من شاشة المعلمة.'; b.textContent = 'إرسال الحل'; return; }
+        } catch (e) { if (e.status && e.status < 500) break; await new Promise(z => setTimeout(z, 1200 + tr * 1500)); }
       }
-      msg.textContent = 'تعذّر الإرسال. تأكد من اتصالك بالإنترنت ثم اضغط إرسال مرة أخرى.'; b.textContent = 'إرسال الإجابة'; b.disabled = false;
+      msg.textContent = 'تعذّر الإرسال. تأكدي من الإنترنت ثم اضغطي إرسال مرة أخرى.'; b.textContent = 'إرسال الحل'; b.disabled = false;
     });
     upd();
   };
   render();
 }
 
-/* ================= deck ================= */
+/* ================= deck (teacher) ================= */
 function deck() {
-  const T = MODE === 'teacher';
-  let session = T ? store.get('u6.session', null) : (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12);
-  if (T && !session) { session = rid(6); store.set('u6.session', session); }
-  const qLink = q => `${BASE}?q=${q.id}&s=${session}`;
+  let session = store.get('u6.sess', null), tok = store.get('u6.tok', null);
+  const newSession = () => { session = rid(6); tok = rid(32); store.set('u6.sess', session); store.set('u6.tok', tok); };
+  if (!session || !tok) newSession();
+  const aLink = A => `${BASE}?a=${A.id}&s=${session}`;
 
   /* figures + steps */
   $$('[data-fig]').forEach(el => { el.innerHTML = FIG[el.dataset.fig](); });
@@ -3112,37 +3192,35 @@ function deck() {
   $('#volTabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; volM = t.dataset.m; $$('#volTabs .tab').forEach(x => x.classList.toggle('on', x === t)); volSet(); });
   volSet();
 
-  /* ---- quiz slides ---- */
-  const closeKey = () => 'u6.close.' + session;
-  let closeAt = T ? store.get(closeKey(), {}) : {};
+  /* ---- activities: QR + live list on every activity slide ---- */
+  const panelHtml = A => `<div class="panel" data-act="${A.id}">
+      <div class="card qrbox"><b style="font-size:19px">امسحي الرمز وأرسلي حلّك</b><div class="qr" data-aq="${A.id}"></div><div class="lnk raw" data-al="${A.id}"></div></div>
+      <div class="bars" hidden></div>
+      <div class="live"><span data-cnt>٠</span> <span class="note" data-st></span></div>
+      <div class="subs"></div>
+      <div class="btns"><button class="btn cor" data-close>إنهاء الاستقبال وعرض الحلول</button><button class="btn alt" data-sol>الحل النموذجي</button></div>
+    </div>`;
+  const slideOf = {};
   $$('.quiz').forEach(sl => {
-    const qi = +sl.dataset.q, Q = QS[qi];
-    sl.dataset.k = Q.id;
-    sl.innerHTML = `<div class="kicker"><span class="pill">تقويم فردي · السؤال ${qi + 1}</span><span class="note">اختر إجابة واحدة</span></div>
+    const qi = +sl.dataset.q, Q = QS[qi], A = ACTS.find(a => a.kind === 'mcq' && a.qi === qi);
+    sl.dataset.k = Q.id; slideOf[A.id] = sl;
+    sl.innerHTML = `<div class="kicker"><span class="pill">تقويم فردي · السؤال ${qi + 1}</span><span class="note">اختاري إجابة واحدة من جوالك</span></div>
     <div class="row">
       <div class="col" style="flex:1.2"><p class="q" style="font-size:21px">${Q.text}</p>
         <div class="opts">${Q.opts.map((o, i) => `<div class="opt" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></div>`).join('')}</div>
         <div class="solv"><div class="steps" data-qsteps="${qi}"></div></div>
-        ${Q.fig === 'Tank' ? `<div class="sl"><span>أنزل المتوازي</span><input type="range" class="tankR" min="0" max="100" value="0"><output></output></div>` : ''}
+        ${Q.fig === 'Tank' ? `<div class="sl solonly"><span>أنزل المتوازي</span><input type="range" class="tankR" min="0" max="100" value="0"><output></output></div>` : ''}
       </div>
       <div class="fig" style="flex:1">${FIG[Q.fig]()}</div>
-      <div class="panel">${T ? `
-        <div class="card qrbox"><b style="font-size:20px">امسح الرمز للإجابة</b><div class="qr" data-qq="${qi}"></div><div class="lnk raw" data-ql="${qi}"></div></div>
-        <div class="live" data-cnt="${qi}">٠ إجابة</div>
-        <div class="bars" data-bars="${qi}" hidden></div>
-        <div class="btns"><button class="btn cor" data-close="${qi}">إغلاق وكشف الإجابة</button><button class="btn alt" data-sol="${qi}">الحل خطوة بخطوة</button></div>`
-        : `<div class="card" style="text-align:center"><b style="font-size:20px">أجب من جوالك</b><p class="note">أجب عن السؤال، ثم تابع لوحة الصدارة على شاشة المعلمة.</p>${session ? `<a class="btn" style="display:inline-block;text-decoration:none" href="?q=${Q.id}&s=${session}">أجب الآن</a>` : ''}</div><button class="btn alt" data-sol="${qi}">الحل خطوة بخطوة</button>`}
-      </div>
+      ${panelHtml(A)}
     </div>`;
     arTree(sl);
     buildSteps($('[data-qsteps]', sl), Q.steps);
-    $('[data-sol]', sl).addEventListener('click', () => { sl.classList.toggle('sol'); $('[data-sol]', sl).textContent = sl.classList.contains('sol') ? 'إخفاء الحل' : 'الحل خطوة بخطوة'; });
     if (Q.fig === 'Tank') {
       const inp = $('.tankR', sl), out = inp.nextElementSibling;
       const draw = () => {
-        const t = +inp.value / 100, b = 40 * (1 - t); // ارتفاع قاعدة المتوازي عن قاع الخزان (سم)
-        const h = b >= 25 ? 25 : (62500 - 625 * b) / 1875;
-        const k = 5, base = 310;
+        const t = +inp.value / 100, b = 40 * (1 - t);
+        const h = b >= 25 ? 25 : (62500 - 625 * b) / 1875, k = 5, base = 310;
         $('.water', sl).setAttribute('y', base - h * k); $('.water', sl).setAttribute('height', h * k - 1);
         $('.blk', sl).setAttribute('transform', `translate(0 ${base - b * k - 260})`);
         $('.lvl', sl).textContent = ar(fx(h, 2) + ' سم'); $('.lvl', sl).setAttribute('y', base - h * k - 6);
@@ -3150,115 +3228,132 @@ function deck() {
       };
       inp.addEventListener('input', draw); draw();
     }
-    if (T) {
-      $('[data-close]', sl).addEventListener('click', () => {
-        if (closeAt[Q.id]) { delete closeAt[Q.id]; } else { closeAt[Q.id] = Date.now() / 1000; }
-        store.set(closeKey(), closeAt); paintAll();
-      });
+  });
+  ACTS.filter(A => A.kind === 'photo').forEach(A => {
+    const sl = $(`[data-k="${A.k}"]`); slideOf[A.id] = sl; sl.classList.add('act');
+    const stepsCol = $('.steps', sl).parentElement;
+    stepsCol.insertAdjacentHTML('afterbegin', `<div class="ph">الحل مخفي الآن.<br>تمسح الطالبات الرمز ويرسلن صورة الحل، ثم اضغطي «إنهاء الاستقبال وعرض الحلول».</div><div class="gal"></div>`);
+    $('.row', sl).insertAdjacentHTML('beforeend', panelHtml(A));
+    arTree($('.panel', sl)); arTree($('.ph', sl));
+  });
+  ['#cubeRes', '#qcRes', '#asmBtn'].forEach(s => $(s).classList.add('solonly'));
+  $('#qcR').parentElement.classList.add('solonly');
+
+  /* ---- server state ---- */
+  let subs = [], closed = {}, online = null;
+  const imgCache = new Map();
+  const setC = (c, t) => { $('#cdot').className = 'dot ' + c; $('#ctx').textContent = t; };
+  async function refresh() {
+    try { const j = await api({ op: 'list', s: session, tok }); subs = j.subs || []; closed = j.closed || {}; online = true; setC('ok', 'متصل · الحلول تصل مباشرة'); paintAll(); }
+    catch (e) { online = false; setC('bad', e.status === 403 ? 'الجلسة غير صالحة' : 'تعذّر الاتصال… يعيد المحاولة'); }
+  }
+  async function start() {
+    try { const j = await api({ op: 'init', s: session, tok }); if (!j.ok) { newSession(); await api({ op: 'init', s: session, tok }); paintQR(); } }
+    catch (e) { setC('bad', 'تعذّر الاتصال… يعيد المحاولة'); }
+    refresh();
+  }
+  setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 2500);
+
+  function scores() {
+    const per = {}, tot = new Map(), names = new Map();
+    for (const A of ACTS) {
+      const list = subs.filter(x => x.a === A.id).sort((a, b) => a.t - b.t);
+      const pts = points(A, list); per[A.id] = { list, pts };
+      for (const x of list) { names.set(x.d, x.n); const r = tot.get(x.d) || { d: x.d, score: 0, n: 0, right: 0 }; r.score += pts.get(x.d); r.n++; if (pts.get(x.d) >= 100) r.right++; tot.set(x.d, r); }
     }
+    const board = [...tot.values()].map(r => ({ ...r, name: names.get(r.d) || 'طالبة' })).sort((a, b) => b.score - a.score);
+    return { per, board };
+  }
+  function paintAll() {
+    const { per, board } = scores();
+    for (const A of ACTS) {
+      const sl = slideOf[A.id], P = $('.panel', sl), { list, pts } = per[A.id], isC = !!closed[A.id];
+      sl.classList.toggle('closed', isC);
+      $('[data-cnt]', P).textContent = ar(list.length) + (list.length === 1 ? ' حل وصل' : ' حلول وصلت');
+      $('[data-st]', P).textContent = isC ? '· الاستقبال مغلق' : '';
+      $('.qrbox', P).hidden = isC;
+      $('[data-close]', P).textContent = isC ? 'إعادة فتح الاستقبال' : 'إنهاء الاستقبال وعرض الحلول';
+      const rows = [...list].sort((a, b) => pts.get(b.d) - pts.get(a.d) || a.t - b.t);
+      html($('.subs', P), rows.map((x, i) => `<div class="sr"><span class="rk">${i + 1}</span><span class="nm">${esc(x.n)}</span><b>${pts.get(x.d)}</b></div>`).join('') || '<div class="note" style="text-align:center">بانتظار أول حل…</div>');
+      if (A.kind === 'mcq') {
+        const q = QS[A.qi], bars = $('.bars', P); bars.hidden = !isC;
+        $$('.opt', sl).forEach((o, i) => o.classList.toggle('right', isC && i === q.ans));
+        if (isC) { const cnt = [0, 0, 0, 0, 0], n = list.length; list.forEach(x => { if (cnt[x.c] != null) cnt[x.c]++; });
+          html(bars, cnt.map((c, i) => `<div class="bar${i === q.ans ? ' ok' : ''}"><span>${LET[i]}</span><span class="tr"><i style="width:${n ? c / n * 100 : 0}%"></i></span><span>${c} (${n ? Math.round(c / n * 100) : 0}٪)</span></div>`).join('')); }
+      } else if (isC) paintGallery(A, sl, list);
+    }
+    $$('.lbs').forEach(sl => {
+      $('[data-sess]', sl).textContent = 'رمز الجلسة: ' + session;
+      $('[data-sum]', sl).textContent = ar(`عدد المشاركات: ${board.length}`);
+      const lb = $('.lb', sl);
+      if (!board.length) { lb.innerHTML = '<div class="empty">لا توجد حلول بعد<br>امسحن رمز النشاط على شريحته للمشاركة</div>'; return; }
+      lb.innerHTML = board.slice(0, 10).map((r, i) => `<div class="lbr ${i < 3 ? 'g' + (i + 1) : ''}"><span class="rk">${ar(i + 1)}</span><span class="nm">${esc(r.name)}</span><span class="sc">${ar(r.score)}</span><span class="ck">${ar(r.n)} نشاط</span></div>`).join('');
+    });
+  }
+  function paintGallery(A, sl, list) {
+    const g = $('.gal', sl), sig = list.map(x => x.d + x.ok).join();
+    if (g.dataset.sig === sig) return; g.dataset.sig = sig;
+    g.innerHTML = list.length ? list.map(x => `<button class="it${x.ok ? ' ok' : ''}" data-d="${x.d}"><span class="th" data-th="${A.id}|${x.d}"></span><b>${esc(x.n)}</b>${x.txt ? `<span class="note">${esc(x.txt)}</span>` : ''}</button>`).join('') : '<div class="note">لم تصل حلول.</div>';
+    arTree(g);
+    $$('.it', g).forEach(b => b.addEventListener('click', () => openLb(A, list.findIndex(x => x.d === b.dataset.d))));
+    $$('[data-th]', g).forEach(async el => { const [a, d] = el.dataset.th.split('|'); const src = await getImg(a, d); if (src) { const im = new Image(); im.src = src; im.alt = ''; el.append(im); } });
+  }
+  async function getImg(a, d) {
+    const k = a + '|' + d; if (imgCache.has(k)) return imgCache.get(k);
+    const p = api({ op: 'img', s: session, tok, a, d }).then(j => j.img && /^data:image\/jpeg;base64,/.test(j.img) ? j.img : null, () => null);
+    imgCache.set(k, p); return p;
+  }
+  /* lightbox to view & mark a photo */
+  let lbA = null, lbI = 0;
+  async function openLb(A, i) {
+    const list = scores().per[A.id].list; if (!list.length) return;
+    lbA = A; lbI = (i + list.length) % list.length; const x = list[lbI];
+    $('#lbN').textContent = x.n; $('#lbT').textContent = x.txt || ''; arTree($('#lbT'));
+    $('#lbOk').textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١٠٠)'; $('#lbOk').classList.toggle('cor', !!x.ok);
+    $('#lbImg').removeAttribute('src'); $('#lbox').classList.add('on');
+    const src = await getImg(A.id, x.d); if (lbA === A && scores().per[A.id].list[lbI]?.d === x.d && src) $('#lbImg').src = src;
+  }
+  $('#lbX').onclick = () => { $('#lbox').classList.remove('on'); lbA = null; };
+  $('#lbP').onclick = () => lbA && openLb(lbA, lbI - 1);
+  $('#lbNx').onclick = () => lbA && openLb(lbA, lbI + 1);
+  $('#lbOk').onclick = async () => {
+    if (!lbA) return; const x = scores().per[lbA.id].list[lbI]; if (!x) return;
+    x.ok = !x.ok; paintAll(); openLb(lbA, lbI);
+    try { await api({ op: 'mark', s: session, tok, a: lbA.id, d: x.d, ok: x.ok }); } catch (e) { toast('تعذّر الحفظ، حاولي مرة أخرى'); }
+    refresh();
+  };
+  /* panel buttons */
+  $$('.panel').forEach(P => {
+    const A = actById(P.dataset.act), sl = slideOf[A.id];
+    $('[data-close]', P).addEventListener('click', async () => {
+      const v = !closed[A.id]; closed[A.id] = v; paintAll();
+      try { await api({ op: 'close', s: session, tok, a: A.id, closed: v }); } catch (e) { toast('تعذّر الحفظ، حاولي مرة أخرى'); }
+      refresh();
+    });
+    $('[data-sol]', P).addEventListener('click', () => { sl.classList.toggle('sol'); $('[data-sol]', P).textContent = sl.classList.contains('sol') ? 'إخفاء الحل النموذجي' : 'الحل النموذجي'; });
   });
   function paintQR() {
-    $$('[data-qr=lesson]').forEach(el => el.innerHTML = qrSvg(`${BASE}?view=student&s=${session}`));
-    $$('[data-lnk=lesson]').forEach(el => el.textContent = `${BASE}?view=student`);
-    $$('[data-qq]').forEach(el => el.innerHTML = qrSvg(qLink(QS[+el.dataset.qq])));
-    $$('[data-ql]').forEach(el => el.textContent = qLink(QS[+el.dataset.ql]).replace(/^https?:\/\//, ''));
+    for (const A of ACTS) { $(`[data-aq="${A.id}"]`).innerHTML = qrSvg(aLink(A)); $(`[data-al="${A.id}"]`).textContent = aLink(A).replace(/^https?:\/\//, ''); }
   }
   paintQR();
 
   /* ---- leaderboard slides ---- */
   $$('.lbs').forEach(sl => {
-    sl.innerHTML = `<div class="kicker" style="display:flex;align-items:center;gap:14px"><h2 style="font-size:40px">لوحة الصدارة</h2><span class="sp" style="flex:1"></span>${T ? `<span class="tag" data-sess></span><button class="btn alt" data-copy>نسخ النتائج</button><button class="btn cor" data-reset>جلسة جديدة (تصفير)</button>` : ''}</div>
+    sl.innerHTML = `<div class="kicker" style="display:flex;align-items:center;gap:14px"><h2 style="font-size:40px">لوحة الصدارة</h2><span class="sp" style="flex:1"></span><span class="tag" data-sess></span><button class="btn alt" data-copy>نسخ النتائج</button><button class="btn cor" data-reset>جلسة جديدة (تصفير)</button></div>
     <div class="note" data-sum style="font-size:20px"></div><div class="lb"></div>`;
-    if (T) {
-      $('[data-reset]', sl).addEventListener('click', async () => {
-        if (!await ask('بدء جلسة جديدة؟', 'ستُصفَّر لوحة الصدارة وتتغيّر رموز QR لكل الأسئلة. إجابات الجلسة الحالية لن تُحسب بعد الآن.', 'نعم، ابدأ جلسة جديدة')) return;
-        session = rid(6); store.set('u6.session', session); closeAt = {}; store.set(closeKey(), closeAt); paintQR(); paintAll(); toast('بدأت جلسة جديدة — الرموز تحدّثت');
-      });
-      $('[data-copy]', sl).addEventListener('click', async () => {
-        const rows = [['الترتيب', 'الاسم', 'النقاط', 'الإجابات الصحيحة'], ...board().map((r, i) => [i + 1, r.n, r.score, r.right])];
-        try { await navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')); toast('نُسخت النتائج — الصقيها في Excel'); } catch (e) { toast('تعذّر النسخ'); }
-      });
-    }
+    $('[data-reset]', sl).addEventListener('click', async () => {
+      if (!await ask('بدء جلسة جديدة؟', 'ستُصفَّر لوحة الصدارة وتتغيّر رموز QR لكل الأنشطة. حلول الجلسة الحالية لن تظهر بعد الآن.', 'نعم، ابدأ جلسة جديدة')) return;
+      newSession(); subs = []; closed = {}; imgCache.clear(); $$('.gal').forEach(g => delete g.dataset.sig); $$('.slide.sol').forEach(s => s.classList.remove('sol'));
+      paintQR(); paintAll(); await start(); toast('بدأت جلسة جديدة — الرموز تحدّثت');
+    });
+    $('[data-copy]', sl).addEventListener('click', async () => {
+      const rows = [['الترتيب', 'الاسم', 'النقاط', 'عدد الأنشطة'], ...scores().board.map((r, i) => [i + 1, r.name, r.score, r.n])];
+      try { await navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')); toast('نُسخت النتائج — الصقيها في Excel'); } catch (e) { toast('تعذّر النسخ'); }
+    });
   });
-
-  /* ---- live answers (teacher only) ---- */
-  const msgs = new Map();
-  function tally() {
-    const per = {};
-    QS.forEach(q => per[q.id] = { first: new Map() });
-    const list = [...msgs.values()].filter(m => m.s === session && per[m.q]).sort((a, b) => a.time - b.time || a.seq - b.seq);
-    const names = new Map();
-    for (const m of list) {
-      if (m.n) names.set(m.d, m.n);
-      const P = per[m.q], ca = closeAt[m.q];
-      if (ca && m.time > ca + 3) continue;
-      if (!P.first.has(m.d)) P.first.set(m.d, m);
-    }
-    return { per, names };
-  }
-  function board() {
-    const { per, names } = tally(), sc = new Map();
-    QS.forEach(q => {
-      let rank = 0;
-      for (const m of per[q.id].first.values()) {
-        const r = sc.get(m.d) || { n: names.get(m.d) || 'طالب', score: 0, right: 0, ans: 0, last: 0 };
-        r.ans++;
-        if (m.c === q.ans) { r.score += 100 + Math.max(0, 50 - 5 * rank); r.right++; rank++; }
-        r.last = Math.max(r.last, m.time); sc.set(m.d, r);
-      }
-    });
-    return [...sc.values()].sort((a, b) => b.score - a.score || a.last - b.last);
-  }
-  function paintAll() {
-    if (!T) {
-      $$('.lbs').forEach(sl => { $('.lb', sl).innerHTML = '<div class="empty">لوحة الصدارة تظهر على شاشة المعلمة</div>'; });
-      return;
-    }
-    const { per } = tally();
-    QS.forEach((q, qi) => {
-      const firsts = [...per[q.id].first.values()], n = firsts.length, closed = !!closeAt[q.id];
-      $$(`[data-cnt="${qi}"]`).forEach(el => el.textContent = ar(n) + (n === 1 ? ' إجابة وصلت' : ' إجابات وصلت'));
-      const sl = $(`.quiz[data-q="${qi}"]`);
-      sl.classList.toggle('revealed', closed);
-      $$('.opt', sl).forEach((o, i) => o.classList.toggle('right', closed && i === q.ans));
-      const bars = $(`[data-bars="${qi}"]`); bars.hidden = !closed;
-      const qrc = $('.qrbox', sl); qrc.hidden = closed;
-      $('[data-close]', sl).textContent = closed ? 'إعادة فتح السؤال' : 'إغلاق وكشف الإجابة';
-      if (closed) {
-        const cnt = [0, 0, 0, 0, 0]; firsts.forEach(m => { if (cnt[m.c] != null) cnt[m.c]++; });
-        bars.innerHTML = cnt.map((c, i) => `<div class="bar${i === q.ans ? ' ok' : ''}"><span>${LET[i]}</span><span class="tr"><i style="width:${n ? c / n * 100 : 0}%"></i></span><span>${ar(c)} (${ar(n ? Math.round(c / n * 100) : 0)}٪)</span></div>`).join('');
-      }
-    });
-    const B = board();
-    $$('.lbs').forEach(sl => {
-      $('[data-sess]', sl).textContent = 'رمز الجلسة: ' + session;
-      $('[data-sum]', sl).textContent = ar(`عدد المشاركين: ${B.length}`);
-      const lb = $('.lb', sl);
-      if (!B.length) { lb.innerHTML = '<div class="empty">لا توجد إجابات بعد<br>امسحوا رمز السؤال على شريحة التقويم للمشاركة</div>'; return; }
-      lb.innerHTML = B.slice(0, 10).map((r, i) => `<div class="lbr ${i < 3 ? 'g' + (i + 1) : ''}"><span class="rk">${ar(i + 1)}</span><span class="nm">${esc(r.n)}</span><span class="sc">${ar(r.score)}</span><span class="ck">${ar(r.right)} / ${ar(r.ans)} صحيحة</span></div>`).join('');
-    });
-  }
-  paintAll();
-  if (T) {
-    $('#conn').hidden = false; $('#toLb').hidden = false;
-    let seq = 0, es, pend = 0;
-    const setC = (c, t) => { $('#cdot').className = 'dot ' + c; $('#ctx').textContent = t; };
-    const connect = () => {
-      try { es = new EventSource(`${NTFY}${TOPIC}/sse?since=all`); } catch (e) { setC('bad', 'غير متصل'); return; }
-      es.onopen = () => setC('ok', 'متصل · الإجابات تصل مباشرة');
-      es.onerror = () => setC('bad', 'انقطع الاتصال… يعيد المحاولة');
-      es.onmessage = e => {
-        let o; try { o = JSON.parse(e.data); } catch (x) { return; }
-        if (o.event !== 'message' || msgs.has(o.id)) return;
-        let m; try { m = JSON.parse(o.message); } catch (x) { return; }
-        if (!m || typeof m !== 'object' || typeof m.d !== 'string' || typeof m.q !== 'string' || !Number.isInteger(m.c) || m.c < 0 || m.c > 4) return;
-        msgs.set(o.id, { time: +o.time || 0, seq: seq++, s: String(m.s || ''), q: m.q, c: m.c, n: String(m.n || '').slice(0, 30), d: m.d.slice(0, 20) });
-        clearTimeout(pend); pend = setTimeout(paintAll, 120);
-      };
-    };
-    connect();
-    window.__u6inject = (m, t) => { msgs.set('t' + seq, { time: t || Date.now() / 1000, seq: seq++, s: session, ...m }); paintAll(); };
-  }
+  $('#conn').hidden = false; $('#toLb').hidden = false;
+  paintAll(); start();
+  window.__u6 = { get subs() { return subs; }, set subs(v) { subs = v; paintAll(); }, closed, paintAll };
 
   /* ---- navigation ---- */
   const slides = $$('.slide');
@@ -3276,11 +3371,11 @@ function deck() {
     if (e.target.closest('input,textarea') || $('#dlg.on')) return;
     if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
-    if (e.key === 'Enter') { const st = $('.slide.on .steps [data-a=n]'); if (st && !st.disabled && !$('.slide.on.quiz:not(.sol)')) st.click(); }
+    if (e.key === 'Enter') { const st = $('.slide.on .steps [data-a=n]'); if (st && !st.disabled && ($('.slide.on.sol') || !$('.slide.on.act,.slide.on.quiz'))) st.click(); }
   });
   $('#fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
   const fit = () => { const W = innerWidth, H = innerHeight - 52, s = Math.min(W / 1280, H / 720) * .98; $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`; };
-  if (!/^https?:$/.test(location.protocol)) { const n = document.createElement('div'); n.id = 'local'; n.textContent = 'أنتِ تفتحين الملف من الجهاز مباشرة: الشرائح تعمل، لكن رموز QR وإرسال الطالبات يعملان فقط بعد رفع المجلد على Netlify وفتح رابط netlify.app'; n.onclick = () => n.remove(); document.body.append(n); }
+  if (!/^https?:$/.test(location.protocol)) { const n = document.createElement('div'); n.id = 'local'; n.textContent = 'أنتِ تفتحين الملف من الجهاز مباشرة: افتحي الدرس من رابطه على الإنترنت حتى تعمل رموز QR والإرسال'; n.onclick = () => n.remove(); document.body.append(n); }
   addEventListener('resize', fit); fit();
   const h = /^#s(\d+)$/.exec(location.hash); go(h ? +h[1] - 1 : 0);
   arTree($('#stage'));
