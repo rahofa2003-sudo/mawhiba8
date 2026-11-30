@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موهبة المتقدم الصف الثامن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: rainbow-banded header, then a grid of 11 unit cards, each tinted by its own colour */
+  --bg:#f6f7fb;--surface:#ffffff;--ink:#1b2033;--muted:#5d647a;--line:#e4e7f0;--chip:#eef0f7;
+  --display:'Cairo','Tajawal',system-ui,sans-serif;--body:'Tajawal','Cairo',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--surface:#1c2030;--ink:#f1f3fa;--muted:#a3abc2;--line:#2c3248;--chip:#262b3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--surface:#1c2030;--ink:#f1f3fa;--muted:#a3abc2;--line:#2c3248;--chip:#262b3f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:36px 0 10px}
+.eyebrow{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;border-radius:99px;padding:2px 14px;font-size:15px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(36px,7vw,64px);line-height:1.15;margin:10px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:18px}
+.rainbow{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:22px 0 18px}
+.rainbow i{flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{width:40px;height:40px;border-radius:12px;border:0;background:var(--c);color:var(--on);font-family:var(--display);font-weight:800;font-size:18px;transition:transform .15s}
+.jump button:hover{transform:translateY(-3px)}
+.stats{color:var(--muted);font-weight:500}
+.editbtn{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:6px 16px;font-weight:700}
+.editbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--c)}
+.card header{background:var(--c);color:var(--on);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--on);color:var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:28px}
+.card h2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.3;margin:0;text-wrap:balance}
+.card .kicker{font-size:14px;opacity:.9;font-weight:500}
+.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.grp h3{font-size:14px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}
+.grp h3 span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:7px}
+.add{border:1.5px dashed var(--c);background:transparent;color:var(--ink);border-radius:10px;padding:0 10px;font-size:14px;font-weight:700;min-height:28px}
+.ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ls li{display:flex;gap:6px;align-items:stretch}
+.ls a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--chip);border-radius:12px;padding:9px 12px;font-weight:500;border-inline-start:5px solid var(--c);transition:transform .12s}
+.ls a:hover{transform:translateX(-3px)}
+.ls a b{font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;background:var(--c);color:var(--on)}
+.del{flex:none;border:0;background:var(--chip);color:var(--muted);border-radius:12px;padding:0 12px;font-weight:700}
+.del.sure{background:#d32f2f;color:#fff}
+.empty{color:var(--muted);margin:0;font-size:15px}
+.veil{position:fixed;inset:0;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.veil[hidden]{display:none}
+.dlg{background:var(--surface);color:var(--ink);border-radius:22px;width:min(480px,100%);padding:22px;border-top:10px solid var(--c)}
+.dlg h4{font-family:var(--display);font-size:22px;margin:0 0 4px}
+.dlg p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.dlg label{display:block;font-weight:700;margin:12px 0 4px}
+.dlg input,.dlg select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.dlg input[dir=ltr]{text-align:left}
+.row{display:flex;gap:10px;margin-top:18px}
+.ok{background:var(--c);color:var(--on);border:0;border-radius:12px;padding:10px 22px;font-weight:800}
+.no{background:var(--chip);color:var(--ink);border:0;border-radius:12px;padding:10px 18px;font-weight:700}
+.err{color:#d32f2f;font-weight:700;min-height:1.4em;margin:10px 0 0}
+.toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:100%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:20}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">الصف الثامن</span>
+    <h1>موهبة المتقدم</h1>
+    <p class="sub">دروس الرياضيات مرتبة حسب الوحدات الإحدى عشرة. اختاري الوحدة وافتحي الدرس.</p>
+    <div class="rainbow" id="rainbow" aria-hidden="true"></div>
+    <div class="bar">
+      <nav class="jump" id="jump" aria-label="الانتقال إلى وحدة"></nav>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="stats" id="stats"></span>
+        <button class="editbtn" id="editbtn" aria-pressed="false" hidden>تعديل الدروس</button>
+      </div>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <form class="dlg" id="dlg" novalidate>
+    <h4 id="dtitle">إضافة إلى الوحدة</h4>
+    <p id="dwhere"></p>
+    <label for="f-title">العنوان</label>
+    <input id="f-title" maxlength="120" autocomplete="off">
+    <label for="f-type">النوع</label>
+    <select id="f-type">
+      <option value="link">رابط</option>
+      <option value="ppt">عرض بوربوينت</option>
+      <option value="html">صفحة HTML</option>
+    </select>
+    <label for="f-url">الرابط</label>
+    <input id="f-url" dir="ltr" placeholder="https://" autocomplete="off" inputmode="url">
+    <p style="margin:6px 0 0;font-size:14px">للبوربوينت: ارفعي الملف على Google Drive أو OneDrive وانسخي رابط المشاركة. لصفحة HTML: الصقي رابط الصفحة المنشورة.</p>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="ok" type="submit" id="save">حفظ</button><button class="no" type="button" id="cancel">إلغاء</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="data">{"lessons": [{"id": "l-seed1", "unit": 4, "act": "", "title": "الدرس التفاعلي: الزوايا والتماثل", "type": "html", "url": "https://claude.ai/artifact/JrcmomdDUYxzMPatHezFnZ"}]}</script>
+<script type="text/plain" id="tpl"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موهبة المتقدم الصف الثامن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: rainbow-banded header, then a grid of 11 unit cards, each tinted by its own colour */
+  --bg:#f6f7fb;--surface:#ffffff;--ink:#1b2033;--muted:#5d647a;--line:#e4e7f0;--chip:#eef0f7;
+  --display:'Cairo','Tajawal',system-ui,sans-serif;--body:'Tajawal','Cairo',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--surface:#1c2030;--ink:#f1f3fa;--muted:#a3abc2;--line:#2c3248;--chip:#262b3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--surface:#1c2030;--ink:#f1f3fa;--muted:#a3abc2;--line:#2c3248;--chip:#262b3f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:36px 0 10px}
+.eyebrow{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;border-radius:99px;padding:2px 14px;font-size:15px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(36px,7vw,64px);line-height:1.15;margin:10px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:18px}
+.rainbow{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:22px 0 18px}
+.rainbow i{flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{width:40px;height:40px;border-radius:12px;border:0;background:var(--c);color:var(--on);font-family:var(--display);font-weight:800;font-size:18px;transition:transform .15s}
+.jump button:hover{transform:translateY(-3px)}
+.stats{color:var(--muted);font-weight:500}
+.editbtn{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:6px 16px;font-weight:700}
+.editbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--c)}
+.card header{background:var(--c);color:var(--on);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--on);color:var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:28px}
+.card h2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.3;margin:0;text-wrap:balance}
+.card .kicker{font-size:14px;opacity:.9;font-weight:500}
+.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.grp h3{font-size:14px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}
+.grp h3 span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:7px}
+.add{border:1.5px dashed var(--c);background:transparent;color:var(--ink);border-radius:10px;padding:0 10px;font-size:14px;font-weight:700;min-height:28px}
+.ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ls li{display:flex;gap:6px;align-items:stretch}
+.ls a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--chip);border-radius:12px;padding:9px 12px;font-weight:500;border-inline-start:5px solid var(--c);transition:transform .12s}
+.ls a:hover{transform:translateX(-3px)}
+.ls a b{font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;background:var(--c);color:var(--on)}
+.del{flex:none;border:0;background:var(--chip);color:var(--muted);border-radius:12px;padding:0 12px;font-weight:700}
+.del.sure{background:#d32f2f;color:#fff}
+.empty{color:var(--muted);margin:0;font-size:15px}
+.veil{position:fixed;inset:0;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.veil[hidden]{display:none}
+.dlg{background:var(--surface);color:var(--ink);border-radius:22px;width:min(480px,100%);padding:22px;border-top:10px solid var(--c)}
+.dlg h4{font-family:var(--display);font-size:22px;margin:0 0 4px}
+.dlg p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.dlg label{display:block;font-weight:700;margin:12px 0 4px}
+.dlg input,.dlg select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.dlg input[dir=ltr]{text-align:left}
+.row{display:flex;gap:10px;margin-top:18px}
+.ok{background:var(--c);color:var(--on);border:0;border-radius:12px;padding:10px 22px;font-weight:800}
+.no{background:var(--chip);color:var(--ink);border:0;border-radius:12px;padding:10px 18px;font-weight:700}
+.err{color:#d32f2f;font-weight:700;min-height:1.4em;margin:10px 0 0}
+.toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:100%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:20}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">الصف الثامن</span>
+    <h1>موهبة المتقدم</h1>
+    <p class="sub">دروس الرياضيات مرتبة حسب الوحدات الإحدى عشرة. اختاري الوحدة وافتحي الدرس.</p>
+    <div class="rainbow" id="rainbow" aria-hidden="true"></div>
+    <div class="bar">
+      <nav class="jump" id="jump" aria-label="الانتقال إلى وحدة"></nav>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="stats" id="stats"></span>
+        <button class="editbtn" id="editbtn" aria-pressed="false" hidden>تعديل الدروس</button>
+      </div>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <form class="dlg" id="dlg" novalidate>
+    <h4 id="dtitle">إضافة إلى الوحدة</h4>
+    <p id="dwhere"></p>
+    <label for="f-title">العنوان</label>
+    <input id="f-title" maxlength="120" autocomplete="off">
+    <label for="f-type">النوع</label>
+    <select id="f-type">
+      <option value="link">رابط</option>
+      <option value="ppt">عرض بوربوينت</option>
+      <option value="html">صفحة HTML</option>
+    </select>
+    <label for="f-url">الرابط</label>
+    <input id="f-url" dir="ltr" placeholder="https://" autocomplete="off" inputmode="url">
+    <p style="margin:6px 0 0;font-size:14px">للبوربوينت: ارفعي الملف على Google Drive أو OneDrive وانسخي رابط المشاركة. لصفحة HTML: الصقي رابط الصفحة المنشورة.</p>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="ok" type="submit" id="save">حفظ</button><button class="no" type="button" id="cancel">إلغاء</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="data">__DATA__<\/script>
+<script type="text/plain" id="tpl">__TPL__<\/script>
+<script>
+(function(){
+var UNITS=[
+ {n:'الجبر',c:'#e53950',on:'#fff',a:['الأعداد النسبيّة','أنماط هندسيّة','القوى']},
+ {n:'تكوين المعادلات وحلّها',c:'#f28a1b',on:'#1b1305',a:['المتتابعات والمعادلات','حلّ المعادلات','المعادلات والأشكال الهندسيّة']},
+ {n:'نظريّة فيثاغورس',c:'#f5c400',on:'#1f1a00',a:['تكوين مربّعات','إثبات نظريّة فيثاغورس','التوسّع في نظريّة فيثاغورس']},
+ {n:'التناسب',c:'#12a594',on:'#fff',a:['النسبة','معدل التغيّر','التشابه']},
+ {n:'الزوايا والتماثل',c:'#1f78e0',on:'#fff',a:['المضلّعات والزوايا','التطابق','التماثل','الانعكاس']},
+ {n:'المساحة والحجم',c:'#7b4fd8',on:'#fff',a:['مساحات أشكال تتضمّن دوائر','مساحة السطح والحجم','مشروع تصميم شعار موهبة']},
+ {n:'المربّعات السحريّة',c:'#e0407f',on:'#fff',a:['أنماط في المربّع','قاعدة المربّع السحريّ','مربّعات سحريّة مشفّرة']},
+ {n:'الاحتمالات والإحصاء',c:'#2e9e44',on:'#fff',a:['المكّعبات المرقّمة','الاحتمال التجريبيّ','مسائل في الاحتمالات','تجهيز وتمثيل وتفسير البيانات']},
+ {n:'استقصاء الانعكاس',c:'#0a9fc0',on:'#fff',a:['قصّ الأوراق المطويّة','النقاط والمرايا والصور','المرايا المتقاطعة']},
+ {n:'المحيط ومحيط الدائرة',c:'#e8531f',on:'#fff',a:['مقارنة المسارات','التزايد في أقطار الدوائر','التدرجات']},
+ {n:'الكنز',c:'#4b3bb8',on:'#fff',a:[]}
+];
+var TYPES={link:'رابط',ppt:'عرض بوربوينت',html:'صفحة HTML'};
+var GEN='عام للوحدة';
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var edit=false,art=null,ctx=null,busy=false;
+var $=function(i){return document.getElementById(i)};
+var nf=function(x){return Number(x).toLocaleString('ar-EG')};
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function tint(e,u){e.style.setProperty('--c',u.c);e.style.setProperty('--on',u.on)}
+
+function build(){
+  var rb=$('rainbow'),jp=$('jump'),g=$('grid');
+  rb.textContent='';jp.textContent='';g.textContent='';
+  UNITS.forEach(function(u,i){
+    var s=el('i');s.style.background=u.c;rb.appendChild(s);
+    var b=el('button',null,nf(i+1));tint(b,u);b.title='الوحدة '+nf(i+1)+': '+u.n;b.setAttribute('aria-label',b.title);
+    b.onclick=function(){var t=$('u'+i);t.scrollIntoView({behavior:'smooth',block:'start'})};
+    jp.appendChild(b);
+    var card=el('section','card');card.id='u'+i;tint(card,u);
+    var h=el('header');h.appendChild(el('div','num',nf(i+1)));
+    var tw=el('div');tw.appendChild(el('div','kicker','الوحدة '+nf(i+1)));tw.appendChild(el('h2',null,u.n));h.appendChild(tw);card.appendChild(h);
+    var body=el('div','body');
+    var items=DATA.lessons.filter(function(l){return l.unit===i});
+    var shown=items.length;
+    var gr=el('div','grp');
+    if(edit){var h3=el('h3');h3.appendChild(el('span',null,'دروس الوحدة'));var ad=el('button','add','+ إضافة');ad.type='button';ad.onclick=function(){openForm(i)};h3.appendChild(ad);gr.appendChild(h3)}
+    if(items.length){
+      var ul=el('ul','ls');
+      items.forEach(function(l){
+        var li=el('li');
+        var a=el('a');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';
+        a.appendChild(el('b',null,l.title));a.appendChild(el('span','tag',TYPES[l.type]||'رابط'));
+        li.appendChild(a);
+        if(edit){var d=el('button','del','حذف');d.type='button';var t=0;
+          d.onclick=function(){if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='تأكيد؟';t=setTimeout(function(){d.classList.remove('sure');d.textContent='حذف'},3000)}else{clearTimeout(t);remove(l.id)}};
+          li.appendChild(d)}
+        ul.appendChild(li)});
+      gr.appendChild(ul)}
+    else if(edit)gr.appendChild(el('p','empty','لا توجد دروس بعد.'));
+    if(items.length||edit)body.appendChild(gr);
+    if(!shown&&!edit)body.appendChild(el('p','empty','سيضاف عرض الوحدة قريبًا.'));
+    card.appendChild(body);g.appendChild(card)});
+  $('stats').textContent=nf(UNITS.length)+' وحدة · '+nf(DATA.lessons.length)+' درس';
+}
+
+function openForm(i){
+  ctx={i:i};var u=UNITS[i];
+  $('dwhere').textContent='الوحدة '+nf(i+1)+': '+u.n;
+  $('dlg').style.setProperty('--c',u.c);$('dlg').style.setProperty('--on',u.on);
+  $('f-title').value='';$('f-url').value='';$('f-type').value='link';$('err').textContent='';
+  $('veil').hidden=false;$('f-title').focus();
+}
+function closeForm(){$('veil').hidden=true;ctx=null}
+$('cancel').onclick=closeForm;
+$('veil').addEventListener('mousedown',function(e){if(e.target===this)closeForm()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('veil').hidden)closeForm()});
+$('dlg').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=$('f-title').value.trim(),u=$('f-url').value.trim();
+  if(!t){$('err').textContent='اكتبي عنوان الدرس.';return}
+  if(!/^https:\/\/[^\s]+$/i.test(u)){$('err').textContent='الرابط يجب أن يبدأ بـ https://';return}
+  var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  DATA.lessons.push({id:id,unit:ctx.i,act:'',title:t,type:$('f-type').value,url:u});
+  commit();
+});
+function remove(id){DATA.lessons=DATA.lessons.filter(function(l){return l.id!==id});commit()}
+
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},3500)}
+function esc(s){return s.replace(new RegExp('<'+'/script','g'),'<\\/script')}
+function unesc(s){return s.replace(new RegExp('<\\\\/script','g'),'<'+'/script')}
+async function commit(){
+  if(busy)return;busy=true;
+  try{
+    if(!art)art=await claude.use('artifact');
+    if(!art){toast('الحفظ متاح لصاحبة الصفحة فقط.');busy=false;return}
+    var T=unesc($('tpl').textContent);
+    var json=JSON.stringify(DATA).replace(/</g,'\\u003c');
+    var doc=T.replace('__'+'DATA__',function(){return json}).replace('__'+'TPL__',function(){return esc(T)});
+    try{sessionStorage.setItem('mw-edit','1')}catch(e){}
+    closeForm();toast('جارٍ الحفظ...');
+    await art.publish(doc);
+  }catch(e){
+    busy=false;toast('تعذّر الحفظ. هذه الصفحة تُعدَّل من حساب صاحبتها فقط.');
+  }
+}
+
+$('editbtn').onclick=function(){edit=!edit;this.setAttribute('aria-pressed',edit);this.textContent=edit?'إنهاء التعديل':'تعديل الدروس';build()};
+build();
+try{
+  if(typeof claude!=='undefined'&&claude.use){
+    claude.use('artifact').then(function(a){
+      if(!a)return;art=a;$('editbtn').hidden=false;
+      try{if(sessionStorage.getItem('mw-edit')==='1'){sessionStorage.removeItem('mw-edit');$('editbtn').click()}}catch(e){}
+    }).catch(function(){});
+  }
+}catch(e){}
+})();
+<\/script>
+</body>
+</html>
+</script>
+<script>
+(function(){
+var UNITS=[
+ {n:'الجبر',c:'#e53950',on:'#fff',a:['الأعداد النسبيّة','أنماط هندسيّة','القوى']},
+ {n:'تكوين المعادلات وحلّها',c:'#f28a1b',on:'#1b1305',a:['المتتابعات والمعادلات','حلّ المعادلات','المعادلات والأشكال الهندسيّة']},
+ {n:'نظريّة فيثاغورس',c:'#f5c400',on:'#1f1a00',a:['تكوين مربّعات','إثبات نظريّة فيثاغورس','التوسّع في نظريّة فيثاغورس']},
+ {n:'التناسب',c:'#12a594',on:'#fff',a:['النسبة','معدل التغيّر','التشابه']},
+ {n:'الزوايا والتماثل',c:'#1f78e0',on:'#fff',a:['المضلّعات والزوايا','التطابق','التماثل','الانعكاس']},
+ {n:'المساحة والحجم',c:'#7b4fd8',on:'#fff',a:['مساحات أشكال تتضمّن دوائر','مساحة السطح والحجم','مشروع تصميم شعار موهبة']},
+ {n:'المربّعات السحريّة',c:'#e0407f',on:'#fff',a:['أنماط في المربّع','قاعدة المربّع السحريّ','مربّعات سحريّة مشفّرة']},
+ {n:'الاحتمالات والإحصاء',c:'#2e9e44',on:'#fff',a:['المكّعبات المرقّمة','الاحتمال التجريبيّ','مسائل في الاحتمالات','تجهيز وتمثيل وتفسير البيانات']},
+ {n:'استقصاء الانعكاس',c:'#0a9fc0',on:'#fff',a:['قصّ الأوراق المطويّة','النقاط والمرايا والصور','المرايا المتقاطعة']},
+ {n:'المحيط ومحيط الدائرة',c:'#e8531f',on:'#fff',a:['مقارنة المسارات','التزايد في أقطار الدوائر','التدرجات']},
+ {n:'الكنز',c:'#4b3bb8',on:'#fff',a:[]}
+];
+var TYPES={link:'رابط',ppt:'عرض بوربوينت',html:'صفحة HTML'};
+var GEN='عام للوحدة';
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var edit=false,art=null,ctx=null,busy=false;
+var $=function(i){return document.getElementById(i)};
+var nf=function(x){return Number(x).toLocaleString('ar-EG')};
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function tint(e,u){e.style.setProperty('--c',u.c);e.style.setProperty('--on',u.on)}
+
+function build(){
+  var rb=$('rainbow'),jp=$('jump'),g=$('grid');
+  rb.textContent='';jp.textContent='';g.textContent='';
+  UNITS.forEach(function(u,i){
+    var s=el('i');s.style.background=u.c;rb.appendChild(s);
+    var b=el('button',null,nf(i+1));tint(b,u);b.title='الوحدة '+nf(i+1)+': '+u.n;b.setAttribute('aria-label',b.title);
+    b.onclick=function(){var t=$('u'+i);t.scrollIntoView({behavior:'smooth',block:'start'})};
+    jp.appendChild(b);
+    var card=el('section','card');card.id='u'+i;tint(card,u);
+    var h=el('header');h.appendChild(el('div','num',nf(i+1)));
+    var tw=el('div');tw.appendChild(el('div','kicker','الوحدة '+nf(i+1)));tw.appendChild(el('h2',null,u.n));h.appendChild(tw);card.appendChild(h);
+    var body=el('div','body');
+    var items=DATA.lessons.filter(function(l){return l.unit===i});
+    var shown=items.length;
+    var gr=el('div','grp');
+    if(edit){var h3=el('h3');h3.appendChild(el('span',null,'دروس الوحدة'));var ad=el('button','add','+ إضافة');ad.type='button';ad.onclick=function(){openForm(i)};h3.appendChild(ad);gr.appendChild(h3)}
+    if(items.length){
+      var ul=el('ul','ls');
+      items.forEach(function(l){
+        var li=el('li');
+        var a=el('a');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';
+        a.appendChild(el('b',null,l.title));a.appendChild(el('span','tag',TYPES[l.type]||'رابط'));
+        li.appendChild(a);
+        if(edit){var d=el('button','del','حذف');d.type='button';var t=0;
+          d.onclick=function(){if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='تأكيد؟';t=setTimeout(function(){d.classList.remove('sure');d.textContent='حذف'},3000)}else{clearTimeout(t);remove(l.id)}};
+          li.appendChild(d)}
+        ul.appendChild(li)});
+      gr.appendChild(ul)}
+    else if(edit)gr.appendChild(el('p','empty','لا توجد دروس بعد.'));
+    if(items.length||edit)body.appendChild(gr);
+    if(!shown&&!edit)body.appendChild(el('p','empty','سيضاف عرض الوحدة قريبًا.'));
+    card.appendChild(body);g.appendChild(card)});
+  $('stats').textContent=nf(UNITS.length)+' وحدة · '+nf(DATA.lessons.length)+' درس';
+}
+
+function openForm(i){
+  ctx={i:i};var u=UNITS[i];
+  $('dwhere').textContent='الوحدة '+nf(i+1)+': '+u.n;
+  $('dlg').style.setProperty('--c',u.c);$('dlg').style.setProperty('--on',u.on);
+  $('f-title').value='';$('f-url').value='';$('f-type').value='link';$('err').textContent='';
+  $('veil').hidden=false;$('f-title').focus();
+}
+function closeForm(){$('veil').hidden=true;ctx=null}
+$('cancel').onclick=closeForm;
+$('veil').addEventListener('mousedown',function(e){if(e.target===this)closeForm()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('veil').hidden)closeForm()});
+$('dlg').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=$('f-title').value.trim(),u=$('f-url').value.trim();
+  if(!t){$('err').textContent='اكتبي عنوان الدرس.';return}
+  if(!/^https:\/\/[^\s]+$/i.test(u)){$('err').textContent='الرابط يجب أن يبدأ بـ https://';return}
+  var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  DATA.lessons.push({id:id,unit:ctx.i,act:'',title:t,type:$('f-type').value,url:u});
+  commit();
+});
+function remove(id){DATA.lessons=DATA.lessons.filter(function(l){return l.id!==id});commit()}
+
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},3500)}
+function esc(s){return s.replace(new RegExp('<'+'/script','g'),'<\\/script')}
+function unesc(s){return s.replace(new RegExp('<\\\\/script','g'),'<'+'/script')}
+async function commit(){
+  if(busy)return;busy=true;
+  try{
+    if(!art)art=await claude.use('artifact');
+    if(!art){toast('الحفظ متاح لصاحبة الصفحة فقط.');busy=false;return}
+    var T=unesc($('tpl').textContent);
+    var json=JSON.stringify(DATA).replace(/</g,'\\u003c');
+    var doc=T.replace('__'+'DATA__',function(){return json}).replace('__'+'TPL__',function(){return esc(T)});
+    try{sessionStorage.setItem('mw-edit','1')}catch(e){}
+    closeForm();toast('جارٍ الحفظ...');
+    await art.publish(doc);
+  }catch(e){
+    busy=false;toast('تعذّر الحفظ. هذه الصفحة تُعدَّل من حساب صاحبتها فقط.');
+  }
+}
+
+$('editbtn').onclick=function(){edit=!edit;this.setAttribute('aria-pressed',edit);this.textContent=edit?'إنهاء التعديل':'تعديل الدروس';build()};
+build();
+try{
+  if(typeof claude!=='undefined'&&claude.use){
+    claude.use('artifact').then(function(a){
+      if(!a)return;art=a;$('editbtn').hidden=false;
+      try{if(sessionStorage.getItem('mw-edit')==='1'){sessionStorage.removeItem('mw-edit');$('editbtn').click()}}catch(e){}
+    }).catch(function(){});
+  }
+}catch(e){}
+})();
+</script>
+</body>
+</html>
