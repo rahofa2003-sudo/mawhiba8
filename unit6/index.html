@@ -2948,6 +2948,26 @@ async function api(body) {
   return j;
 }
 FIG.Cube10 = () => slabs(1, 10, '10 سم');
+/* النقل: قاعدة بيانات Vercel إن كانت موصولة، وإلا خدمة ntfy المجانية */
+const NTFY = 'https://ntfy.sh/';
+const topicOf = s => 'u6v2-lksHxmAXn41-' + s;
+const MODEP = fetch(API).then(r => r.json()).then(j => j.configured && j.ping === 'PONG' ? 'api' : 'ntfy').catch(() => 'ntfy');
+const b64e = str => btoa(unescape(encodeURIComponent(str)));
+const b64d = str => decodeURIComponent(escape(atob(str)));
+async function send(body) {
+  if ((await MODEP) === 'api') return api(body);
+  const meta = { s: body.s, a: body.a, d: body.d, n: body.n, c: body.c ?? null, txt: body.txt || '' };
+  let blob;
+  if (body.img) { const bin = atob(body.img.split(',')[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); blob = new Blob([u8], { type: 'text/plain' }); meta.img = true; }
+  const url = NTFY + topicOf(body.s) + '?message=' + encodeURIComponent('U6:' + b64e(JSON.stringify(meta))) + (blob ? '&filename=hal.jpg' : '');
+  for (let tr = 0; tr < 5; tr++) {
+    const r = await fetch(url, { method: 'POST', body: blob });
+    if (r.ok) return { ok: true };
+    if (r.status === 429) { await new Promise(z => setTimeout(z, Math.min((+r.headers.get('Retry-After') || 5) * 1000, 15000) + Math.random() * 2000)); continue; }
+    const e = new Error('http'); e.status = r.status; throw e;
+  }
+  throw new Error('busy');
+}
 /* كل نشاط له رمز QR خاص: اختيار من متعدد أو صورة للحل */
 const ACTS = [
   { id: 'e1', k: 'ex1', kind: 'photo', figs: ['U'] },
@@ -3004,6 +3024,7 @@ function answerPage() {
   let dev = store.get('u6.dev', null); if (!dev) { dev = rid(10); store.set('u6.dev', dev); }
   const key = `u6.sent.${S}.${A.id}`;
   let name = store.get('u6.name', ''), pick = -1, photo = null;
+  if (prm.get('demo') === 'photo') { const c = document.createElement('canvas'); c.width = 640; c.height = 420; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 640, 420); g.strokeStyle = '#1b6e8f'; g.lineWidth = 6; g.beginPath(); g.arc(320, 210, 140, 0, 7); g.stroke(); g.fillStyle = '#12313f'; g.font = '40px sans-serif'; g.fillText('125 pi', 40, 60); photo = c.toDataURL('image/jpeg', .8); }
   const render = msgHtml => {
     const sent = store.get(key, null);
     box.innerHTML = `<div class="sp-hd"><b>الوحدة السادسة · المساحة والحجم</b><h1>${actLabel(A)}</h1></div>
@@ -3033,7 +3054,7 @@ function answerPage() {
       if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = tx ? tx.value.trim() : ''; }
       for (let tr = 0; tr < 3; tr++) {
         try {
-          const j = await api(body);
+          const j = await send(body);
           if (j.ok || j.dup) { store.set(key, { c: pick, t: Date.now() }); render(); return; }
           if (j.closed) { msg.textContent = 'أغلقت المعلمة استقبال الإجابات لهذا النشاط.'; b.textContent = 'إرسال الحل'; return; }
           if (j.error === 'nosession') { msg.textContent = 'انتهت هذه الجلسة. امسحي الرمز الجديد من شاشة المعلمة.'; b.textContent = 'إرسال الحل'; return; }
@@ -3240,14 +3261,43 @@ function deck() {
   $('#qcR').parentElement.classList.add('solonly');
 
   /* ---- server state ---- */
-  let subs = [], closed = {}, online = null;
+  let subs = [], closed = {}, online = null, mode = null, es = null;
+  const raw = new Map(); let closeAt = {}, marks = {};
+  const loadLocal = () => { closeAt = store.get('u6.close.' + session, {}); marks = store.get('u6.marks.' + session, {}); };
+  function rebuild() {
+    const first = new Map();
+    for (const m of [...raw.values()].sort((a, b) => a.t - b.t)) {
+      const ca = closeAt[m.a]; if (ca && m.t > ca + 3000) continue;
+      const k = m.a + '|' + m.d; if (!first.has(k)) first.set(k, { ...m, ok: !!marks[k] });
+    }
+    subs = [...first.values()]; closed = {}; for (const a in closeAt) closed[a] = true;
+    paintAll();
+  }
+  function connectNtfy() {
+    if (es) es.close(); raw.clear(); loadLocal();
+    es = new EventSource(NTFY + topicOf(session) + '/sse?since=all');
+    es.onopen = () => setC('ok', 'متصل · الحلول تصل مباشرة');
+    es.onerror = () => setC('bad', 'انقطع الاتصال… يعيد المحاولة');
+    es.onmessage = e => {
+      let o; try { o = JSON.parse(e.data); } catch (x) { return; }
+      if (o.event !== 'message' || raw.has(o.id) || typeof o.message !== 'string' || !o.message.startsWith('U6:')) return;
+      let m; try { m = JSON.parse(b64d(o.message.slice(3))); } catch (x) { return; }
+      if (!m || m.s !== session || !actById(m.a) || typeof m.d !== 'string' || !/^[A-Za-z0-9]{4,24}$/.test(m.d)) return;
+      const url = o.attachment && typeof o.attachment.url === 'string' && o.attachment.url.startsWith('https://ntfy.sh/') ? o.attachment.url : null;
+      raw.set(o.id, { a: m.a, d: m.d, n: String(m.n || 'طالبة').slice(0, 40), c: Number.isInteger(m.c) ? m.c : null, txt: String(m.txt || '').slice(0, 300), img: !!url, url, t: (+o.time || 0) * 1000 });
+      clearTimeout(connectNtfy.h); connectNtfy.h = setTimeout(rebuild, 150);
+    };
+  }
   const imgCache = new Map();
   const setC = (c, t) => { $('#cdot').className = 'dot ' + c; $('#ctx').textContent = t; };
   async function refresh() {
+    if (mode !== 'api') return;
     try { const j = await api({ op: 'list', s: session, tok }); subs = j.subs || []; closed = j.closed || {}; online = true; setC('ok', 'متصل · الحلول تصل مباشرة'); paintAll(); }
     catch (e) { online = false; setC('bad', e.status === 403 ? 'الجلسة غير صالحة' : 'تعذّر الاتصال… يعيد المحاولة'); }
   }
   async function start() {
+    mode = await MODEP;
+    if (mode === 'ntfy') { connectNtfy(); return; }
     try { const j = await api({ op: 'init', s: session, tok }); if (!j.ok) { newSession(); await api({ op: 'init', s: session, tok }); paintQR(); } }
     catch (e) { setC('bad', 'تعذّر الاتصال… يعيد المحاولة'); }
     refresh();
@@ -3299,7 +3349,9 @@ function deck() {
     $$('[data-th]', g).forEach(async el => { const [a, d] = el.dataset.th.split('|'); const src = await getImg(a, d); if (src) { const im = new Image(); im.src = src; im.alt = ''; el.append(im); } });
   }
   async function getImg(a, d) {
-    const k = a + '|' + d; if (imgCache.has(k)) return imgCache.get(k);
+    const k = a + '|' + d;
+    if (mode === 'ntfy') { const x = subs.find(y => y.a === a && y.d === d); return x && x.url ? x.url : null; }
+    if (imgCache.has(k)) return imgCache.get(k);
     const p = api({ op: 'img', s: session, tok, a, d }).then(j => j.img && /^data:image\/jpeg;base64,/.test(j.img) ? j.img : null, () => null);
     imgCache.set(k, p); return p;
   }
@@ -3319,6 +3371,7 @@ function deck() {
   $('#lbOk').onclick = async () => {
     if (!lbA) return; const x = scores().per[lbA.id].list[lbI]; if (!x) return;
     x.ok = !x.ok; paintAll(); openLb(lbA, lbI);
+    if (mode === 'ntfy') { const k = lbA.id + '|' + x.d; if (x.ok) marks[k] = true; else delete marks[k]; store.set('u6.marks.' + session, marks); rebuild(); return; }
     try { await api({ op: 'mark', s: session, tok, a: lbA.id, d: x.d, ok: x.ok }); } catch (e) { toast('تعذّر الحفظ، حاولي مرة أخرى'); }
     refresh();
   };
@@ -3327,6 +3380,7 @@ function deck() {
     const A = actById(P.dataset.act), sl = slideOf[A.id];
     $('[data-close]', P).addEventListener('click', async () => {
       const v = !closed[A.id]; closed[A.id] = v; paintAll();
+      if (mode === 'ntfy') { if (v) closeAt[A.id] = Date.now(); else delete closeAt[A.id]; store.set('u6.close.' + session, closeAt); rebuild(); return; }
       try { await api({ op: 'close', s: session, tok, a: A.id, closed: v }); } catch (e) { toast('تعذّر الحفظ، حاولي مرة أخرى'); }
       refresh();
     });
