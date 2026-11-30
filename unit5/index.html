@@ -203,6 +203,7 @@ svg text{font-family:inherit}
 <nav><button id="nx">التالي ◀</button><span id="pg"></span><button id="pv">▶ السابق</button></nav>
 
 <script src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'></script>
+<script src="shim.js"></script>
 <script>
 var L=[
 "المضلعات المنتظمة لها زوايا متساوية، وهذا أساس حساب كل زاوية بالقانون (ن−2)×180÷ن، وتحديد إن كانت الحلقة تُغلق. ← التالي: نقارن الأشكال بالزوايا والأضلاع.",
@@ -295,8 +296,8 @@ function mkQR(){var base=$('#lku').value.split('#')[0].trim(),box=$('#qrs');box.
 P.ans=P.ans||{};
 var sendQ=Promise.resolve();
 function setSent(m,ok){document.querySelectorAll('.sent').forEach(function(x){x.textContent=m;x.style.color=ok?'var(--ok)':'#d9534f'})}
-function sendAns(){if(!DB||!UID||!P.name){return}sendQ=sendQ.then(function(){return DB.doc('answers/'+UID).set({name:P.name,ans:P.ans,t:Date.now()})}).then(function(){setSent('✅ وصلت إجاباتك إلى المعلمة',true)},function(){setSent('⚠️ تعذّر إرسال الإجابة إلى المعلمة؛ افتحي الرابط بحساب Claude الخاص بك وبصلاحية مساهِمة',false)})}
-function rec(key,letter,ok){if(P.ans[key])return;P.ans[key]={c:letter,ok:!!ok,t:Date.now()};sv5();if(!DB||!UID)setSent('⚠️ تعذّر إرسال الإجابة إلى المعلمة؛ افتحي الرابط بحساب Claude الخاص بك وبصلاحية مساهِمة',false);sendAns()}
+function sendAns(){if(!DB||!UID||!P.name){return}sendQ=sendQ.then(function(){return DB.doc('answers/'+UID).set({name:P.name,ans:P.ans,t:Date.now()})}).then(function(){setSent('✅ وصلت إجاباتك إلى المعلمة',true)},function(){setSent('⚠️ تعذّر إرسال الإجابة إلى المعلمة؛ تأكدي من الاتصال بالإنترنت وأعيدي المحاولة',false)})}
+function rec(key,letter,ok){if(P.ans[key])return;P.ans[key]={c:letter,ok:!!ok,t:Date.now()};sv5();if(!DB||!UID)setSent('⚠️ تعذّر إرسال الإجابة إلى المعلمة؛ تأكدي من الاتصال بالإنترنت وأعيدي المحاولة',false);sendAns()}
 function warnName(){var d=document.createElement('div');d.textContent='✏️ اكتبي اسمك أولًا ثم اختاري الإجابة';d.style.cssText='position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#d9534f;color:#fff;padding:8px 20px;border-radius:20px;z-index:20;font-weight:700';document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
 function nameFrom(b){$('#pn').value=b.previousElementSibling.value;setName()}
 function mcq(b,key,k,r){if(!P.name){warnName();return}var p=b.parentElement,all=p.querySelectorAll('.opt');all.forEach(function(e){e.disabled=true});b.classList.add(k===r?'right':'bad');all[r].classList.add('right');var d=p.nextElementSibling;d.style.display='block';d.textContent=(k===r?'✔ إجابة صحيحة.':'✖ الصحيح: '+LB[r]+'.');if(k===r)award(key);rec(key,LB[k],k===r)}
@@ -319,7 +320,7 @@ go(location.hash.slice(1)||'home');
 function walk(n){if(n.nodeType==3){var pt=n.parentNode&&n.parentNode.tagName;if(pt=='SCRIPT'||pt=='STYLE')return;var t=n.nodeValue,c=cv(t);if(c!==t)n.nodeValue=c;return}if(n.nodeType==1){var g=n.tagName;if(g=='SCRIPT'||g=='STYLE'||g=='TEXTAREA')return;for(var k=n.firstChild;k;k=k.nextSibling)walk(k)}}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type=='characterData')walk(m.target);m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)})();</script><script>(function(){var T=[['q1','q1','الأول'],['q2','q2','الثاني'],['q3','q3','الثالث'],['q4','q4','الرابع'],['e21','e21','','<b>📱 باركود تمرين 1 — قطعة الورق المقوّى</b><br>امسحي الباركود للدخول مباشرة إلى هذا السؤال واختاري إجابتك.'],['e16','e16','','<b>📱 باركود التقويم الفردي — النشاط الأول</b><br>امسحي الباركود للدخول مباشرة إلى السؤال واختاري إجابتك.'],['e41c','e41c','','<b>📱 باركود تصوير الحل — تمرين 1 (ج)</b><br>امسحي الباركود، صوّري حلّك على الورقة، ثم اضغطي «إرسال» ليصل إلى المعلمة.']];
 function draw(){var base=document.getElementById('lku').value.split('#')[0].trim();T.forEach(function(t){var s=document.getElementById(t[0]);if(!s)return;var b=s.querySelector('.qrq');if(!b){b=document.createElement('div');b.className='box qrq';b.style.cssText='display:flex;align-items:center;gap:14px;flex-wrap:wrap';(/^q[234]$/.test(t[0])&&s.querySelector('#qz'+(+t[0][1]-1)))?s.insertBefore(b,s.querySelector('#qz'+(+t[0][1]-1))):s.appendChild(b)}b.innerHTML='';var q=document.createElement('div');q.style.cssText='background:#fff;padding:8px;border-radius:8px;min-width:136px;min-height:136px;display:flex;justify-content:center;align-items:center;color:#333;font-size:12px';b.appendChild(q);var l=document.createElement('div');l.style.flex='1';l.innerHTML=t[3]||('<b>📱 باركود التقويم — النشاط '+t[2]+'</b><br>امسحي الباركود للدخول مباشرة إلى أسئلة تقويم هذا النشاط.');b.appendChild(l);if(window.QRCode){new QRCode(q,{text:base+'#'+t[1],width:120,height:120})}else{q.textContent='تعذّر تحميل الباركود'}})}
-draw();document.getElementById('lku').addEventListener('input',draw)})();</script>
+var L0=document.getElementById('lku');if(/^https?:/.test(location.protocol)&&!/claude/.test(location.hostname)){L0.value=location.href.split('#')[0].split('?')[0]}draw();document.getElementById('lku').addEventListener('input',draw)})();</script>
 <script>(function(){
 var svg=document.getElementById('cdsvg');if(!svg)return;
 var NS='http://www.w3.org/2000/svg',V0=[[-90,55],[90,55],[-30,-60]];
@@ -435,10 +436,10 @@ s.addEventListener('click',async function(){
  var nm=G('n41').value.trim();if(!nm){warnName();return}
  if(!blob)return;
  if(nm!==P.name){P.name=nm;sv5();try{sync();drawBoard()}catch(e){}}
- if(!DB||!UID){msg('⚠️ تعذّر الإرسال: افتحي الرابط بحساب Claude الخاص بك وبصلاحية مساهِمة.',false);return}
+ if(!DB||!UID){msg('⚠️ تعذّر الإرسال: تأكدي من الاتصال بالإنترنت وأعيدي المحاولة.',false);return}
  s.disabled=true;msg('جارٍ الإرسال...');
  try{
-  var A=await claude.use('assets');if(!A){msg('⚠️ رفع الصور غير متاح لحسابك. اطلبي من المعلمة صلاحية مساهِمة.',false);s.disabled=false;return}
+  var A=await claude.use('assets');if(!A){msg('⚠️ رفع الصور غير متاح هنا الآن؛ أرسلي صورة حلّك للمعلمة بطريقة أخرى.',false);s.disabled=false;return}
   var old=null;try{var d0=await DB.doc('photos/'+UID).get();if(d0.exists)old=(d0.data()||{}).id}catch(e){}
   var r=await A.upload(blob);
   await DB.doc('photos/'+UID).set({name:nm,id:r.id,t:Date.now()});
