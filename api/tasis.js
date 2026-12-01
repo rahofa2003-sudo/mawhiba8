@@ -5,8 +5,8 @@ const crypto = require('crypto');
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const ADMIN = process.env.ADMIN_KEY || '';
-const SALT = 'ea9f9680bc98ea1141a86583966e32d1';
-const HASH = '9bed13d908badca9532728071400c48520954318272be5e614fdf1f33ddc25b4';
+const SALT = '041e9ad394dad5d562eff71de26719e5';
+const HASH = '9e147b98be545bf8a0219e9a38fcaebc33ad19e3e0cb46930a99ea0da555fda3';
 const KEY = [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2];
 const N = KEY.length;
 const HK = 'th1:results';
@@ -48,7 +48,13 @@ module.exports = async (req, res) => {
       await redis(['HSET', HK, id, JSON.stringify(rec)]);
       return res.json({ ok: true, score });
     }
-    if (!isTeacher(b.pass)) return res.status(401).json({ error: 'auth' });
+    const fails = Number(await redis(['GET', 'th1:fails'])) || 0;
+    if (fails >= 20) return res.status(429).json({ error: 'locked' });
+    if (!isTeacher(b.pass)) {
+      await redis(['INCR', 'th1:fails']);
+      if (!fails) await redis(['EXPIRE', 'th1:fails', '900']);
+      return res.status(401).json({ error: 'auth' });
+    }
     if (b.op === 'list') {
       const arr = (await redis(['HGETALL', HK])) || [];
       const results = [];

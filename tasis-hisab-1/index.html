@@ -158,7 +158,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
   <!-- لوحة المعلمة -->
   <section id="vTeacher" class="sheet hide">
     <div class="row"><h2 style="font-size:26px">نتائج الطالبات</h2><span class="sp"></span><button id="bCloseT">رجوع للاختبار</button><button id="bRefresh">تحديث</button></div>
-    <form id="fPass" class="row" style="margin-top:14px" novalidate><input id="iPass" type="password" placeholder="كلمة مرور المعلمة" autocomplete="current-password" style="flex:1 1 200px"><button class="pri" type="submit">دخول</button></form>
+    <form id="fPass" class="row" style="margin-top:14px" novalidate><input id="iPass" type="password" inputmode="numeric" placeholder="كلمة مرور المعلمة" autocomplete="current-password" style="flex:1 1 200px"><button class="pri" type="submit">دخول</button></form>
     <p class="note" id="tState" style="margin:6px 0 0"></p>
     <div id="tBody0" class="hide">
     <div class="stats" id="stats"></div>
@@ -295,7 +295,7 @@ async function load(){
   $('tState').textContent='جارٍ التحميل…';
   try{
     const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'list',pass})});
-    if(r.status===401){$('tState').textContent='كلمة المرور غير صحيحة.';$('tBody0').classList.add('hide');$('fPass').classList.remove('hide');pass='';try{localStorage.removeItem('th1p')}catch{};return}
+    if(r.status===401||r.status===429){$('tState').textContent=r.status===429?'محاولات كثيرة خاطئة، حاولي بعد ربع ساعة.':'كلمة المرور غير صحيحة.';$('tBody0').classList.add('hide');$('fPass').classList.remove('hide');pass='';try{localStorage.removeItem('th1p')}catch{};return}
     if(!r.ok)throw 0;
     const j=await r.json();
     try{localStorage.setItem('th1p',pass)}catch{}
