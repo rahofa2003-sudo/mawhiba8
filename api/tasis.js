@@ -8,6 +8,8 @@ const ADMIN = process.env.ADMIN_KEY || '';
 const SALT = '041e9ad394dad5d562eff71de26719e5';
 const HASH = '9e147b98be545bf8a0219e9a38fcaebc33ad19e3e0cb46930a99ea0da555fda3';
 const KEYS = { '1': [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2], '2': [0, 1, 3, 3, 2, 3, 2, 0, 2, 0, 1, 2, 2, 2, 1, 3, 1, 0, 1, 0], '3': [2, 1, 3, 0, 1, 0, 2, 3, 3, 0, 1, 0, 2, 1, 2, 2, 3, 0, 2, 1], '4': [2, 1, 0, 1, 0, 1, 3, 2, 2, 0, 0, 1, 2, 2, 3, 3, 3, 0, 1, 3] };
+// Practice copies (/tasis-hisab-N-tadrib/) keep their own results under model 'Nt'.
+for (const k of Object.keys(KEYS)) KEYS[k + 't'] = KEYS[k];
 
 async function redis(cmd) {
   const r = await fetch(URL_, { method: 'POST', headers: { Authorization: 'Bearer ' + TOK }, body: JSON.stringify(cmd) });
