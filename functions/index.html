@@ -39,6 +39,20 @@ img.th{max-width:100%;border-radius:8px;border:1px solid var(--ln)}
 table{border-collapse:collapse}td,th{border:1px solid var(--ln);padding:4px 10px;text-align:center}
 input,select,textarea{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--ink);max-width:100%}
 .big{font-size:28px}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 5px;line-height:1.5}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr>span{display:block}.m{letter-spacing:.06em;word-spacing:.25em;margin:0 3px}.opt{padding:10px 16px;margin:10px 0}.rv{padding:12px 16px;margin:12px 0}.grid{gap:16px}h2{margin:.6em 0}.tag{background:var(--o);color:#fff;border-radius:20px;padding:0 10px;font-size:14px}
+
+/* أدوات الكتابة */
+header{z-index:1001}
+#inkcv{position:absolute;top:0;left:0;z-index:900;pointer-events:none}
+#inkcv.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+#ink{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:1002;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:96vw}
+#inkp{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:var(--card);border:2px solid var(--g);border-radius:16px;padding:8px 10px;box-shadow:0 6px 24px #0004}
+#ink.open #inkp{display:flex}
+#ink button{min-width:44px;min-height:44px;padding:4px 10px;font-size:16px;line-height:1.2}
+#ink button.act{background:var(--g);color:#fff;border-color:var(--g)}
+#ink .cl{width:36px;min-width:36px;height:36px;min-height:36px;border-radius:50%;padding:0;border:3px solid var(--ln)}
+#ink .cl.act{border-color:var(--ink);box-shadow:0 0 0 3px var(--g)}
+#ink .sz i{display:block;background:currentColor;border-radius:50%;margin:auto}
+#inkf{border-radius:30px;font-weight:700;box-shadow:0 4px 16px #0004}
 </style>
 </head>
 <body>
@@ -233,6 +247,53 @@ function answerPage(){
    else if(j.error=='nosession')lock('هذا الباركود قديم أو الجلسة انتهت. اطلبي من المعلمة باركوداً جديداً.');
    else{q('#go').disabled=false;msg('تعذّر الإرسال، حاولي مرة أخرى.')}}
   catch(e){q('#go').disabled=false;msg(e.status==500?'خدمة الاستقبال غير مفعّلة بعد. أخبري المعلمة.':'تعذّر الاتصال، تأكدي من الإنترنت وأعيدي المحاولة.')}}}
+
+/* ---------- أدوات الكتابة على الشرائح ---------- */
+const INK={on:false,tool:'pen',color:'#d62828',size:4,str:{},cv:null,cx:null};
+const inkKey=()=>typeof cur==='number'?cur:-1;
+function inkResize(force){const cv=INK.cv;if(!cv)return;const w=document.documentElement.clientWidth,h=Math.max(innerHeight,app.offsetTop+app.offsetHeight+160),r=window.devicePixelRatio||1,k=w+'x'+h+'x'+r;
+ if(!force&&cv.dataset.k==k)return;cv.dataset.k=k;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*r);cv.height=Math.round(h*r);INK.cx=cv.getContext('2d');INK.cx.setTransform(r,0,0,r,0,0);inkRedraw()}
+function inkSeg(cx,s,a,b){cx.save();cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle=s.c;cx.lineWidth=s.w;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();cx.restore()}
+function inkStroke(s){const cx=INK.cx,p=s.p;cx.save();cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle=s.c;cx.lineWidth=s.w;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(p[0][0],p[0][1]);
+ if(p.length<3)p.forEach(q=>cx.lineTo(q[0]+.01,q[1]));else{for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];cx.quadraticCurveTo(p[i][0],p[i][1],m[0],m[1])}cx.lineTo(p[p.length-1][0],p[p.length-1][1])}
+ cx.stroke();cx.restore()}
+function inkRedraw(){const cx=INK.cx;if(!cx)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,INK.cv.width,INK.cv.height);cx.restore();(INK.str[inkKey()]||[]).forEach(inkStroke)}
+function inkSlide(){inkResize(true)}
+function inkUI(){const f=$('#inkf'),b=$('#ink');b.classList.toggle('open',INK.open);f.textContent=INK.open?'✕ إخفاء الأدوات':'✏️ أدوات الكتابة';
+ INK.cv.classList.toggle('on',INK.on);
+ b.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('act',INK.on&&x.dataset.t==INK.tool));
+ b.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('act',x.dataset.c==INK.color));
+ b.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('act',+x.dataset.s==INK.size));
+ const h=b.querySelector('[data-t=hand]');if(h)h.classList.toggle('act',!INK.on)}
+function inkInit(){
+ const cv=document.createElement('canvas');cv.id='inkcv';document.body.appendChild(cv);INK.cv=cv;
+ const bar=document.createElement('div');bar.id='ink';
+ bar.innerHTML=`<div id=inkp>
+  <button data-t=pen title="قلم">✏️ كتابة</button><button data-t=eraser title="ممحاة">🧽 ممحاة</button><button data-t=hand title="إيقاف الكتابة للتمرير والضغط على الأزرار">✋ تحريك</button>
+  <span style="display:flex;gap:6px">${['#111111','#d62828','#1d4ed8','#15803d','#f59e0b'].map(c=>`<button class=cl data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join('')}</span>
+  <span style="display:flex;gap:6px">${[[3,6],[6,10],[12,16]].map(([s,d])=>`<button class=sz data-s="${s}" aria-label="سماكة"><i style="width:${d}px;height:${d}px"></i></button>`).join('')}</span>
+  <button data-a=undo>↩ تراجع</button><button data-a=clear>🗑 مسح الكل</button></div>
+  <button id=inkf class=pri></button>`;
+ document.body.appendChild(bar);
+ bar.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;
+  if(x.id=='inkf'){INK.open=!INK.open;INK.on=INK.open;if(INK.open&&INK.tool!='eraser')INK.tool='pen'}
+  else if(x.dataset.t=='hand')INK.on=false;
+  else if(x.dataset.t){INK.tool=x.dataset.t;INK.on=true}
+  else if(x.dataset.c){INK.color=x.dataset.c;INK.tool='pen';INK.on=true}
+  else if(x.dataset.s){INK.size=+x.dataset.s;INK.on=true}
+  else if(x.dataset.a=='undo'){const a=INK.str[inkKey()];if(a)a.pop();inkRedraw()}
+  else if(x.dataset.a=='clear'){INK.str[inkKey()]=[];inkRedraw()}
+  inkUI()});
+ let cs=null;
+ cv.addEventListener('pointerdown',e=>{if(!INK.on)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  const er=INK.tool=='eraser';cs={c:INK.color,w:er?Math.max(28,INK.size*5):INK.size,e:er,p:[[e.pageX,e.pageY]]};
+  const k=inkKey();(INK.str[k]=INK.str[k]||[]).push(cs);inkSeg(INK.cx,cs,cs.p[0],[cs.p[0][0]+.01,cs.p[0][1]])});
+ cv.addEventListener('pointermove',e=>{if(!cs)return;e.preventDefault();const a=cs.p[cs.p.length-1],b=[e.pageX,e.pageY];cs.p.push(b);inkSeg(INK.cx,cs,a,b)});
+ const end=e=>{if(!cs)return;cs=null;inkRedraw()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>inkResize());
+ try{new ResizeObserver(()=>inkResize()).observe(app)}catch(e){}
+ INK.open=false;inkResize(true);inkUI()}
+if(!ANSMODE){inkInit();const _go=go,_home=home;go=function(i){_go(i);inkSlide()};home=function(){_home();inkSlide()}}
 if(ANSMODE)answerPage();else home();
 </script>
 </body>
