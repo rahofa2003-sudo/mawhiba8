@@ -2849,14 +2849,40 @@ FIG.Stair = () => {
   <text x="${C[0]}" y="${C[1] - k - 12}" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">الأسطوانة (منظر علوي)</text>
   <text x="${C[0] + k / 2}" y="${C[1] - 6}" font-size="15" ${TXT} fill="#12313f" text-anchor="middle">ر</text></svg>`;
 };
-FIG.Tank = () => `<svg viewBox="0 0 360 330" width="440" class="tank">${arrow}
-  <rect x="50" y="60" width="250" height="250" fill="#fff" stroke="#222" stroke-width="2"/>
-  <rect class="water" x="51" y="185" width="248" height="124" fill="#6fcbef" fill-opacity=".85"/>
-  <g class="blk" transform="translate(0 -150)"><rect x="112.5" y="-40" width="125" height="300" fill="#ffe58a" stroke="#8a7a30" stroke-width="2"/><path d="M175,190 v50 m-16,-18 l16,18 16,-18" stroke="#1b4fa0" stroke-width="7" fill="none" stroke-linecap="round"/></g>
-  <rect x="50" y="60" width="250" height="250" fill="none" stroke="#222" stroke-width="2"/>
-  <line x1="50" y1="322" x2="300" y2="322" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="175" y="318" font-size="14" ${TXT} fill="#12313f" text-anchor="middle">50 سم</text>
-  <line x1="34" y1="185" x2="34" y2="310" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="26" y="250" font-size="14" ${TXT} fill="#12313f" text-anchor="middle" transform="rotate(-90 26 250)">25 سم</text>
-  <text class="lvl" x="320" y="180" font-size="15" ${TXT} fill="#e4553b" text-anchor="middle"></text></svg>`;
+/* 3D tank: oblique projection, x right, y up, z away from the viewer (cm) */
+const TK = (() => {
+  const K = 3.2, DX = 0.55 * K, DY = 0.4 * K, X0 = 48, Y0 = 300, L = 50, SQ = 25, BH = 50, X1 = 12.5, Z1 = 12.5;
+  const P = (x, y, z) => [(X0 + K * x + DX * z).toFixed(1), (Y0 - K * y - DY * z).toFixed(1)];
+  const poly = (pts, fill, op, stroke, sw) => `<polygon points="${pts.map(q => P(...q).join(',')).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="${stroke || 'none'}" stroke-width="${sw || 0}" stroke-linejoin="round"/>`;
+  const box = (x0, x1, y0, y1, z0, z1, c, st) => y1 - y0 <= 0.01 ? '' :
+    poly([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], c[0], 1, st, 1.8) +
+    poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], c[1], 1, st, 1.8) +
+    poly([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], c[2], 1, st, 1.8);
+  const BLK = ['#ffe58a', '#fff3bd', '#e0bf55'], ST = '#7d6d25';
+  const stat = () => `<defs><linearGradient id="tkg" x1="0" x2="1"><stop offset="0" stop-color="#eaf6fb"/><stop offset="1" stop-color="#d6eaf3"/></linearGradient></defs>
+    <ellipse cx="${(X0 + K * 25 + DX * 25).toFixed(0)}" cy="${(Y0 - DY * 25 + 8).toFixed(0)}" rx="${K * 25 + 55}" ry="26" fill="#12313f" fill-opacity=".12"/>
+    ${poly([[0, 0, L], [L, 0, L], [L, L, L], [0, L, L]], 'url(#tkg)', 1, '#7a8c96', 1.2)}
+    ${poly([[0, 0, 0], [0, 0, L], [0, L, L], [0, L, 0]], '#e3f1f7', 1, '#7a8c96', 1.2)}
+    ${poly([[0, 0, 0], [L, 0, 0], [L, 0, L], [0, 0, L]], '#cfe3ec', 1, '#7a8c96', 1.2)}`;
+  const dyn = (b, h) => {
+    const bt = b + BH, xs = X1 + SQ, zs = Z1 + SQ, sub = Math.min(bt, h), up = Math.max(b, h);
+    let o = poly([[0, 0, L], [L, 0, L], [L, h, L], [0, h, L]], '#4db6e6', .75) + poly([[0, 0, 0], [0, 0, L], [0, h, L], [0, h, 0]], '#5fc0ea', .75) + poly([[0, 0, 0], [L, 0, 0], [L, 0, L], [0, 0, L]], '#4aaedb', .7);
+    o += box(X1, xs, b, sub, Z1, zs, BLK, ST);
+    o += poly([[0, 0, 0], [L, 0, 0], [L, h, 0], [0, h, 0]], '#6fcbef', .5, '#3b9fcb', 1) + poly([[L, 0, 0], [L, 0, L], [L, h, L], [L, h, 0]], '#3fa7d4', .5, '#3b9fcb', 1) + poly([[0, h, 0], [L, h, 0], [L, h, L], [0, h, L]], '#a9e3f7', .62, '#3b9fcb', 1);
+    o += box(X1, xs, up, bt, Z1, zs, BLK, ST);
+    const ax = P(X1 + SQ / 2, 0, Z1)[0], ay1 = P(0, b + 52, Z1)[1], ay2 = P(0, b + 34, Z1)[1];
+    o += `<path d="M${ax},${ay1} V${ay2} m-11,-13 l11,13 l11,-13" stroke="#1b4fa0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const pr = P(L, h, L); o += `<line class="lvl" x1="${pr[0]}" y1="${pr[1]}" x2="316" y2="${pr[1]}" stroke="#e4553b" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    return { svg: o, y: +pr[1] };
+  };
+  const front = () => poly([[0, 0, 0], [L, 0, 0], [L, L, 0], [0, L, 0]], '#fff', .1, '#222', 2.2) + poly([[L, 0, 0], [L, 0, L], [L, L, L], [L, L, 0]], '#fff', .06, '#222', 2.2) + poly([[0, L, 0], [L, L, 0], [L, L, L], [0, L, L]], '#fff', .08, '#222', 2.2);
+  return { stat, dyn, front, P, K, Y0, X0 };
+})();
+FIG.Tank = () => { const d = TK.dyn(28, 25), p0 = TK.P(0, 0, 0), p1 = TK.P(50, 0, 0), q0 = TK.P(0, 25, 0);
+  return `<svg viewBox="0 -30 380 370" width="460" class="tank">${arrow}${TK.stat()}<g class="dyn">${d.svg}</g>${TK.front()}
+  <line x1="${p0[0]}" y1="${TK.Y0 + 20}" x2="${p1[0]}" y2="${TK.Y0 + 20}" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="${((+p0[0] + +p1[0]) / 2).toFixed(0)}" y="${TK.Y0 + 36}" font-size="14" ${TXT} fill="#12313f" text-anchor="middle">50 سم</text>
+  <line x1="${p0[0] - 16}" y1="${q0[1]}" x2="${p0[0] - 16}" y2="${p0[1]}" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="${p0[0] - 24}" y="${((+q0[1] + +p0[1]) / 2).toFixed(0)}" font-size="14" ${TXT} fill="#12313f" text-anchor="middle" transform="rotate(-90 ${p0[0] - 24} ${((+q0[1] + +p0[1]) / 2).toFixed(0)})">25 سم</text>
+  <text class="lvl" x="346" y="${d.y - 6}" font-size="14" ${TXT} fill="#e4553b" text-anchor="middle"></text></svg>`; };
 FIG.Solids = () => `<svg viewBox="0 0 420 300" width="460">
   <g stroke="#1f5e80" stroke-width="2.5" stroke-linejoin="round"><path d="M40,110 L150,110 L190,70 L80,70Z" fill="#9fdcf5"/><path d="M150,110 L190,70 L190,190 L150,230Z" fill="#4fb6e0"/><rect x="40" y="110" width="110" height="120" fill="#6fcbef"/></g>
   <g stroke="#7a5b1f" stroke-width="2.5"><path d="M240,80 V220 A70,22 0 0 0 380,220 V80" fill="#e7c98f"/><ellipse cx="310" cy="80" rx="70" ry="22" fill="#f4dfb2"/><path d="M240,220 A70,22 0 0 0 380,220" fill="none"/></g></svg>`;
@@ -3240,11 +3266,10 @@ function deck() {
     if (Q.fig === 'Tank') {
       const inp = $('.tankR', sl), out = inp.nextElementSibling;
       const draw = () => {
-        const t = +inp.value / 100, b = 40 * (1 - t);
-        const h = b >= 25 ? 25 : (62500 - 625 * b) / 1875, k = 5, base = 310;
-        $('.water', sl).setAttribute('y', base - h * k); $('.water', sl).setAttribute('height', h * k - 1);
-        $('.blk', sl).setAttribute('transform', `translate(0 ${base - b * k - 260})`);
-        $('.lvl', sl).textContent = ar(fx(h, 2) + ' سم'); $('.lvl', sl).setAttribute('y', base - h * k - 6);
+        const t = +inp.value / 100, b = 28 * (1 - t);
+        const h = b >= 25 ? 25 : (62500 - 625 * b) / 1875;
+        const d = TK.dyn(b, h); $('.dyn', sl).innerHTML = d.svg;
+        const lv = $('.lvl', sl); lv.textContent = ar(fx(h, 2) + ' سم'); lv.setAttribute('y', d.y - 6);
         out.textContent = ar(Math.round(t * 100)) + '٪';
       };
       inp.addEventListener('input', draw); draw();
@@ -3419,6 +3444,7 @@ function deck() {
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === slides.length - 1;
     try { if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {}
   };
+  window.__goSlide = go;
   $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
   $('#toLb').onclick = () => go(slides.findIndex((s, j) => j > cur && s.classList.contains('lbs')) >= 0 ? slides.findIndex((s, j) => j > cur && s.classList.contains('lbs')) : slides.length - 1);
   document.addEventListener('keydown', e => {
@@ -3436,7 +3462,7 @@ function deck() {
 }
 }
 </script>
-<script src="tools.js"></script>
+<script src="tools.js"></script><script src="../jump.js"></script>
 <script src="../fractions.js"></script>
 </body>
 </html>
