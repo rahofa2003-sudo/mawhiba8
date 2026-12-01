@@ -65,6 +65,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 .status{padding:10px 14px;border-radius:10px;font-size:15px;margin-top:14px}
 .status.good{background:var(--okSoft);color:var(--ok)}.status.warn{background:var(--badSoft);color:var(--bad)}
+.expr sup,.e sup,.v sup,.m sup{font-size:.6em;line-height:0}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.15;margin:0 .12em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
 .code{direction:ltr;font-size:13px;height:84px}
 /* لوحة المعلمة */
@@ -182,9 +183,9 @@ const Q=[
 {t:'ترتيب العمليات',e:'8 + 2 × 5',o:['50','18','20','15'],a:1,x:'الضرب قبل الجمع: 2×5=10، ثم 8+10=18'},
 {t:'ترتيب العمليات',e:'(12 − 4) ÷ 2 + 3',o:['7','5','10','4'],a:0,x:'القوس أولًا: 12−4=8، ثم 8÷2=4، ثم 4+3=7'},
 {t:'ترتيب العمليات',e:'36 ÷ 6 × 3',o:['2','12','18','108'],a:2,x:'القسمة والضرب بالترتيب من اليمين إلى اليسار: 36÷6=6، ثم 6×3=18'},
-{t:'ترتيب العمليات',e:'5² − 3 × 4 + 2',o:['90','11','10','15'],a:3,x:'الأس أولًا 5²=25، ثم 3×4=12، ثم 25−12+2=15'},
+{t:'ترتيب العمليات',e:'5^2 − 3 × 4 + 2',o:['90','11','10','15'],a:3,x:'الأس أولًا 5^2=25، ثم 3×4=12، ثم 25−12+2=15'},
 {t:'ترتيب العمليات',e:'20 − 3 × (4 + 2) ÷ 9',o:['2','18','34','6'],a:1,x:'القوس 4+2=6، ثم 3×6=18، ثم 18÷9=2، ثم 20−2=18'},
-{t:'ترتيب العمليات',e:'2 + 3 × [10 − (6 − 2)² ÷ 4]',o:['30','14','20','26'],a:2,x:'(6−2)²=16، 16÷4=4، 10−4=6، 3×6=18، 2+18=20'},
+{t:'ترتيب العمليات',e:'2 + 3 × [10 − (6 − 2)^2 ÷ 4]',o:['30','14','20','26'],a:2,x:'(6−2)^2=16، 16÷4=4، 10−4=6، 3×6=18، 2+18=20'},
 {t:'جمع الأعداد الكبيرة',e:'65 + 35 + 94 + 132 + 6 + 68',o:['350','400','420','500'],a:1,x:'نجمع الأعداد التي تكوّن أعدادًا آحادها أصفار: 65+35=100، 94+6=100، 132+68=200، فالمجموع 400'},
 {t:'جمع الأعداد الكبيرة',e:'46 + 47 + 48 + 49 + 50 + 51 + 52 + 53 + 54',o:['450','300','350','250'],a:0,x:'46+54=100، 47+53=100، 48+52=100، 49+51=100 ويبقى 50، فالمجموع 450'},
 {t:'جمع الأعداد الكبيرة',e:'125 + 248 + 375 + 252',o:['900','1,050','1,100','1,000'],a:3,x:'125+375=500، 248+252=500، فالمجموع 1,000'},
@@ -198,7 +199,7 @@ const L=['أ','ب','ج','د'],N=Q.length;
 const $=id=>document.getElementById(id);
 const AD='٠١٢٣٤٥٦٧٨٩';
 const arD=s=>String(s).replace(/(\d),(?=\d{3})/g,'$1٬').replace(/\d/g,d=>AD[d]);
-const arH=s=>arD(esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>'));
+const arH=s=>arD(esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(\d+)/g,'<sup>$1</sup>'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const show=v=>{for(const s of['vStart','vQuiz','vResult','vTeacher'])$(s).classList.toggle('hide',s!==v);$('tLink').classList.toggle('hide',v==='vTeacher'||v==='vQuiz');window.scrollTo(0,0)};
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
