@@ -98,7 +98,7 @@ function steps(a){return `<div class=card>${a.map(s=>`<div class=rv>${M(s)}</div
 /* ---------- rendering ---------- */
 let cur=-1,subs=[],db=null,uid=null;
 const app=$('#app');
-function home(){cur=-1;$('#ttl').textContent='العمليات على الدوال';$('#cnt').textContent='';app.innerHTML=`<h1 style="text-align:center;color:var(--g)">العمليات على الدوال وتركيب دالتين <span style="direction:ltr;unicode-bidi:isolate;display:inline-block">4-1</span></h1><h2>الصفحة الرئيسية – كل الشرائح</h2><p style="color:var(--mut)">اضغطي على أي شريحة للانتقال إليها، وفي كل شريحة أيقونة 🏠 للعودة.</p>`+L.map((l,si)=>`<h3>${l[0]}</h3><div class=grid>${S.map((s,i)=>s[0]==si?`<button class=tile data-go=${i}><small>شريحة ${i+1}</small><b>${s[1]}</b></button>`:'').join('')}</div>`).join('')+`<p><button id=ph>📲 صفحة الطالبة (للمعاينة)</button> <button id=rs>🔄 تصفير النتائج وبدء درس جديد</button></p>`;}
+function home(){cur=-1;$('#ttl').textContent='العمليات على الدوال';$('#cnt').textContent='';app.innerHTML=`<h1 style="text-align:center;color:var(--g)">العمليات على الدوال وتركيب دالتين <span style="direction:ltr;unicode-bidi:isolate;display:inline-block">4-1</span></h1><h2>الصفحة الرئيسية – كل الشرائح</h2><p style="color:var(--mut)">اضغطي على أي شريحة للانتقال إليها، وفي كل شريحة أيقونة 🏠 للعودة.</p>`+L.map((l,si)=>`<h3>${l[0]}</h3><div class=grid>${S.map((s,i)=>s[0]==si?`<button class=tile data-go=${i}><small>شريحة ${i+1}</small><b>${s[1]}</b></button>`:'').join('')}</div>`).join('')+`<p><button id=rs>🔄 تصفير النتائج وبدء درس جديد</button></p>`;}
 const GB='<div class=card style="background:var(--g2);padding:8px 16px;font-size:15px"><b>🎯 أهداف الدرس:</b> أجد مجموع دالتين والفرق بينهما وحاصل ضربهما وقسمتهما. &nbsp;•&nbsp; أجد تركيب دالتين.</div>';
 function go(i){if(i<0||i>=S.length)return home();cur=i;$('#ttl').textContent=S[i][1];$('#cnt').textContent=(i+1)+'/'+S.length;app.innerHTML=(i>2?GB:'')+S[i][2]();scrollTo(0,0);post();}
 function post(){drawAll();
@@ -130,7 +130,7 @@ draw();drawB()}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#hm'))return home();if(t.closest('#nx'))return go(cur+1);if(t.closest('#pv'))return go(cur-1);
  const g=t.closest('[data-go]');if(g)return go(+g.dataset.go);
- if(t.id=='ph')return location.hash='#s',location.reload();
+ 
  const ls=t.closest('[data-ls]');if(ls){const l=LESSONS[ls.dataset.ls];$('#lsb').innerHTML=`<h3>${l[0]} ${l[1]}</h3><p>${l[2]}</p>`;document.querySelectorAll('[data-ls]').forEach(b=>b.classList.toggle('sel',b==ls));return}
  const c=t.closest('[data-ct]');if(c)return ct(+c.dataset.ct);const i=t.closest('[data-it]');if(i)return it(+i.dataset.it);
  if(t.classList.contains('rb')){const n=t.nextElementSibling;n.style.display=n.style.display=='block'?'none':'block'}
