@@ -43,12 +43,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .bubbles .cur{background:var(--blue);border-color:var(--blue);color:#fff}
 .qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .tag{background:var(--blueSoft);color:var(--blue);border-radius:99px;padding:2px 12px;font-weight:600}
-.expr{direction:ltr;text-align:center;font-family:"Readex Pro",sans-serif;font-size:clamp(28px,6vw,44px);font-weight:700;padding:26px 8px 22px;letter-spacing:.5px;overflow-wrap:anywhere}
+.expr{direction:rtl;unicode-bidi:plaintext;text-align:center;font-family:"Readex Pro",sans-serif;font-size:clamp(28px,6vw,44px);font-weight:700;padding:26px 8px 22px;letter-spacing:.5px;overflow-wrap:anywhere}
 .qtxt{text-align:center;color:var(--mute);margin:0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
 .opt{display:flex;align-items:center;gap:12px;justify-content:flex-start;min-height:60px;font-size:20px;text-align:start}
 .opt .b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-size:15px;color:var(--blue)}
-.opt .v{direction:ltr;font-family:"Readex Pro"}
+.opt .v{direction:rtl;font-family:"Readex Pro"}
 .opt.sel{border-color:var(--blue);background:var(--blueSoft)}
 .opt.sel .b{background:var(--blue);color:#fff}
 .timer{font-variant-numeric:tabular-nums}
@@ -60,11 +60,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .rev{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
 .rev li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-inline-start:5px solid var(--ok)}
 .rev li.no{border-inline-start-color:var(--bad)}
-.rev .e{direction:ltr;text-align:right;font-family:"Readex Pro";font-weight:700}
+.rev .e{direction:rtl;text-align:right;font-family:"Readex Pro";font-weight:700}
 .rev .m{font-size:14px;color:var(--mute)}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 .status{padding:10px 14px;border-radius:10px;font-size:15px;margin-top:14px}
 .status.good{background:var(--okSoft);color:var(--ok)}.status.warn{background:var(--badSoft);color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.15;margin:0 .12em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
 .code{direction:ltr;font-size:13px;height:84px}
 /* لوحة المعلمة */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
@@ -180,7 +181,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
 const Q=[
 {t:'ترتيب العمليات',e:'8 + 2 × 5',o:['50','18','20','15'],a:1,x:'الضرب قبل الجمع: 2×5=10، ثم 8+10=18'},
 {t:'ترتيب العمليات',e:'(12 − 4) ÷ 2 + 3',o:['7','5','10','4'],a:0,x:'القوس أولًا: 12−4=8، ثم 8÷2=4، ثم 4+3=7'},
-{t:'ترتيب العمليات',e:'36 ÷ 6 × 3',o:['2','12','18','108'],a:2,x:'القسمة والضرب بالترتيب من اليسار: 36÷6=6، ثم 6×3=18'},
+{t:'ترتيب العمليات',e:'36 ÷ 6 × 3',o:['2','12','18','108'],a:2,x:'القسمة والضرب بالترتيب من اليمين إلى اليسار: 36÷6=6، ثم 6×3=18'},
 {t:'ترتيب العمليات',e:'5² − 3 × 4 + 2',o:['90','11','10','15'],a:3,x:'الأس أولًا 5²=25، ثم 3×4=12، ثم 25−12+2=15'},
 {t:'ترتيب العمليات',e:'20 − 3 × (4 + 2) ÷ 9',o:['2','18','34','6'],a:1,x:'القوس 4+2=6، ثم 3×6=18، ثم 18÷9=2، ثم 20−2=18'},
 {t:'ترتيب العمليات',e:'2 + 3 × [10 − (6 − 2)² ÷ 4]',o:['30','14','20','26'],a:2,x:'(6−2)²=16، 16÷4=4، 10−4=6، 3×6=18، 2+18=20'},
@@ -195,6 +196,9 @@ const Q=[
 {t:'قسمة الأعداد الكبيرة',e:'23,562 ÷ 33',o:['716','715','714','713'],a:2,x:'نبحث عن خيار آحاده إذا ضُرب في 3 أعطى 2: 714 لأن 4×3=12'}];
 const L=['أ','ب','ج','د'],N=Q.length;
 const $=id=>document.getElementById(id);
+const AD='٠١٢٣٤٥٦٧٨٩';
+const arD=s=>String(s).replace(/(\d),(?=\d{3})/g,'$1٬').replace(/\d/g,d=>AD[d]);
+const arH=s=>arD(esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const show=v=>{for(const s of['vStart','vQuiz','vResult','vTeacher'])$(s).classList.toggle('hide',s!==v);$('tLink').classList.toggle('hide',v==='vTeacher'||v==='vQuiz');window.scrollTo(0,0)};
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -225,8 +229,8 @@ function render(){
   $('bubbles').innerHTML=Q.map((_,k)=>`<button type="button" data-k="${k}" class="${k===st.i?'cur':st.ans[k]>-1?'done':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('');
   $('qNum').textContent=`السؤال ${st.i+1} من ${N}`;
   $('qTag').textContent=q.t;
-  $('qExpr').textContent=q.e+(q.p?'':' = ?');$('qTxt').textContent=q.p||'ناتج العملية يساوي:';
-  $('opts').innerHTML=q.o.map((v,k)=>`<button type="button" role="radio" aria-checked="${st.ans[st.i]===k}" class="opt ${st.ans[st.i]===k?'sel':''}" data-o="${k}"><span class="b">${L[k]}</span><span class="v">${v}</span></button>`).join('');
+  $('qExpr').innerHTML=arH(q.e)+(q.p?'':' = ؟');$('qTxt').textContent=q.p||'ناتج العملية يساوي:';
+  $('opts').innerHTML=q.o.map((v,k)=>`<button type="button" role="radio" aria-checked="${st.ans[st.i]===k}" class="opt ${st.ans[st.i]===k?'sel':''}" data-o="${k}"><span class="b">${L[k]}</span><span class="v">${arH(v)}</span></button>`).join('');
   $('bPrev').disabled=st.i===0;
   $('bNext').textContent=st.i===N-1?'إنهاء وتسليم':'التالي ←';
   $('confirm').classList.add('hide');
@@ -265,9 +269,9 @@ async function finish(){
   $('rMeta').textContent=`النسبة ${pct}% · المدة ${mmss(dur)} · غير المُجاب ${st.ans.filter(v=>v<0).length}`;
   $('rev').innerHTML=Q.map((q,i)=>{const a=st.ans[i],ok=a===q.a;
     return `<li class="${ok?'':'no'}"><div class="row"><span class="m">س${i+1} · ${q.t}</span><span class="sp"></span><span class="${ok?'ok':'bad'}">${ok?'✓ صحيحة':a<0?'لم تُجب':'✗ خاطئة'}</span></div>
-    <div class="e">${q.p?'آحاد ناتج '+q.e+' : '+q.o[q.a]:q.e+' = '+q.o[q.a]}</div>
-    ${ok?'':`<div class="m">${a<0?'':'إجابتك: '+L[a]+') '+q.o[a]+' · '}الصحيحة: ${L[q.a]}) ${q.o[q.a]}</div>`}
-    <div class="m">${q.x}</div></li>`}).join('');
+    <div class="e">${q.p?'آحاد ناتج '+arH(q.e)+' : '+arH(q.o[q.a]):arH(q.e)+' = '+arH(q.o[q.a])}</div>
+    ${ok?'':`<div class="m">${a<0?'':'إجابتك: '+L[a]+') '+arH(q.o[a])+' · '}الصحيحة: ${L[q.a]}) ${arH(q.o[q.a])}</div>`}
+    <div class="m">${arH(q.x)}</div></li>`}).join('');
   const ss=$('saveStatus');ss.className='status';ss.textContent='جارٍ إرسال النتيجة للمعلمة…';$('codeBox').classList.add('hide');
   let saved=false;
   for(let t=0;t<3&&!saved;t++){try{await submit(rec);saved=true}catch{await new Promise(r=>setTimeout(r,900*(t+1)))}}
@@ -331,6 +335,9 @@ $('bImp').addEventListener('click',async()=>{
   try{const j=await submit(o);m.textContent=`أُضيفت نتيجة ${o.name}: ${j.score} / ${N}`;$('impCode').value='';load()}catch{m.textContent='تعذّر الحفظ.'}
 });
 route();
+/* أرقام عربية في كل نصوص الصفحة */
+const conv=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode?.nodeName||'')?2:1});let n;while(n=w.nextNode()){const v=arD(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};
+conv(document.body);new MutationObserver(()=>conv(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 </script>
 </body>
