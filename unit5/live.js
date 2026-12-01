@@ -110,7 +110,7 @@
     var box = document.createElement('div'); box.className = 'lv-sp'; document.body.appendChild(box);
     if (!A || !S) { box.innerHTML = '<div class="hd"><h1>امسحي رمز النشاط</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة.</p>'; return; }
     var dev = store.get('u5.dev', null); if (!dev) { dev = rid(10); store.set('u5.dev', dev); }
-    var key = 'u5.sent.' + S + '.' + A.id, name = store.get('u5.name', ''), pick = A.kind === 'mcq' ? A.qs.map(function () { return -1; }) : null, photo = null;
+    var key = 'u5.sent.' + S + '.' + A.id, name = store.get('u5.name', ''), pick = A.kind === 'mcq' ? A.qs.map(function () { return -1; }) : null, photo = null, txt = '';
     function render(msg) {
       var sent = store.get(key, null);
       box.innerHTML = '<div class="hd"><small>الوحدة الخامسة · الزوايا والتماثل</small><h1>' + esc(tag) + '</h1></div>' +
@@ -119,7 +119,7 @@
         (sent ? '<div class="done"><b style="font-size:22px">✅ وصل حلّك</b><p style="margin:6px 0 0">اسمك ونقاطك يظهران على شاشة المعلمة.</p></div>'
           : (A.kind === 'photo'
             ? '<label class="go" style="text-align:center;display:block;line-height:54px;background:var(--acc,#f5b800);color:#1d2b36;cursor:pointer">' + (photo ? 'تغيير الصورة' : '📷 صوّري حلّك أو اختاري صورة') + '<input type="file" id="ph" accept="image/*" hidden></label>' + (photo ? '<img src="' + photo + '" alt="" style="width:100%;border-radius:12px;border:2px solid var(--bd,#ccc)">' : '') +
-              '<label style="font-weight:700">الإجابة النهائية (اختياري)<input class="t" id="tx" maxlength="200"></label>'
+              '<div style="text-align:center;font-weight:800;margin:4px 0">أو</div><label style="font-weight:700">✍️ اكتبي حلّك هنا<textarea class="t" id="tx" maxlength="600" rows="4" style="width:100%;font:inherit;min-height:96px;resize:vertical" placeholder="اكتبي خطوات الحل والإجابة النهائية">' + esc(txt) + '</textarea></label><div style="font-size:13px;opacity:.75;margin-top:4px">اختاري صورة أو كتابة، أو الاثنتين معًا.</div>'
             : '') + '<button class="go" id="send">إرسال</button><div class="err" id="msg" role="status">' + (msg || '') + '</div>');
       var qa = $('#qa');
       if (A.kind === 'mcq') {
@@ -130,10 +130,11 @@
           d.innerHTML = h; qa.appendChild(d);
         });
       } else { qa.appendChild(clone); }
-      var nm = $('#nm'), upd = function () { var b = $('#send'); if (b) b.disabled = !name || (A.kind === 'mcq' ? pick.some(function (v) { return v < 0; }) : !photo); };
+      var nm = $('#nm'), upd = function () { var b = $('#send'); if (b) b.disabled = !name || (A.kind === 'mcq' ? pick.some(function (v) { return v < 0; }) : (!photo && !txt.trim())); };
       nm.addEventListener('input', function () { name = nm.value.trim(); store.set('u5.name', name); upd(); });
       if (sent) { nm.disabled = true; return; }
       $$('.op', box).forEach(function (b) { b.addEventListener('click', function () { pick[+b.dataset.q] = +b.dataset.o; $$('.op[data-q="' + b.dataset.q + '"]', box).forEach(function (x) { x.classList.toggle('sel', x === b); }); upd(); }); });
+      var tx0 = $('#tx'); if (tx0) tx0.addEventListener('input', function () { txt = tx0.value; upd(); });
       var ph = $('#ph');
       if (ph) ph.addEventListener('change', async function () {
         var f = ph.files[0]; if (!f) return; $('#msg').textContent = 'جارٍ تجهيز الصورة…';
@@ -142,7 +143,7 @@
       $('#send').addEventListener('click', async function () {
         var b = $('#send'), m = $('#msg'), tx = $('#tx'); b.disabled = true; b.textContent = 'جارٍ الإرسال…'; m.textContent = '';
         var body = { s: S, a: A.id, d: dev, n: name };
-        if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = tx ? tx.value.trim() : ''; }
+        if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = txt.trim(); }
         for (var tr = 0; tr < 3; tr++) {
           try { await send(body); store.set(key, { t: Date.now() }); render(); return; }
           catch (e) { if (e.status && e.status < 500) break; await new Promise(function (z) { setTimeout(z, 1200 + tr * 1500); }); }
@@ -225,7 +226,7 @@
         var c = null;
         if (A.kind === 'mcq') { if (!Array.isArray(m.c) || m.c.length !== A.qs.length) return; c = m.c.map(function (v) { return Number.isInteger(v) ? v : -1; }); }
         var url = o.attachment && typeof o.attachment.url === 'string' && o.attachment.url.indexOf('https://ntfy.sh/') === 0 ? o.attachment.url : null;
-        raw.set(o.id, { a: m.a, d: m.d, n: String(m.n || 'طالبة').slice(0, 40), c: c, txt: String(m.txt || '').slice(0, 300), url: url, t: (+o.time || 0) * 1000 });
+        raw.set(o.id, { a: m.a, d: m.d, n: String(m.n || 'طالبة').slice(0, 40), c: c, txt: String(m.txt || '').slice(0, 600), url: url, t: (+o.time || 0) * 1000 });
         clearTimeout(connect.h); connect.h = setTimeout(rebuild, 150);
       };
     }
@@ -258,7 +259,7 @@
         });
       }
       if (A.kind === 'photo' && isC) {
-        h += '<h3 style="margin:14px 0 6px">حلول الطالبات</h3><div class="lv-gal">' + (list.map(function (x, i) { return '<button data-i="' + i + '" class="' + (x.ok ? 'ok' : '') + '">' + (x.url ? '<img src="' + esc(x.url) + '" alt="">' : '<div style="height:110px;display:grid;place-items:center">بدون صورة</div>') + '<b>' + esc(x.n) + '</b>' + (x.txt ? '<div class="lv-st">' + esc(x.txt) + '</div>' : '') + '</button>'; }).join('') || '<div class="lv-st">لم تصل حلول.</div>') + '</div>';
+        h += '<h3 style="margin:14px 0 6px">حلول الطالبات</h3><div class="lv-gal">' + (list.map(function (x, i) { return '<button data-i="' + i + '" class="' + (x.ok ? 'ok' : '') + '">' + (x.url ? '<img src="' + esc(x.url) + '" alt="">' : '<div style="min-height:70px;display:grid;place-items:center;font-size:13px">✍️ حل مكتوب</div>') + '<b>' + esc(x.n) + '</b>' + (x.txt ? '<div class="lv-st">' + esc(x.txt) + '</div>' : '') + '</button>'; }).join('') || '<div class="lv-st">لم تصل حلول.</div>') + '</div>';
       }
       R.innerHTML = h;
       $('[data-close]', R).onclick = function () { if (closeAt[A.id]) delete closeAt[A.id]; else closeAt[A.id] = Date.now(); store.set('u5.close.' + session, closeAt); rebuild(); };
@@ -272,7 +273,7 @@
     var imA = null, imI = 0;
     function openImg(A, i) {
       var list = listOf(A); if (!list.length) return; imA = A; imI = (i + list.length) % list.length; var x = list[imI];
-      $('[data-n]', imo).textContent = x.n; $('[data-t]', imo).textContent = x.txt || ''; $('img', imo).src = x.url || '';
+      $('[data-n]', imo).textContent = x.n; $('[data-t]', imo).textContent = x.txt || ''; var im_ = $('img', imo); im_.style.display = x.url ? '' : 'none'; im_.src = x.url || ''; $('[data-t]', imo).style.cssText = x.url ? '' : 'font-size:26px;line-height:1.7;max-width:min(90vw,800px);background:#fff;color:#12313f;border-radius:12px;padding:16px 20px;white-space:pre-wrap;text-align:right';
       var ok = $('[data-ok]', imo); ok.textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١٠٠)'; imo.classList.add('on');
     }
     $('[data-x]', imo).onclick = function () { imo.classList.remove('on'); };

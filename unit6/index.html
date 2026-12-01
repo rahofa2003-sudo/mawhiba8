@@ -3012,7 +3012,7 @@ const ACTS = [
 const actById = id => ACTS.find(a => a.id === id);
 const actQ = A => A.kind === 'mcq' ? QS[A.qi].text : (() => { const q = $(`[data-k="${A.k}"] .q`).cloneNode(true); $$('.note', q).forEach(n => n.remove()); return q.textContent.trim(); })();
 const actFig = A => A.kind === 'mcq' ? FIG[QS[A.qi].fig]() : A.figs.map(f => `<div>${FIG[f]()}</div>`).join('');
-const actLabel = A => A.kind === 'mcq' ? `تقويم فردي · السؤال ${A.qi + 1}` : 'نشاط: أرسلي صورة حلّك';
+const actLabel = A => A.kind === 'mcq' ? `تقويم فردي · السؤال ${A.qi + 1}` : 'نشاط: أرسلي صورة حلّك أو اكتبيه';
 function points(A, list) {
   /* list: submissions of this activity sorted by time → Map d → pts */
   const m = new Map(); let rank = 0;
@@ -3049,7 +3049,7 @@ function answerPage() {
   if (!A || !S) { box.innerHTML = `<div class="sp-hd"><h1>امسحي رمز النشاط</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة في شريحة النشاط.</p>`; arTree(box); return; }
   let dev = store.get('u6.dev', null); if (!dev) { dev = rid(10); store.set('u6.dev', dev); }
   const key = `u6.sent.${S}.${A.id}`;
-  let name = store.get('u6.name', ''), pick = -1, photo = null;
+  let name = store.get('u6.name', ''), pick = -1, photo = null, txt = '';
   if (prm.get('demo') === 'photo') { const c = document.createElement('canvas'); c.width = 640; c.height = 420; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 640, 420); g.strokeStyle = '#1b6e8f'; g.lineWidth = 6; g.beginPath(); g.arc(320, 210, 140, 0, 7); g.stroke(); g.fillStyle = '#12313f'; g.font = '40px sans-serif'; g.fillText('125 pi', 40, 60); photo = c.toDataURL('image/jpeg', .8); }
   const render = msgHtml => {
     const sent = store.get(key, null);
@@ -3060,14 +3060,15 @@ function answerPage() {
       : (A.kind === 'mcq' ? `<div class="opts">${QS[A.qi].opts.map((o, i) => `<button class="opt${i === pick ? ' sel' : ''}" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></button>`).join('')}</div>`
         : `<label class="btn alt" style="text-align:center;display:block">${photo ? 'تغيير الصورة' : 'صوّري حلّك أو اختاري صورة'}<input type="file" id="ph" accept="image/*" hidden></label>
            ${photo ? `<img src="${photo}" alt="صورة الحل" style="width:100%;border-radius:12px;border:2px solid var(--line)">` : ''}
-           <label style="display:flex;flex-direction:column;gap:6px;font-weight:700">الإجابة النهائية (اختياري)<input class="inp" id="tx" maxlength="200" placeholder="مثال: ١٢٥π سم²"></label>`)
+           <div style="text-align:center;font-weight:800;margin:2px 0">أو</div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700">✍️ اكتبي حلّك هنا<textarea class="inp" id="tx" maxlength="600" rows="4" style="font:inherit;min-height:96px;resize:vertical" placeholder="اكتبي خطوات الحل والإجابة النهائية، مثال: ١٢٥π سم²">${esc(txt)}</textarea></label><div style="font-size:13px;opacity:.75">اختاري صورة أو كتابة، أو الاثنتين معًا.</div>`)
         + `<button class="btn" id="send" style="font-size:20px;min-height:54px">إرسال الحل</button><div id="msg" class="err" role="status">${msgHtml || ''}</div>`}`;
     arTree(box);
     $$('.hl,.asm', box).forEach(g => g.remove());
-    const nm = $('#nm'), upd = () => { const b = $('#send'); if (b) b.disabled = !name || (A.kind === 'mcq' ? pick < 0 : !photo); };
+    const nm = $('#nm'), upd = () => { const b = $('#send'); if (b) b.disabled = !name || (A.kind === 'mcq' ? pick < 0 : (!photo && !txt.trim())); };
     nm.addEventListener('input', () => { name = nm.value.trim(); store.set('u6.name', name); upd(); });
     if (sent) { nm.disabled = true; return; }
     $$('.opt', box).forEach(b => b.addEventListener('click', () => { pick = +b.dataset.i; $$('.opt', box).forEach(x => x.classList.toggle('sel', x === b)); upd(); }));
+    const tx0 = $('#tx'); if (tx0) tx0.addEventListener('input', () => { txt = tx0.value; upd(); });
     const ph = $('#ph');
     if (ph) ph.addEventListener('change', async () => {
       const f = ph.files[0]; if (!f) return;
@@ -3077,7 +3078,7 @@ function answerPage() {
     $('#send').addEventListener('click', async () => {
       const b = $('#send'), msg = $('#msg'), tx = $('#tx'); b.disabled = true; b.textContent = 'جارٍ الإرسال…'; msg.textContent = '';
       const body = { op: 'submit', s: S, a: A.id, d: dev, n: name };
-      if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = tx ? tx.value.trim() : ''; }
+      if (A.kind === 'mcq') body.c = pick; else { body.img = photo; body.txt = txt.trim(); }
       for (let tr = 0; tr < 3; tr++) {
         try {
           const j = await send(body);
@@ -3309,7 +3310,7 @@ function deck() {
       let m; try { m = JSON.parse(b64d(o.message.slice(3))); } catch (x) { return; }
       if (!m || m.s !== session || !actById(m.a) || typeof m.d !== 'string' || !/^[A-Za-z0-9]{4,24}$/.test(m.d)) return;
       const url = o.attachment && typeof o.attachment.url === 'string' && o.attachment.url.startsWith('https://ntfy.sh/') ? o.attachment.url : null;
-      raw.set(o.id, { a: m.a, d: m.d, n: String(m.n || 'طالبة').slice(0, 40), c: Number.isInteger(m.c) ? m.c : null, txt: String(m.txt || '').slice(0, 300), img: !!url, url, t: (+o.time || 0) * 1000 });
+      raw.set(o.id, { a: m.a, d: m.d, n: String(m.n || 'طالبة').slice(0, 40), c: Number.isInteger(m.c) ? m.c : null, txt: String(m.txt || '').slice(0, 600), img: !!url, url, t: (+o.time || 0) * 1000 });
       clearTimeout(connectNtfy.h); connectNtfy.h = setTimeout(rebuild, 150);
     };
   }
@@ -3387,8 +3388,9 @@ function deck() {
     lbA = A; lbI = (i + list.length) % list.length; const x = list[lbI];
     $('#lbN').textContent = x.n; $('#lbT').textContent = x.txt || ''; arTree($('#lbT'));
     $('#lbOk').textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١٠٠)'; $('#lbOk').classList.toggle('cor', !!x.ok);
-    $('#lbImg').removeAttribute('src'); $('#lbox').classList.add('on');
-    const src = await getImg(A.id, x.d); if (lbA === A && scores().per[A.id].list[lbI]?.d === x.d && src) $('#lbImg').src = src;
+    $('#lbImg').removeAttribute('src'); $('#lbImg').style.display = x.img === false ? 'none' : ''; $('#lbT').style.cssText = x.img === false ? 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f' : ''; $('#lbox').classList.add('on');
+    const src = await getImg(A.id, x.d); if (!src) { $('#lbImg').style.display = 'none'; $('#lbT').style.cssText = 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f'; }
+    if (lbA === A && scores().per[A.id].list[lbI]?.d === x.d && src) $('#lbImg').src = src;
   }
   $('#lbX').onclick = () => { $('#lbox').classList.remove('on'); lbA = null; };
   $('#lbP').onclick = () => lbA && openLb(lbA, lbI - 1);

@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
       const n = String(b.n || '').trim().slice(0, 40);
       if (!n) return res.status(400).json({ error: 'name' });
       const c = Number.isInteger(b.c) && b.c >= 0 && b.c < 5 ? b.c : null;
-      const txt = String(b.txt || '').slice(0, 300);
+      const txt = String(b.txt || '').slice(0, 600);
       let img = false;
       if (b.img != null) {
         if (typeof b.img !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.img) || b.img.length > 900000) return res.status(413).json({ error: 'image' });
