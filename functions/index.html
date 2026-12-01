@@ -44,15 +44,15 @@ input,select,textarea{font:inherit;padding:6px 10px;border-radius:8px;border:1px
 header{z-index:1001}
 #inkcv{position:absolute;top:0;left:0;z-index:900;pointer-events:none}
 #inkcv.on{pointer-events:auto;touch-action:none;cursor:crosshair}
-#ink{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:1002;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:96vw}
-#inkp{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:var(--card);border:2px solid var(--g);border-radius:16px;padding:8px 10px;box-shadow:0 6px 24px #0004}
+#ink{position:sticky;top:var(--hh,70px);z-index:1002;display:block;padding:0 12px}
+#inkp{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:var(--card);border:2px solid var(--g);border-radius:0 0 16px 16px;border-top:0;padding:8px 10px;box-shadow:0 8px 20px #0003}
 #ink.open #inkp{display:flex}
 #ink button{min-width:44px;min-height:44px;padding:4px 10px;font-size:16px;line-height:1.2}
 #ink button.act{background:var(--g);color:#fff;border-color:var(--g)}
 #ink .cl{width:36px;min-width:36px;height:36px;min-height:36px;border-radius:50%;padding:0;border:3px solid var(--ln)}
 #ink .cl.act{border-color:var(--ink);box-shadow:0 0 0 3px var(--g)}
 #ink .sz i{display:block;background:currentColor;border-radius:50%;margin:auto}
-#inkf{border-radius:30px;font-weight:700;box-shadow:0 4px 16px #0004}
+header #inkf{background:#ffffff26;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -259,7 +259,7 @@ function inkStroke(s){const cx=INK.cx,p=s.p;cx.save();cx.globalCompositeOperatio
  cx.stroke();cx.restore()}
 function inkRedraw(){const cx=INK.cx;if(!cx)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,INK.cv.width,INK.cv.height);cx.restore();(INK.str[inkKey()]||[]).forEach(inkStroke)}
 function inkSlide(){inkResize(true)}
-function inkUI(){const f=$('#inkf'),b=$('#ink');b.classList.toggle('open',INK.open);f.textContent=INK.open?'✕ إخفاء الأدوات':'✏️ أدوات الكتابة';
+function inkUI(){const f=$('#inkf'),b=$('#ink');b.classList.toggle('open',INK.open);f.textContent=INK.open?'✕ إخفاء الكتابة':'✏️ أدوات الكتابة';
  INK.cv.classList.toggle('on',INK.on);
  b.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('act',INK.on&&x.dataset.t==INK.tool));
  b.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('act',x.dataset.c==INK.color));
@@ -272,10 +272,11 @@ function inkInit(){
   <button data-t=pen title="قلم">✏️ كتابة</button><button data-t=eraser title="ممحاة">🧽 ممحاة</button><button data-t=hand title="إيقاف الكتابة للتمرير والضغط على الأزرار">✋ تحريك</button>
   <span style="display:flex;gap:6px">${['#111111','#d62828','#1d4ed8','#15803d','#f59e0b'].map(c=>`<button class=cl data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join('')}</span>
   <span style="display:flex;gap:6px">${[[3,6],[6,10],[12,16]].map(([s,d])=>`<button class=sz data-s="${s}" aria-label="سماكة"><i style="width:${d}px;height:${d}px"></i></button>`).join('')}</span>
-  <button data-a=undo>↩ تراجع</button><button data-a=clear>🗑 مسح الكل</button></div>
-  <button id=inkf class=pri></button>`;
- document.body.appendChild(bar);
- bar.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;
+  <button data-a=undo>↩ تراجع</button><button data-a=clear>🗑 مسح الكل</button></div>`;
+ const hd=document.querySelector('header'),fab=document.createElement('button');fab.id='inkf';fab.title='أدوات الكتابة على الشريحة';
+ hd.insertBefore(fab,document.getElementById('cnt'));hd.after(bar);
+ const setHH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');setHH();addEventListener('resize',setHH);
+ const onClick=e=>{const x=e.target.closest('button');if(!x)return;
   if(x.id=='inkf'){INK.open=!INK.open;INK.on=INK.open;if(INK.open&&INK.tool!='eraser')INK.tool='pen'}
   else if(x.dataset.t=='hand')INK.on=false;
   else if(x.dataset.t){INK.tool=x.dataset.t;INK.on=true}
@@ -283,7 +284,8 @@ function inkInit(){
   else if(x.dataset.s){INK.size=+x.dataset.s;INK.on=true}
   else if(x.dataset.a=='undo'){const a=INK.str[inkKey()];if(a)a.pop();inkRedraw()}
   else if(x.dataset.a=='clear'){INK.str[inkKey()]=[];inkRedraw()}
-  inkUI()});
+  inkUI()};
+ bar.addEventListener('click',onClick);fab.addEventListener('click',onClick);
  let cs=null;
  cv.addEventListener('pointerdown',e=>{if(!INK.on)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   const er=INK.tool=='eraser';cs={c:INK.color,w:er?Math.max(28,INK.size*5):INK.size,e:er,p:[[e.pageX,e.pageY]]};
