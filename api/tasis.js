@@ -1,4 +1,4 @@
-// Vercel serverless function for "تأسيس حساب – نموذج ١" (/tasis-hisab-1/).
+// Vercel serverless function for "تأسيس حساب" quizzes: نموذج ١ (/tasis-hisab-1/) and نموذج ٢ (/tasis-hisab-2/).
 // Students submit answers (no login); the server scores them. The teacher lists/deletes
 // results with her password (PBKDF2 hash below) or ADMIN_KEY. Same Upstash Redis as /api/db, under "th1:" keys.
 const crypto = require('crypto');
@@ -7,9 +7,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const ADMIN = process.env.ADMIN_KEY || '';
 const SALT = '041e9ad394dad5d562eff71de26719e5';
 const HASH = '9e147b98be545bf8a0219e9a38fcaebc33ad19e3e0cb46930a99ea0da555fda3';
-const KEY = [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2];
-const N = KEY.length;
-const HK = 'th1:results';
+const KEYS = { '1': [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2], '2': [0, 1, 3, 3, 2, 3, 2, 0, 2, 0, 1, 2, 2, 2, 1, 3, 1, 0, 1, 0] };
 
 async function redis(cmd) {
   const r = await fetch(URL_, { method: 'POST', headers: { Authorization: 'Bearer ' + TOK }, body: JSON.stringify(cmd) });
@@ -31,6 +29,8 @@ module.exports = async (req, res) => {
   if (!URL_ || !TOK) return res.status(500).json({ error: 'storage not configured' });
   let b;
   try { b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); } catch (e) { return res.status(400).json({ error: 'json' }); }
+  const model = KEYS[b.model] ? String(b.model) : '1';
+  const KEY = KEYS[model], N = KEY.length, HK = 'th' + model + ':results';
   try {
     if (b.op === 'submit') {
       const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
