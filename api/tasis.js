@@ -1,0 +1,67 @@
+// Vercel serverless function for "تأسيس حساب – نموذج ١" (/tasis-hisab-1/).
+// Students submit answers (no login); the server scores them. The teacher lists/deletes
+// results with her password (PBKDF2 hash below) or ADMIN_KEY. Same Upstash Redis as /api/db, under "th1:" keys.
+const crypto = require('crypto');
+const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const ADMIN = process.env.ADMIN_KEY || '';
+const SALT = 'ea9f9680bc98ea1141a86583966e32d1';
+const HASH = '9bed13d908badca9532728071400c48520954318272be5e614fdf1f33ddc25b4';
+const KEY = [1, 0, 2, 3, 1, 2, 1, 0, 3, 1, 2, 2, 0, 1, 3];
+const N = KEY.length;
+const HK = 'th1:results';
+
+async function redis(cmd) {
+  const r = await fetch(URL_, { method: 'POST', headers: { Authorization: 'Bearer ' + TOK }, body: JSON.stringify(cmd) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j.result;
+}
+function isTeacher(p) {
+  if (typeof p !== 'string' || !p || p.length > 100) return false;
+  if (ADMIN && p === ADMIN) return true;
+  const h = crypto.pbkdf2Sync(p, SALT, 200000, 32, 'sha256');
+  return crypto.timingSafeEqual(h, Buffer.from(HASH, 'hex'));
+}
+const okId = s => typeof s === 'string' && /^[a-z0-9-]{6,40}$/.test(s);
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  if (!URL_ || !TOK) return res.status(500).json({ error: 'storage not configured' });
+  let b;
+  try { b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); } catch (e) { return res.status(400).json({ error: 'json' }); }
+  try {
+    if (b.op === 'submit') {
+      const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      if (name.length < 2) return res.status(400).json({ error: 'name' });
+      const raw = Array.isArray(b.answers) ? b.answers : [];
+      const answers = Array.from({ length: N }, (_, i) => { const v = Number(raw[i]); return Number.isInteger(v) && v >= 0 && v < 4 ? v : -1; });
+      const score = answers.reduce((n, v, i) => n + (v === KEY[i] ? 1 : 0), 0);
+      const at = new Date(b.at);
+      const rec = {
+        name, cls: String(b.cls || '').trim().slice(0, 30), answers, score, total: N,
+        dur: Math.max(0, Math.min(86400, Math.round(Number(b.dur) || 0))),
+        at: isNaN(at) ? new Date().toISOString() : at.toISOString(), receivedAt: new Date().toISOString()
+      };
+      const id = Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
+      await redis(['HSET', HK, id, JSON.stringify(rec)]);
+      return res.json({ ok: true, score });
+    }
+    if (!isTeacher(b.pass)) return res.status(401).json({ error: 'auth' });
+    if (b.op === 'list') {
+      const arr = (await redis(['HGETALL', HK])) || [];
+      const results = [];
+      for (let i = 0; i < arr.length; i += 2) { try { results.push({ id: arr[i], ...JSON.parse(arr[i + 1]) }); } catch (e) {} }
+      return res.json({ results });
+    }
+    if (b.op === 'delete') {
+      if (!okId(b.id)) return res.status(400).json({ error: 'id' });
+      await redis(['HDEL', HK, b.id]);
+      return res.json({ ok: true });
+    }
+    return res.status(400).json({ error: 'op' });
+  } catch (e) {
+    return res.status(500).json({ error: 'server' });
+  }
+};
