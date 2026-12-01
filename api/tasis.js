@@ -7,7 +7,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const ADMIN = process.env.ADMIN_KEY || '';
 const SALT = 'ea9f9680bc98ea1141a86583966e32d1';
 const HASH = '9bed13d908badca9532728071400c48520954318272be5e614fdf1f33ddc25b4';
-const KEY = [1, 0, 2, 3, 1, 2, 1, 0, 3, 1, 2, 2, 0, 1, 3];
+const KEY = [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2];
 const N = KEY.length;
 const HK = 'th1:results';
 
