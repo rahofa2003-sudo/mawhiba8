@@ -164,6 +164,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .done .ckm{width:70px;height:70px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
 .err{color:var(--cor);font-weight:700}
 </style>
+<script src="../join.js"></script>
 </head>
 <body>
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#12313f"/></marker><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff3c4"/><circle cx="4" cy="4" r="1.4" fill="#8a7a30"/></pattern><pattern id="dash" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff3c4"/><path d="M1,5h6" stroke="#6d6230" stroke-width="1.6"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fde3dd"/><path d="M0,0v8" stroke="#e4553b" stroke-width="3"/></pattern></defs></svg>
@@ -3023,8 +3024,18 @@ function points(A, list) {
   return m;
 }
 
-if (prm.get('a') || prm.get('q') || prm.get('view')) answerPage(); else deck();
+if (prm.get('a') || prm.get('q') || prm.get('view')) answerPage(); else if (prm.get('j')) joinPage(); else deck();
 
+function joinPage() {
+  const S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
+  document.body.className = 'stu'; $('#bar').remove(); $('#wrap').remove();
+  const box = document.createElement('div'); document.body.prepend(box);
+  if (!S) { box.className = 'sp-wrap'; box.innerHTML = '<div class="sp-hd"><h1>امسحي رمز الدخول</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة.</p>'; arTree(box); return; }
+  let dev = store.get('u6.dev', null); if (!dev) { dev = rid(10); store.set('u6.dev', dev); }
+  JoinKit.student({ session: S, prefix: 'u6', topic: topicOf, title: 'الوحدة السادسة · المساحة والحجم', shell: () => box, dev: () => dev,
+    getName: () => store.get('u6.name', ''), setName: n => store.set('u6.name', n),
+    renderAct: (id, target, j) => { if (!actById(id)) return false; answerPage(id, S, target, j); return true; } });
+}
 /* ================= student activity page ================= */
 async function compress(file) {
   const url = URL.createObjectURL(file);
@@ -3040,12 +3051,11 @@ async function compress(file) {
     throw new Error('big');
   } finally { URL.revokeObjectURL(url); }
 }
-function answerPage() {
-  const A = actById(prm.get('a') || prm.get('q') || ''), S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
+function answerPage(aid, sess, target, joined) {
+  const A = actById(aid || prm.get('a') || prm.get('q') || ''), S = (sess || prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
   const qText = A ? actQ(A) : '', figHtml = A ? actFig(A) : '';
-  document.body.className = 'stu';
-  $('#bar').remove(); $('#wrap').remove();
-  const box = document.createElement('div'); box.className = 'sp-wrap'; document.body.prepend(box);
+  if (!target) { document.body.className = 'stu'; $('#bar').remove(); $('#wrap').remove(); }
+  const box = document.createElement('div'); box.className = 'sp-wrap'; if (target) target.appendChild(box); else document.body.prepend(box);
   if (!A || !S) { box.innerHTML = `<div class="sp-hd"><h1>امسحي رمز النشاط</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة في شريحة النشاط.</p>`; arTree(box); return; }
   let dev = store.get('u6.dev', null); if (!dev) { dev = rid(10); store.set('u6.dev', dev); }
   const key = `u6.sent.${S}.${A.id}`;
@@ -3054,7 +3064,7 @@ function answerPage() {
   const render = msgHtml => {
     const sent = store.get(key, null);
     box.innerHTML = `<div class="sp-hd"><b>الوحدة السادسة · المساحة والحجم</b><h1>${actLabel(A)}</h1></div>
-    <label style="display:flex;flex-direction:column;gap:6px;font-weight:700">اسمك<input class="inp" id="nm" maxlength="40" autocomplete="name" placeholder="اكتبي اسمك الأول والأخير" value="${esc(name)}"></label>
+    <label style="display:${joined ? 'none' : 'flex'};flex-direction:column;gap:6px;font-weight:700">اسمك<input class="inp" id="nm" maxlength="40" autocomplete="name" placeholder="اكتبي اسمك الأول والأخير" value="${esc(name)}"></label>
     <p class="q">${esc(qText)}</p><div class="fig">${figHtml}</div>
     ${sent ? `<div class="done"><div class="ckm"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><b style="font-size:22px">وصل حلّك${A.kind === 'mcq' ? ' (' + LET[sent.c] + ')' : ''}</b><p style="margin:6px 0 0">اسمك ونقاطك يظهران الآن على شاشة المعلمة.</p></div>`
       : (A.kind === 'mcq' ? `<div class="opts">${QS[A.qi].opts.map((o, i) => `<button class="opt${i === pick ? ' sel' : ''}" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></button>`).join('')}</div>`
@@ -3433,6 +3443,10 @@ function deck() {
     });
   });
   $('#conn').hidden = false; $('#toLb').hidden = false;
+  JoinKit.teacher({ topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
+    mount: b => { b.classList.add('ib'); b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap'; $('#bar').insertBefore(b, $('#toLb')); },
+    cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A ? A.id : ''; },
+    closed: () => Object.keys(closed).filter(k => closed[k]) });
   paintAll(); start();
   window.__u6 = { get subs() { return subs; }, set subs(v) { subs = v; paintAll(); }, closed, paintAll };
 

@@ -88,7 +88,7 @@
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
   var prm = new URLSearchParams(location.search);
-  if (prm.get('a')) studentPage(); else teacher();
+  if (prm.get('a')) studentPage(); else if (prm.get('j')) joinPage(); else teacher();
 
   /* ================= student ================= */
   function cleanClone(id) {
@@ -102,19 +102,19 @@
     s.classList.add('on'); s.removeAttribute('id');
     return s;
   }
-  function studentPage() {
-    var A = actById(prm.get('a')), S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
+  function studentPage(aid, sess, target, joined) {
+    var A = actById(aid || prm.get('a')), S = (sess || prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
     var clone = A && A.kind === 'photo' ? cleanClone(A.id) : null;
     var tag = A ? (A.kind === 'mcq' ? A.label : (slideEl(A.id).dataset.t || A.label)) : '';
-    document.body.innerHTML = ''; document.body.className = 'lv-stu';
-    var box = document.createElement('div'); box.className = 'lv-sp'; document.body.appendChild(box);
+    if (!target) { document.body.innerHTML = ''; document.body.className = 'lv-stu'; }
+    var box = document.createElement('div'); box.className = 'lv-sp'; (target || document.body).appendChild(box);
     if (!A || !S) { box.innerHTML = '<div class="hd"><h1>امسحي رمز النشاط</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة.</p>'; return; }
     var dev = store.get('u5.dev', null); if (!dev) { dev = rid(10); store.set('u5.dev', dev); }
     var key = 'u5.sent.' + S + '.' + A.id, name = store.get('u5.name', ''), pick = A.kind === 'mcq' ? A.qs.map(function () { return -1; }) : null, photo = null, txt = '';
     function render(msg) {
       var sent = store.get(key, null);
       box.innerHTML = '<div class="hd"><small>الوحدة الخامسة · الزوايا والتماثل</small><h1>' + esc(tag) + '</h1></div>' +
-        '<label style="font-weight:700">اسمك<input class="t" id="nm" maxlength="40" autocomplete="name" placeholder="اكتبي اسمك الأول والأخير" value="' + esc(name) + '"></label>' +
+        '<label style="font-weight:700' + (joined ? ';display:none' : '') + '">اسمك<input class="t" id="nm" maxlength="40" autocomplete="name" placeholder="اكتبي اسمك الأول والأخير" value="' + esc(name) + '"></label>' +
         '<div id="qa"></div>' +
         (sent ? '<div class="done"><b style="font-size:22px">✅ وصل حلّك</b><p style="margin:6px 0 0">اسمك ونقاطك يظهران على شاشة المعلمة.</p></div>'
           : (A.kind === 'photo'
@@ -153,6 +153,16 @@
       upd();
     }
     render();
+  }
+  function joinPage() {
+    var S = (prm.get('s') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 12).toUpperCase();
+    document.body.innerHTML = ''; document.body.className = 'lv-stu';
+    var box = document.createElement('div'); document.body.appendChild(box);
+    if (!S) { box.className = 'lv-sp'; box.innerHTML = '<div class="hd"><h1>امسحي رمز الدخول</h1></div><p>امسحي رمز QR الظاهر على شاشة المعلمة.</p>'; return; }
+    var dev = store.get('u5.dev', null); if (!dev) { dev = rid(10); store.set('u5.dev', dev); }
+    JoinKit.student({ session: S, prefix: 'u5', topic: topicOf, title: 'الوحدة الخامسة · الزوايا والتماثل', shell: function () { return box; }, dev: function () { return dev; },
+      getName: function () { return store.get('u5.name', ''); }, setName: function (n) { store.set('u5.name', n); },
+      renderAct: function (id, target, j) { if (!actById(id)) return false; studentPage(id, S, target, j); return true; } });
   }
   async function compress(file) {
     var url = URL.createObjectURL(file);
@@ -308,6 +318,8 @@
     $$('.slide').forEach(function (s) { obs.observe(s, { attributes: true, attributeFilter: ['class'] }); });
     setInterval(function () { if (ov.classList.contains('on') && cur) fillOv(cur); }, 3000);
     connect(); paint();
+    JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, btnCss: 'left:168px;bottom:calc(78px + env(safe-area-inset-bottom,0px))',
+      cur: function () { var A = curAct(); return A ? A.id : ''; }, closed: function () { return Object.keys(closeAt).filter(function (k) { return closeAt[k]; }); } });
     window.__u5 = { acts: ACTS, get subs() { return subs; }, session: function () { return session; } };
   }
 })();
