@@ -140,7 +140,7 @@ const X=V[i],Y=V[(i+1)%3],{e,w}=sd(X,Y,I),t=(I[0]-X[0])*e[0]+(I[1]-X[1])*e[1],ft
 s.push(Pt(I,'I',0,G1));info=`<b style="color:${O1}">منصّفات الزوايا</b> (تقسم كل زاوية إلى زاويتين متطابقتين، تدل عليهما الأقواس المتساوية) تتلاقى في <b style="color:${G1}">I</b> ← <b style="color:${R1}">المسافة من I إلى كل ضلع = ${cm(r)}</b> (مركز الدائرة الداخلية).`}
 ['A','B','C'].forEach((n,i)=>s.push(Pt(V[i],n,1,'#2874a6')))}
 dsv.innerHTML=s.join('');inf.innerHTML=info}
-function dmSet(k){dm.k=k;dm.P=JSON.parse(JSON.stringify(DI[k]));dmDraw();const sv=dsv;
+function dmSet(k){dm.k=k;dm.P=JSON.parse(JSON.stringify(DI[k]));dsv.setAttribute('viewBox',k=='cc'?'-40 -20 520 400':'0 0 440 300');dmDraw();const sv=dsv;
 sv.onpointerdown=e=>{const n=e.target.dataset&&e.target.dataset.n;if(n){dm.dr=n;sv.setPointerCapture(e.pointerId)}};
 sv.onpointerup=()=>dm.dr=null;
 sv.onpointermove=e=>{if(!dm.dr)return;const t=sv.createSVGPoint();t.x=e.clientX;t.y=e.clientY;const q=t.matrixTransform(sv.getScreenCTM().inverse());let x=Math.min(430,Math.max(10,q.x)),y=Math.min(290,Math.max(10,q.y));const P=dm.P;
@@ -148,7 +148,8 @@ if(dm.k=='pb'){x=(P.A[0]+P.B[0])/2}
 if(dm.k=='pbc'&&Math.abs(x-(P.A[0]+P.B[0])/2)<4)x=(P.A[0]+P.B[0])/2;
 if(dm.k=='abc'){let g=Math.atan2(VV[1]-y,x-VV[0]),r=Math.max(60,Math.hypot(x-VV[0],y-VV[1]));g=Math.min(47*Math.PI/180,Math.max(3*Math.PI/180,g));if(Math.abs(r*Math.sin(g)-r*Math.sin(_a-g))<2.5)g=_a/2;x=VV[0]+r*Math.cos(g);y=VV[1]-r*Math.sin(g)}
 if(dm.k=='ab'){const t2=Math.max(40,(x-VV[0])*UB[0]+(y-VV[1])*UB[1]);x=VV[0]+t2*UB[0];y=VV[1]+t2*UB[1]}
-const old=P[dm.dr];P[dm.dr]=[x,y];if((dm.k=='cc'||dm.k=='ic')&&Math.abs((P.B[0]-P.A[0])*(P.C[1]-P.A[1])-(P.C[0]-P.A[0])*(P.B[1]-P.A[1]))<1500)P[dm.dr]=old;dmDraw()}}
+const old=P[dm.dr];P[dm.dr]=[x,y];if((dm.k=='cc'||dm.k=='ic')&&Math.abs((P.B[0]-P.A[0])*(P.C[1]-P.A[1])-(P.C[0]-P.A[0])*(P.B[1]-P.A[1]))<1500)P[dm.dr]=old;if(dm.k=='cc'&&P[dm.dr]!==old){const d=(u,v)=>Math.hypot(P[u][0]-P[v][0],P[u][1]-P[v][1]),ar=Math.abs((P.B[0]-P.A[0])*(P.C[1]-P.A[1])-(P.C[0]-P.A[0])*(P.B[1]-P.A[1]))/2;if(ar<1||d('A','B')*d('B','C')*d('A','C')/(4*ar)>200)P[dm.dr]=old}
+dmDraw()}}
 const VC=[['العمود المنصّف','perpendicular bisector','عمود على القطعة المستقيمة يمرّ بمنتصفها. كل نقطة عليه تبعد بعدين متساويين عن طرفي القطعة.','m1'],['المستقيمات المتلاقية','concurrent lines','ثلاثة مستقيمات أو أكثر تتقاطع في نقطة مشتركة.','cl'],['نقطة التلاقي','point of concurrency','النقطة التي تلتقي فيها المستقيمات المتلاقية (النقطة P في الشكل).','cl'],['مركز الدائرة الخارجية للمثلث','circumcenter','نقطة تلاقي الأعمدة المنصّفة لأضلاع المثلث، وهي مركز الدائرة التي تمر برؤوسه وتبعد بعداً متساوياً عنها.','m5'],['مركز الدائرة الداخلية للمثلث','incenter','نقطة تلاقي منصّفات زوايا المثلث، وهي مركز الدائرة التي تمس أضلاعه وتبعد بعداً متساوياً عنها.','m6']];
 function vc(i){const v=VC[i];vx.innerHTML=`<b style="color:var(--p)">${v[0]}</b> <small dir="ltr">(${v[1]})</small><p>${v[2]}</p>${im(v[3])}`}
 function qrMake(text){const B=[...new TextEncoder().encode(text)],EL=[0,7,10,15,20,26,18,20,24,30,18],NB=[0,1,1,1,1,1,2,2,2,2,4];
