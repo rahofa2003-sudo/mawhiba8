@@ -29,12 +29,16 @@
     ACTS.push({ id: 'q' + (i + 1), kind: 'mcq', label: 'تقويم — ' + ['النشاط الأول', 'النشاط الثاني', 'النشاط الثالث', 'النشاط الرابع'][i],
       qs: Q[i].q.map(function (x) { return { t: x.t || '', o: x.o, a: x.a, g: x.g || '' }; }) });
   });
-  ['e16', 'e21'].forEach(function (id) {
+  ['e16', 'e21', 'lq1', 'lq2', 'lq3', 'lq4', 'lq7', 'lq8', 'lq9', 'lq10', 'm2', 'm3'].forEach(function (id) {
     var s = slideEl(id); if (!s) return;
-    var box = $$('.box', s).filter(function (b) { return $('.opts', b); })[0]; if (!box) return;
-    var btns = $$('.opt', box), a = 0, m = /mcq\(this,'[^']+',\d+,(\d+)\)/.exec(btns[0].getAttribute('onclick') || ''); if (m) a = +m[1];
+    var boxes = $$('.box', s).filter(function (b) { return $('.opts', b); }); if (!boxes.length) return;
     var img = $('img', s);
-    ACTS.push({ id: id, kind: 'mcq', label: labelOf(id), img: img ? img.getAttribute('src') : '', qs: [{ t: $('b', box).textContent.trim(), o: btns.map(function (b) { return b.textContent.replace(/^[^)]*\)\s*/, '').trim(); }), a: a, g: '' }] });
+    var qs = boxes.map(function (box) {
+      var btns = $$('.opt', box), a = 0, m = /mcq\(this,'[^']+',\d+,(\d+)\)/.exec(btns[0].getAttribute('onclick') || ''); if (m) a = +m[1];
+      var sv = $('svg', box), g = sv ? '<img alt="" style="max-width:100%;border-radius:8px;display:block;margin:8px auto;background:#fff" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(sv)) + '">' : '';
+      return { t: $('b', box).textContent.trim(), o: btns.map(function (b) { return b.textContent.replace(/^[^)]*\)\s*/, '').trim(); }), a: a, g: g };
+    });
+    ACTS.push({ id: id, kind: 'mcq', label: labelOf(id), img: img && !$('svg', s) ? img.getAttribute('src') : '', qs: qs });
   });
   PHOTO.forEach(function (id) { if (slideEl(id)) ACTS.push({ id: id, kind: 'photo', label: labelOf(id) }); });
   var actById = function (id) { return ACTS.filter(function (a) { return a.id === id; })[0]; };
