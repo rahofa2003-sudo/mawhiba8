@@ -324,8 +324,8 @@ var w1=document.getElementById('w1')||document.getElementById('e16'),prev=w1;
 [[1,'النشاط الأول — تدريب إضافي'],[2,'النشاط الأول — تدريب إضافي'],[3,'النشاط الأول — تدريب إضافي'],[4,'النشاط الأول — تدريب إضافي'],[7,'النشاط الأول — تدريب إضافي'],[8,'تقويم ختامي — الحصة الأولى'],[9,'تقويم ختامي — الحصة الأولى'],[10,'تقويم ختامي — الحصة الأولى']].forEach(function(x){var el=one(x[0],x[1],x[1]);if(prev)prev.after(el);prev=el});
 var s5=document.getElementById('s5'),s7=document.getElementById('s8');
 if(s5)s5.before(mem('m2','شريط الذكريات — مراجعة الحصة الأولى',[1,2]));
-if(s7)s7.before(mem('m3','شريط الذكريات — مراجعة الحصة الثانية',[5,6]));
-var PT={1:['home','s1','s2','e11','e12','q1','e13','e14','e15','e16','w1','lq1','lq2','lq3','lq4','lq7','lq8','lq9','lq10','s12','ans'],2:['home','m2','s5','q2','e21','e22','e24','e25','w2','s7','q3','e31','e32','e33','w3','s12','ans'],3:['home','m3','s8','q4','e41','e41b','e41c','e42','e43','e43b','w4','s9v','s9','s12','ans']},
+if(s7){var m3=mem('m3','شريط الذكريات — مراجعة الحصة الثانية',[5,6]);s7.before(m3);var w3=document.getElementById('w3');if(w3)m3.after(w3)}
+var PT={1:['home','s1','s2','e11','e12','q1','e13','e14','e15','e16','w1','lq1','lq2','lq3','lq4','lq7','lq8','lq9','lq10','s12','ans'],2:['home','m2','s5','q2','e21','e22','e24','e25','w2','s7','q3','e31','e32','e33','s12','ans'],3:['home','m3','w3','s8','q4','e41','e41b','e41c','e42','e43','e43b','w4','s9v','s9','s12','ans']},
  PN={1:'الحصة الأولى · النشاط الأول',2:'الحصة الثانية · النشاط الثاني والثالث',3:'الحصة الثالثة · النشاط الرابع'},
  qp=new URLSearchParams(location.search),pp=+(qp.get('p')||0);
 if(PT[pp]){document.querySelectorAll('.slide').forEach(function(sl){if(PT[pp].indexOf(sl.id)<0){if(sl.id==='s13'){sl.classList.remove('slide');sl.style.display='none'}else sl.remove()}});document.title=document.title+' — '+PN[pp];var h2=document.querySelector('#home h2');if(h2)h2.textContent='الصفحة الرئيسية — '+PN[pp]}
