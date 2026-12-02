@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تحصيلي الرياضيات 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+/* Layout: one centered column; header strip (timer + progress) above a single question card; result screen reuses the card */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566074; --line:#D9DEE8;
+  --accent:#B45309; --accent-soft:#FDF0DC; --on-accent:#FFFFFF;
+  --good:#146C43; --good-soft:#E1F3E8; --bad:#B42318; --bad-soft:#FDECEA; --warn:#B45309; --warn-soft:#FDF1DD;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif; --font-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1424; --surface:#172036; --ink:#E8ECF6; --muted:#9AA6BF; --line:#2A3553;
+  --accent:#F6B352; --accent-soft:#3A2A10; --on-accent:#0E1424;
+  --good:#5BD58B; --good-soft:#123222; --bad:#FF8A80; --bad-soft:#3A1A1A; --warn:#FBBF24; --warn-soft:#3A2D10; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1424; --surface:#172036; --ink:#E8ECF6; --muted:#9AA6BF; --line:#2A3553;
+  --accent:#F6B352; --accent-soft:#3A2A10; --on-accent:#0E1424;
+  --good:#5BD58B; --good-soft:#123222; --bad:#FF8A80; --bad-soft:#3A1A1A; --warn:#FBBF24; --warn-soft:#3A2D10; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;direction:rtl;text-align:right;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin-inline:auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+h1,h2{font-family:var(--font-display);margin:0;line-height:1.35;text-wrap:balance}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.kicker{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.04em}
+.hero h1{font-size:32px;margin-block:4px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 18px}
+.chip{background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:500}
+.rules{margin:0 0 20px;padding-inline-start:20px;color:var(--muted)}
+.rules li{margin-block:4px}
+button{font-family:inherit;font-size:16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 26px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.count{font-weight:600;font-size:15px}
+.timer{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 16px;font-variant-numeric:tabular-nums;font-weight:700}
+.timer.low{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tag{display:inline-block;background:var(--accent-soft);border-radius:6px;padding:0 10px;font-size:13px;font-weight:600;margin-bottom:10px}
+.passage{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;line-height:1.9}
+.stem{font-size:18px;margin:0 0 16px;line-height:1.9}
+.mx{position:relative;display:inline-block;vertical-align:middle;padding:3px 13px;margin:0 3px;font-weight:600}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:2px solid currentColor}
+.mx::before{left:0;border-right:none}.mx::after{right:0;border-left:none}
+.mg{display:inline-grid;gap:3px 16px;justify-items:center;align-items:center;line-height:1.35}
+.m sup,.m sub,.eq sup,.eq sub{font-size:.72em;line-height:0;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3;margin:0 3px;font-weight:600}
+.fr>span{padding:0 5px;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.6px solid currentColor}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap}
+.rt .ix{font-size:.62em;align-self:flex-start;margin-inline-end:-1px;margin-top:-1px}
+.rt .rs{font-size:1.25em;line-height:1;align-self:flex-end;margin-inline-end:-1px}
+.rt .rr{border-top:1.6px solid currentColor;padding:1px 3px 0 3px;margin-top:2px;line-height:1.25}
+.fr.s{font-size:.9em;line-height:1.1;margin:0 1px}
+sup .fr>span{padding:0 1px}
+.lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;vertical-align:middle;margin-inline-end:6px}
+.lim small{font-size:.72em;font-weight:500;white-space:nowrap}
+.eq{display:block!important;direction:ltr;text-align:left;unicode-bidi:isolate;margin:6px 0;padding:6px 10px;background:var(--accent-soft);border-radius:8px;overflow-x:auto;font-weight:600}
+.fig{display:flex;justify-content:center;margin:0 0 18px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;max-width:100%;height:auto}
+.stem u{text-decoration-thickness:2px;text-underline-offset:5px}
+.cmp{width:100%;border-collapse:collapse;margin:0 0 16px;border:1px solid var(--line);border-radius:10px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 12px;text-align:center}
+.cmp th{background:var(--accent-soft);font-weight:600;font-size:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:flex;align-items:center;gap:12px;text-align:right;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt .t{min-width:0;overflow-wrap:anywhere}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .l{background:var(--good);color:var(--surface)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .l{background:var(--bad);color:var(--surface)}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+.fb.ok{background:var(--good-soft);border-color:var(--good)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--good)} .fb.no strong{color:var(--bad)}
+.fb p{margin:0}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-block:6px 4px}
+.score b{font-family:var(--font-display);font-size:56px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.score span{font-size:20px;color:var(--muted)}
+.rev{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .s{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.s.ok{background:var(--good-soft);color:var(--good)} .s.no{background:var(--bad-soft);color:var(--bad)} .s.na{background:var(--warn-soft);color:var(--warn)}
+summary .q{min-width:0;overflow-wrap:anywhere}
+.dbody{padding:2px 14px 14px;color:var(--muted)}
+.dbody p{margin:4px 0}
+.note{color:var(--warn);font-weight:600}
+@media (prefers-reduced-motion:reduce){.prog>i{transition:none}}
+@media (max-width:480px){.hero h1{font-size:26px}.card{padding:16px}.stem{font-size:17px}}
+.field{display:block;font-weight:600;margin:12px 0 6px}
+.inp{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.inp:focus{outline:3px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-size:14px;min-height:1.4em;margin:6px 0 8px}
+.status{padding:10px 14px;border-radius:10px;font-size:15px;margin:0 0 14px;border:1px solid var(--line)}
+.status.good{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+.status.warn{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.codeta{direction:ltr;font-size:13px;height:80px;resize:vertical}
+.tlink{text-align:center;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(22px,4vw,30px);color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+.trow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.trow .sp{flex:1}
+.scroll{overflow-x:auto}
+.ttab{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface)}
+.ttab th,.ttab td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.ttab th{color:var(--muted);font-weight:600;font-size:14px}
+.ttab td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm{min-height:36px;padding:4px 12px;font-size:14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.qa{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:grid;gap:8px}
+.qa.low{border-inline-start:5px solid var(--bad)}
+.qa .hd{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:600}
+.qa .hd .sp{flex:1}
+.qa .pc{font-variant-numeric:tabular-nums}
+.dist{display:grid;gap:4px}
+.dl{display:grid;grid-template-columns:62px minmax(0,1fr) 84px;gap:8px;align-items:center;font-size:14px}
+.dl i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.dl i s{display:block;height:100%;background:var(--muted);text-decoration:none}
+.dl.c i s{background:var(--good)}
+.dl.c{color:var(--good);font-weight:600}
+.dl .n{font-variant-numeric:tabular-nums;text-align:end}
+.qlist{display:grid;gap:10px;margin-top:10px}
+@media (max-width:600px){.ttab{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="wrap" id="tWrap" hidden>
+  <section class="card">
+    <div class="trow"><h2 style="font-size:24px">نتائج الطالبات</h2><span class="sp"></span><button class="btn ghost" id="bRefresh">تحديث</button><button class="btn ghost" id="bCloseT">رجوع للاختبار</button></div>
+    <p class="kicker" id="tTitle" style="margin:4px 0 0"></p>
+    <form id="fPass" class="trow" style="margin-top:14px" novalidate><input class="inp" id="iPass" type="password" placeholder="كلمة مرور المعلمة" autocomplete="current-password" style="flex:1 1 200px"><button class="btn" type="submit">دخول</button></form>
+    <p style="margin:6px 0 0;color:var(--muted)" id="tState"></p>
+    <div id="tBody0" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="trow"><input class="inp" id="tSearch" placeholder="بحث بالاسم أو الشعبة" style="flex:1 1 220px"><button class="btn ghost" id="bCsv">نسخ النتائج (CSV)</button></div>
+    <p style="min-height:1.4em;margin:4px 0 8px;color:var(--muted);font-size:14px" id="csvMsg"></p>
+    <div class="scroll"><table class="ttab stack"><thead><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>الدرجة</th><th>النسبة</th><th>المدة</th><th>التاريخ</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
+    </div>
+  </section>
+  <section class="card tOnly" hidden>
+    <h2 style="font-size:20px">تحليل الأسئلة</h2>
+    <p style="margin:4px 0 0;color:var(--muted);font-size:14px">نسبة الإجابة الصحيحة لكل سؤال، وتوزّع اختيارات الطالبات. الأسئلة التي أجابت عنها أقل من نصف الطالبات بشكل صحيح مميّزة بخط أحمر.</p>
+    <div class="qlist" id="qlist"></div>
+  </section>
+  <section class="card tOnly" hidden>
+    <h2 style="font-size:20px">إضافة نتيجة من رمز</h2>
+    <p style="margin:4px 0 8px;color:var(--muted);font-size:14px">إذا لم تُحفظ نتيجة طالبة تلقائيًا، يظهر لها رمز؛ الصقيه هنا.</p>
+    <textarea class="inp codeta" id="impCode" placeholder="الصقي رمز النتيجة"></textarea>
+    <div class="trow" style="margin-top:8px"><button class="btn" id="bImp">إضافة</button><span style="color:var(--muted)" id="impMsg"></span></div>
+  </section>
+</div>
+<div class="tlink" id="tLink"><a href="#teacher" style="color:var(--muted);font-size:14px">دخول المعلمة</a></div>
+<script>
+const E={"title": "تحصيلي الرياضيات 5", "kicker": "تحصيلي – الرياضيات – النموذج 5", "minutes": 20, "q": [{"sec": "الهندسة", "stem": "في مثلث متطابق الضلعين طولا ضلعيه المتساويين <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(3x − 2)</bdi> و<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(2x + 5)</bdi>. ما قيمة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">x</bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">4</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">7</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">6</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">10</bdi>"], "c": 1, "exp": "نساوي الضلعين<bdi dir=\"ltr\" class=\"m eq\">3x − 2 = 2x + 5</bdi> إذن <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">x = 7</bdi>.", "fig": "<svg viewBox=\"-35 -20 300 139\" style=\"width:100%;max-width:370px;direction:ltr\" role=\"img\" aria-label=\"شكل السؤال\" font-family=\"IBM Plex Sans Arabic,Segoe UI,sans-serif\" font-size=\"14\"><polygon points=\"110,10 20,90 200,90\" style=\"fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round\"/><line x1=\"68.9862\" y1=\"54.4845\" x2=\"61.0138\" y2=\"45.5155\" style=\"stroke:var(--accent);stroke-width:2;\"/><line x1=\"158.986\" y1=\"45.5155\" x2=\"151.014\" y2=\"54.4845\" style=\"stroke:var(--accent);stroke-width:2;\"/><text x=\"52\" y=\"38\" text-anchor=\"end\" style=\"fill:var(--ink);stroke:none;\">3x − 2</text><text x=\"172\" y=\"38\" text-anchor=\"start\" style=\"fill:var(--ink);stroke:none;\">2x + 5</text></svg>"}, {"sec": "الهندسة", "stem": "في شبه منحرف طولا قاعدتيه <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">15</bdi> و<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">45</bdi>. أوجد طول القطعة الواصلة بين منتصفي ساقيه.", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">25</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">35</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">45</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">30</bdi>"], "c": 3, "exp": "طول القطعة المتوسطة<bdi dir=\"ltr\" class=\"m eq\">= (15 + 45) ÷ 2 = 30</bdi>", "fig": "<svg viewBox=\"-35 -20 270 169\" style=\"width:100%;max-width:330px;direction:ltr\" role=\"img\" aria-label=\"شكل السؤال\" font-family=\"IBM Plex Sans Arabic,Segoe UI,sans-serif\" font-size=\"14\"><polygon points=\"70,10 130,10 190,110 10,110\" style=\"fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round\"/><line x1=\"40\" y1=\"60\" x2=\"160\" y2=\"60\" style=\"stroke:var(--accent);stroke-width:2;\"/><text x=\"100\" y=\"5\" text-anchor=\"middle\" style=\"fill:var(--ink);stroke:none;\">15</text><text x=\"100\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--ink);stroke:none;\">45</text><text x=\"100\" y=\"53\" text-anchor=\"middle\" style=\"fill:var(--accent);stroke:none;font-weight:700;\">x</text><line x1=\"60.145\" y1=\"38.087\" x2=\"49.855\" y2=\"31.913\" style=\"stroke:var(--accent);stroke-width:2;\"/><line x1=\"150.145\" y1=\"31.913\" x2=\"139.855\" y2=\"38.087\" style=\"stroke:var(--accent);stroke-width:2;\"/><line x1=\"30.145\" y1=\"88.087\" x2=\"19.855\" y2=\"81.913\" style=\"stroke:var(--accent);stroke-width:2;\"/><line x1=\"180.145\" y1=\"81.913\" x2=\"169.855\" y2=\"88.087\" style=\"stroke:var(--accent);stroke-width:2;\"/></svg>"}, {"sec": "الهندسة", "stem": "ما البعد بين المستقيمين المتوازيين <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">y = −2</bdi> و<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">y = 4</bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">6</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">2</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">3</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">4</bdi>"], "c": 0, "exp": "البعد<bdi dir=\"ltr\" class=\"m eq\">= |4 − (−2)| = 6</bdi>"}, {"sec": "حساب المثلثات", "stem": "إذا كان <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">a</bdi> و<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">b</bdi> متجهين غير صفريين وكانت <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">θ</bdi> الزاوية بينهما، فما قيمة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">cos θ</bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\"><span class=\"fr\"><span>a</span><span>b</span></span></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">a · b</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\"><span class=\"fr\"><span>a·b</span><span>|a||b|</span></span></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\"><span class=\"fr\"><span>b</span><span>a</span></span></bdi>"], "c": 2, "exp": "من تعريف الضرب القياسي<bdi dir=\"ltr\" class=\"m eq\">a·b = |a||b| cos θ</bdi>"}, {"sec": "الدوال", "stem": "ما مدى الدالة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">f(x) = 3 + |x − 1|</bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(4, ∞)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">[2, ∞)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(−1, ∞)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">[3, ∞)</bdi>"], "c": 3, "exp": "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">|x − 1| ≥ 0</bdi>، فـ <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">f(x) ≥ 3</bdi> والمدى <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">[3, ∞)</bdi>."}, {"sec": "الدوال", "stem": "ما باقي قسمة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">f(x) = x<sup>2</sup> − 5x + 6</bdi> على <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">x − 2</bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">6</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">0</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">2</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">−3</bdi>"], "c": 1, "exp": "بنظرية الباقي<bdi dir=\"ltr\" class=\"m eq\">f(2) = 4 − 10 + 6 = 0</bdi>"}, {"sec": "النهايات", "stem": "ما قيمة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\"><span class=\"lim\"><span>lim</span><small>x→∞</small></span> <span class=\"fr\"><span>x<sup>2</sup> − 4</span><span>x − 4</span></span></bdi>؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">4</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">0</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">∞</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">−4</bdi>"], "c": 2, "exp": "درجة البسط أكبر من درجة المقام، فتؤول النهاية إلى <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">∞</bdi>."}, {"sec": "الأسس واللوغاريتمات", "stem": "إذا كان <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">5<sup>4</sup> = ⋯ × 5<sup>2</sup></bdi>، فأي مما يلي صحيح؟", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">5<sup>2</sup></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">5<sup>−2</sup></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">2</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">−2</bdi>"], "c": 0, "exp": "<bdi dir=\"ltr\" class=\"m eq\">5<sup>4</sup> ÷ 5<sup>2</sup> = 5<sup>2</sup></bdi>"}, {"sec": "القطوع المخروطية", "stem": "أي القطوع المخروطية التالية تمثله المعادلة <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">2x<sup>2</sup> + 3x + 3y − 7 = 0</bdi>؟", "opts": ["قطع ناقص", "قطع زائد", "قطع مكافئ", "دائرة"], "c": 2, "exp": "المعادلة تحتوي على <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">x<sup>2</sup></bdi> فقط دون <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">y<sup>2</sup></bdi>، فهي قطع مكافئ."}, {"sec": "التفاضل والتكامل", "stem": "أوجد ميل المماس للمنحنى <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">y = 2 − x<sup>3</sup></bdi>.", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">m = −3x<sup>2</sup></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">m = 3x<sup>2</sup></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">m = x<sup>2</sup></bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">m = 3x − 2</bdi>"], "c": 0, "exp": "المشتقة<bdi dir=\"ltr\" class=\"m eq\"><span class=\"fr\"><span>d</span><span>dx</span></span> (2 − x<sup>3</sup>) = −3x<sup>2</sup></bdi>"}, {"sec": "المتجهات والمصفوفات والمركبة", "stem": "إذا كانت <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">M</bdi> نقطة المنتصف بين النقطتين <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">A(1, 2, 3)</bdi> و<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">B(4, 5, 6)</bdi>، فأوجد إحداثيات <bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">M</bdi>.", "opts": ["<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(2, 2, 2)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(3, 4, 5)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(5, 7, 9)</bdi>", "<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(2.5, 3.5, 4.5)</bdi>"], "c": 3, "exp": "نقطة المنتصف = متوسط الإحداثيات:<bdi dir=\"ltr\" class=\"m\" style=\"direction:ltr;unicode-bidi:isolate;display:inline-block\">(<span class=\"fr\"><span>1+4</span><span>2</span></span>, <span class=\"fr\"><span>2+5</span><span>2</span></span>, <span class=\"fr\"><span>3+6</span><span>2</span></span>)</bdi>."}, {"sec": "الاحتمال والإحصاء", "stem": "أي التالي صحيح بالاعتماد على أن سكان المملكة العربية السعودية جزء من سكان قارة آسيا؟", "opts": ["إذا كان الشخص يسكن في آسيا فإنه يسكن في السعودية", "إذا كان الشخص يسكن في السعودية فإنه يسكن في آسيا", "إذا لم يكن الشخص يسكن في السعودية فإنه لا يسكن في آسيا", "إذا كان الشخص يسكن في آسيا فإنه لا يسكن في السعودية"], "c": 1, "exp": "مجموعة سكان السعودية محتواة في مجموعة سكان آسيا، فيصح الاستنتاج من الأصغر إلى الأكبر فقط."}], "extra": "هندسة ودوال ونهايات وقطوع وتفاضل ومصفوفات واحتمال"};
+const LET=['أ','ب','ج','د'];
+const app=document.getElementById('app');
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+let st=null,SN='',SC='',rows=[],pass='';
+try{pass=localStorage.getItem('th1p')||''}catch{}
+const MODEL='m5';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+function renderStart(){
+  if(st&&st.timer){clearInterval(st.timer)}
+  app.innerHTML=`<section class="card hero">
+    <div class="kicker">${E.kicker}</div>
+    <h1>${E.title}</h1>
+    <p style="margin:0;color:var(--muted)">${E.extra}.</p>
+    <div class="chips"><span class="chip">${E.q.length} سؤالاً</span><span class="chip">${E.minutes} دقيقة</span><span class="chip">تغذية راجعة فورية</span></div>
+    <ul class="rules">
+      <li>اختر إجابة واحدة لكل سؤال، وستظهر النتيجة والشرح مباشرة بعد اختيارك.</li>
+      <li>تصل نتيجتك للمعلمة تلقائيًا عند انتهاء الاختبار.</li>
+      <li>لا يمكن تغيير الإجابة بعد اختيارها.</li>
+      <li>يبدأ المؤقت عند الضغط على «ابدأ الاختبار»، وينتهي الاختبار تلقائياً مع انتهاء الوقت.</li>
+    </ul>
+    <form id="fStart" novalidate>
+      <label class="field" for="iName">اسم الطالبة</label>
+      <input class="inp" id="iName" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي" value="${esc(SN)}">
+      <label class="field" for="iCls">الصف / الشعبة <span style="color:var(--muted);font-weight:400">(اختياري)</span></label>
+      <input class="inp" id="iCls" maxlength="30" placeholder="مثال: ٣ ثانوي / ١" value="${esc(SC)}">
+      <p class="err" id="eStart"></p>
+      <button class="btn" id="go" type="submit">ابدأ الاختبار</button>
+    </form></section>`;
+  document.getElementById('fStart').onsubmit=e=>{e.preventDefault();
+    const nm=document.getElementById('iName').value.trim().replace(/\s+/g,' ');
+    if(nm.length<3){document.getElementById('eStart').textContent='فضلًا اكتبي اسمك (٣ أحرف على الأقل).';document.getElementById('iName').focus();return}
+    SN=nm;SC=document.getElementById('iCls').value.trim();start()};
+}
+function start(){
+  st={name:SN,cls:SC,t0:Date.now(),i:0,ans:Array(E.q.length).fill(null),left:E.minutes*60,timer:null,done:false};
+  st.timer=setInterval(tick,1000);renderQ();
+}
+function tick(){
+  st.left--;
+  const t=document.getElementById('tm');
+  if(t){t.textContent=fmt(Math.max(st.left,0));t.parentElement.classList.toggle('low',st.left<=60)}
+  if(st.left<=0)finish(true);
+}
+function renderQ(){
+  const q=E.q[st.i],a=st.ans[st.i],locked=a!==null,n=E.q.length;
+  let h=`<div class="bar"><span class="count">السؤال ${st.i+1} من ${n}</span>
+    <span class="timer${st.left<=60?' low':''}" role="timer"><span aria-hidden="true">⏱</span><span id="tm">${fmt(Math.max(st.left,0))}</span></span></div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${st.i+(locked?1:0)}"><i style="width:${((st.i+(locked?1:0))/n)*100}%"></i></div>
+    <section class="card"><span class="tag">${q.sec}</span>`;
+  if(q.passage)h+=`<div class="passage">${q.passage}</div>`;
+  h+=`<p class="stem">${q.stem}</p>`;
+  if(q.fig)h+=`<div class="fig">${q.fig}</div>`;
+  if(q.a)h+=`<table class="cmp"><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr><tr><td>${q.a}</td><td>${q.b}</td></tr></table>`;
+  h+=`<ol class="opts">`;
+  q.opts.forEach((o,k)=>{
+    let cls='opt';if(locked){if(k===q.c)cls+=' ok';else if(k===a)cls+=' no'}
+    h+=`<li><button class="${cls}" data-k="${k}" ${locked?'disabled':''}><span class="l">${LET[k]}</span><span class="t">${o}</span></button></li>`;
+  });
+  h+=`</ol>`;
+  if(locked){
+    const ok=a===q.c;
+    h+=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'إجابة صحيحة':'إجابة خاطئة'}</strong>${ok?'':`<p>الإجابة الصحيحة: <b>${LET[q.c]}</b></p>`}<p>${q.exp}</p></div>
+    <div class="actions"><button class="btn" id="nx">${st.i===n-1?'عرض النتيجة':'السؤال التالي'}</button></div>`;
+  }
+  h+=`</section>`;
+  app.innerHTML=h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[st.i]=+b.dataset.k;renderQ()});
+  const nx=document.getElementById('nx');
+  if(nx){nx.onclick=()=>{if(st.i===n-1)finish(false);else{st.i++;renderQ();window.scrollTo(0,0)}};nx.focus({preventScroll:true})}
+}
+function finish(timeup){
+  clearInterval(st.timer);st.done=true;
+  const n=E.q.length,score=st.ans.filter((a,i)=>a===E.q[i].c).length,pct=Math.round(score/n*100);
+  const msg=pct>=85?'أداء ممتاز':pct>=65?'أداء جيد':pct>=45?'أداء مقبول، راجع الأسئلة الخاطئة':'تحتاج إلى مزيد من التدريب';
+  const used=E.minutes*60-Math.max(st.left,0);
+  let h=`<section class="card hero"><div class="kicker">${E.kicker}</div><h2>نتيجتك يا ${esc(st.name.split(' ')[0])}</h2>
+    ${timeup?'<p class="note" style="margin:6px 0 0">انتهى الوقت، وحُسبت الأسئلة غير المجابة خاطئة.</p>':''}
+    <div class="score"><b>${score}</b><span>من ${n} (${pct}%)</span></div>
+    <p style="margin:0 0 14px;color:var(--muted)">${msg}. الزمن المستغرق: ${fmt(used)}</p>
+    <div id="saveStatus" class="status">جارٍ إرسال النتيجة للمعلمة…</div>
+    <div id="codeBox" hidden style="margin-bottom:14px"><label class="field" for="code">رمز النتيجة — انسخيه وأرسليه للمعلمة</label><textarea class="inp codeta" id="code" readonly></textarea><button class="btn ghost" id="bCopyCode" style="margin-top:8px">نسخ الرمز</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">إعادة الاختبار</button><button class="btn ghost" id="newSt">طالبة جديدة</button></div></section>
+    <h2 style="font-size:20px">مراجعة الأسئلة</h2><div class="rev">`;
+  E.q.forEach((q,i)=>{
+    const a=st.ans[i],cls=a===null?'na':a===q.c?'ok':'no',sym=a===null?'–':a===q.c?'✓':'✗';
+    h+=`<details><summary><span class="s ${cls}">${sym}</span><span class="q">${i+1}. ${q.sec}</span></summary><div class="dbody">
+      ${q.passage?`<p>${q.passage}</p>`:''}<p>${q.stem}</p>${q.a?`<p>الأولى: ${q.a} ، الثانية: ${q.b}</p>`:''}
+      <p>إجابتك: <b>${a===null?'لم تُجب':LET[a]+' – '+q.opts[a]}</b></p><p>الصحيحة: <b>${LET[q.c]} – ${q.opts[q.c]}</b></p><p>${q.exp}</p></div></details>`;
+  });
+  h+=`</div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('again').onclick=renderStart;
+  document.getElementById('newSt').onclick=()=>{SN='';SC='';renderStart();document.getElementById('iName').focus()};
+  saveResult(score,used);
+}
+async function submit(rec){const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'submit',model:MODEL,...rec})});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=c=>JSON.parse(decodeURIComponent(escape(atob(c.trim()))));
+const N=E.q.length,scoreOf=a=>a.reduce((n,v,i)=>n+(v===E.q[i].c?1:0),0);
+async function saveResult(score,used){
+  const rec={name:st.name,cls:st.cls,answers:st.ans.map(v=>v===null?-1:v),dur:used,at:new Date().toISOString()};
+  const ss=document.getElementById('saveStatus');let saved=false;
+  for(let t=0;t<3&&!saved;t++){try{await submit(rec);saved=true}catch{await new Promise(r=>setTimeout(r,900*(t+1)))}}
+  if(!ss.isConnected)return;
+  if(saved){ss.className='status good';ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
+  else{ss.className='status warn';ss.textContent='تعذّر إرسال النتيجة (تحققي من الإنترنت). انسخي الرمز التالي وأرسليه لمعلمتك.';
+    document.getElementById('code').value=enc(rec);document.getElementById('codeBox').hidden=false;
+    document.getElementById('bCopyCode').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('code').value);e.target.textContent='تم النسخ ✓'}catch{document.getElementById('code').select()}}}
+}
+
+/* ---------- لوحة المعلمة ---------- */
+const $=id=>document.getElementById(id);
+const mmss=fmt;
+$('tTitle').textContent=E.title;
+let tOpen=false;
+function setT(on){tOpen=on;app.hidden=on;$('tWrap').hidden=!on;$('tLink').hidden=on;window.scrollTo(0,0);if(on)pass?load():($('tState').textContent='')}
+function route(){if(location.hash==='#teacher')setT(true);else if(tOpen)setT(false)}
+addEventListener('hashchange',route);
+$('bCloseT').onclick=()=>{history.replaceState(null,'',location.pathname);setT(false)};
+$('bRefresh').onclick=()=>pass&&load();
+$('fPass').onsubmit=e=>{e.preventDefault();pass=$('iPass').value.trim();if(pass)load()};
+$('tSearch').addEventListener('input',drawT);
+const authed=on=>{$('fPass').hidden=on;$('tBody0').hidden=!on;for(const x of document.querySelectorAll('.tOnly'))x.hidden=!on};
+async function load(){
+  $('tState').textContent='جارٍ التحميل…';
+  try{
+    const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'list',model:MODEL,pass})});
+    if(r.status===401||r.status===429){$('tState').textContent=r.status===429?'محاولات كثيرة خاطئة، حاولي بعد ربع ساعة.':'كلمة المرور غير صحيحة.';authed(false);pass='';try{localStorage.removeItem('th1p')}catch{};return}
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    try{localStorage.setItem('th1p',pass)}catch{}
+    authed(true);
+    rows=(j.results||[]).map(v=>{const a=(Array.isArray(v.answers)?v.answers.map(Number):[]).concat(Array(N).fill(-1)).slice(0,N);
+      return{id:String(v.id),name:String(v.name||'—'),cls:String(v.cls||''),answers:a,score:scoreOf(a),dur:Number(v.dur)||0,at:String(v.at||'')}}).sort((x,y)=>y.at.localeCompare(x.at));
+    $('tState').textContent=rows.length?`آخر تحديث: ${new Date().toLocaleTimeString('ar-SA')}`:'لا توجد نتائج بعد. شاركي رابط الصفحة مع الطالبات.';
+    drawT();
+  }catch{$('tState').textContent='تعذّر تحميل النتائج، حاولي مرة أخرى.'}
+}
+function fmtDate(s){const d=new Date(s);return isNaN(d)?'—':d.toLocaleDateString('ar-SA',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}
+function drawT(){
+  const f=$('tSearch').value.trim();
+  const list=f?rows.filter(r=>(r.name+' '+r.cls).includes(f)):rows;
+  const n=rows.length,avg=n?rows.reduce((s,r)=>s+r.score,0)/n:0,best=n?Math.max(...rows.map(r=>r.score)):0,pass=rows.filter(r=>r.score/N>=.6).length;
+  $('stats').innerHTML=[[n,'عدد المحاولات'],[n?avg.toFixed(1)+' / '+N:'—','متوسط الدرجات'],[n?best+' / '+N:'—','أعلى درجة'],[n?Math.round(pass/n*100)+'%':'—','حققن ٦٠٪ فأكثر']]
+    .map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  $('tBody').innerHTML=list.length?list.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="n"><b>${r.score}</b> / ${N}</td><td class="n">${Math.round(r.score/N*100)}%</td><td class="n">${mmss(r.dur)}</td><td class="n">${esc(fmtDate(r.at))}</td><td><button class="sm" data-del="${esc(r.id)}">حذف</button></td></tr>`).join('')
+    :`<tr><td colspan="8" style="color:var(--muted)">${f?'لا توجد نتائج مطابقة.':'لا توجد نتائج بعد.'}</td></tr>`;
+  $('qlist').innerHTML=E.q.map((q,i)=>{
+    const cnt=[0,0,0,0,0];for(const r of rows){const a=r.answers[i];cnt[a>=0&&a<4?a:4]++}
+    const p=n?Math.round(cnt[q.c]/n*100):0;
+    const lines=[0,1,2,3,4].map(k=>{const v=cnt[k],w=n?Math.round(v/n*100):0;
+      return `<div class="dl ${k===q.c?'c':''}"><span>${k<4?LET[k]+(k===q.c?' ✓':''):'لم تُجب'}</span><i><s style="width:${w}%"></s></i><span class="n">${v} (${w}%)</span></div>`}).join('');
+    return `<details class="qa ${n&&p<50?'low':''}"><summary class="hd" style="padding:0"><span>س${i+1} · ${q.sec}</span><span class="sp"></span><span class="pc">${n?p+'% صحيحة':'—'}</span></summary><div style="color:var(--muted);font-size:15px">${q.stem}</div><div class="dist">${lines}</div></details>`}).join('');
+}
+$('tBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='تأكيد الحذف؟';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='حذف'}},4000);return}
+  b.disabled=true;
+  try{const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'delete',model:MODEL,id:b.dataset.del,pass})});if(!r.ok)throw 0;rows=rows.filter(x=>x.id!==b.dataset.del);drawT()}catch{b.disabled=false;b.textContent='تعذّر الحذف'}
+});
+$('bCsv').onclick=async()=>{
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const head=['الاسم','الشعبة','الدرجة','النسبة','المدة','التاريخ',...E.q.map((_,i)=>'س'+(i+1))];
+  const lines=[head.map(q).join(','),...rows.map(r=>[r.name,r.cls,r.score+'/'+N,Math.round(r.score/N*100)+'%',mmss(r.dur),fmtDate(r.at),...E.q.map((x,i)=>r.answers[i]>-1?LET[r.answers[i]]+(r.answers[i]===x.c?' ✓':' ✗'):'-')].map(q).join(','))];
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('csvMsg').textContent='تم النسخ ✓ — الصقيه في Excel أو جداول Google.'}catch{$('csvMsg').textContent='تعذّر النسخ في هذا المتصفح.'}
+};
+$('bImp').onclick=async()=>{
+  const m=$('impMsg');let o;
+  try{o=dec($('impCode').value);if(!Array.isArray(o.answers))throw 0}catch{m.textContent='الرمز غير صحيح أو ناقص.';return}
+  try{const j=await submit(o);m.textContent=`أُضيفت نتيجة ${o.name}: ${j.score} / ${N}`;$('impCode').value='';load()}catch{m.textContent='تعذّر الحفظ.'}
+};
+route();
+renderStart();
+</script>
+
+</body></html>
