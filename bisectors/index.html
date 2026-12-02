@@ -260,13 +260,37 @@ const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e)
 const rnd=(n,al)=>{al=al||'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(n));for(const x of r)s+=al[x%al.length];return s};
 const ALN='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 let SESSION=LS.g('bs_sess',''),TOK=LS.g('bs_tok','');
-function newSession(){SESSION=rnd(6);TOK=rnd(32,ALN);LS.s('bs_sess',SESSION);LS.s('bs_tok',TOK);INITED=false;LAST={subs:[],closed:{}};PHOTO={}}
+function newSession(){SESSION=rnd(6);TOK=rnd(32,ALN);LS.s('bs_sess',SESSION);LS.s('bs_tok',TOK);INITED=false;LAST={subs:[],closed:{}};PHOTO={};if(typeof ES!=='undefined'&&ES){ES.close();ES=null}}
 let INITED=false,LAST={subs:[],closed:{}},PHOTO={},APERR='';
 if(!SESSION||!TOK)newSession();
 const BASE=location.origin+location.pathname;
 const actUrl=id=>BASE+'?a='+id+'&s='+SESSION;
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}
 if(!r.ok){const e=new Error(j.error||'http');e.status=r.status;throw e}return j}
+const NTFY='https://ntfy.sh/',topicOf=s=>'u4v1-Zk3Qm8xW2p-'+s;
+const MODEP=fetch(API).then(r=>r.json()).then(j=>j.configured&&j.ping==='PONG'?'api':'ntfy').catch(()=>'ntfy');
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+async function send(body){if((await MODEP)==='api')return api(body);
+ const meta={s:body.s,a:body.a,d:body.d,n:body.n,c:body.c==null?null:body.c,txt:body.txt||''};let blob;
+ if(body.img){const bin=atob(body.img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'});meta.img=true}
+ const url=NTFY+topicOf(body.s)+'?message='+encodeURIComponent('U4:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
+ for(let tr=0;tr<5;tr++){const r=await fetch(url,{method:'POST',body:blob});if(r.ok)return{ok:true};
+  if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*2000));continue}
+  const e=new Error('http');e.status=r.status;throw e}throw new Error('busy')}
+var ES=null;let ESS='',RAW=new Map(),CLOSEAT={},MARKS={};
+const lsj=(k,d)=>{try{return JSON.parse(LS.g(k,''))||d}catch(e){return d}};
+function loadLocal(){CLOSEAT=lsj('bs_close_'+SESSION,{});MARKS=lsj('bs_marks_'+SESSION,{})}
+function rebuildN(){const first=new Map();[...RAW.values()].sort((a,b)=>a.t-b.t).forEach(m=>{const ca=CLOSEAT[m.a];if(ca&&m.t>ca+3000)return;const k=m.a+'|'+m.d;if(!first.has(k))first.set(k,{...m,ok:!!MARKS[k]})});
+ const closed={};for(const a in CLOSEAT)closed[a]=true;LAST={subs:[...first.values()],closed};drawAll()}
+function connectNtfy(){if(ES&&ESS===SESSION)return;if(ES)ES.close();ESS=SESSION;RAW.clear();loadLocal();
+ ES=new EventSource(NTFY+topicOf(SESSION)+'/sse?since=all');
+ ES.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
+  if(o.event!=='message'||RAW.has(o.id)||typeof o.message!=='string'||!o.message.startsWith('U4:'))return;
+  let m;try{m=JSON.parse(b64d(o.message.slice(3)))}catch(x){return}
+  if(!m||m.s!==SESSION||!REG[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{4,24}$/.test(m.d))return;
+  const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.startsWith('https://ntfy.sh/')?o.attachment.url:null;
+  RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),c:Number.isInteger(m.c)?m.c:null,txt:String(m.txt||'').slice(0,800),img:!!url,url,t:(+o.time||0)*1000});
+  clearTimeout(connectNtfy.h);connectNtfy.h=setTimeout(rebuildN,150)}}
 const ACT_OF={};
 function buildReg(){const H=S.map(s=>{try{return s.h()}catch(e){return''}});Object.keys(REG).forEach(id=>{H.forEach((t,k)=>{if(t.includes('id="'+id+'"')||t.includes('id="w_'+id+'"')){if(REG[id].sl<0)REG[id].sl=k;(ACT_OF[k]=ACT_OF[k]||[]).push(id)}})})}
 const actLab=id=>{const r=REG[id];return r.k=='m'?r.ref:r.lab};
@@ -274,10 +298,10 @@ function isCorrect(sub,r){if(r.k=='m')return sub.c===r.c;if(sub.ok)return true;r
 const sPts=(sub,r)=>r?1+(isCorrect(sub,r)?1:0):0;
 function qrBlock(i){if(ANSMODE||S[i].s==3)return'';const ids=ACT_OF[i]||[];if(!ids.length)return'';
  return ids.map(id=>{const u=actUrl(id),r=REG[id];return `<div class="card apn" id="ap_${id}"><div class="qrb"><div onclick="this.parentNode.classList.toggle('big')" style="cursor:zoom-in" title="اضغطي لتكبير الباركود">${qrSvg(u,150)}</div><div><b>📱 باركود النشاط: ${esc(actLab(id))}</b><br>تمسحه الطالبة بأي جهاز فتفتح لها هذا النشاط فقط لتكتب اسمها وتُرسل حلّها.<br><small dir="ltr">${u}</small><br><span class="apc" id="apc_${id}">…</span> <button onclick="closeAct('${id}')" id="apb_${id}">إنهاء الاستقبال</button></div></div><div class="apl" id="apl_${id}"></div></div>`}).join('')+'<div class="card"><b>🌟 نقاط الطالبات (مجموع كل الأنشطة)</b><div class="sbd"></div></div>'}
-async function closeAct(id){const cl=!LAST.closed[id];try{await tInit();await api({op:'close',s:SESSION,tok:TOK,a:id,closed:cl});LAST.closed[id]=cl;drawAll()}catch(e){alert('تعذّر الاتصال بالخادم')}}
-async function markAct(id,d,ok){try{await api({op:'mark',s:SESSION,tok:TOK,a:id,d,ok});const x=LAST.subs.find(z=>z.a==id&&z.d==d);if(x)x.ok=ok;drawAll()}catch(e){}}
-async function showImg(id,d,btn){try{btn.textContent='…';if(!PHOTO[id+d]){const j=await api({op:'img',s:SESSION,tok:TOK,a:id,d});PHOTO[id+d]=j.img||''}drawAll()}catch(e){btn.textContent='تعذّر'}}
-async function tInit(){if(INITED)return;await api({op:'init',s:SESSION,tok:TOK});INITED=true}
+async function closeAct(id){const cl=!LAST.closed[id];if((await MODEP)!=='api'){if(cl)CLOSEAT[id]=Date.now();else delete CLOSEAT[id];LS.s('bs_close_'+SESSION,JSON.stringify(CLOSEAT));rebuildN();return}try{await tInit();await api({op:'close',s:SESSION,tok:TOK,a:id,closed:cl});LAST.closed[id]=cl;drawAll()}catch(e){alert('تعذّر الاتصال بالخادم')}}
+async function markAct(id,d,ok){if((await MODEP)!=='api'){const k=id+'|'+d;if(ok)MARKS[k]=true;else delete MARKS[k];LS.s('bs_marks_'+SESSION,JSON.stringify(MARKS));rebuildN();return}try{await api({op:'mark',s:SESSION,tok:TOK,a:id,d,ok});const x=LAST.subs.find(z=>z.a==id&&z.d==d);if(x)x.ok=ok;drawAll()}catch(e){}}
+async function showImg(id,d,btn){try{btn.textContent='…';if((await MODEP)!=='api'){const x=LAST.subs.find(z=>z.a==id&&z.d==d);PHOTO[id+d]=x&&x.url||'';drawAll();return}if(!PHOTO[id+d]){const j=await api({op:'img',s:SESSION,tok:TOK,a:id,d});PHOTO[id+d]=j.img||''}drawAll()}catch(e){btn.textContent='تعذّر'}}
+async function tInit(){if(INITED||(await MODEP)!=='api')return;await api({op:'init',s:SESSION,tok:TOK});INITED=true}
 function drawAll(){
  document.querySelectorAll('.apn').forEach(el=>{const id=el.id.slice(3),r=REG[id];if(!r)return;const subs=LAST.subs.filter(x=>x.a==id).sort((a,b)=>a.t-b.t),cl=!!LAST.closed[id];
   const c=document.getElementById('apc_'+id);if(c)c.innerHTML=APERR?`<b style="color:var(--a)">${esc(APERR)}</b>`:`وصل <b>${subs.length}</b> حلّ${cl?' — <b style="color:var(--a)">الاستقبال مغلق</b>':''}`;
@@ -293,6 +317,7 @@ function sbR(){const els=document.querySelectorAll('.sbd');if(!els.length)return
  const h=arr.length?arr.map((a,i)=>`<div class="lr"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b class="nm">${esc(a.n)}</b><span class="lb"><i style="width:${a.p/mx*100}%"></i></span><b>${a.p}</b><small>(${a.t} أنشطة، ${a.c} صحيحة)</small></div>`).join(''):'<small>ستظهر الأسماء والنقاط هنا فور وصول الحلول.</small>';
  els.forEach(e=>e.innerHTML=h)}
 async function poll(){if(ANSMODE||document.visibilityState!=='visible')return;if(!document.querySelector('.apn,.sbd'))return;
+ if((await MODEP)!=='api'){connectNtfy();APERR='';drawAll();return}
  try{await tInit();const j=await api({op:'list',s:SESSION,tok:TOK});LAST=j;APERR=''}catch(e){APERR=e.status==500?'خدمة الاستقبال غير مفعّلة على الخادم (Upstash)':'تعذّر الاتصال بالخادم'}drawAll()}
 if(!ANSMODE){setInterval(poll,2500);tInit().catch(()=>{})}
 /* ---------- صفحة الطالبة لنشاط واحد ---------- */
@@ -320,7 +345,7 @@ function answerPage(){
   const body={op:'submit',s,a:id,d:dev,n};
   if(r.k=='m'){if(choice==null){msg('اختاري إجابة أولاً.');return}body.c=choice}else{const t=$('#tx').value.trim();if(!t&&!photo){msg('اكتبي حلّك أو أرفقي صورة.');return}body.txt=t;if(photo)body.img=photo}
   LS.s('bs_name',n);$('#go').disabled=true;msg('جارٍ الإرسال…');
-  try{const j=await api(body);
+  try{const j=await send(body);
    if(j.ok){LS.s('bs_done_'+s+'_'+id,'1');lock('✅ وصل حلّك إلى المعلمة، شكراً '+esc(n)+'!')}
    else if(j.dup){LS.s('bs_done_'+s+'_'+id,'1');lock('سبق أن أرسلتِ حلّك لهذا النشاط.')}
    else if(j.closed){lock('أغلقت المعلمة استقبال الحلول لهذا النشاط.')}
