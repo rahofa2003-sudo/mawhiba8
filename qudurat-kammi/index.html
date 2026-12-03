@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اختبارات القدرات – الكمي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2337c6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
@@ -39,6 +43,26 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;list-style:none;margin:0;padding:0}
 .mini a{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;min-height:56px}
 .mini .num{width:36px;height:36px;font-size:16px;border-width:2px}
+.tools{display:flex;gap:8px;width:100%;border-top:1px solid var(--line);padding-top:10px}
+.tools button{flex:1;font:inherit;font-size:14px;font-weight:600;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tools button:focus-visible,.bar button:focus-visible,dialog button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mini li{display:grid;gap:6px}
+.mini .tools{border:0;padding:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.bar button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:#fff;color:#2337c6;cursor:pointer}
+.bar small{opacity:.9;font-size:14px}
+dialog{border:0;border-radius:18px;padding:22px;background:var(--paper);color:var(--ink);width:min(92vw,400px);text-align:center}
+dialog::backdrop{background:rgba(10,12,30,.55)}
+dialog h3{font-size:20px;margin-bottom:12px}
+#qrBox{background:#fff;border-radius:12px;padding:12px;display:grid;place-items:center}
+#qrBox svg{width:100%;height:auto;max-width:300px}
+#qrUrl{direction:ltr;font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:10px 0}
+dialog .row{display:flex;gap:8px}
+dialog .row button{flex:1;font:inherit;font-weight:600;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+dialog .row .pri{background:var(--blue);border-color:var(--blue);color:var(--onBlue)}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .foot{margin-top:30px;color:var(--mute);font-size:14px;text-align:center}
 </style>
 </head>
@@ -46,6 +70,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <header class="top">
   <h1>اختبارات القدرات — القسم الكمي</h1>
   <p>نماذج تأسيس الحساب. اختاري النموذج، واكتبي اسمك، وتصل نتيجتك للمعلمة فور انتهائك.</p>
+  <div class="bar"><button id="bInstall" hidden>⬇ تثبيت التطبيق على الجهاز</button><small id="instHint"></small></div>
 </header>
 <main class="wrap">
   <ul class="grid" id="grid"></ul>
@@ -58,6 +83,9 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
   <p class="foot">لوحة نتائج كل نموذج من رابط «نتائج المعلمة» تحت بطاقته، بكلمة مرور المعلمة.</p>
 </main>
+<dialog id="dlg" aria-labelledby="qrT"><h3 id="qrT"></h3><div id="qrBox"></div><p id="qrUrl"></p><div class="row"><button class="pri" id="qrCopy">نسخ الرابط</button><button id="qrClose">إغلاق</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const T=[
@@ -72,11 +100,34 @@ const X=[
  ['٢','اختبار القدرات الكمي ٢','https://claude.ai/artifact/X6B6Ma7NiPrkspX8GyMSCu'],
  ['٣','اختبار القدرات الكمي ٣','https://claude.ai/artifact/XPVH9YDpvkmL2oBnq3eqUK'],
  ['٤','اختبار القدرات الكمي ٤','https://claude.ai/artifact/BbFGTja5ZHf3uG6gU5u9B7']];
+const O='https://mawhiba8.vercel.app';
 document.getElementById('grid').innerHTML=T.map((t,i)=>`<li class="card">
   <div class="hd"><span class="num">${t.n}</span><div><h2>نموذج ${t.n}: ${t.name}</h2><p>تأسيس حساب · ${t.sub}</p></div></div>
   <ul class="tops">${t.tops.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">ابدئي النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div></li>`).join('');
-document.getElementById('mini').innerHTML=X.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="num">${n}</span>${t}</a></li>`).join('');
+  <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">ابدئي النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div>
+  <div class="tools"><button data-copy="${O}/tasis-hisab-${i+1}/">نسخ الرابط</button><button data-qr="${O}/tasis-hisab-${i+1}/" data-t="نموذج ${t.n}: ${t.name}">باركود</button></div></li>`).join('');
+document.getElementById('mini').innerHTML=X.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="num">${n}</span>${t}</a><div class="tools"><button data-copy="${u}">نسخ الرابط</button><button data-qr="${u}" data-t="${t}">باركود</button></div></li>`).join('');
+const $=id=>document.getElementById(id);
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+async function copy(u){try{await navigator.clipboard.writeText(u);toast('تم نسخ الرابط ✓')}catch{prompt('انسخي الرابط:',u)}}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(c)return copy(c.dataset.copy);
+  const q=e.target.closest('[data-qr]');if(!q)return;
+  const u=q.dataset.qr;$('qrT').textContent=q.dataset.t;$('qrUrl').textContent=u;$('qrCopy').dataset.u=u;
+  if(window.qrcode){const g=qrcode(0,'M');g.addData(u);g.make();$('qrBox').innerHTML=g.createSvgTag({cellSize:8,margin:2,scalable:true})}
+  else $('qrBox').textContent='تعذّر إنشاء الباركود دون اتصال بالإنترنت.';
+  $('dlg').showModal();
+});
+$('qrCopy').onclick=()=>copy($('qrCopy').dataset.u);
+$('qrClose').onclick=()=>$('dlg').close();
+/* التثبيت */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let ev=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('bInstall').hidden=false;$('instHint').textContent=''});
+$('bInstall').onclick=async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;$('bInstall').hidden=true;if(r.outcome==='accepted')toast('تم التثبيت ✓')};
+addEventListener('appinstalled',()=>{$('bInstall').hidden=true;$('instHint').textContent='التطبيق مثبّت على جهازك.'});
+if(!standalone)setTimeout(()=>{if(!ev)$('instHint').textContent='للتثبيت: افتحي الصفحة في Chrome أو Edge، ثم أيقونة التثبيت ⊕ في شريط العنوان.'},2500);
 }
 </script>
 </body>
