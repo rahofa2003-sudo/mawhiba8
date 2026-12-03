@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبارات القدرات – الكمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* VOICE: هادئ وتعليمي، على نمط نماذج تأسيس الحساب
+   IDEA: فهرس ورقة الاختبارات: كل نموذج بطاقة مرقّمة كفقاعة ورقة الإجابة
+   PICTURE: شبكة بطاقات النماذج نفسها هي الصورة
+   COLOUR and TYPE: أزرق الحبر نفسه في النماذج؛ Readex Pro + IBM Plex Sans Arabic
+   LAYOUT: شريط علوي أزرق، ثم شبكة البطاقات، ثم قسم إضافي صغير */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f9,#0e1020);--paper:light-dark(#fff,#171a30);--ink:light-dark(#14172b,#e9ebf7);--mute:light-dark(#5d6280,#a3a8c6);--line:light-dark(#dfe2ee,#2c3050);--blue:light-dark(#2337c6,#8c9bff);--blueSoft:light-dark(#e8ebff,#232a5c);--onBlue:light-dark(#fff,#0e1020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.2;text-wrap:balance}
+.top{background:#2337c6;color:#fff;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(60px,8vw,90px)}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top p{margin:8px 0 0;opacity:.9;max-width:60ch}
+.wrap{max-width:1100px;margin:-50px auto 40px;padding:0 max(4vw,12px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 28px -20px rgba(20,23,60,.4)}
+.hd{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border-radius:50%;border:2.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-family:"Readex Pro";font-size:24px;font-weight:700}
+.hd h2{font-size:20px}
+.hd p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tops{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tops li{background:var(--blueSoft);border-radius:99px;padding:3px 12px;font-size:14px}
+.act{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+a.go{flex:1 1 auto;text-align:center;background:var(--blue);color:var(--onBlue);text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px;min-height:46px}
+a.t{color:var(--mute);font-size:14px;padding:10px 4px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sec{margin-top:34px}
+.sec h2{font-size:22px}
+.sec>p{color:var(--mute);margin:4px 0 14px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.mini a{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;min-height:56px}
+.mini .num{width:36px;height:36px;font-size:16px;border-width:2px}
+.foot{margin-top:30px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>اختبارات القدرات — القسم الكمي</h1>
+  <p>نماذج تأسيس الحساب. اختاري النموذج، واكتبي اسمك، وتصل نتيجتك للمعلمة فور انتهائك.</p>
+</header>
+<main class="wrap">
+  <ul class="grid" id="grid"></ul>
+
+  <section class="sec">
+    <h2>نماذج تدريب إضافية</h2>
+    <p>للتدريب الذاتي فقط؛ تظهر النتيجة للطالبة ولا تُحفظ عند المعلمة.</p>
+    <ul class="mini" id="mini"></ul>
+  </section>
+
+  <p class="foot">لوحة نتائج كل نموذج من رابط «نتائج المعلمة» تحت بطاقته، بكلمة مرور المعلمة.</p>
+</main>
+<script>
+{
+const T=[
+ {n:'١',sub:'١٥ سؤالًا',name:'العمليات الحسابية',tops:['ترتيب العمليات','جمع الأعداد الكبيرة','ضرب الأعداد الكبيرة','قسمة الأعداد الكبيرة']},
+ {n:'٢',sub:'٢٠ سؤالًا',name:'العمليات على الكسور',tops:['جمع وطرح الكسور','ضرب وقسمة الكسور','الكسور المركّبة','المقارنة بين الكسور']},
+ {n:'٣',sub:'٢٠ سؤالًا',name:'الأعداد العشرية',tops:['جمع وطرح العشري','ضرب العشري','المقارنة بين العشري','قوى العشرة','مسائل وتقريب']},
+ {n:'٤',sub:'٢٠ سؤالًا',name:'قابلية القسمة والأعداد الأولية',tops:['قابلية القسمة','الأعداد الأولية','باقي القسمة','المضاعف والقاسم']},
+ {n:'٥',sub:'٢٠ سؤالًا',name:'النسبة المئوية والمكسب والخسارة',tops:['النسبة المئوية','المقارنة بالنسب','مسائل النسبة','المكسب والخسارة']},
+ {n:'٦',sub:'٢٠ سؤالًا',name:'التناسب الطردي والعكسي',tops:['التناسب الطردي','التحويلات','التناسب العكسي','الضرب التبادلي','أجزاء النسب']}];
+const X=[
+ ['١','اختبار القدرات الكمي ١','https://claude.ai/artifact/HsZ19vnfWVKic9mHEbExAM'],
+ ['٢','اختبار القدرات الكمي ٢','https://claude.ai/artifact/X6B6Ma7NiPrkspX8GyMSCu'],
+ ['٣','اختبار القدرات الكمي ٣','https://claude.ai/artifact/XPVH9YDpvkmL2oBnq3eqUK'],
+ ['٤','اختبار القدرات الكمي ٤','https://claude.ai/artifact/BbFGTja5ZHf3uG6gU5u9B7']];
+document.getElementById('grid').innerHTML=T.map((t,i)=>`<li class="card">
+  <div class="hd"><span class="num">${t.n}</span><div><h2>نموذج ${t.n}: ${t.name}</h2><p>تأسيس حساب · ${t.sub}</p></div></div>
+  <ul class="tops">${t.tops.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">ابدئي النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div></li>`).join('');
+document.getElementById('mini').innerHTML=X.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="num">${n}</span>${t}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
