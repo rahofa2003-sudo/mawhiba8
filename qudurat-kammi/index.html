@@ -66,11 +66,6 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <main class="wrap">
   <ul class="grid" id="grid"></ul>
 
-  <section class="sec">
-    <h2>نماذج تدريب إضافية</h2>
-    <p>للتدريب الذاتي فقط؛ تظهر النتيجة للطالبة ولا تُحفظ عند المعلمة.</p>
-    <ul class="mini" id="mini"></ul>
-  </section>
 
   <p class="foot">لوحة نتائج كل نموذج من رابط «نتائج المعلمة» تحت بطاقته، بكلمة مرور المعلمة.</p>
 </main>
@@ -84,18 +79,12 @@ const T=[
  {n:'٤',sub:'٢٠ سؤالًا',name:'قابلية القسمة والأعداد الأولية',tops:['قابلية القسمة','الأعداد الأولية','باقي القسمة','المضاعف والقاسم']},
  {n:'٥',sub:'٢٠ سؤالًا',name:'النسبة المئوية والمكسب والخسارة',tops:['النسبة المئوية','المقارنة بالنسب','مسائل النسبة','المكسب والخسارة']},
  {n:'٦',sub:'٢٠ سؤالًا',name:'التناسب الطردي والعكسي',tops:['التناسب الطردي','التحويلات','التناسب العكسي','الضرب التبادلي','أجزاء النسب']}];
-const X=[
- ['١','اختبار القدرات الكمي ١','https://claude.ai/artifact/HsZ19vnfWVKic9mHEbExAM'],
- ['٢','اختبار القدرات الكمي ٢','https://claude.ai/artifact/X6B6Ma7NiPrkspX8GyMSCu'],
- ['٣','اختبار القدرات الكمي ٣','https://claude.ai/artifact/XPVH9YDpvkmL2oBnq3eqUK'],
- ['٤','اختبار القدرات الكمي ٤','https://claude.ai/artifact/BbFGTja5ZHf3uG6gU5u9B7']];
 const O='https://mawhiba8.vercel.app';
 document.getElementById('grid').innerHTML=T.map((t,i)=>`<li class="card">
   <div class="hd"><span class="num">${t.n}</span><div><h2>نموذج ${t.n}: ${t.name}</h2><p>تأسيس حساب · ${t.sub}</p></div></div>
   <ul class="tops">${t.tops.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">ابدئي النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div>
   <div class="tools"><button data-copy="${O}/tasis-hisab-${i+1}/">نسخ الرابط</button></div></li>`).join('');
-document.getElementById('mini').innerHTML=X.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="num">${n}</span>${t}</a><div class="tools"><button data-copy="${u}">نسخ الرابط</button></div></li>`).join('');
 const $=id=>document.getElementById(id);
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(u){try{await navigator.clipboard.writeText(u);toast('تم نسخ الرابط ✓')}catch{prompt('انسخي الرابط:',u)}}
