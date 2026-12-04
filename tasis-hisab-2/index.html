@@ -165,7 +165,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
     <p class="note" id="tState" style="margin:6px 0 0"></p>
     <div id="tBody0" class="hide">
     <div class="stats" id="stats"></div>
-    <div class="row"><input id="tSearch" placeholder="بحث بالاسم أو الشعبة" style="flex:1 1 220px"><button id="bCsv">نسخ النتائج (CSV)</button></div>
+    <div class="row"><input id="tSearch" placeholder="بحث بالاسم أو الشعبة" style="flex:1 1 220px"><button id="bCsv">نسخ النتائج (CSV)</button><button id="bPdf">تنزيل PDF</button></div>
     <p class="note" id="csvMsg" style="min-height:1.4em;margin:4px 0 0"></p>
     <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>الدرجة</th><th>النسبة</th><th>المدة</th><th>التاريخ</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
     <h3 class="sec" style="font-size:20px">نسبة الإجابة الصحيحة لكل سؤال</h3>
@@ -353,6 +353,28 @@ route();
 const conv=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode?.nodeName||'')?2:1});let n;while(n=w.nextNode()){const v=arD(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};
 conv(document.body);new MutationObserver(()=>conv(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
+</script>
+<style>
+@media print{
+@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff!important}
+body{padding:0!important}
+#tLink,.tlink,#fPass,#bPdf,#bCsv,#bRefresh,#bCloseT,#tSearch,#csvMsg,#impCode,#bImp,#impMsg,.tOnly:has(#impCode),#vTeacher h3.sec:last-of-type,#vTeacher h3.sec:last-of-type+p{display:none!important}
+table:has(#tBody) th:last-child,#tBody td:last-child{display:none!important}
+.card,.sheet{box-shadow:none!important}
+.wrap{margin-top:0!important;max-width:none!important}
+tr,.stat,.bar,.qa{break-inside:avoid}
+thead{display:table-header-group!important}
+.top{padding:14px 20px!important}
+}
+</style>
+<script>
+{const b=document.getElementById('bPdf');if(b)b.addEventListener('click',()=>{
+  const dd=[...document.querySelectorAll('#tWrap details,#vTeacher details')],was=dd.map(d=>d.open);dd.forEach(d=>d.open=true);
+  const t=document.title;document.title='نتائج '+t+' - '+new Date().toISOString().slice(0,10);
+  setTimeout(()=>{window.print();document.title=t;dd.forEach((d,i)=>d.open=was[i])},50);
+})}
 </script>
 </body>
 </html>
