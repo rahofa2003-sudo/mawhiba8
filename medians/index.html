@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .top .num{font:800 18px Cairo;background:#2e2a63;border-radius:12px;padding:4px 12px}
 .chip{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:800;font-size:18px;color:#fff}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;max-width:1700px;margin:0 auto}
-.wrap.act{padding-bottom:130px}
+.top .ic{font-size:20px;padding:4px 12px;min-height:42px;background:#2e2a63}.top .ic b{font:900 16px Cairo;background:var(--yel);color:var(--ink);border-radius:8px;padding:0 6px;margin-inline-start:4px}.top .ic.on{background:var(--yel);color:var(--ink)}
 .slide{container-type:inline-size;background:var(--card);border-radius:28px;padding:clamp(18px,3vw,40px);box-shadow:0 10px 0 #f0e6fb;border:3px solid var(--line);min-height:calc(100vh - 110px)}
 h1{font:900 clamp(34px,4.4vw,58px)/1.15 Tajawal;margin:0 0 14px;text-wrap:balance}
 h2{font:900 clamp(30px,3.4vw,46px)/1.2 Tajawal;margin:0 0 14px}
@@ -73,13 +73,14 @@ h3{font:900 30px/1.3 Tajawal;margin:8px 0}
 .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .home-grid button{display:flex;gap:10px;align-items:center;text-align:start;background:#fff;border:3px solid var(--line);font-size:21px;padding:10px 12px;min-height:72px}
 .home-grid button span.n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:900 20px Cairo}
-.panel{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--ink);overflow-x:auto;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
-.panel .ttl{color:var(--yel);font-weight:900;font-size:22px;white-space:nowrap;flex:none}
-.panel .lb{display:flex;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto}
-.panel .side{display:flex;gap:8px;align-items:center;flex:none}
-.panel .qr{width:96px;padding:3px;cursor:zoom-in}
-.panel .hide{background:#2e2a63;color:#fff;font-size:18px;min-height:38px;padding:4px 10px}
-.panel.min .lb .ctl,.panel.min .qr{display:none}
+.panel{position:fixed;top:66px;left:62px;z-index:46;display:none;flex-direction:column;gap:10px;padding:12px;background:var(--ink);border-radius:20px;width:min(520px,calc(100vw - 74px));max-height:calc(100vh - 80px);overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.panel.open{display:flex}
+.panel .ttl{color:var(--yel);font-weight:900;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.panel .ttl button{background:#2e2a63;color:#fff;min-height:36px;padding:2px 12px}
+.panel .lb{display:flex;flex-direction:column;gap:6px}
+.panel .lb-row{grid-template-columns:minmax(0,1fr) auto auto;white-space:normal}.panel .lb-row .ctl button{min-width:32px;padding:0 6px;font-size:17px}
+.panel .side{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.panel .qr{width:110px;padding:3px;cursor:zoom-in}
 .panel .small{color:#c9c4ee;margin:0;font-size:15px}
 .lb-row{display:grid;grid-template-columns:auto auto auto;gap:4px 8px;align-items:center;padding:4px 10px;border-radius:14px;color:#fff;font-weight:900;flex:none;font-size:20px;white-space:nowrap}
 .lb-row .pts{font:900 26px Cairo;background:rgba(255,255,255,.25);border-radius:10px;padding:0 8px}
@@ -620,16 +621,20 @@ function plane(id,x0,x1,y0,y1,P,mode){
 
 /* ===================== التنقل والعرض ===================== */
 let cur=-1;
-function topbar(title,sess){return `<div class="top"><button class="home" id="gohome" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية">🏠</button><span class="t">${title}</span>${sess?`<span class="chip" style="background:${sess==S1?'var(--pink)':'var(--blue)'}">${sess}</span>`:''}${cur>=0?`<span class="num">${cur+1} / ${SL.length}</span><button id="prev" aria-label="السابق">→ السابق</button><button id="next" aria-label="التالي">التالي ←</button>`:''}<button id="sett" title="الإعدادات والمجموعات">⚙️ المجموعات</button></div>`}
+function topbar(title,sess){return `<div class="top"><button class="home" id="gohome" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية">🏠</button><span class="t">${title}</span>${sess?`<span class="chip" style="background:${sess==S1?'var(--pink)':'var(--blue)'}">${sess}</span>`:''}${cur>=0?`<span class="num">${cur+1} / ${SL.length}</span><button id="prev" class="ic" aria-label="السابق" title="السابق">→</button><button id="next" class="ic" aria-label="التالي" title="التالي">←</button>`:''}${cur>=0&&SL[cur]&&SL[cur].act?`<button class="ic" id="tbQr" title="باركود هذا النشاط">📲</button><button class="ic" id="tbSubs" title="حلول الطالبات">📥<b id="subCnt">0</b></button>`:''}<button class="ic${lbOpen?' on':''}" id="tbLb" title="لوحة الصدارة">🏆</button><button class="ic" id="tbFs" title="ملء الشاشة">⛶</button><button class="ic" id="sett" title="المجموعات والإعدادات">⚙️</button></div>`}
+let lbOpen=false;
 function renderHome(){cur=-1;const groups=[S1,S2].map(se=>`<h2 style="margin-top:18px">${se==S1?'🌸':'🌊'} ${se}</h2><div class="home-grid">${SL.map((s,i)=>s.s===se?`<button data-go="${i}"><span class="n" style="background:${T[s.k]}">${i+1}</span><span>${s.t}${s.act?' <span title="نشاط بباركود">📲</span>':''}</span></button>`:'').join('')}</div>`).join('');
  $('#app').innerHTML=topbar('القطع المتوسطة والارتفاعات في المثلث — الصفحة الرئيسية')+`<div class="wrap"><div class="slide"><h1 style="color:var(--pink)">📐 القطع المتوسطة والارتفاعات في المثلث</h1>
  <div class="row small">${Object.entries({intro:'تمهيد',hook:'تشويق وربط',teach:'شرح وعرض بصري',ex:'مثال',rem:'سؤال معالجة',chk:'تحقق ونشاط',eval:'تقويم وإغلاق'}).map(([k,v])=>`<span class="chip" style="background:${T[k]}">${v}</span>`).join('')}<span>📲 = نشاط بباركود ولوحة صدارة</span></div>${groups}</div></div>`;
  wireTop();$('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
 function go(i){if(i<0||i>=SL.length)return;cur=i;const s=SL[i];
- $('#app').innerHTML=topbar(s.t,s.s)+`<div class="wrap ${s.act?'act':''}"><section class="slide" id="slide">${s.h}</section>${s.act?`<aside class="panel" id="panel"></aside>`:''}</div>`;
+ $('#app').innerHTML=topbar(s.t,s.s)+`<div class="wrap ${s.act?'act':''}"><section class="slide" id="slide">${s.h}</section><aside class="panel${lbOpen?' open':''}" id="panel"></aside></div>`;
  wireTop();const root=$('#slide');if(s.viz)vizCard(root,s);wireMcq(root);wireCommon(root);if(s.init)try{s.init()}catch(e){console.error(e)}
- if(s.act)renderPanel();window.scrollTo(0,0)}
-function wireTop(){const tp=$('.top');if(tp&&joinBtn)tp.insertBefore(joinBtn,$('#sett'));$('#gohome').onclick=renderHome;$('#sett').onclick=openSettings;const p=$('#prev'),n=$('#next');if(p)p.onclick=()=>go(cur-1);if(n)n.onclick=()=>go(cur+1)}
+ renderPanel();window.scrollTo(0,0)}
+function wireTop(){const tp=$('.top');if(tp&&joinBtn)tp.insertBefore(joinBtn,$('#sett'));$('#gohome').onclick=renderHome;$('#sett').onclick=openSettings;
+ $('#tbLb').onclick=()=>{lbOpen=!lbOpen;const pn=$('#panel');if(pn)pn.classList.toggle('open',lbOpen);$('#tbLb').classList.toggle('on',lbOpen);if(lbOpen&&!pn)toast('افتحي شريحة لعرض لوحة الصدارة')};
+ $('#tbFs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+ const tq=$('#tbQr');if(tq)tq.onclick=()=>showActQr(SL[cur].act);const ts=$('#tbSubs');if(ts)ts.onclick=()=>openSubs(SL[cur].act);const p=$('#prev'),n=$('#next');if(p)p.onclick=()=>go(cur-1);if(n)n.onclick=()=>go(cur+1)}
 function wireCommon(root){
  root.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.toggle('on')});
  root.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
@@ -651,20 +656,21 @@ function qrSvg(text){try{if(typeof qrcode!=='function')return'<span class="small
 function actLink(act){return BASE+'?a='+act+'&s='+SESS}
 
 /* ===================== لوحة الصدارة (على اليمين) ===================== */
-function renderPanel(){const pn=$('#panel');if(!pn||cur<0)return;const act=SL[cur].act;const p=points();const max=Math.max(1,...Object.values(p));
- const sorted=[...board.groups].sort((a,b)=>p[b.id]-p[a.id]);const link=actLink(act);
- const cnt=subs.filter(s=>{const e=(s.ans||{})[act];return e&&e.ts>board.subsFrom}).length;
- let mn=false;try{mn=localStorage.getItem('lbmin')==='1'}catch(e){}pn.classList.toggle('min',mn);
- pn.innerHTML=`<span class="ttl">🏆 الصدارة</span><div class="lb">${sorted.length?sorted.map((g,i)=>`<div class="lb-row" style="background:${esc(g.color)}"><span>${['🥇','🥈','🥉'][i]||'⭐'} ${esc(g.name)}</span><span class="pts">${p[g.id]}</span><div class="ctl"><button data-pm="${esc(g.id)}" data-v="1">+1</button><button data-pm="${esc(g.id)}" data-v="5">+5</button><button data-pm="${esc(g.id)}" data-v="10">+10</button><button data-pm="${esc(g.id)}" data-v="-1">−1</button></div></div>`).join(''):`<button class="btn g" id="quickg">➕ إضافة 4 مجموعات</button>`}</div>
- <div class="side">${stuTop()}${ONLINE?`<div class="qr" id="qrbox" title="تكبير الباركود">${qrSvg(link)}</div>`:`<p class="small">📲 افتحي الدرس من رابطه<br>ليعمل الباركود</p>`}<button class="btn p" id="showsubs">📥 الحلول (${cnt})</button><button class="hide" id="lbmin" title="تصغير/تكبير اللوحة">${pn.classList.contains('min')?'⬆':'⬇'}</button></div>`;
- $('#lbmin').onclick=()=>{try{localStorage.setItem('lbmin',pn.classList.contains('min')?'0':'1')}catch(e){}renderPanel()};
+function showActQr(act){const link=actLink(act);if(!ONLINE){toast('افتحي الدرس من رابطه على الإنترنت ليعمل الباركود');return}
+ openModal(`<div style="text-align:center"><h2>${esc(ACTS[act])}</h2><div class="qr" style="max-width:300px;margin:auto">${qrSvg(link)}</div><p class="small" style="direction:ltr">${esc(link)}</p><button class="btn k" data-close>إغلاق</button></div>`,true)}
+function renderPanel(){const act=cur>=0&&SL[cur]?SL[cur].act:null;
+ if(act){const c=$('#subCnt');if(c)c.textContent=subs.filter(s=>{const e=(s.ans||{})[act];return e&&e.ts>board.subsFrom}).length}
+ const pn=$('#panel');if(!pn||cur<0)return;const p=points();
+ const sorted=[...board.groups].sort((a,b)=>p[b.id]-p[a.id]);
+ pn.innerHTML=`<div class="ttl"><span>🏆 لوحة الصدارة</span><button id="lbx" aria-label="إغلاق">✖</button></div><div class="lb">${sorted.length?sorted.map((g,i)=>`<div class="lb-row" style="background:${esc(g.color)}"><span>${['🥇','🥈','🥉'][i]||'⭐'} ${esc(g.name)}</span><span class="pts">${p[g.id]}</span><div class="ctl"><button data-pm="${esc(g.id)}" data-v="1">+1</button><button data-pm="${esc(g.id)}" data-v="5">+5</button><button data-pm="${esc(g.id)}" data-v="10">+10</button><button data-pm="${esc(g.id)}" data-v="-1">−1</button></div></div>`).join(''):`<button class="btn g" id="quickg">➕ إضافة 4 مجموعات</button>`}</div>
+ <div class="side">${stuTop()}${act&&ONLINE?`<div class="qr" id="qrbox" title="تكبير الباركود">${qrSvg(actLink(act))}</div>`:''}</div>`;
+ $('#lbx').onclick=()=>{lbOpen=false;pn.classList.remove('open');const b=$('#tbLb');if(b)b.classList.remove('on')};
  pn.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const id=b.dataset.pm;board.manual[id]=(+board.manual[id]||0)+(+b.dataset.v);saveBoard();renderPanel()});
  const q=$('#quickg');if(q)q.onclick=()=>{['المجموعة الوردية','المجموعة الزرقاء','المجموعة الخضراء','المجموعة البرتقالية'].forEach((n,i)=>board.groups.push({id:'g'+Date.now().toString(36)+i,name:n,color:COLORS[i]}));saveBoard();renderPanel()};
- const qb=$('#qrbox');if(qb)qb.onclick=()=>openModal(`<div style="text-align:center"><h2>${esc(ACTS[act])}</h2><div class="qr" style="max-width:340px;margin:auto">${qrSvg(link).replace('max-width:230px','')}</div><p class="small" style="direction:ltr">${esc(link)}</p><button class="btn k" data-close>إغلاق</button></div>`,true);
- $('#showsubs').onclick=()=>openSubs(act)}
+ const qb=$('#qrbox');if(qb)qb.onclick=()=>showActQr(act)}
 function stuTop(){const b=stuPoints().slice(0,3);return `<div class="small" style="color:#fff;min-width:150px;font-size:16px;line-height:1.35">${netState==='live'?'🟢':'🟠'} ${b.length?b.map((r,i)=>['🥇','🥈','🥉'][i]+' '+esc(r.name)+' <b>'+r.pts+'</b>').join('<br>'):'بانتظار أول حل…'}</div>`}
 function openModal(html,big){$('#mbox').innerHTML=html;$('#modal').classList.add('on');$('#mbox').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);if(big){const s=$('#mbox svg');if(s){s.style.width='100%';s.style.maxWidth='340px'}}}
-function closeModal(){$('#modal').classList.remove('on');if(cur>=0&&SL[cur].act)renderPanel()}
+function closeModal(){$('#modal').classList.remove('on');if(cur>=0)renderPanel()}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 function openSubs(act){const list=subs.filter(s=>{const e=(s.ans||{})[act];return e&&e.ts>board.subsFrom}).sort((a,b)=>a.ans[act].ts-b.ans[act].ts);
  const body=list.length?`<div class="subs">${list.map(s=>{const e=s.ans[act],g=groupOf(e.group),key=s.uid+':'+act,aw=+board.awards[key]||0,img=/^https:\/\/ntfy\.sh\//.test(e.img||'')?e.img:'';return `<div class="sub" style="border-color:${g?esc(g.color):'var(--line)'}"><b>${esc(e.name||s.name||'طالبة')}</b> <span class="chip" style="background:${g?esc(g.color):'#888'}">${g?esc(g.name):'بدون مجموعة'}</span>${e.c?`<div class="small">اختيارات: ${Object.keys(e.c).map(q=>'سؤال '+esc(q)+': '+('ABCD'[e.c[q]]||'?')+(TQ[q]&&TQ[q].a===e.c[q]?' ✔':' ✖')).join(' ، ')}</div>`:''}${e.text?`<div style="white-space:pre-wrap;margin:6px 0">${esc(e.text)}</div>`:''}${img?`<img src="${img}" alt="صورة الحل" data-zoom="${img}">`:''}<div class="row" style="margin-top:6px"><button class="btn g" data-aw="${esc(key)}" data-v="10">✔ صحيحة +10</button><button class="btn y" data-aw="${esc(key)}" data-v="20">⭐ مميزة +20</button><button class="btn w" data-aw="${esc(key)}" data-v="0">✖ 0</button></div><div class="small">النقاط: 5 للمشاركة + ${aw}${mcqBonus(e)?' + '+mcqBonus(e)+' للاختيارات الصحيحة':''}</div></div>`}).join('')}</div>`:'<p class="big">لم تصل حلول بعد… ⏳</p>';
@@ -778,12 +784,12 @@ function route(){const v=Q.get('v'),a=Q.get('a'),j=Q.get('j'),S=(Q.get('s')||'')
  const h=location.hash||'';if(h.startsWith('#view-'))return renderView(h.slice(6));if(cur<0)renderHome()}
 route();
 if(!STU){listen();pubGroups();
- if(ONLINE&&window.JoinKit){joinKit=JoinKit.teacher({topic:TOPIC,base:BASE,session:()=>SESS,qr:(el,t)=>{el.innerHTML=qrSvg(t)},label:'📱 دخول الطالبات',
-  mount:b=>{joinBtn=b;b.style.cssText='font:inherit;font-weight:800;font-size:18px;background:#ff2e88;min-height:44px';const tp=$('.top');if(tp)tp.insertBefore(b,$('#sett'))},
+ if(ONLINE&&window.JoinKit){joinKit=JoinKit.teacher({topic:TOPIC,base:BASE,session:()=>SESS,qr:(el,t)=>{el.innerHTML=qrSvg(t)},label:'📱',
+  mount:b=>{joinBtn=b;b.title='باركود دخول الطالبات وعددهن';b.style.cssText='font:inherit;font-weight:800;font-size:20px;background:#ff2e88;min-height:42px;padding:4px 12px;box-shadow:none';const tp=$('.top');if(tp)tp.insertBefore(b,$('#sett'))},
   cur:()=>cur>=0&&SL[cur]&&SL[cur].act?SL[cur].act:'',closed:()=>[]})}
  else if(!ONLINE)toast('افتحي الدرس من رابطه على الإنترنت ليعمل الباركود والإرسال')}
 window.__curSlide=()=>cur;window.__toast=toast;
-function refresh(){if(STU)return;if(cur>=0&&SL[cur].act)renderPanel()}
+function refresh(){if(STU)return;if(cur>=0)renderPanel()}
 }
 
 /* ===================== شريط أدوات الكتابة (مثل زووم) ===================== */
