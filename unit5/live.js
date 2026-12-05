@@ -61,13 +61,13 @@
     throw new Error('busy');
   }
   var points = function (A, sub) {
-    if (A.kind === 'mcq') { var r = 0; (sub.c || []).forEach(function (v, i) { if (A.qs[i] && v === A.qs[i].a) r++; }); return 10 + 100 * r; }
-    return 20 + (sub.ok ? 100 : 0);
+    if (A.kind === 'mcq') { var r = 0; (sub.c || []).forEach(function (v, i) { if (A.qs[i] && v === A.qs[i].a) r++; }); return 1 + r; }
+    return 1 + (sub.ok ? 1 : 0);
   };
 
   var CSS = '' +
     '.lv-card{position:fixed;left:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:10px;align-items:center;background:var(--card,#fff);color:var(--ink,#222);border:3px solid var(--pri,#15607e);border-radius:16px;padding:8px 12px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);font:inherit}' +
-    '.lv-card .qr{background:#fff;padding:4px;border-radius:8px;line-height:0}.lv-card b{display:block;font-size:20px}.lv-card small{opacity:.75}' +
+    '.lv-card .qr,.lv-card small{display:none}.lv-card{padding:6px 14px;border-width:2px;border-radius:12px;bottom:calc(126px + env(safe-area-inset-bottom,0px))}.lv-card b{display:block;font-size:15px}.tl-bar .jk-btn{box-shadow:none;border-radius:9px;padding:2px 8px;font-size:14px;font-weight:600}.tl-bar .jk-btn i{margin-inline-start:4px}' +
     '.lv-lbbtn{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--acc,#f5b800);color:#1d2b36;border:0;border-radius:14px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}' +
     '.lv-ov{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.7);display:none;align-items:center;justify-content:center;padding:14px}.lv-ov.on{display:flex}' +
     '.lv-box{background:var(--card,#fff);color:var(--ink,#222);border-radius:20px;width:min(1100px,100%);max-height:94vh;overflow:auto;padding:20px;display:grid;grid-template-columns:300px 1fr;gap:20px}' +
@@ -298,7 +298,7 @@
     function fillLb() {
       var board = scores(), box = $('div', lbo);
       var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0;flex:1">🏆 لوحة الصدارة</h2><button class="lv-b alt" data-copy>نسخ</button><button class="lv-b alt" data-new>جلسة جديدة</button><button class="lv-b" data-x>إغلاق</button></div><div class="lv-st">رمز الجلسة: ' + session + ' · المشاركات: ' + board.length + '</div>';
-      h += board.map(function (r, i) { return '<div class="lv-row"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><b>' + r.score + '</b><button class="lv-b sm" data-bn="' + r.d + '" data-v="5">+٥</button><button class="lv-b sm alt" data-bn="' + r.d + '" data-v="-5">−٥</button></div>'; }).join('') || '<p>لا توجد نتائج بعد.</p>';
+      h += board.map(function (r, i) { return '<div class="lv-row"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><b>' + r.score + '</b><button class="lv-b sm" data-bn="' + r.d + '" data-v="1">+١</button><button class="lv-b sm alt" data-bn="' + r.d + '" data-v="-1">−١</button></div>'; }).join('') || '<p>لا توجد نتائج بعد.</p>';
       box.innerHTML = h;
       $('[data-x]', box).onclick = function () { lbo.classList.remove('on'); };
       $$('[data-bn]', box).forEach(function (b) { b.onclick = function () { bonus[b.dataset.bn] = (bonus[b.dataset.bn] || 0) + (+b.dataset.v); store.set('u5.bonus.' + session, bonus); paint(); }; });
@@ -322,7 +322,7 @@
     $$('.slide').forEach(function (s) { obs.observe(s, { attributes: true, attributeFilter: ['class'] }); });
     setInterval(function () { if (ov.classList.contains('on') && cur) fillOv(cur); }, 3000);
     connect(); paint();
-    JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, btnCss: 'left:168px;bottom:calc(78px + env(safe-area-inset-bottom,0px))',
+    JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, label: '📱 باركود', mount: function (b) { var t = setInterval(function () { var bar = document.querySelector('.tl-bar'); if (bar) { clearInterval(t); bar.appendChild(b); } }, 300); },
       cur: function () { var A = curAct(); return A ? A.id : ''; }, closed: function () { return Object.keys(closeAt).filter(function (k) { return closeAt[k]; }); } });
     window.__u5 = { acts: ACTS, get subs() { return subs; }, session: function () { return session; } };
   }

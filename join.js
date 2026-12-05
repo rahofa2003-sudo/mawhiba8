@@ -33,7 +33,7 @@
     var joined = new Map(), es = null, esSess = null, last = '', lastFail = 0, busy = false, online = false, shownLink = '';
     var sess = function () { return cfg.session(); };
     var link = function () { return cfg.base + '?j=1&s=' + sess(); };
-    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jk-btn' + (cfg.mount ? '' : ' fx'); btn.innerHTML = '📱 دخول الطالبات<i>٠</i>';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jk-btn' + (cfg.mount ? '' : ' fx'); btn.innerHTML = (cfg.label || '📱 دخول الطالبات') + '<i>٠</i>';
     btn.title = 'باركود واحد لدخول الطالبات إلى الحصة';
     if (cfg.mount) cfg.mount(btn); else { btn.style.cssText = cfg.btnCss || 'left:12px;bottom:12px'; document.body.appendChild(btn); }
     var ov = document.createElement('div'); ov.className = 'jk-ov'; ov.setAttribute('role', 'dialog');
