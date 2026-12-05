@@ -3018,8 +3018,8 @@ function points(A, list) {
   /* list: submissions of this activity sorted by time → Map d → pts */
   const m = new Map(); let rank = 0;
   for (const x of list) {
-    if (A.kind === 'mcq') { const ok = x.c === QS[A.qi].ans; m.set(x.d, ok ? 100 + Math.max(0, 50 - 5 * rank++) : 10); }
-    else m.set(x.d, 20 + (x.ok ? 100 : 0));
+    if (A.kind === 'mcq') { const ok = x.c === QS[A.qi].ans; m.set(x.d, ok ? 2 : 1); }
+    else m.set(x.d, 1 + (x.ok ? 1 : 0));
   }
   return m;
 }
@@ -3345,7 +3345,7 @@ function deck() {
     for (const A of ACTS) {
       const list = subs.filter(x => x.a === A.id).sort((a, b) => a.t - b.t);
       const pts = points(A, list); per[A.id] = { list, pts };
-      for (const x of list) { names.set(x.d, x.n); const r = tot.get(x.d) || { d: x.d, score: 0, n: 0, right: 0 }; r.score += pts.get(x.d); r.n++; if (pts.get(x.d) >= 100) r.right++; tot.set(x.d, r); }
+      for (const x of list) { names.set(x.d, x.n); const r = tot.get(x.d) || { d: x.d, score: 0, n: 0, right: 0 }; r.score += pts.get(x.d); r.n++; if (pts.get(x.d) >= 2) r.right++; tot.set(x.d, r); }
     }
     const board = [...tot.values()].map(r => ({ ...r, name: names.get(r.d) || 'طالبة' })).sort((a, b) => b.score - a.score);
     return { per, board };
@@ -3397,7 +3397,7 @@ function deck() {
     const list = scores().per[A.id].list; if (!list.length) return;
     lbA = A; lbI = (i + list.length) % list.length; const x = list[lbI];
     $('#lbN').textContent = x.n; $('#lbT').textContent = x.txt || ''; arTree($('#lbT'));
-    $('#lbOk').textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١٠٠)'; $('#lbOk').classList.toggle('cor', !!x.ok);
+    $('#lbOk').textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١)'; $('#lbOk').classList.toggle('cor', !!x.ok);
     $('#lbImg').removeAttribute('src'); $('#lbImg').style.display = x.img === false ? 'none' : ''; $('#lbT').style.cssText = x.img === false ? 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f' : ''; $('#lbox').classList.add('on');
     const src = await getImg(A.id, x.d); if (!src) { $('#lbImg').style.display = 'none'; $('#lbT').style.cssText = 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f'; }
     if (lbA === A && scores().per[A.id].list[lbI]?.d === x.d && src) $('#lbImg').src = src;
