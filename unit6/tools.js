@@ -24,124 +24,25 @@
     '@media print{.tl-bar,.tl-cv,.tl-big{display:none!important}}';
   document.head.appendChild(css);
 
-  var COLORS = { pen: ['#111111', '#1565c0', '#d32f2f', '#2e7d32'], hl: ['#ffeb3b', '#76ff03', '#ff80ab', '#40c4ff'] };
-  var tool = 'move', color = { pen: COLORS.pen[1], hl: COLORS.hl[0] }, size = { pen: 4, hl: 22, er: 30 };
-  var data = {};            // slide id -> {s:[strokes], r:[redo]}
-  var cv = document.createElement('canvas'); cv.className = 'tl-cv'; document.body.appendChild(cv);
-  var ctx = cv.getContext('2d'), dpr = Math.max(1, window.devicePixelRatio || 1);
   var bar = document.createElement('div'); bar.className = 'tl-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'أدوات الكتابة والمؤقت');
-  if (IS6) { var sp = HOST.querySelector('.sp'); if (sp) sp.style.flex = '0 0 0'; HOST.insertBefore(bar, sp || HOST.firstChild); bar.style.cssText += ';flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start'; cv.style.zIndex = 15; } else HOST.appendChild(bar);
+  if (IS6) { var sp = HOST.querySelector('.sp'); if (sp) sp.style.flex = '0 0 0'; HOST.insertBefore(bar, sp || HOST.firstChild); bar.style.cssText += ';flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start'; } else HOST.appendChild(bar);
 
-  function sw(kind) { return COLORS[kind].map(function (c) { return '<button class="sw" data-k="' + kind + '" data-c="' + c + '" style="--c:' + c + '" aria-label="لون"></button>'; }).join(''); }
   bar.innerHTML =
-    '<span class="tl-dg" title="اسحبي لتحريك الشريط">⠿</span><button class="tl-tog" data-a="tog" title="إخفاء/إظهار الأدوات">✎</button>' +
-    '<button class="tl-fl" data-a="fl" title="فكّ الشريط ليتحرك معك أينما كنتِ على الشاشة">↗ تحريك</button>' +
+    '<button class="tl-tog" data-a="tog" title="إخفاء/إظهار المؤقت">⏱</button>' +
     '<button data-a="fs" id="tl-fs">ملء الشاشة</button><span class="tl-sep"></span>' +
-    '<button data-t="move" class="on" title="تحريك الصفحة والضغط على الأزرار">تحريك</button>' +
-    '<button data-t="pen">قلم</button><button data-t="ln" title="خط مستقيم: اسحبي من نقطة إلى أخرى">╱ خط</button>' + sw('pen') +
-    '<span class="tl-sep"></span>' +
-    '<button data-t="hl">تحديد</button>' + sw('hl') +
-    '<span class="tl-sep"></span>' +
-    '<button data-t="er">ممحاة</button>' +
-    '<button data-a="undo" title="تراجع">↶ تراجع</button><button data-a="redo" title="إعادة">↷ إعادة</button><button data-a="clear">مسح</button>' +
-    '<span class="tl-sep"></span>' +
     '<button data-m="1">١ د</button><button data-m="3">٣ د</button><button data-m="5">٥ د</button><button data-m="10">١٠ د</button>' +
     '<span class="tl-t" id="tl-t">٠٠:٠٠</span><button data-a="tgo">ابدأ</button><button data-a="trs" title="تصفير المؤقت">↺</button><button data-a="tbig" title="تكبير المؤقت على الشاشة">تكبير</button>';
-
   if (IS6) { var fb = $('#tl-fs', bar); if (fb) { if (fb.nextSibling) fb.nextSibling.remove(); fb.remove(); } }
-  function slideId() { var s = $('.slide.on'); return s ? s.id : 'home'; }
-  function cur() { var k = slideId(); return data[k] || (data[k] = { s: [], r: [] }); }
-  function size_() { dpr = Math.max(1, window.devicePixelRatio || 1); cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); redraw(); }
-  function pt(q) { var R = cv.getBoundingClientRect(); return [q.clientX - R.left + sx(), q.clientY - R.top + sy()]; }
-  var sx = function () { return window.pageXOffset || 0; }, sy = function () { return window.pageYOffset || 0; };
-  function path(st) {
-    ctx.save(); ctx.scale(dpr, dpr);
-    ctx.lineCap = st.k === 'hl' ? 'butt' : 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.w;
-    ctx.strokeStyle = st.c; ctx.globalAlpha = st.k === 'hl' ? 0.38 : 1;
-    ctx.globalCompositeOperation = st.k === 'er' ? 'destination-out' : 'source-over';
-    ctx.beginPath(); var ox = sx(), oy = sy();
-    st.p.forEach(function (q, i) { var x = q[0] - ox, y = q[1] - oy; if (i === 0) { ctx.moveTo(x, y); if (st.p.length === 1) ctx.lineTo(x + 0.01, y); } else ctx.lineTo(x, y); });
-    ctx.stroke(); ctx.restore();
-  }
-  function redraw() { ctx.clearRect(0, 0, cv.width, cv.height); cur().s.forEach(path); upd(); }
-  function upd() { var d = cur(); $('[data-a=undo]', bar).disabled = !d.s.length; $('[data-a=redo]', bar).disabled = !d.r.length; $('[data-a=clear]', bar).disabled = !d.s.length; }
-
-  var drawing = null;
-  cv.addEventListener('pointerdown', function (e) {
-    if (tool === 'move') return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
-    var ln = tool === 'ln', k = ln ? 'pen' : tool, w = k === 'pen' ? size.pen : k === 'hl' ? size.hl : size.er, a0 = pt(e);
-    drawing = { k: k, c: k === 'er' ? '#000' : color[k], w: w, p: ln ? [a0, a0.slice()] : [a0], ln: ln };
-    cur().s.push(drawing); cur().r = []; redraw();
-  });
-  cv.addEventListener('pointermove', function (e) {
-    if (!drawing) return; e.preventDefault();
-    if (drawing.ln) {
-      var a = drawing.p[0], b = pt(e), dx = b[0] - a[0], dy = b[1] - a[1];
-      if (Math.abs(dy) < Math.abs(dx) * 0.06) b[1] = a[1]; else if (Math.abs(dx) < Math.abs(dy) * 0.06) b[0] = a[0];
-      drawing.p[1] = b; redraw(); return;
-    }
-    var ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!ev.length) ev = [e];
-    ev.forEach(function (q) { drawing.p.push(pt(q)); });
-    redraw();
-  });
-  function end() { drawing = null; upd(); }
-  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  addEventListener('scroll', function () { redraw(); }, { passive: true });
-  addEventListener('resize', size_);
-
-  function setTool(t) {
-    tool = t; $$('[data-t]', bar).forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
-    cv.classList.toggle('act', t !== 'move');
-    $$('.sw', bar).forEach(function (b) { b.classList.toggle('on', color[b.dataset.k] === b.dataset.c && (t === b.dataset.k || (t === 'ln' && b.dataset.k === 'pen'))); });
-  }
   bar.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.t) { setTool(b.dataset.t); return; }
-    if (b.classList.contains('sw')) { color[b.dataset.k] = b.dataset.c; setTool(tool === 'ln' && b.dataset.k === 'pen' ? 'ln' : b.dataset.k); return; }
-    b.blur(); var a = b.dataset.a, d = cur();
-    if (a === 'fl') { setFloat(!bar.classList.contains('fl')); return; }
-    if (a === 'tog') { bar.classList.toggle('min'); if (bar.classList.contains('min')) setTool('move'); return; }
-    if (a === 'undo' && d.s.length) { d.r.push(d.s.pop()); redraw(); }
-    if (a === 'redo' && d.r.length) { d.s.push(d.r.pop()); redraw(); }
-    if (a === 'clear' && d.s.length) { d.r = d.s.slice().reverse().concat(d.r).slice(0, 200); d.s = []; redraw(); }
+    var b = e.target.closest('button'); if (!b) return; b.blur();
+    var a = b.dataset.a;
+    if (a === 'tog') { bar.classList.toggle('min'); return; }
     if (b.dataset.m) { setTimer(+b.dataset.m * 60); }
     if (a === 'fs') { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (x) {} }
     if (a === 'tgo') toggleTimer();
     if (a === 'trs') { setTimer(base); }
     if (a === 'tbig') { big.classList.toggle('on'); b.classList.toggle('on', big.classList.contains('on')); }
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('input,textarea')) return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); $('[data-a=undo]', bar).click(); }
-    if (e.key === 'Escape' && tool !== 'move') setTool('move');
-  });
-  new MutationObserver(function () { clearTimeout(window.__tlh); window.__tlh = setTimeout(redraw, 60); })
-    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: false });
-
-  /* floating / docked toolbar */
-  var home = { p: bar.parentNode, n: bar.nextSibling }, dockCss = bar.style.cssText, FK = 'tl.float';
-  function clampPos() { var r = bar.getBoundingClientRect(); bar.style.left = Math.max(0, Math.min(innerWidth - r.width, r.left)) + 'px'; bar.style.top = Math.max(0, Math.min(innerHeight - 40, r.top)) + 'px'; }
-  function setFloat(on, x, y) {
-    var b = $('[data-a=fl]', bar);
-    if (on) {
-      var r0 = bar.getBoundingClientRect(); document.body.appendChild(bar); bar.classList.add('fl');
-      bar.style.cssText = 'left:' + (x != null ? x : Math.max(8, innerWidth - 12 - Math.min(innerWidth * 0.9, 900))) + 'px;top:' + (y != null ? y : Math.max(8, r0.bottom + 8)) + 'px';
-      b.textContent = '📌 تثبيت'; clampPos();
-    } else {
-      bar.classList.remove('fl'); bar.style.cssText = dockCss; home.p.insertBefore(bar, home.n && home.n.parentNode === home.p ? home.n : null); b.textContent = '↗ تحريك';
-    }
-    try { localStorage.setItem(FK, on ? JSON.stringify({ x: parseFloat(bar.style.left), y: parseFloat(bar.style.top) }) : ''); } catch (x_) {}
-    size_();
-  }
-  var drag = null;
-  bar.addEventListener('pointerdown', function (e) {
-    if (!bar.classList.contains('fl') || (e.target !== bar && !e.target.classList.contains('tl-dg') && !e.target.classList.contains('tl-sep'))) return;
-    var r = bar.getBoundingClientRect(); drag = { dx: e.clientX - r.left, dy: e.clientY - r.top }; try { bar.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault();
-  });
-  bar.addEventListener('pointermove', function (e) { if (!drag) return; bar.style.left = (e.clientX - drag.dx) + 'px'; bar.style.top = (e.clientY - drag.dy) + 'px'; clampPos(); });
-  bar.addEventListener('pointerup', function () { if (drag) { drag = null; try { localStorage.setItem(FK, JSON.stringify({ x: parseFloat(bar.style.left), y: parseFloat(bar.style.top) })); } catch (x) {} } });
-  addEventListener('resize', function () { if (bar.classList.contains('fl')) clampPos(); });
-  try { var sv = JSON.parse(localStorage.getItem(FK) || 'null'); if (sv && isFinite(sv.x)) setFloat(true, sv.x, sv.y); } catch (x) {}
 
   /* timer */
   var base = 300, left = 300, run = false, tid = null, endAt = 0, big = document.createElement('div'); big.className = 'tl-big'; document.body.appendChild(big);
@@ -161,6 +62,6 @@
     if (left <= 0) left = base; run = true; endAt = Date.now() + left * 1000;
     tid = setInterval(function () { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; run = false; clearInterval(tid); beep(); } show(); }, 250); show();
   }
-  size_(); show(); setTool('move');
-  window.__tl = { get tool() { return tool; }, strokes: function () { return cur().s.length; }, left: function () { return left; }, setTimer: setTimer };
+  show();
+  window.__tl = { left: function () { return left; }, setTimer: setTimer };
 })();
