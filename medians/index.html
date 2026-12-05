@@ -270,6 +270,8 @@ const STU=!!(Q.get('a')||Q.get('j')||Q.get('v'));
 let SESS=null;try{SESS=localStorage.getItem('md.sess')}catch(e){}if(!SESS||!/^[A-Z0-9]{4,12}$/.test(SESS)){SESS=rid(6);try{localStorage.setItem('md.sess',SESS)}catch(e){}}
 function norm(d){const b=Object.assign({groups:[],manual:{},awards:{},pointsFrom:0,subsFrom:0,base:'',links:{},videos:{}},d||{});if(!Array.isArray(b.groups))b.groups=[];return b}
 try{const s=localStorage.getItem(LSK);if(s)board=norm(JSON.parse(s))}catch(e){}
+function saveBoard(){try{localStorage.setItem(LSK,JSON.stringify(board))}catch(e){}
+ try{pubGroups()}catch(e){}}
 function points(){const p={};board.groups.forEach(g=>p[g.id]=+board.manual[g.id]||0);
  subs.forEach(s=>{const a=s.ans||{};Object.keys(a).forEach(k=>{const e=a[k];if(!e||!(e.ts>board.pointsFrom))return;const gid=e.group;if(!(gid in p))return;p[gid]+=5+(+board.awards[s.uid+':'+k]||0)+mcqBonus(e)})});return p}
 function mcqBonus(e){let n=0;if(e&&e.c&&typeof e.c==='object')for(const q in e.c){if(TQ[q]&&TQ[q].a===e.c[q])n+=5}return n}
