@@ -63,7 +63,7 @@ const _rg=rg;rg=function(){_rg();if(window.lbM)lbM()};addG.call(0);
 const im=k=>`<img src="${IMG[k]}" alt="">`;
 const REG={};let CURK=-1;
 function Q(id,txt,opts,c,ref,k){REG[id]={k:'m',txt,opts,c,ref,im:k,sl:CURK};return `<div class="card" id="${id}"><b>${txt}</b> <small>(${ref})</small>${k?'<div>'+im(k)+'</div>':''}<div>${opts.map((o,i)=>`<button onclick="ans('${id}',this,${i==c})">${'ABCD'[i]}) ${o}</button>`).join('')}</div></div>`}
-function ans(id,b,ok){if(b.parentNode.dataset.d)return;b.classList.add(ok?'ok':'no');if(ok){b.parentNode.dataset.d=1;if(document.body.classList.contains('stu'))award(id);else if(act>=0)pt(act,1)}}
+function ans(id,b,ok){if(b.parentNode.dataset.d)return;b.classList.add(ok?'ok':'no');if(ok){b.parentNode.dataset.d=1;if(document.body.classList.contains('stu'))award(id);else if(act>=0)pt(act,5)}}
 const rev=(t,h)=>`<button onclick="this.nextElementSibling.classList.toggle('hide')">${t}</button><div class="hide card">${h}</div>`;
 const WN=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const WE={};
@@ -222,7 +222,7 @@ CLS='';
 try{me=JSON.parse(localStorage.getItem('lbme')||'null')}catch(e){}
 const saveMe=()=>{try{localStorage.setItem('lbme',JSON.stringify(me))}catch(e){}};
 const getDb=async()=>null;
-const myPts=()=>me?Object.keys(me.done||{}).length:0;
+const myPts=()=>me?Object.keys(me.done||{}).reduce((s,k)=>s+(k.startsWith('w:')?1:5),0):0;
 const setMsg=m=>{lbMsg=m;const e=document.getElementById('lbst');if(e)e.textContent=m};
 async function push(q){if(!me)return;const db=await getDb();if(!db){setMsg('⚠️ تعذّر الاتصال بلوحة الصدارة (قد يلزم تسجيل الدخول)');return}
 try{const ep=await db.doc(epId(me.cls)).get();if(ep.exists&&me.ep!==ep.data().v){me.ep=ep.data().v;me.done=q?{[q]:1}:{};saveMe();const x=document.getElementById('lbpts');if(x)x.textContent=myPts()}}catch(e){}
