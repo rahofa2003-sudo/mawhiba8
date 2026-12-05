@@ -625,6 +625,7 @@ function topbar(title,sess){return `<div class="top"><button class="home" id="go
 let lbOpen=false;
 function renderHome(){cur=-1;const groups=[S1,S2].map(se=>`<h2 style="margin-top:18px">${se==S1?'🌸':'🌊'} ${se}</h2><div class="home-grid">${SL.map((s,i)=>s.s===se?`<button data-go="${i}"><span class="n" style="background:${T[s.k]}">${i+1}</span><span>${s.t}${s.act?' <span title="نشاط بباركود">📲</span>':''}</span></button>`:'').join('')}</div>`).join('');
  $('#app').innerHTML=topbar('القطع المتوسطة والارتفاعات في المثلث — الصفحة الرئيسية')+`<div class="wrap"><div class="slide"><h1 style="color:var(--pink)">📐 القطع المتوسطة والارتفاعات في المثلث</h1>
+ <p style="margin:-6px 0 14px;font:800 26px Tajawal;color:var(--vio)">إعداد المعلمة: هند العديني</p>
  <div class="row small">${Object.entries({intro:'تمهيد',hook:'تشويق وربط',teach:'شرح وعرض بصري',ex:'مثال',rem:'سؤال معالجة',chk:'تحقق ونشاط',eval:'تقويم وإغلاق'}).map(([k,v])=>`<span class="chip" style="background:${T[k]}">${v}</span>`).join('')}<span>📲 = نشاط بباركود ولوحة صدارة</span></div>${groups}</div></div>`;
  wireTop();$('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
 function go(i){if(i<0||i>=SL.length)return;cur=i;const s=SL[i];
