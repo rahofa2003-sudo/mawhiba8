@@ -2741,7 +2741,7 @@ add({s:1,sec:'مفهوم',t:'مفهوم أساسي: خواص الدالة الع
  <p style="text-align:center;font-size:30px;margin-bottom:0" id="ftxt"></p>
 </div>
 <div class="card mut" style="margin-top:14px">إرشاد للدراسة: الرمز $f^{-1}$ لا يعني $\dfrac{1}{f}$ ، بل يعني الدالة العكسية للدالة $f$.</div>`,
-on:el=>{const i=$('#fa',el),u=()=>{const a=+i.value||0,b=a-4;$('#v1',el).textContent=fmt(a);$('#v2',el).textContent=fmt(b);$('#v3',el).textContent=fmt(b+4);$('#ftxt',el).innerHTML=`$f(${a})=${b}$ \\iff $f^{-1}(${b})=${a}$`;math($('#ftxt',el))};i.oninput=u;u()}});
+on:el=>{const i=$('#fa',el),u=()=>{const a=+i.value||0,b=a-4;$('#v1',el).textContent=fmt(a);$('#v2',el).textContent=fmt(b);$('#v3',el).textContent=fmt(b+4);$('#ftxt',el).innerHTML=`$f(${a})=${b}\\iff f^{-1}(${b})=${a}$`;math($('#ftxt',el))};i.oninput=u;u()}});
 
 add({s:1,sec:'مفهوم',t:'اختبار الخط الأفقي',h:()=>R`
 <span class="tag" style="background:var(--bl)">عرض بصري تفاعلي</span>
