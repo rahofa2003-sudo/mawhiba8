@@ -2643,28 +2643,25 @@ add({s:1,sec:'أهداف',t:'الأهداف والمفردات',h:()=>R`
 </div>`});
 
 add({s:1,sec:'تشويق',t:'نشاط تشويقي: صرف العملات',h:()=>R`
-<span class="tag" style="background:var(--pk)">نشاط تشويقي — لماذا؟</span>
-<h2>من الريال إلى الدولار… ثم العودة!</h2>
-<div class="g2" style="grid-template-columns:1fr 1fr">
- <div class="card">
-  <p style="margin-top:0;font-size:24px">الدالة $d=0.267\,r$ تعطي عدد الدولارات $d$ مقابل $r$ ريالًا سعوديًا، وبحلّها بالنسبة لـ $r$ نحصل على $r\approx3.75\,d$ وهي <b>دالة عكسية</b> للسابقة.</p>
-  <p class="big" style="margin:4px 0">اعتمادًا على الجدول: كم دولارًا يقابل 5 ريالات؟ و10 ريالات؟</p>
-  ${reveal('الإجابة',R`$d=0.267(5)=1.335$ دولار ، &emsp; $d=0.267(10)=2.67$ دولار`)}
-  <hr style="border:0;border-top:2px dashed #eee">
-  <div class="mut">جرّبي الآلتين: حرّكي المؤشر</div>
-  <label class="row" style="font-size:24px">ريالات: <input type="range" id="rr" min="0" max="100" value="10" style="flex:1"><b id="rv">10</b></label>
-  <div class="row" style="justify-content:center;gap:10px;font-size:26px;margin-top:6px">
-   <div class="card" style="background:#fff3d6;padding:8px 18px"><b id="m1">10</b> ريال</div><span>←</span>
-   <div class="card" style="background:var(--pk);color:#fff;padding:8px 18px">$\times0.267$</div><span>←</span>
-   <div class="card" style="background:#e3f8fd;padding:8px 18px"><b id="m2">2.67</b> دولار</div>
-  </div>
-  <div class="row" style="justify-content:center;gap:10px;font-size:26px;margin-top:10px">
-   <div class="card" style="background:#e3f8fd;padding:8px 18px"><b id="m3">2.67</b> دولار</div><span>←</span>
-   <div class="card" style="background:var(--cy);color:#fff;padding:8px 18px">$\times3.75$</div><span>←</span>
-   <div class="card" style="background:#fff3d6;padding:8px 18px"><b id="m4">10.01</b> ريال</div>
-  </div>
+<div class="g2" style="grid-template-columns:1.12fr .88fr;align-items:start">
+ <div class="card" style="padding:12px 14px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="tag" style="background:var(--pk);margin:0">نشاط تشويقي — لماذا؟</span><b style="font-size:26px">من الريال إلى الدولار… ثم العودة!</b></div><div id="vid"></div></div>
+ <div class="card" style="border-top:12px solid var(--cy)"><h3 style="color:var(--cy)">أسئلة للنقاش — جهّزي إجابتك</h3>
+  <ol class="dq" style="margin:0;padding-inline-start:30px;font-size:24px;line-height:1.55">
+   <li>كم دولارًا تحصل سارة مقابل <b>5</b> ريالات؟ و<b>10</b> ريالات؟ كيف حسبتِ؟</li>
+   <li>عندما عادت سارة ومعها دولارات، ما العملية التي تحوّل الدولارات إلى ريالات؟</li>
+   <li>حوّلي 10 ريالات إلى دولارات ثم أعيديها إلى ريالات. ماذا تلاحظين؟</li>
+   <li>ما العلاقة بين العددين $0.267$ و $3.75$ في الجدول؟</li>
+   <li>اذكري مثالًا من حياتك لعملية لها عملية «تعكسها» وتعيدنا إلى البداية.</li>
+  </ol>
+  ${reveal('إجابات مقترحة',R`1) $d=0.267(5)=1.335$ دولار، و $d=0.267(10)=2.67$ دولار &emsp; 2) نضرب في $3.75$: $r\approx3.75\,d$<br>3) $2.67\times3.75\approx10$ ، رجعنا إلى العدد الأصلي &emsp; 4) كلٌّ منهما تقريبًا مقلوب الآخر: $0.267\approx\dfrac{1}{3.75}$<br>5) مثل: لبس الحذاء وخلعه، قفل الباب وفتحه، التشفير وفكّه`)}
  </div>
- <div class="card"><h3 style="color:var(--pk)">مقطع الدرس</h3><div id="vid"></div></div>
+</div>
+<div class="card" style="margin-top:14px;padding:10px 20px">
+ <div class="row" style="gap:14px 26px;font-size:22px"><b style="color:var(--pk)">جرّبي الآلتين:</b>
+  <label class="row" style="gap:8px">ريالات <input type="range" id="rr" min="0" max="100" value="10" style="width:200px"><b id="rv">10</b></label>
+  <span><b id="m1">10</b> ريال ← $\times0.267$ ← <b id="m2">2.67</b> دولار</span>
+  <span><b id="m3">2.67</b> دولار ← $\times3.75$ ← <b id="m4">10.01</b> ريال</span>
+ </div>
 </div>`,on:el=>{const r=$('#rr',el),u=()=>{const v=+r.value,d=v*0.267;$('#rv',el).textContent=v;$('#m1',el).textContent=v;$('#m2',el).textContent=fmt(d);$('#m3',el).textContent=fmt(d);$('#m4',el).textContent=fmt(d*3.75)};r.oninput=u;u();video($('#vid',el))}});
 
 add({s:1,sec:'ربط',t:'الربط بالحياة والوطن والمواد الأخرى',h:()=>R`
@@ -3078,11 +3075,11 @@ function answerPage(){
 
 /* الفيديو */
 function video(box){const u=st.video,yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
- let h='';if(u&&yt&&FILE)h=`<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen title="فيديو الدرس"></iframe>`;
+ let h=u?'':`<video src="hook.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;display:block"></video>`;if(u&&yt&&FILE)h=`<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen title="فيديو الدرس"></iframe>`;
  else if(u)h=`<a class="btn pk" style="display:block;text-align:center;text-decoration:none;padding:18px;font-size:28px" href="${esc(u)}" target="_blank" rel="noopener">تشغيل الفيديو</a>`;
- box.innerHTML=`<div id="vz" style="background:#1d1b33;border-radius:16px;min-height:260px;display:grid;place-items:center;color:#fff;padding:10px">${h||'<div style="text-align:center;font-size:22px">مكان الفيديو<br><span style="opacity:.7">الصقي الرابط بالأسفل أو اختاري ملف فيديو من جهازك</span></div>'}</div>
- <form class="row vf" style="margin-top:10px;gap:8px;flex-wrap:nowrap"><input placeholder="رابط يوتيوب أو أي فيديو" style="flex:1;direction:ltr;font-size:18px" value="${esc(u)}"><button class="btn gr" style="font-size:20px">حفظ</button></form>
- <label class="btn ghost" style="display:block;text-align:center;margin-top:8px;font-size:20px">أو اختاري ملف فيديو من الجهاز<input type="file" accept="video/*" hidden></label>`;
+ box.innerHTML=`<div id="vz" style="background:#1d1b33;border-radius:16px;min-height:200px;display:grid;place-items:center;color:#fff;padding:${u?10:0}px">${h||'<div style="text-align:center;font-size:22px">مكان الفيديو<br><span style="opacity:.7">الصقي الرابط بالأسفل أو اختاري ملف فيديو من جهازك</span></div>'}</div>
+ <details style="margin-top:6px;font-size:18px"><summary style="cursor:pointer;color:var(--mut)">تغيير الفيديو</summary><form class="row vf" style="margin-top:6px;gap:8px;flex-wrap:nowrap"><input placeholder="رابط يوتيوب، أو اتركيه فارغًا للفيديو الأصلي" style="flex:1;direction:ltr;font-size:18px" value="${esc(u)}"><button class="btn gr" style="font-size:20px">حفظ</button></form>
+ <label class="btn ghost" style="display:block;text-align:center;margin-top:8px;font-size:20px">أو اختاري ملف فيديو من الجهاز<input type="file" accept="video/*" hidden></label></details>`;
  $('.vf',box).onsubmit=e=>{e.preventDefault();const v=$('input',e.target).value.trim();st.video=/^https:\/\//.test(v)?v:'';save();video(box)};
  $('input[type=file]',box).onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.createElement('video');v.controls=true;v.style.cssText='width:100%;border-radius:14px';v.src=URL.createObjectURL(f);const z=$('#vz',box);z.innerHTML='';z.appendChild(v)}}
 
