@@ -185,7 +185,7 @@ h3{font-size:32px;margin:0 0 8px;font-weight:900}
 #d1l .lv{padding:6px 18px;gap:2px 24px}#d1l .q{font-size:23px}#d1l{gap:8px}
 /* شبكة الرسم */
 .pad{position:relative;width:100%;aspect-ratio:1}.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}.pad canvas{touch-action:none;cursor:crosshair}
-.ptl{gap:8px;margin-top:8px}.ptl button{height:46px;min-width:46px;padding:0 12px;font-size:19px;font-weight:700;background:#ece8f6;border:3px solid transparent}.ptl button.on{border-color:var(--ink)}
+.ptl{gap:6px;margin-top:6px}.ptl button{height:42px;min-width:42px;padding:0 10px;font-size:18px;font-weight:700;background:#ece8f6;border:3px solid transparent}.ptl button.on{border-color:var(--ink)}
 
 
 /* استقبال الحلول */
@@ -2726,7 +2726,7 @@ add({s:1,sec:'مثال',t:'مثال 1: إيجاد العلاقة العكسية'
 add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 1',id:'r1',h:()=>act('r1',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>هل فهمتِ فكرة العلاقة العكسية؟</h2><div class="card">${mcq(8)}</div>`)});
 
 add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 1',id:'c1',h:()=>act('c1',{st:'فكّري – زاوجي – شاركي',how:'فكّري وحدك دقيقة، ثم ناقشي زميلتك، ثم شاركا الحل مع الصف بتصويره وإرساله عبر الباركود.',m:7},R`
-<div class="g2" style="grid-template-columns:minmax(0,1fr) 560px;align-items:start">
+<div class="g2" style="grid-template-columns:minmax(0,1fr) 540px;align-items:start">
 <div class="card"><span class="tag" style="background:var(--or)">تحقق من فهمك</span><p style="margin-top:0" class="big">1) هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.</p>
 ${reveal('عرض الحل',R`العلاقة العكسية: $\{(-3,-8),(-6,-8),(-6,-3)\}$<br>تمثيلها مثلث قائم الزاوية أيضًا، وهو انعكاس المثلث الأصلي حول المستقيم $y=x$.`)}
 <div class="row" style="margin-top:10px"><button class="btn cy" id="g1">إظهار التمثيل على الشبكة</button></div>
@@ -2791,12 +2791,15 @@ add({s:1,sec:'مثال',t:'مثال 2: إيجاد معكوس الدالة وتم
 add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 2',id:'r2',h:()=>act('r2',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>إيجاد الدالة العكسية</h2><div class="card">${mcq(1)}</div>`)});
 
 add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 2',id:'c2',h:()=>act('c2',{st:'فكّري – زاوجي – شاركي',how:'كل طالبة تحل فرعًا، ثم تتبادلان الحل للتدقيق، ثم تصوّران الحل وترفعانه عبر الباركود.',m:7},R`
-<span class="tag" style="background:var(--or)">تحقق من فهمك</span>
-<div class="card"><p style="margin-top:0" class="big">أوجدي معكوس كلٍّ من الدالتين الآتيتين، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد:</p>
-<div class="g2"><div style="font-size:34px;text-align:center">2A) $f(x)=\dfrac{x-3}{5}$</div><div style="font-size:34px;text-align:center">2B) $f(x)=3x^2$</div></div>
-${reveal('عرض الحل',R`2A) $x=\dfrac{y-3}{5}\Rightarrow f^{-1}(x)=5x+3$ &emsp; 2B) $x=3y^2\Rightarrow y=\pm\sqrt{\dfrac{x}{3}}$ ، وهو ليس دالة.`)}
-<svg class="plot" id="c2p" style="max-width:400px;margin-top:10px" hidden></svg></div>`),
-on:el=>{const r=$('.rv',el);r.addEventListener('click',()=>{const s=$('#c2p',el);s.hidden=false;plot(s,{fns:[{f:x=>(x-3)/5,c:'#2f6bff'},{f:x=>5*x+3,c:'#ff2e88'},{f:x=>3*x*x,c:'#00a99d'},{f:x=>Math.sqrt(x/3),c:'#ff7a00',d:[0,10]},{f:x=>-Math.sqrt(x/3),c:'#ff7a00',d:[0,10]},{f:ID,c:'#ffc21a',dash:1}]})})}});
+<div class="g2" style="grid-template-columns:minmax(0,1fr) 540px;align-items:start">
+<div class="card"><span class="tag" style="background:var(--or)">تحقق من فهمك</span><p style="margin-top:0" class="big">أوجدي معكوس كلٍّ من الدالتين الآتيتين، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد:</p>
+<div style="font-size:34px;margin:6px 0">2A) $f(x)=\dfrac{x-3}{5}$</div><div style="font-size:34px;margin:6px 0 12px">2B) $f(x)=3x^2$</div>
+${reveal('عرض الحل',R`2A) $x=\dfrac{y-3}{5}\Rightarrow f^{-1}(x)=5x+3$<br>2B) $x=3y^2\Rightarrow y=\pm\sqrt{\dfrac{x}{3}}$ ، وهو ليس دالة.`)}
+<div class="row" style="margin-top:10px"><button class="btn cy" id="g2a">إظهار تمثيل 2A</button><button class="btn cy" id="g2b">إظهار تمثيل 2B</button></div>
+<p class="mut" style="margin:10px 0 0">على الشبكة: «خط مستقيم» يرسم مستقيمًا بين نقطتين من الشبكة، و«متقطع» يحوّل القلم والخط إلى متقطع.</p></div>
+<div id="c2pad"></div></div>`),
+on:el=>{const p=pad($('#c2pad',el));let cur='';const show=k=>{cur=cur===k?'':k;const F={A:[{f:x=>(x-3)/5,c:'#2f6bff'},{f:x=>5*x+3,c:'#ff2e88'}],B:[{f:x=>3*x*x,c:'#2f6bff'},{f:x=>Math.sqrt(x/3),c:'#ff2e88',d:[0,10]},{f:x=>-Math.sqrt(x/3),c:'#ff2e88',d:[0,10]}]};p.bg(cur?{fns:F[cur].concat([{f:ID,c:'#ffc21a',dash:1}])}:{});$('#g2a',el).textContent=cur==='A'?'إخفاء التمثيل':'إظهار تمثيل 2A';$('#g2b',el).textContent=cur==='B'?'إخفاء التمثيل':'إظهار تمثيل 2B'};
+ $('#g2a',el).onclick=()=>show('A');$('#g2b',el).onclick=()=>show('B')}});
 
 add({s:1,sec:'تعليم متمايز',t:'تعليم متمايز: أربع مجموعات حسب رقم الطالبة',id:'d1',h:()=>act('d1',{st:'التعليم المتمايز',how:'تحل كل طالبة أسئلة مجموعتها حسب رقمها في الكشف. عند مسح الباركود تكتب رقمها فتظهر لها أسئلة مجموعتها فقط، ثم تصوّر حلها وترسله.',m:8},R`
 <div class="lvs" id="d1l">${DG.map((g,i)=>`<div class="lv" style="--c:${g.c}"><div class="dgh"><h3>المجموعة ${i+1}</h3><label>الطالبات من <input type="number" min="1" max="99" class="rg" data-i="${i}" data-k="0" value="${rng()[i][0]}" aria-label="من رقم"> إلى <input type="number" min="1" max="99" class="rg" data-i="${i}" data-k="1" value="${rng()[i][1]}" aria-label="إلى رقم"></label></div>${g.q.map(q=>`<div class="q">${q}</div>`).join('')}${reveal('الحلول',g.a)}</div>`).join('')}</div>`),
@@ -2929,13 +2932,23 @@ add({s:0,sec:'أدوات',t:'الإعدادات والجلسة',id:'set',h:()=>R
  $('.vf2',el).onsubmit=e=>{e.preventDefault();const v=$('#vl',el).value.trim();st.video=/^https:\/\//.test(v)?v:'';save();$('#ok',el).textContent=v&&!st.video?'الرابط يجب أن يبدأ بـ https://':'تم الحفظ ✓'}}});
 
 /* شبكة تربيع للرسم */
-function pad(box,R0){R0=R0||10;box.innerHTML=`<div class="pad"><svg class="plot"></svg><canvas width="900" height="900" aria-label="شبكة للرسم"></canvas></div><div class="row ptl">${[['#2f6bff','أزرق'],['#ff2e88','وردي'],['#16b65c','أخضر'],['#1d1b33','أسود']].map(([c,n],i)=>`<button data-c="${c}" class="${i?'':'on'}" style="background:${c}" aria-label="قلم ${n}"></button>`).join('')}<button data-m="pt">نقطة</button><button data-m="er">ممحاة</button><button data-m="cl">مسح الكل</button></div>`;
- const svg=$('svg',box),cv=$('canvas',box),g=cv.getContext('2d');let col='#2f6bff',mode='pen',dn=false,last=null;const bg=o=>plot(svg,{R:R0,...o});bg({});
+function pad(box,R0){R0=R0||10;box.innerHTML=`<div class="pad"><svg class="plot"></svg><canvas width="900" height="900" aria-label="شبكة للرسم"></canvas></div><div class="row ptl">${[['#2f6bff','أزرق'],['#ff2e88','وردي'],['#16b65c','أخضر'],['#1d1b33','أسود']].map(([c,n],i)=>`<button data-c="${c}" class="${i?'':'on'}" style="background:${c}" aria-label="قلم ${n}"></button>`).join('')}<button data-m="pen" class="on">قلم</button><button data-m="ln">خط مستقيم</button><button data-m="pt">نقطة</button><button data-d="1">متقطع</button><button data-m="er">ممحاة</button><button data-m="cl">مسح الكل</button></div>`;
+ const svg=$('svg',box),cv=$('canvas',box),g=cv.getContext('2d');let col='#2f6bff',mode='pen',dash=false,dn=false,last=null,st0=null,snap=null;const bg=o=>plot(svg,{R:R0,...o});bg({});
+ const K=900/(2*R0),sn=p=>[Math.round(p[0]/K)*K,Math.round(p[1]/K)*K];
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*900]};
- cv.onpointerdown=e=>{const p=pos(e);if(mode==='pt'){const k=900/(2*R0),x=Math.round(p[0]/k)*k,y=Math.round(p[1]/k)*k;g.globalCompositeOperation='source-over';g.fillStyle=col;g.beginPath();g.arc(x,y,9,0,7);g.fill();return}dn=true;last=p;try{cv.setPointerCapture(e.pointerId)}catch(x){}};
- cv.onpointermove=e=>{if(!dn)return;const p=pos(e);g.lineCap='round';g.lineJoin='round';g.globalCompositeOperation=mode==='er'?'destination-out':'source-over';g.lineWidth=mode==='er'?42:6;g.strokeStyle=col;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();last=p};
- cv.onpointerup=cv.onpointercancel=()=>{dn=false};
- $('.ptl',box).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='cl'){g.clearRect(0,0,900,900);return}$$('.ptl button',box).forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.dataset.c){col=b.dataset.c;if(mode==='er')mode='pen'}else mode=b.dataset.m};
+ const pen=()=>{g.lineCap='round';g.lineJoin='round';g.globalCompositeOperation=mode==='er'?'destination-out':'source-over';g.lineWidth=mode==='er'?42:6;g.strokeStyle=col;g.setLineDash(dash&&mode!=='er'?[22,16]:[])};
+ cv.onpointerdown=e=>{const p=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  if(mode==='pt'){const q=sn(p);g.globalCompositeOperation='source-over';g.setLineDash([]);g.fillStyle=col;g.beginPath();g.arc(q[0],q[1],9,0,7);g.fill();return}
+  dn=true;last=p;if(mode==='ln'){st0=sn(p);snap=g.getImageData(0,0,900,900)}};
+ cv.onpointermove=e=>{if(!dn)return;const p=pos(e);pen();
+  if(mode==='ln'){g.putImageData(snap,0,0);const q=sn(p);g.beginPath();g.moveTo(st0[0],st0[1]);g.lineTo(q[0],q[1]);g.stroke();return}
+  g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();if(!dash)last=p;else if(Math.hypot(p[0]-last[0],p[1]-last[1])>38)last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{dn=false;snap=null};
+ $('.ptl',box).onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m==='cl'){g.clearRect(0,0,900,900);return}
+  if(b.dataset.d){dash=!dash;b.classList.toggle('on',dash);return}
+  if(b.dataset.c){col=b.dataset.c;$$('.ptl [data-c]',box).forEach(x=>x.classList.toggle('on',x===b));if(mode==='er'){mode='pen';$$('.ptl [data-m]',box).forEach(x=>x.classList.toggle('on',x.dataset.m==='pen'))}return}
+  mode=b.dataset.m;$$('.ptl [data-m]',box).forEach(x=>x.classList.toggle('on',x===b))};
  return{bg}}
 /* ===== المحرك ===== */
 const OBJ_FROM=S.findIndex(x=>x.t==='الأهداف والمفردات')+1;
