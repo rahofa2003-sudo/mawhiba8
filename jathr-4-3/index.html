@@ -723,6 +723,7 @@ table.t tr.hide{visibility:hidden}
 .lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
 .lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
 .cnt2{margin:.3rem 0;font-weight:700}
+.golive{position:fixed;bottom:0;left:0;right:0;z-index:30;display:block;text-align:center;background:var(--rd);color:#fff;font-weight:800;padding:.6rem;text-decoration:none;font-size:1.1rem}
 .srow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto minmax(3rem,1fr) 2rem;gap:.4rem;align-items:center;padding:.3rem 0;border-bottom:2px solid var(--line)}
 .sbar{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--pk)}
 body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
@@ -950,9 +951,12 @@ $('#zero').onclick=()=>ask('تصفير لوحة الصدارة؟ تبدأ نقا
 $('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة الصدارة، وتتغير كل الباركودات، وتُمسح حلول الدرس السابق من شاشتك.',()=>{S.groups.forEach(g=>g.p=0);S.sess=rnd(6);S.marks={};S.closed={};S.zt=0;save();$('#mgl').innerHTML='';connect();rebuild();redrawQR()});
 
 /* ---------- باركود كل نشاط ---------- */
+const LIVE=/vercel\.app$|^localhost$/.test(location.hostname);
+if(!LIVE&&!ANS){const bn=document.createElement('a');bn.href=SITE;bn.target='_blank';bn.rel='noopener';bn.className='golive';bn.textContent='الباركودات وإرسال الطالبات تعمل من رابط الدرس فقط: اضغطي هنا لفتح الدرس ←';document.body.insertBefore(bn,document.body.firstChild)}
 $$('.act').forEach(a=>{const id=a.dataset.id,q=document.createElement('div');q.className='qrb';
  q.innerHTML='<b style="color:var(--pk)">امسحي الرمز وأرسلي حلك</b><div class="qr" title="تكبير"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button><div class="timer" data-sec="180" style="margin-top:.4rem;font-size:.75rem"></div>';
  a.appendChild(q);
+ if(!LIVE){q.innerHTML='<b style="color:var(--pk)">الباركود يظهر في رابط الدرس</b><a class="btn p" href="'+SITE+'#'+a.closest('.slide').id+'" target="_blank" rel="noopener" style="display:block;margin-top:.5rem;text-decoration:none">افتحي هذا النشاط في رابط الدرس</a>';return}
  $('.qr',q).onclick=()=>{$('#dlgin').innerHTML='<h2>امسحي الرمز بجوالك</h2><div class="bigqr" id="bq"></div><p class="note" dir="ltr" style="word-break:break-all">'+esc(actUrl(id))+'</p><button class="btn y" style="margin-top:.8rem" id="dc">إغلاق</button>';$('#dlg').classList.add('on');drawQR($('#bq'),actUrl(id),520);$('#dc').onclick=closeDlg};
  $('.gal',q).onclick=()=>openGal(id);
  $('.cls',q).onclick=()=>{if(S.closed[id])delete S.closed[id];else S.closed[id]=Date.now();save();rebuild()}});
@@ -960,8 +964,8 @@ $$('.qrb .timer').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span
  b1.onclick=()=>{if(id){clearInterval(id);id=null;return}id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;t.classList.add('done')}},1000)};b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;t.classList.remove('done');fmt()}});
 function drawQR(el,u,size){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L});return}catch(e){}}el.innerHTML='<div class="empty">'+esc(u)+'</div>'}
 function redrawQR(){$$('.qrb .qr').forEach(b=>b.dataset.u='');renderQRs($('.slide.on'))}
-function renderQRs(root){if(!root)return;$$('.act',root).forEach(a=>{const q=$('.qrb',a);if(!q)return;const u=actUrl(a.dataset.id),box=$('.qr',q);if(box.dataset.u!==u){drawQR(box,u,220);box.dataset.u=u}});drawAct()}
-function drawAct(){$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];
+function renderQRs(root){if(!root||!LIVE)return;$$('.act',root).forEach(a=>{const q=$('.qrb',a);if(!q)return;const u=actUrl(a.dataset.id),box=$('.qr',q);if(box.dataset.u!==u){drawQR(box,u,220);box.dataset.u=u}});drawAct()}
+function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];
  $('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
 function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
  $('#dlgin').innerHTML='<h2>حلول: '+esc(ACTS[id])+' <span class="chip">'+subs.length+'</span></h2><div class="galg">'+(subs.length?subs.map(x=>{const k=x.a+'|'+x.d,ok=!!S.marks[k];
