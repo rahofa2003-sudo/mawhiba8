@@ -99,6 +99,7 @@ table.t tr.hide{visibility:hidden}
    <circle cx="60" cy="140" r="10" fill="#fff" stroke="#e8157f" stroke-width="5"/>
   </svg>
  </div>
+ <div class="jhome"></div>
  <div class="tools">
   <button class="btn y" data-go="board">لوحة التعزيز والمجموعات</button>
   <button class="btn" data-go="s1">ابدئي الحصة الأولى</button>
@@ -122,6 +123,7 @@ table.t tr.hide{visibility:hidden}
   <div class="big">تعيين المجال والمدى · تمثيل دوال الجذر التربيعي بيانيًا</div>
   <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">التشويق</span><span style="--c:var(--gr)">المثالان 1 و 2</span><span style="--c:var(--vi)">التقويم</span></div>
   <p class="note" style="margin-top:1.5rem">إعداد المعلمة: هند العديني</p>
+ <div class="jhome" style="margin-top:1rem;text-align:start"></div>
  </div></div>
 </section>
 
@@ -503,6 +505,7 @@ table.t tr.hide{visibility:hidden}
   <h1>دوال ومتباينات الجذر التربيعي</h1>
   <div class="big">تحليل التمثيل البياني · متباينات الجذر التربيعي</div>
   <div class="bub"><span style="--c:var(--yl)">شريط الذكريات</span><span style="--c:var(--gr)">المثالان 3 و 4</span><span style="--c:var(--tq)">المتباينات</span><span style="--c:var(--vi)">التمايز</span><span style="--c:var(--rd)">التقويم</span></div>
+ <div class="jhome" style="margin-top:1rem;text-align:start"></div>
  </div></div>
 </section>
 
@@ -723,6 +726,11 @@ table.t tr.hide{visibility:hidden}
 .lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
 .lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
 .cnt2{margin:.3rem 0;font-weight:700}
+.jcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;background:var(--card);border:4px solid var(--pk);border-radius:24px;padding:.8rem 1rem;margin-top:1rem}
+.jcard .jqr{background:#fff;border-radius:14px;padding:.4rem;cursor:zoom-in;width:12rem}.jcard .jqr img,.jcard .jqr canvas{width:100%!important;height:auto!important}
+@media(max-width:600px){.jcard{grid-template-columns:1fr}}
+.waitc{text-align:center;padding:2rem 1rem}.pulse{width:4rem;height:4rem;border-radius:50%;background:var(--pk);margin:0 auto 1rem;animation:pl 1.4s infinite}
+@keyframes pl{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.3);opacity:.2}}
 .golive{position:fixed;bottom:0;left:0;right:0;z-index:30;display:block;text-align:center;background:var(--rd);color:#fff;font-weight:800;padding:.6rem;text-decoration:none;font-size:1.1rem}
 .srow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto minmax(3rem,1fr) 2rem;gap:.4rem;align-items:center;padding:.3rem 0;border-bottom:2px solid var(--line)}
 .sbar{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--pk)}
@@ -765,6 +773,7 @@ function show(id,push=true){
  $('#goHome').style.visibility=id==='home'?'hidden':'visible';
  if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
  renderLB();renderQRs(s);window.scrollTo(0,0);
+ if(typeof LIVE!=='undefined'&&LIVE){const ac=$('.act',s);if(ac&&ac.dataset.id!==OPEN)pubOpen(ac.dataset.id);drawJoin()}
 }
 function step(d){const i=order.findIndex(s=>s.id===cur);let n=i<0?(d>0?0:order.length-1):i+d;n=Math.max(0,Math.min(order.length-1,n));show(order[n].id)}
 $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);$('#goHome').onclick=()=>show('home');
@@ -898,8 +907,10 @@ $$('.tester').forEach(b=>{const c=JSON.parse(b.dataset.g);b.innerHTML='<svg clas
 
 /* ---------- الاستقبال المباشر للحلول (بدون حسابات) ---------- */
 const SITE='https://mawhiba8-6vak.vercel.app/jathr-4-3/';
-const prm=new URLSearchParams(location.search),ANS=!!prm.get('a');
-const NT='https://ntfy.sh/',topic=s=>'jx43v1-Hq7Rw2Lm9-'+s;
+const prm=new URLSearchParams(location.search),ANS=!!(prm.get('a')||prm.get('j'));
+const NT='https://ntfy.sh/',topic=s=>'jx43v1-Hq7Rw2Lm9-'+s,ctrl=s=>'jx43c-Hq7Rw2Lm9-'+s;
+const JOINED=new Map();let OPEN=null;
+const joinUrl=()=>SITE+'?j='+S.sess+'&g='+S.groups.length;
 const ALN='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 const rnd=(n,al)=>{al=al||'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const x of crypto.getRandomValues(new Uint32Array(n)))s+=al[x%al.length];return s};
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
@@ -908,13 +919,14 @@ if(!S.sess)S.sess=rnd(6);S.marks=S.marks||{};S.closed=S.closed||{};S.zt=S.zt||0;
 const actUrl=id=>{let u=SITE+'?a='+id+'&s='+S.sess+'&g='+S.groups.length;if(id==='d2')u+='&n='+[0,1,2,3].map(i=>encodeURIComponent((S.nums[i]||String(i+1)).slice(0,4))).join(',');return u};
 let SUBS=[],ES=null,ESS='',GAL=null;const RAW=new Map();
 function setNet(ok){const n=$('#net');if(n){n.textContent=ok?'● متصل: الحلول تصل مباشرة':'● غير متصل';n.style.color=ok?'var(--gr)':'var(--rd)'}}
-function connect(){if(ANS)return;if(ES&&ESS===S.sess)return;if(ES)ES.close();ESS=S.sess;RAW.clear();SUBS=[];
+function connect(){if(ANS)return;if(ES&&ESS===S.sess)return;if(ES)ES.close();ESS=S.sess;RAW.clear();SUBS=[];JOINED.clear();
  if(!window.EventSource){setNet(false);return}
  try{ES=new EventSource(NT+topic(S.sess)+'/sse?since=all')}catch(e){setNet(false);return}
  ES.onopen=()=>setNet(true);ES.onerror=()=>setNet(false);
  ES.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
   if(o.event!=='message'||RAW.has(o.id)||typeof o.message!=='string'||!o.message.startsWith('J43:'))return;
   let m;try{m=JSON.parse(b64d(o.message.slice(4)))}catch(x){return}
+  if(m&&m.s===S.sess&&m.k==='join'&&typeof m.d==='string'){JOINED.set(m.d,{n:String(m.n||'').slice(0,40),g:Number.isInteger(m.g)?m.g:-1});drawJoin();return}
   if(!m||m.s!==S.sess||!ACTS[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{4,24}$/.test(m.d))return;
   const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.startsWith('https://ntfy.sh/')?o.attachment.url:null;
   RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:Number.isInteger(m.g)?m.g:-1,no:String(m.no||'').slice(0,4),txt:String(m.txt||'').slice(0,600),url,t:(+o.time||0)*1000});
@@ -948,24 +960,30 @@ function ask(msg,yes){$('#dlgin').innerHTML='<p class="big">'+msg+'</p><div styl
 function closeDlg(){$('#dlg').classList.remove('on');GAL=null}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 $('#zero').onclick=()=>ask('تصفير لوحة الصدارة؟ تبدأ نقاط المجموعات والطالبات من الصفر، وتبقى الباركودات كما هي.',()=>{S.groups.forEach(g=>g.p=0);S.zt=Date.now();save();$('#mgl').innerHTML='';renderLB()});
-$('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة الصدارة، وتتغير كل الباركودات، وتُمسح حلول الدرس السابق من شاشتك.',()=>{S.groups.forEach(g=>g.p=0);S.sess=rnd(6);S.marks={};S.closed={};S.zt=0;save();$('#mgl').innerHTML='';connect();rebuild();redrawQR()});
+$('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة الصدارة، وتتغير كل الباركودات، وتُمسح حلول الدرس السابق من شاشتك.',()=>{S.groups.forEach(g=>g.p=0);S.sess=rnd(6);S.marks={};S.closed={};S.zt=0;OPEN=null;save();$('#mgl').innerHTML='';connect();rebuild();redrawQR()});
 
 /* ---------- باركود كل نشاط ---------- */
 const LIVE=/vercel\.app$|^localhost$/.test(location.hostname);
 if(!LIVE&&!ANS){const bn=document.createElement('a');bn.href=SITE;bn.target='_blank';bn.rel='noopener';bn.className='golive';bn.textContent='الباركودات وإرسال الطالبات تعمل من رابط الدرس فقط: اضغطي هنا لفتح الدرس ←';document.body.insertBefore(bn,document.body.firstChild)}
 $$('.act').forEach(a=>{const id=a.dataset.id,q=document.createElement('div');q.className='qrb';
- q.innerHTML='<b style="color:var(--pk)">امسحي الرمز وأرسلي حلك</b><div class="qr" title="تكبير"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button><div class="timer" data-sec="180" style="margin-top:.4rem;font-size:.75rem"></div>';
+ q.innerHTML='<div class="opn"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn v rop" style="margin-bottom:.3rem;font-size:.8rem">إرسال النشاط للطالبات مجددًا</button><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button><div class="timer" data-sec="180" style="margin-top:.4rem;font-size:.75rem"></div>';
  a.appendChild(q);
  if(!LIVE){q.innerHTML='<b style="color:var(--pk)">الباركود يظهر في رابط الدرس</b><a class="btn p" href="'+SITE+'#'+a.closest('.slide').id+'" target="_blank" rel="noopener" style="display:block;margin-top:.5rem;text-decoration:none">افتحي هذا النشاط في رابط الدرس</a>';return}
- $('.qr',q).onclick=()=>{$('#dlgin').innerHTML='<h2>امسحي الرمز بجوالك</h2><div class="bigqr" id="bq"></div><p class="note" dir="ltr" style="word-break:break-all">'+esc(actUrl(id))+'</p><button class="btn y" style="margin-top:.8rem" id="dc">إغلاق</button>';$('#dlg').classList.add('on');drawQR($('#bq'),actUrl(id),520);$('#dc').onclick=closeDlg};
+ $('.rop',q).onclick=()=>pubOpen(id);
  $('.gal',q).onclick=()=>openGal(id);
  $('.cls',q).onclick=()=>{if(S.closed[id])delete S.closed[id];else S.closed[id]=Date.now();save();rebuild()}});
 $$('.qrb .timer').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span class="tv"></span><button>▶</button><button>↺</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
  b1.onclick=()=>{if(id){clearInterval(id);id=null;return}id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;t.classList.add('done')}},1000)};b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;t.classList.remove('done');fmt()}});
 function drawQR(el,u,size){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L});return}catch(e){}}el.innerHTML='<div class="empty">'+esc(u)+'</div>'}
-function redrawQR(){$$('.qrb .qr').forEach(b=>b.dataset.u='');renderQRs($('.slide.on'))}
-function renderQRs(root){if(!root||!LIVE)return;$$('.act',root).forEach(a=>{const q=$('.qrb',a);if(!q)return;const u=actUrl(a.dataset.id),box=$('.qr',q);if(box.dataset.u!==u){drawQR(box,u,220);box.dataset.u=u}});drawAct()}
-function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];
+function redrawQR(){$$('.jqr').forEach(b=>b.dataset.u='');drawJoin()}
+function renderQRs(root){if(!root||!LIVE)return;drawAct()}
+async function pubOpen(id){if(!LIVE)return;OPEN=id;drawAct();const body=JSON.stringify({s:S.sess,a:id,n:[0,1,2,3].map(i=>(S.nums[i]||String(i+1)).slice(0,4)),t:Date.now()});
+ for(let tr=0;tr<3;tr++){try{const r=await fetch(NT+ctrl(S.sess),{method:'POST',body});if(r.ok)return}catch(e){}await new Promise(z=>setTimeout(z,1500))}}
+function drawJoin(){if(!LIVE)return;const u=joinUrl();$$('.jqr').forEach(b=>{if(b.dataset.u!==u){drawQR(b,u,+b.dataset.sz||220);b.dataset.u=u}});const n=JOINED.size;$$('.jcnt').forEach(c=>c.innerHTML='انضمّت <b>'+n+'</b> طالبة');const jb=$('#jbtn');if(jb)jb.lastChild.textContent=' '+n}
+function joinDlg(){$('#dlgin').innerHTML='<h2>امسحي الرمز للدخول إلى الدرس</h2><div class="bigqr jqr" data-sz="520"></div><p class="jcnt big"></p><p class="note" dir="ltr" style="word-break:break-all">'+esc(joinUrl())+'</p><button class="btn y" id="dc">إغلاق</button>';$('#dlg').classList.add('on');drawJoin();$('#dc').onclick=closeDlg}
+if(LIVE&&!ANS){const jb=document.createElement('button');jb.id='jbtn';jb.className='navb';jb.style.cssText='background:var(--pk);color:#fff;padding:0 .7rem;font-size:.9rem';jb.innerHTML='📱 باركود الطالبات<span></span>';jb.onclick=joinDlg;$('#top').insertBefore(jb,$('#net'));
+ $$('.jhome').forEach(h=>{h.innerHTML='<div class="jcard"><div class="jqr" data-sz="230" title="تكبير"></div><div><h3>باركود الدخول للطالبات</h3><p>تمسحه الطالبة مرة واحدة في بداية الحصة، تكتب اسمها وتختار مجموعتها، ثم تنتظر. كل نشاط تصلين إليه يظهر على جوالها تلقائيًا.</p><p class="jcnt big"></p></div></div>';$('.jqr',h).onclick=joinDlg})}
+function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];const o=$('.opn',q);if(o)o.innerHTML=OPEN===id?'<b style="color:var(--gr)">● النشاط ظاهر الآن على جوالات الطالبات</b>':'<b style="color:var(--mute)">جارٍ فتح النشاط للطالبات…</b>';
  $('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
 function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
  $('#dlgin').innerHTML='<h2>حلول: '+esc(ACTS[id])+' <span class="chip">'+subs.length+'</span></h2><div class="galg">'+(subs.length?subs.map(x=>{const k=x.a+'|'+x.d,ok=!!S.marks[k];
@@ -973,54 +991,63 @@ function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-
  $('#dlg').classList.add('on','wide');$('#dc').onclick=()=>{closeDlg();$('#dlg').classList.remove('wide')};
  $$('[data-mk]',$('#dlgin')).forEach(b=>b.onclick=()=>{const k=b.dataset.mk;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();rebuild()})}
 
-/* ---------- صفحة الطالبة ---------- */
+/* ---------- صفحة الطالبة: باركود واحد للدخول ثم انتظار المعلمة ---------- */
 async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
  for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
  for(const qq of [0.72,0.6,0.5]){const d=c.toDataURL('image/jpeg',qq);if(d.length<850000)return d}sc*=0.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
-async function sendSub(meta,img){let blob;if(img){const bin=atob(img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'})}
- const url=NT+topic(meta.s)+'?message='+encodeURIComponent('J43:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
+async function post(sess,meta,img){let blob;if(img){const bin=atob(img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'})}
+ const url=NT+topic(sess)+'?message='+encodeURIComponent('J43:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
  for(let tr=0;tr<5;tr++){const r=await fetch(url,{method:'POST',body:blob});if(r.ok)return true;if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*2000));continue}throw new Error('http')}throw new Error('busy')}
-function studentPage(){
- const id=(prm.get('a')||'').toLowerCase().replace(/[^a-z0-9]/g,''),s=(prm.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),ng=Math.min(12,Math.max(0,parseInt(prm.get('g'))||0));
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function studentApp(){
+ const s=(prm.get('j')||prm.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),ng=Math.min(12,Math.max(0,parseInt(prm.get('g'))||0));
  document.body.classList.add('stu');const box=document.createElement('main');box.id='stu';document.body.appendChild(box);
- const act=document.querySelector('.act[data-id="'+id+'"]');
- if(!act||s.length<4){box.innerHTML='<div class="box"><h2>الرابط غير صحيح</h2><p>اطلبي من المعلمة مسح الباركود مرة أخرى.</p></div>';return}
- const sl=act.closest('.slide').cloneNode(true);sl.className='stuslide';sl.removeAttribute('id');
- $$('aside.lb,.rev,.ans,.qrb,.mcq,.strat,.note,[data-rand],.timer,.ansg,style',sl).forEach(x=>x.remove());$$('[id]',sl).forEach(x=>x.removeAttribute('id'));
- const nums=(prm.get('n')||'').split(',').map(x=>decodeURIComponent(x).slice(0,4));
- $$('input.sn',sl).forEach((inp,i)=>{const b=document.createElement('b');b.textContent=nums[i]||inp.value;inp.replaceWith(b)});
- const isD2=!!$('.lv',sl)&&id==='d2';
- box.innerHTML='<div class="sthd"><small>دوال ومتباينات الجذر التربيعي · إعداد المعلمة: هند العديني</small><h1>'+esc(ACTS[id])+'</h1></div>';
- box.appendChild(sl);
- const f=document.createElement('div');f.className='box stform';
- const savedN=(()=>{try{return localStorage.getItem('j43_name')||''}catch(e){return''}})(),savedG=(()=>{try{return localStorage.getItem('j43_g_'+s)||''}catch(e){return''}})();
- f.innerHTML='<label for="sn1"><b>اسمك</b></label><input id="sn1" maxlength="40" placeholder="اكتبي اسمك" value="'+esc(savedN)+'">'+
-  (ng?'<label for="sg1"><b>مجموعتك</b></label><select id="sg1"><option value="">اختاري مجموعتك</option>'+Array.from({length:ng},(_,i)=>'<option value="'+i+'"'+(savedG===String(i)?' selected':'')+'>مجموعة '+(i+1)+'</option>').join('')+'</select>':'')+
-  (isD2?'<label for="so1"><b>رقمك</b></label><select id="so1"><option value="">اختاري رقمك</option>'+[0,1,2,3].map(i=>{const v=nums[i]||String(i+1);return '<option value="'+esc(v)+'">الطالبات رقم '+esc(v)+'</option>'}).join('')+'</select>':'')+
-  '<label for="st1"><b>اكتبي حلك</b> <small>(اختياري إذا أرفقتِ صورة)</small></label><textarea id="st1" rows="3"></textarea>'+
-  '<label class="btn y phl">📷 صوّري حلك من الورقة<input type="file" id="sp1" accept="image/*" capture="environment" hidden></label><div id="spv"></div>'+
-  '<button class="btn p" id="sgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">إرسال الحل</button><div id="smsg" class="big" style="margin-top:.6rem"></div>';
- box.appendChild(f);
- const msg=t=>{$('#smsg').innerHTML=t};let photo=null;
- const doneK='j43_done_'+s+'_'+id;const done=()=>{try{return localStorage.getItem(doneK)==='1'}catch(e){return false}};
- let dev='';try{dev=localStorage.getItem('j43_dev')||'';if(!dev){dev=rnd(16,ALN);localStorage.setItem('j43_dev',dev)}}catch(e){dev=rnd(16,ALN)}
- const lock=t=>{$('#sgo').disabled=true;$$('#stu input,#stu textarea,#stu select').forEach(x=>x.disabled=true);msg(t)};
- if(done())lock('✅ أرسلتِ حلك لهذا النشاط من هذا الجهاز.');
- $('#sp1').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(fl);$('#spv').innerHTML='<img src="'+photo+'" alt="صورة الحل" style="max-width:100%;max-height:300px;border-radius:14px;margin-top:.5rem">';msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
- $('#sgo').onclick=async()=>{const n=$('#sn1').value.trim();if(!n){msg('اكتبي اسمك أولًا.');return}
-  let g=-1;if(ng){const v=$('#sg1').value;if(v===''){msg('اختاري مجموعتك.');return}g=+v}
-  let no='';if(isD2){no=$('#so1').value;if(!no){msg('اختاري رقمك.');return}}
-  const txt=$('#st1').value.trim();if(!txt&&!photo){msg('اكتبي حلك أو أرفقي صورة له.');return}
-  try{localStorage.setItem('j43_name',n);localStorage.setItem('j43_g_'+s,String(g))}catch(e){}
-  $('#sgo').disabled=true;msg('جارٍ الإرسال…');
-  try{await sendSub({s,a:id,d:dev,n,g,no,txt},photo);try{localStorage.setItem(doneK,'1')}catch(e){}lock('✅ وصل حلك إلى المعلمة، شكرًا يا '+esc(n)+'!')}
-  catch(e){$('#sgo').disabled=false;msg('تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة.')}};
+ if(s.length<4){box.innerHTML='<div class="box"><h2>الرابط غير صحيح</h2><p>اطلبي من المعلمة مسح الباركود مرة أخرى.</p></div>';return}
+ let dev=lsg('j43_dev');if(!dev){dev=rnd(16,ALN);lss('j43_dev',dev)}
+ let me=null;try{me=JSON.parse(lsg('j43_me_'+s))}catch(e){}
+ let cur=null,lastT=0,ces=null;
+ const head=t=>'<div class="sthd"><small>دوال ومتباينات الجذر التربيعي · إعداد المعلمة: هند العديني</small><h1>'+t+'</h1></div>';
+ function joinForm(){box.innerHTML=head('أهلًا بكِ في درس اليوم')+'<div class="box stform"><label for="sn1"><b>اسمك</b></label><input id="sn1" maxlength="40" placeholder="اكتبي اسمك" value="'+esc(lsg('j43_name')||'')+'">'+
+  (ng?'<label for="sg1"><b>مجموعتك</b></label><select id="sg1"><option value="">اختاري مجموعتك</option>'+Array.from({length:ng},(_,i)=>'<option value="'+i+'">مجموعة '+(i+1)+'</option>').join('')+'</select>':'')+
+  '<button class="btn p" id="jgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">دخول</button><div id="smsg" class="big"></div></div>';
+  $('#jgo').onclick=async()=>{const n=$('#sn1').value.trim();if(!n){$('#smsg').textContent='اكتبي اسمك أولًا.';return}let g=-1;if(ng){const v=$('#sg1').value;if(v===''){$('#smsg').textContent='اختاري مجموعتك.';return}g=+v}
+   me={n,g};lss('j43_me_'+s,JSON.stringify(me));lss('j43_name',n);$('#jgo').disabled=true;$('#smsg').textContent='جارٍ الدخول…';
+   try{await post(s,{s,k:'join',d:dev,n,g})}catch(e){}wait()}}
+ function wait(msg){cur=null;box.innerHTML=head('مرحبًا يا '+esc(me.n))+'<div class="box waitc"><div class="pulse"></div><h2>'+(msg||'انتظري فتح المعلمة للنشاط')+'</h2><p class="note">سيظهر النشاط هنا تلقائيًا، اتركي الصفحة مفتوحة.</p><button class="btn y" id="chg" style="margin-top:.6rem">تغيير الاسم</button></div>';
+  $('#chg').onclick=()=>{lss('j43_me_'+s,'');me=null;joinForm()};listen()}
+ function listen(){if(ces)return;try{ces=new EventSource(NT+ctrl(s)+'/sse?since=all')}catch(e){return}
+  ces.onmessage=e=>{let o,m;try{o=JSON.parse(e.data);if(o.event!=='message')return;m=JSON.parse(o.message)}catch(x){return}
+   if(!m||m.s!==s||!(m.t>lastT))return;lastT=m.t;clearTimeout(listen.h);listen.h=setTimeout(()=>{if(!me)return;if(!m.a||!ACTS[m.a]){wait();return}if(m.a!==cur)openAct(m.a,m)},120)}}
+ function openAct(id,m){cur=id;const act=document.querySelector('.act[data-id="'+id+'"]');
+  const sl=act.closest('.slide').cloneNode(true);sl.className='stuslide';sl.removeAttribute('id');
+  $$('aside.lb,.rev,.ans,.qrb,.mcq,.strat,.note,[data-rand],.timer,.ansg,style',sl).forEach(x=>x.remove());$$('[id]',sl).forEach(x=>x.removeAttribute('id'));
+  const nums=Array.isArray(m.n)?m.n.map(x=>String(x).slice(0,4)):[];
+  $$('input.sn',sl).forEach((inp,i)=>{const b=document.createElement('b');b.textContent=nums[i]||inp.value;inp.replaceWith(b)});
+  const isD2=id==='d2',doneK='j43_done_'+s+'_'+id;
+  box.innerHTML=head(esc(ACTS[id]));box.appendChild(sl);
+  const f=document.createElement('div');f.className='box stform';
+  f.innerHTML='<div><b>باسم:</b> '+esc(me.n)+(me.g>=0?' · مجموعة '+(me.g+1):'')+'</div>'+
+   (isD2?'<label for="so1"><b>رقمك</b></label><select id="so1"><option value="">اختاري رقمك</option>'+[0,1,2,3].map(i=>{const v=nums[i]||String(i+1);return '<option value="'+esc(v)+'">الطالبات رقم '+esc(v)+'</option>'}).join('')+'</select>':'')+
+   '<label for="st1"><b>اكتبي حلك</b> <small>(اختياري إذا أرفقتِ صورة)</small></label><textarea id="st1" rows="3"></textarea>'+
+   '<label class="btn y phl">📷 صوّري حلك من الورقة<input type="file" id="sp1" accept="image/*" capture="environment" hidden></label><div id="spv"></div>'+
+   '<button class="btn p" id="sgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">إرسال الحل</button><div id="smsg" class="big" style="margin-top:.6rem"></div>';
+  box.appendChild(f);window.scrollTo(0,0);
+  const msg=t=>{$('#smsg').innerHTML=t};let photo=null;
+  const lock=t=>{$('#sgo').disabled=true;$$('#stu .stform input,#stu .stform textarea,#stu .stform select').forEach(x=>x.disabled=true);msg(t)};
+  if(lsg(doneK)==='1')lock('✅ أرسلتِ حلك لهذا النشاط. انتظري النشاط التالي.');
+  $('#sp1').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(fl);$('#spv').innerHTML='<img src="'+photo+'" alt="صورة الحل" style="max-width:100%;max-height:300px;border-radius:14px;margin-top:.5rem">';msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
+  $('#sgo').onclick=async()=>{let no='';if(isD2){no=$('#so1').value;if(!no){msg('اختاري رقمك.');return}}
+   const txt=$('#st1').value.trim();if(!txt&&!photo){msg('اكتبي حلك أو أرفقي صورة له.');return}
+   $('#sgo').disabled=true;msg('جارٍ الإرسال…');
+   try{await post(s,{s,a:id,d:dev,n:me.n,g:me.g,no,txt},photo);lss(doneK,'1');lock('✅ وصل حلك إلى المعلمة، شكرًا يا '+esc(me.n)+'! انتظري النشاط التالي.')}
+   catch(e){$('#sgo').disabled=false;msg('تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة.')}}}
+ if(me&&me.n)wait();else joinForm();
 }
 
 /* ---------- أرقام الطالبات ---------- */
 $$('.sn').forEach(i=>{if(S.nums[i.dataset.sn])i.value=S.nums[i.dataset.sn];i.addEventListener('change',()=>{S.nums[i.dataset.sn]=i.value.trim();save()})});
 /* ---------- البدء ---------- */
-if(ANS)studentPage();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
+if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
 }
 </script>
 </body>
