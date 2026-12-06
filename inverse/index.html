@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العلاقات والدوال العكسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: مرح، واضح، كبير الخط لعرضه على السبورة الذكية أمام الطالبات
+   IDEA: مرآة المستقيم y=x — كل شيء يُقلب ويعود
+   PICTURE: مستويات إحداثية حيّة وآلات دوال تعمل
+   COLOUR and TYPE: ألوان زاهية مسطّحة (فوشي، فيروزي، أصفر شمسي، برتقالي، أخضر) على أرضية عاجية؛ خط Cairo
+   LAYOUT: مسرح 1600×900 يتكيّف مع الشاشة، شريط علوي ثابت، لوحة التعزيز يمين كل نشاط */
+:root{--pk:#ff2e88;--cy:#00b5d8;--sun:#ffc21a;--or:#ff7a00;--gr:#16b65c;--bl:#2f6bff;--rd:#f43b3b;--tl:#00a99d;--ink:#1d1b33;--bg:#fff9ef;--card:#fff;--mut:#6b6880;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1d1b33;overflow:hidden;font-family:Cairo,Tahoma,sans-serif;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform-origin:center;background:var(--bg);overflow:hidden;font-size:26px;line-height:1.6}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+input,select{font:inherit;font-size:22px;border:2px solid #d8d3e6;border-radius:12px;padding:6px 12px;background:#fff;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--cy);outline-offset:2px}
+.katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="stage">
+<style>
+.top{position:absolute;inset:0 0 auto 0;height:86px;display:flex;align-items:center;gap:14px;padding:0 22px;background:var(--ink);color:#fff;z-index:5}
+.ib{width:60px;height:60px;display:grid;place-items:center;background:#ffffff1a;color:#fff;flex:none}
+.ib:hover{background:#ffffff33}.ib svg{width:32px;height:32px}
+.ib.home{background:var(--sun);color:var(--ink)}
+.chip{padding:4px 18px;border-radius:30px;font-weight:700;font-size:21px;white-space:nowrap}
+.ttl{flex:1;font-weight:900;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:20px;opacity:.8;white-space:nowrap}
+.sl{position:absolute;top:86px;inset-inline:0;bottom:0;padding:22px 40px 28px;overflow:auto;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.tag{display:inline-block;padding:2px 20px;border-radius:30px;color:#fff;font-weight:900;font-size:24px;margin-bottom:8px}
+h2{font-size:46px;line-height:1.15;margin:0 0 14px;font-weight:900}
+h3{font-size:32px;margin:0 0 8px;font-weight:900}
+.card{background:var(--card);border-radius:22px;padding:18px 24px;box-shadow:0 6px 0 #0000000f,0 2px 14px #1d1b3314}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.btn{padding:8px 22px;font-weight:700;color:#fff;background:var(--bl);font-size:23px}
+.btn.pk{background:var(--pk)}.btn.gr{background:var(--gr)}.btn.or{background:var(--or)}.btn.cy{background:var(--cy)}.btn.ghost{background:#ece8f6;color:var(--ink)}.btn.rd{background:var(--rd)}
+.big{font-size:34px;font-weight:900}
+.mut{color:var(--mut);font-size:22px}
+.ans{background:#e9fbf1;border-inline-start:8px solid var(--gr);border-radius:14px;padding:10px 18px;margin-top:10px}
+.step{opacity:0;transform:translateX(-20px);transition:.4s;max-height:0;overflow:hidden}
+.step.on{opacity:1;transform:none;max-height:300px}
+.plot{background:#fff;border-radius:18px;width:100%;aspect-ratio:1;display:block;direction:ltr}
+.plot .gl{stroke:#e9e6f2;stroke-width:1}.plot .ax{stroke:#1d1b33;stroke-width:2}
+.plot text{font:13px Cairo;fill:#6b6880}
+.leg{display:flex;gap:10px;flex-wrap:wrap}
+.leg button{padding:4px 14px;font-size:20px;font-weight:700;border:3px solid currentColor;background:#fff}
+.leg button.off{opacity:.35}
+</style>
+<header class="top">
+  <button class="ib home" id="bHome" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></button>
+  <span class="chip" id="chip"></span>
+  <div class="ttl" id="ttl"></div>
+  <span id="net" title="اتصال استقبال الحلول"></span><span class="cnt" id="cnt"></span>
+  <button class="ib" id="bPrev" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg></button>
+  <button class="ib" id="bNext" title="التالي" aria-label="التالي"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+  <button class="ib" id="bLB" title="لوحة التعزيز" aria-label="لوحة التعزيز"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h4zm0 5H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 9V8z"/></svg></button>
+  <button class="ib" id="bSet" title="الإعدادات والروابط" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.7a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.7a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  <button class="ib" id="bFS" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+</header>
+<main id="view"></main>
+
+<style>
+/* الصفحة الرئيسية */
+.hero{display:flex;align-items:center;gap:26px;margin-bottom:14px}
+.hero .num{background:var(--pk);color:#fff;font-weight:900;font-size:56px;padding:0 26px;border-radius:22px}
+.hgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.hc{background:#fff;border-radius:16px;padding:10px 12px 12px;text-align:start;font-size:19px;line-height:1.35;font-weight:700;border-top:8px solid var(--c);min-height:84px;box-shadow:0 4px 0 #0000000d}
+.hc:hover{transform:translateY(-3px);box-shadow:0 8px 0 #00000014}
+.hc i{font-style:normal;display:block;color:var(--c);font-size:16px;font-weight:900}
+.sess{font-size:28px;font-weight:900;margin:6px 0 8px;display:flex;align-items:center;gap:12px}
+.sess::after{content:"";flex:1;height:4px;background:currentColor;opacity:.25;border-radius:4px}
+</style>
+
+<style>
+/* الأنشطة ولوحة التعزيز */
+.actw{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:20px;align-items:start}
+.lb{background:var(--ink);color:#fff;border-radius:22px;padding:14px;position:sticky;top:0}
+.lb h3{font-size:25px;display:flex;align-items:center;gap:8px;color:var(--sun)}
+.lbl{display:flex;flex-direction:column;gap:7px;max-height:560px;overflow:auto}
+.lr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:center;background:#ffffff14;border-radius:12px;padding:4px 8px;font-size:19px;line-height:1.3}
+.lr .rk{font-weight:900;color:var(--sun);text-align:center}
+.lr .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-inline-start:6px solid var(--gc);padding-inline-start:6px}
+.lr .pt{font-weight:900;font-size:24px}
+.lr .pb{grid-column:1/-1;display:flex;gap:5px}
+.lr .pb button{flex:1;padding:2px 0;font-size:17px;font-weight:900;background:#ffffff26;color:#fff}
+.lr .pb button:hover{background:var(--pk)}
+.lr.first{background:#ffc21a33}
+.lbadd{display:flex;gap:6px;margin-top:10px}.lbadd input{flex:1;font-size:18px;padding:4px 8px}
+.lbadd button{background:var(--gr);color:#fff;font-weight:900;padding:0 12px}
+.empty{font-size:18px;opacity:.75;line-height:1.5}
+.side2{display:flex;flex-direction:column;gap:10px}
+.strat{background:var(--sun);border-radius:20px;padding:10px 14px;font-size:19px;line-height:1.4}
+.strat b{display:block;font-size:24px;font-weight:900}
+.tmr{background:#fff;border-radius:20px;padding:10px 14px;text-align:center;box-shadow:0 4px 0 #0000000d}
+.tmr .tv{font-size:44px;font-weight:900;line-height:1.2;color:var(--bl);font-variant-numeric:tabular-nums}
+.tmr.end .tv{color:var(--rd);animation:bl 1s infinite}@keyframes bl{50%{opacity:.3}}
+.tmr .row{justify-content:center;gap:6px}.tmr button{padding:4px 12px;font-size:19px;font-weight:700;background:#ece8f6}
+.qr{background:#fff;border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 #0000000d;font-size:19px;line-height:1.4}
+.qr .qi{width:176px;height:176px;margin:4px auto;display:grid;place-items:center;background:#f3f0fa;border-radius:12px}
+.qr .qi svg{width:176px;height:176px}
+.qr a,.qr button{display:block;width:100%;margin-top:6px;padding:6px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;background:var(--pk);color:#fff}
+.qr button.ed{background:#ece8f6;color:var(--ink)}
+.qr input{width:100%;font-size:16px;margin-top:6px;direction:ltr}
+</style>
+
+<style>
+/* أسئلة التحصيلي */
+.mcq .qn{display:inline-block;background:var(--rd);color:#fff;border-radius:12px;padding:0 14px;font-weight:900;font-size:21px}
+.mcq .stem{font-size:32px;font-weight:700;margin:10px 0 14px}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.op{background:#fff;border:4px solid #e4dff0;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:28px;min-height:120px;justify-content:center}
+.op b{background:var(--ink);color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:22px}
+.op:hover{border-color:var(--cy)}
+.op.ok{border-color:var(--gr);background:#e9fbf1}.op.ok b{background:var(--gr)}
+.op.no{border-color:var(--rd);background:#fff0f0;animation:sh .4s}.op.no b{background:var(--rd)}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ops.ltr{direction:rtl}
+</style>
+
+<style>
+/* الترابط الرأسي */
+.chain{display:flex;align-items:center;justify-content:center;gap:0;margin:10px 0 22px}
+.ln{width:118px;height:118px;border-radius:50%;font-size:34px;font-weight:900;color:#fff;background:var(--c);box-shadow:0 8px 0 #00000022;position:relative}
+.ln.cur::after{content:"درسنا";position:absolute;bottom:-40px;inset-inline:0;font-size:20px;color:var(--pk)}
+.ln.sel{transform:scale(1.15);outline:6px solid var(--ink)}
+.lk{width:40px;height:8px;background:#d8d3e6}
+.linfo{min-height:230px;border-top:12px solid var(--c,#ccc)}
+/* شريط الذكريات */
+.film{background:#1d1b33;border-radius:20px;padding:26px 20px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.film::before,.film::after{content:"";position:absolute;inset-inline:16px;height:14px;background:repeating-linear-gradient(90deg,#fff9ef 0 22px,transparent 22px 44px);border-radius:4px}
+.film::before{top:6px}.film::after{bottom:6px}
+.fr{background:#fff;border-radius:12px;padding:14px;font-size:22px;min-height:150px;text-align:start}
+.fr .fn{font-weight:900;color:var(--pk);font-size:26px}
+.fr.done{outline:5px solid var(--gr)}
+/* المستويات */
+.lv{border-radius:22px;padding:16px 20px;color:var(--ink);background:#fff;border-top:14px solid var(--c)}
+.lv h3{color:var(--c)}
+.lv .q{padding:6px 0;border-bottom:2px dashed #eee;font-size:24px}
+/* الأركان */
+.corn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cn{border-radius:22px;padding:16px;font-size:30px;text-align:center;color:#fff;font-weight:700}
+/* نافذة */
+.mod{position:absolute;inset:0;background:#1d1b33cc;display:grid;place-items:center;z-index:50}
+.mod .card{width:760px;max-height:820px;overflow:auto}
+.ovl{position:absolute;inset:86px 0 0 0;background:#fff;z-index:40;display:flex;flex-direction:column}
+.ovl iframe{flex:1;border:0;width:100%}
+.ovl>.row{padding:8px 16px;background:var(--ink)}
+
+/* استقبال الحلول */
+#net{width:16px;height:16px;border-radius:50%;background:#888;flex:none}#net.on{background:#16b65c;box-shadow:0 0 0 4px #16b65c44}#net.off{background:#f43b3b}
+.lsub{font-size:18px;font-weight:900;color:var(--cy);margin:8px 0 2px}
+.sr{display:grid;grid-template-columns:28px minmax(0,1fr) auto 18px;gap:6px;align-items:center;background:#ffffff10;border-radius:10px;padding:3px 8px;font-size:18px;line-height:1.3}
+.sr .rk{color:var(--sun);font-weight:900;text-align:center}.sr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.sr small{opacity:.7;margin-inline-start:6px;font-size:14px}.sr b{font-size:20px;color:var(--sun)}.sr i{color:var(--gr);font-style:normal;font-weight:900}
+.qr .qi{border:0;padding:0;cursor:zoom-in}
+.qr .qc{font-size:20px;margin:4px 0}
+.qr button.vw{background:var(--pk);color:#fff}
+.bq svg{width:620px;height:620px}
+.gal{background:#1d1b33}.gg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:16px;align-content:start}
+.gc{background:#fff;border-radius:18px;padding:12px 14px;font-size:20px;line-height:1.45;border:5px solid transparent;display:flex;flex-direction:column;gap:6px}.gc.ok{border-color:var(--gr)}
+.gc img{width:100%;max-height:300px;object-fit:contain;background:#f3f0fa;border-radius:10px;cursor:zoom-in}
+.gc .tx{background:#f6f4fb;border-radius:10px;padding:6px 10px;white-space:pre-wrap}
+.mc{display:inline-block;border-radius:10px;padding:0 10px;margin:2px;font-weight:900;background:#eee}.mc.ok{background:#d8f8e6;color:#0c7a3c}.mc.no{background:#ffe0e0;color:#c0262c}
+/* صفحة الطالبة */
+html:has(body.stu),body.stu{overflow:auto;height:auto;background:#fff9ef}
+body.stu{font-size:19px;line-height:1.7}
+#app{max-width:640px;margin:0 auto;padding:0 12px 40px}
+#app .sh{background:var(--ink);color:#fff;margin:0 -12px 12px;padding:12px 16px;display:flex;flex-direction:column}
+#app .sh span{font-size:15px;color:var(--sun)}#app .sh b{font-size:24px}
+#app .sc{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 0 #0000000d}
+#app input,#app select,#app textarea{width:100%;font-size:18px;margin:4px 0 10px;font-family:inherit}
+#app .qh{display:inline-block;background:var(--pk);color:#fff;border-radius:10px;padding:0 12px;font-weight:900}
+#app .qs{font-size:20px;margin:8px 0;overflow-x:auto}
+#app .sm{color:var(--mut);margin:0;font-size:16px}
+#app .so{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .so button{background:#fff;border:3px solid #e4dff0;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;min-height:76px}
+#app .so button b{background:var(--ink);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+#app .so button.sel{border-color:var(--pk);background:#ffe6f1}#app .so button.sel b{background:var(--pk)}
+#app .ph{display:block;text-align:center;background:var(--cy);color:#fff;font-weight:900;border-radius:14px;padding:14px;font-size:22px;cursor:pointer}
+#pv img{width:100%;border-radius:12px;margin-top:8px}
+#go{width:100%;background:var(--gr);color:#fff;font-weight:900;font-size:24px;padding:14px;border-radius:16px}#go:disabled{opacity:.6}
+#msg{margin-top:10px;font-size:19px;text-align:center;font-weight:700}
+</style>
+</div>
+
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='hind-inverse-4-2';
+const st={groups:[],links:{},video:'',cur:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const FILE=!/claude/i.test(location.hostname);
+const GC=['#ff2e88','#00b5d8','#ffc21a','#16b65c','#ff7a00','#2f6bff','#00a99d','#f43b3b','#9b5de5','#8ac926'];
+const SEC={
+ 'تهيئة':'#ff7a00','الترابط':'#2f6bff','أهداف':'#00a99d','تشويق':'#ff2e88','ربط':'#16b65c','مفهوم':'#2f6bff',
+ 'مثال':'#ff2e88','معالجة':'#f43b3b','تحقق من فهمك':'#ff7a00','تعليم متمايز':'#00a99d','تقويم':'#1d1b33','ختامي':'#9b5de5','ذكريات':'#00b5d8','أدوات':'#6b6880'};
+const fmt=v=>!isFinite(v)?'غير معرّف':(Math.round(v*1000)/1000).toString().replace('-','−');
+
+/* ===== أسئلة التحصيلي (من الملف المرفق) ===== */
+const T={
+1:{s:R`إذا كان $f(x)=3x-7$ فإن $f^{-1}(x)$ تساوي`,o:[R`$3x+7$`,R`$-3x+7$`,R`$\dfrac{x+7}{3}$`,R`$\dfrac{x-7}{3}$`],a:2,w:R`$y=3x-7\Rightarrow x=3y-7\Rightarrow y=\dfrac{x+7}{3}$`},
+2:{s:R`إذا كان $f(x)=\dfrac{x-3}{5}$ فإن $f^{-1}(x)=\dots$`,o:[R`$3x+5$`,R`$5x+3$`,R`$\dfrac{x-3}{5}$`,R`$\dfrac{5}{x-3}$`],a:1,w:R`$x=\dfrac{y-3}{5}\Rightarrow 5x=y-3\Rightarrow y=5x+3$ ، وللتأكد: $f\!\left(5x+3\right)=\dfrac{5x+3-3}{5}=x$`},
+3:{s:R`ما قيمة $f^{-1}(x)$ للدالة $f(x)=\sqrt[3]{x-5}$`,o:[R`$x^3+5$`,R`$x^3+3$`,R`$-\dfrac{x^3}{5}$`,R`$x$`],a:0,w:R`$x=\sqrt[3]{y-5}\Rightarrow x^3=y-5\Rightarrow y=x^3+5$`},
+4:{s:R`الدالة العكسية لـ $f(x)=\sqrt{x+3}$ هي`,o:[R`$x^2+3$`,R`$x^2-3$`,R`$x^3-3$`,R`$2x-3$`],a:1,w:R`$x=\sqrt{y+3}\Rightarrow x^2=y+3\Rightarrow y=x^2-3\ ,\ x\ge 0$`},
+5:{s:R`الدالة العكسية لـ $f(x)=x^2+3$ هي`,o:[R`$\sqrt{x-3}$`,R`$\sqrt{x+3}$`,R`$\sqrt{x}+3$`,R`$\sqrt{x}-3$`],a:0,w:R`$x=y^2+3\Rightarrow y^2=x-3\Rightarrow y=\sqrt{x-3}$ (بعد تقييد المجال $x\ge0$)`},
+6:{s:R`الدالة العكسية لـ $f(x)=\dfrac{1-x}{2}$ هي`,o:[R`$-2x+1$`,R`$2x-1$`,R`$-2x-1$`,R`$2x+1$`],a:0,w:R`$x=\dfrac{1-y}{2}\Rightarrow 2x=1-y\Rightarrow y=-2x+1$`},
+7:{s:R`إذا كان $f(x)=(2x+1)(3x^{-1})$ فإن $f^{-1}(x)$ تساوي`,o:[R`$5x+3$`,R`$3x+5$`,R`$\dfrac{3}{x-6}$`,R`$\dfrac{5}{x-3}$`],a:2,w:R`$f(x)=\dfrac{3(2x+1)}{x}=6+\dfrac{3}{x}$ ، $x=6+\dfrac{3}{y}\Rightarrow y=\dfrac{3}{x-6}$`},
+8:{s:R`العلاقة العكسية للعلاقة $\{(2,5),(3,7)\}$ هي`,o:[R`$\{(5,2),(7,3)\}$`,R`$\{(-5,-2),(-3,-7)\}$`,R`$\{(5,2),(3,7)\}$`,R`$\{(2,5),(7,3)\}$`],a:0,w:R`نبدّل الإحداثيين في كل زوج: $(2,5)\to(5,2)$ ، $(3,7)\to(7,3)$`}
+};
+const mcq=(n,lab)=>R`<div class="mcq" data-n="${n}"><span class="qn">${lab||'سؤال المعالجة'} — رقم ${n} من ملف التحصيلي</span><div class="stem">${T[n].s}</div><div class="ops">${T[n].o.map((o,i)=>`<button class="op" data-i="${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="ans" hidden>${T[n].w}</div></div>`;
+
+/* ===== أدوات مشتركة ===== */
+const steps=(arr)=>`<div class="stps">${arr.map(s=>`<div class="step">${s}</div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn pk nx">الخطوة التالية</button><button class="btn ghost rs">من البداية</button></div>`;
+const reveal=(label,html,cls='gr')=>`<button class="btn ${cls} rv">${label}</button><div class="ans" hidden>${html}</div>`;
+const strat=(name,how)=>`<div class="strat"><b>الاستراتيجية: ${name}</b>${how}</div>`;
+const timer=m=>`<div class="tmr" data-m="${m}"><div class="mut">الزمن ${m} دقائق</div><div class="tv">${String(m).padStart(2,'0')}:00</div><div class="row"><button data-t="go">تشغيل</button><button data-t="pa">إيقاف</button><button data-t="re">إعادة</button></div></div>`;
+const qrBox=id=>`<div class="qr" data-id="${id}"></div>`;
+const act=(id,o,body)=>`<div class="actw"><aside class="lb"><h3>لوحة التعزيز</h3><div class="lbl"></div><form class="lbadd"><input placeholder="مجموعة جديدة" aria-label="اسم المجموعة"><button aria-label="إضافة">+</button></form></aside><div>${body}</div><div class="side2">${o.st?strat(o.st,o.how):''}${o.m?timer(o.m):''}${qrBox(id)}</div></div>`;
+
+/* راسم المستوى الإحداثي */
+function plot(svg,o){
+ const Rr=o.R||10,W=400,k=W/(2*Rr),X=x=>(x+Rr)*k,Y=y=>(Rr-y)*k;let g='';
+ for(let i=-Rr;i<=Rr;i++){g+=`<line class="gl" x1="${X(i)}" y1="0" x2="${X(i)}" y2="${W}"/><line class="gl" y1="${Y(i)}" x1="0" y2="${Y(i)}" x2="${W}"/>`}
+ g+=`<line class="ax" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${W}"/>`;
+ const sp=Rr>6?2:1;for(let i=-Rr+sp;i<Rr;i+=sp){if(i){g+=`<text x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${i}</text><text x="${X(0)-5}" y="${Y(i)+4}" text-anchor="end">${i}</text>`}}
+ g+=`<text x="${W-8}" y="${Y(0)-6}" style="font-size:16px;fill:#1d1b33">x</text><text x="${X(0)+6}" y="16" style="font-size:16px;fill:#1d1b33">y</text>`;
+ (o.fns||[]).filter(f=>!f.off).forEach(f=>{let d='',pen=false;const a=f.d?f.d[0]:-Rr,b=f.d?f.d[1]:Rr;
+  for(let i=0;i<=600;i++){const x=a+(b-a)*i/600,y=f.f(x);if(!isFinite(y)||Math.abs(y)>Rr*3){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+  g+=`<path d="${d}" fill="none" stroke="${f.c}" stroke-width="${f.w||4}" ${f.dash?'stroke-dasharray="9 7"':''} stroke-linecap="round"/>`});
+ (o.poly||[]).forEach(p=>{g+=`<polygon points="${p.p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${p.c}22" stroke="${p.c}" stroke-width="4"/>`});
+ (o.pts||[]).forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" fill="${p[2]||'#ff2e88'}" stroke="#fff" stroke-width="2"/>${p[3]?`<text x="${X(p[0])+9}" y="${Y(p[1])-9}" style="font-size:17px;font-weight:900;fill:${p[2]||'#ff2e88'}">${esc(p[3])}</text>`:''}`});
+ if(o.hl!=null)g+=`<line x1="0" x2="${W}" y1="${Y(o.hl)}" y2="${Y(o.hl)}" stroke="#ff7a00" stroke-width="4" stroke-dasharray="12 6"/>`;
+ svg.setAttribute('viewBox','0 0 400 400');svg.innerHTML=g;
+}
+const ID=x=>x;
+/* ===== الشرائح ===== */
+const S=[];const add=o=>{S.push(o);return o};
+
+/* ---------- الحصة الأولى ---------- */
+add({s:1,sec:'تهيئة',t:'البداية',h:()=>R`
+<div style="display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;height:100%">
+ <div>
+  <div class="card" style="background:var(--ink);color:#fff;font-size:34px;line-height:1.7;text-align:center;margin-bottom:26px">اللهمّ علّمنا ما ينفعنا، وانفعنا بما علّمتنا، وزدنا علمًا</div>
+  <div class="hero"><span class="num">4-2</span><div><h2 style="font-size:64px;margin:0">العلاقات والدوال العكسية</h2><div style="font-size:30px;color:var(--cy);font-weight:700;direction:ltr;text-align:end">Inverse Functions and Relations</div></div></div>
+  <div class="row" style="margin-top:20px"><span class="tag" style="background:var(--gr);font-size:30px;padding:6px 26px">إعداد المعلمة: هند العديني</span><span class="tag" style="background:var(--or);font-size:26px">حصتان</span></div>
+  <div class="row" style="margin-top:28px"><button class="btn pk" data-go="1" style="font-size:30px;padding:12px 34px">ابدئي الحصة الأولى</button><button class="btn cy" data-go="home" style="font-size:30px;padding:12px 34px">الصفحة الرئيسية</button></div>
+ </div>
+ <svg class="plot" id="coverP"></svg>
+</div>`,on:el=>{const s=$('#coverP',el);let t=0;const f={f:x=>0.08*x**3+1,c:'#ff2e88',w:6},g={f:x=>Math.cbrt((x-1)/0.08),c:'#00b5d8',w:6},m={f:ID,c:'#ffc21a',w:4,dash:1};plot(s,{fns:[f,g,m]})}});
+
+add({s:1,sec:'الترابط',t:'الترابط الرأسي لدروس الفصل',h:()=>R`
+<span class="tag" style="background:var(--bl)">الترابط الرأسي</span>
+<h2>الفصل الرابع: العلاقات والدوال العكسية والجذرية</h2>
+<p class="mut" style="margin:0">اضغطي على رقم الدرس ليظهر اسمه وفكرته الأساسية</p>
+<div class="chain">${L.map((l,i)=>`${i?'<span class="lk"></span>':''}<button class="ln ${i==1?'cur':''}" data-l="${i}" style="--c:${l.c}">4-${i+1}</button>`).join('')}</div>
+<div class="card linfo" id="linfo"><div class="big" style="color:var(--mut)">اختاري درسًا…</div></div>`,
+on:el=>{el.addEventListener('click',e=>{const b=e.target.closest('.ln');if(!b)return;$$('.ln',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const l=L[b.dataset.l],box=$('#linfo',el);box.style.setProperty('--c',l.c);box.innerHTML=`<div class="row"><span class="tag" style="background:${l.c}">الدرس 4-${+b.dataset.l+1}</span><h3 style="margin:0;font-size:40px;color:${l.c}">${l.n}</h3></div><p style="margin:8px 0;font-size:30px"><b>الفكرة الأساسية:</b> ${l.i}</p><p class="mut" style="font-size:24px;margin:0"><b>صلته بدرسنا:</b> ${l.r}</p>`;math(box)})}});
+const L=[
+ {n:'العمليات على الدوال',c:'#2f6bff',i:R`جمع الدوال وطرحها وضربها وقسمتها، وإيجاد تركيب دالتين $[f\circ g](x)=f(g(x))$.`,r:'التركيب هو الأداة التي نتحقق بها أن دالتين كلٌّ منهما عكسية للأخرى.'},
+ {n:'العلاقات والدوال العكسية',c:'#ff2e88',i:R`إيجاد العلاقة العكسية بتبديل الإحداثيين، وإيجاد الدالة العكسية $f^{-1}$ والتحقق منها بالتركيب.`,r:'هذا هو درس اليوم.'},
+ {n:'دوال ومتباينات الجذر التربيعي',c:'#00a99d',i:R`تمثيل دوال الجذر التربيعي $y=\sqrt{x}$ ومتبايناتها وتحليلها.`,r:R`الدالة $\sqrt{x}$ هي الدالة العكسية لـ $x^2$ بعد تقييد مجالها.`},
+ {n:'الجذر النوني',c:'#ff7a00',i:R`تبسيط الجذور النونية $\sqrt[n]{a}$ وإيجاد قيمها.`,r:R`الجذر النوني هو العملية العكسية للرفع للقوة $n$.`},
+ {n:'العمليات على العبارات الجذرية',c:'#f43b3b',i:'جمع العبارات الجذرية وطرحها وضربها وقسمتها وإنطاق المقام.',r:'نحتاجها لتبسيط الدوال العكسية التي تحوي جذورًا.'},
+ {n:'الأسس النسبية',c:'#2f6bff',i:R`كتابة الجذور بصورة أسس نسبية $a^{\frac{m}{n}}=\sqrt[n]{a^m}$ والتحويل بينهما.`,r:'طريقة أخرى لكتابة معكوس دوال القوى.'},
+ {n:'حل المعادلات والمتباينات الجذرية',c:'#00b5d8',i:'حل معادلات ومتباينات تحتوي على جذور، والتحقق من الحلول الدخيلة.',r:'نستعمل فيها الرفع للقوة لـ«عكس» الجذر.'}];
+
+add({s:1,sec:'تهيئة',t:'فيما سبق',h:()=>R`
+<span class="tag" style="background:var(--or)">فيما سبق</span>
+<h2>درستِ كتابة المعادلات بالنسبة لمتغير محدد وحلّها</h2>
+<div class="g2">
+ <div class="card"><h3 style="color:var(--or)">سؤال للنقاش</h3><p class="big">كيف تتم عملية حل معادلة بالنسبة لمتغير واحد؟</p>${reveal('الفكرة','نعزل المتغير المطلوب في طرف وحده باستعمال العمليات العكسية: الطرح يعكس الجمع، والقسمة تعكس الضرب.')}</div>
+ <div class="card"><h3 style="color:var(--pk)">حلّي المعادلة</h3><p class="big" style="font-size:44px;text-align:center">$2y+x=3$</p><p style="text-align:center">بالنسبة لـ $x$ ، ثم بالنسبة لـ $y$</p>${reveal('الحل',R`$x=3-2y$ &emsp; و &emsp; $y=\dfrac{3-x}{2}$<br><span class="mut">لاحظي: كل عملية لها عملية «تعكسها» — وهذه فكرة درسنا.</span>`)}</div>
+</div>`});
+
+add({s:1,sec:'أهداف',t:'استراتيجية التصفح',h:()=>R`
+<span class="tag" style="background:var(--tl)">استراتيجية التصفح</span>
+<h2>من خلال قراءة سريعة للدرس… ما أهدافنا اليوم؟</h2>
+<div class="g2" style="grid-template-columns:1.3fr .7fr">
+ <div class="card">
+  <p style="margin-top:0"><b>تصفّحي صفحات الدرس في كتابك خلال دقيقتين وابحثي عن:</b></p>
+  <div class="g2" style="gap:12px;font-size:25px">
+   ${[['العنوان الرئيس','#ff2e88'],['المفردات الملوّنة','#00b5d8'],['صناديق «مفهوم أساسي»','#2f6bff'],['عناوين الأمثلة','#ff7a00'],['إرشادات للدراسة','#16b65c'],['الأشكال والتمثيلات','#00a99d']].map(([t,c])=>`<div style="background:${c};color:#fff;border-radius:16px;padding:10px 16px;font-weight:700">${t}</div>`).join('')}
+  </div>
+  <p style="margin-bottom:0">ثم اكتبي في دفترك: <b>«أتوقع أنني سأتعلّم اليوم أن…»</b> وشاركي توقعك مع زميلتك.</p>
+ </div>
+ <div class="side2">${timer(2)}<button class="btn pk" data-go="next" style="font-size:28px;padding:14px">قارني توقعاتك بالأهداف</button></div>
+</div>`});
+
+add({s:1,sec:'أهداف',t:'الأهداف والمفردات',h:()=>R`
+<span class="tag" style="background:var(--tl)">والآن</span>
+<h2>أهداف الدرس والمفردات</h2>
+<div class="g2" style="grid-template-columns:1.2fr .8fr">
+ <div class="card"><h3 style="color:var(--tl)">الأهداف</h3>
+  <div class="step on" style="font-size:30px">١) أجد كلًّا من العلاقة العكسية والدالة العكسية.</div>
+  <div class="step on" style="font-size:30px">٢) أحدّد ما إذا كانت علاقة (أو دالة) تمثل علاقة عكسية (أو دالة عكسية) لأخرى أم لا.</div>
+ </div>
+ <div class="card"><h3 style="color:var(--pk)">المفردات</h3>
+  <div class="vc"><b style="color:var(--pk);font-size:32px">العلاقة العكسية</b><div class="mut" style="direction:ltr;text-align:end">inverse relation</div>${reveal('المعنى','العلاقة التي نحصل عليها بتبديل إحداثيات كل زوج مرتب في العلاقة الأصلية.','cy')}</div>
+  <hr style="border:0;border-top:2px dashed #eee">
+  <div class="vc"><b style="color:var(--pk);font-size:32px">الدالة العكسية</b><div class="mut" style="direction:ltr;text-align:end">inverse function</div>${reveal('المعنى',R`إذا كان معكوس الدالة $f$ دالةً أيضًا فإنه يسمى دالة عكسية ويرمز له $f^{-1}(x)$.`,'cy')}</div>
+ </div>
+</div>`});
+
+add({s:1,sec:'تشويق',t:'نشاط تشويقي: صرف العملات',h:()=>R`
+<span class="tag" style="background:var(--pk)">نشاط تشويقي — لماذا؟</span>
+<h2>من الريال إلى الدولار… ثم العودة!</h2>
+<div class="g2" style="grid-template-columns:1fr 1fr">
+ <div class="card">
+  <p style="margin-top:0;font-size:24px">الدالة $d=0.267\,r$ تعطي عدد الدولارات $d$ مقابل $r$ ريالًا سعوديًا، وبحلّها بالنسبة لـ $r$ نحصل على $r\approx3.75\,d$ وهي <b>دالة عكسية</b> للسابقة.</p>
+  <p class="big" style="margin:4px 0">اعتمادًا على الجدول: كم دولارًا يقابل 5 ريالات؟ و10 ريالات؟</p>
+  ${reveal('الإجابة',R`$d=0.267(5)=1.335$ دولار ، &emsp; $d=0.267(10)=2.67$ دولار`)}
+  <hr style="border:0;border-top:2px dashed #eee">
+  <div class="mut">جرّبي الآلتين: حرّكي المؤشر</div>
+  <label class="row" style="font-size:24px">ريالات: <input type="range" id="rr" min="0" max="100" value="10" style="flex:1"><b id="rv">10</b></label>
+  <div class="row" style="justify-content:center;gap:10px;font-size:26px;margin-top:6px">
+   <div class="card" style="background:#fff3d6;padding:8px 18px"><b id="m1">10</b> ريال</div><span>←</span>
+   <div class="card" style="background:var(--pk);color:#fff;padding:8px 18px">$\times0.267$</div><span>←</span>
+   <div class="card" style="background:#e3f8fd;padding:8px 18px"><b id="m2">2.67</b> دولار</div>
+  </div>
+  <div class="row" style="justify-content:center;gap:10px;font-size:26px;margin-top:10px">
+   <div class="card" style="background:#e3f8fd;padding:8px 18px"><b id="m3">2.67</b> دولار</div><span>←</span>
+   <div class="card" style="background:var(--cy);color:#fff;padding:8px 18px">$\times3.75$</div><span>←</span>
+   <div class="card" style="background:#fff3d6;padding:8px 18px"><b id="m4">10.01</b> ريال</div>
+  </div>
+ </div>
+ <div class="card"><h3 style="color:var(--pk)">مقطع الدرس</h3><div id="vid"></div></div>
+</div>`,on:el=>{const r=$('#rr',el),u=()=>{const v=+r.value,d=v*0.267;$('#rv',el).textContent=v;$('#m1',el).textContent=v;$('#m2',el).textContent=fmt(d);$('#m3',el).textContent=fmt(d);$('#m4',el).textContent=fmt(d*3.75)};r.oninput=u;u();video($('#vid',el))}});
+
+add({s:1,sec:'ربط',t:'الربط بالحياة والوطن والمواد الأخرى',h:()=>R`
+<span class="tag" style="background:var(--gr)">الربط</span>
+<h2>أين نجد الدوال العكسية؟ (مناقشة الطالبات)</h2>
+<div class="g3">
+ <div class="card" style="border-top:14px solid var(--pk)"><h3 style="color:var(--pk)">بالحياة</h3>
+  <p style="font-size:23px;margin:0 0 6px"><b>التقنية:</b> تشفير البيانات دالة، وفكّ التشفير هو الدالة العكسية.</p>
+  <p style="font-size:23px;margin:0 0 6px"><b>الطريق:</b> حساب المسافة من الزمن والسرعة دالة، وحساب الزمن من المسافة والسرعة عكسها.</p>
+  <p style="font-size:23px;margin:0"><b>التجارة:</b> حساب الربح من سعر البيع دالة، وحساب سعر البيع من الربح عكسها.</p></div>
+ <div class="card" style="border-top:14px solid var(--gr)"><h3 style="color:var(--gr)">بالوطن</h3>
+  <p style="font-size:23px;margin:0 0 6px"><b>السياحة ورؤية 2030:</b> الريال مرتبط بالدولار بسعر ثابت تقريبًا $3.75$؛ السائح يحوّل الدولار إلى ريال، ونحن نحوّل الريال إلى دولار عند السفر — دالتان كلٌّ منهما عكسية للأخرى.</p>
+  <p style="font-size:23px;margin:0"><b>الأرصاد الجوية:</b> $F=1.8C+32$ وعكسها $C=\dfrac{F-32}{1.8}$.</p></div>
+ <div class="card" style="border-top:14px solid var(--bl)"><h3 style="color:var(--bl)">بالمواد الأخرى</h3>
+  <p style="font-size:23px;margin:0 0 6px"><b>الفيزياء:</b> $d=vt$ ، وعكسها $t=\dfrac{d}{v}$.</p>
+  <p style="font-size:23px;margin:0 0 6px"><b>الكيمياء:</b> $K=C+273$ ، وعكسها $C=K-273$.</p>
+  <p style="font-size:23px;margin:0"><b>الحاسب:</b> شفرة الإزاحة: كل حرف يتقدم 3 مواضع $x+3$ ، وفكّها $x-3$.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><b>جرّبي:</b> درجة الحرارة في الرياض اليوم <input type="number" id="tc" value="25" style="width:110px"> °C
+ = <b id="tf">77</b> °F ، والعودة: <b id="tb">25</b> °C</div>`,
+on:el=>{const i=$('#tc',el),u=()=>{const c=+i.value||0,f=1.8*c+32;$('#tf',el).textContent=fmt(f);$('#tb',el).textContent=fmt((f-32)/1.8)};i.oninput=u;u()}});
+
+add({s:1,sec:'مفهوم',t:'العلاقة العكسية: انعكاس حول y = x',h:()=>R`
+<span class="tag" style="background:var(--bl)">عرض بصري تفاعلي</span>
+<h2>العلاقة العكسية = تبديل $x$ و $y$</h2>
+<div class="g2" style="grid-template-columns:.95fr 1.05fr">
+ <div class="card">
+  <p style="margin-top:0">العلاقة العكسية هي مجموعة الأزواج المرتبة الناتجة عن تبديل إحداثيي كل زوج: $(a,b)\to(b,a)$</p>
+  <p class="big" style="color:var(--pk)">بيانيًا: تمثيل العلاقة العكسية هو انعكاس تمثيل العلاقة حول المستقيم $y=x$</p>
+  <p class="mut">اضغطي على أي نقطة في المستوى لتظهر صورتها مباشرة.</p>
+  <div id="plist" style="font-size:26px;direction:ltr;text-align:end"></div>
+  <div class="row"><button class="btn ghost" id="clr">مسح النقاط</button></div>
+ </div>
+ <svg class="plot" id="rp" style="max-height:640px;cursor:crosshair"></svg>
+</div>`,on:el=>{const s=$('#rp',el);let P=[[3,1],[-2,4]];const d=()=>{plot(s,{fns:[{f:ID,c:'#ffc21a',dash:1}],pts:P.flatMap(p=>[[p[0],p[1],'#2f6bff',`(${p[0]},${p[1]})`],[p[1],p[0],'#ff2e88',`(${p[1]},${p[0]})`]])});$('#plist',el).innerHTML=P.map(p=>`<span style="color:#2f6bff">(${p[0]}, ${p[1]})</span> → <span style="color:#ff2e88">(${p[1]}, ${p[0]})</span>`).join('<br>')};
+ s.onclick=e=>{const pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(s.getScreenCTM().inverse()),x=Math.round(q.x/20-10),y=Math.round(10-q.y/20);if(Math.abs(x)>9||Math.abs(y)>9)return;P.push([x,y]);if(P.length>6)P.shift();d()};$('#clr',el).onclick=()=>{P=[];d()};d()}});
+
+add({s:1,sec:'مثال',t:'مثال 1: إيجاد العلاقة العكسية',h:()=>R`
+<span class="tag" style="background:var(--pk)">مثال 1 — هندسة</span>
+<div class="g2" style="grid-template-columns:1.05fr .95fr">
+ <div class="card">
+  <p style="margin-top:0;font-size:25px">يمكن تمثيل رؤوس $\triangle ABC$ بالعلاقة $\{(1,-2),(2,5),(4,-1)\}$. أوجدي العلاقة العكسية لها، ثم مثّلي العلاقة والعلاقة العكسية بيانيًا على مستوى إحداثي واحد، واذكري التحويل الهندسي.</p>
+  ${steps([R`$(x,y)\to(y,x)$`,R`$A(1,-2)\to A'(-2,1)$`,R`$B(2,5)\to B'(5,2)$`,R`$C(4,-1)\to C'(-1,4)$`,R`<b style="color:var(--pk)">التحويل: انعكاس حول المستقيم $y=x$</b> — فالمثلث $A'B'C'$ صورة $ABC$.`])}
+ </div>
+ <svg class="plot" id="e1" style="max-height:640px"></svg>
+</div>`,on:el=>{const s=$('#e1',el),A=[[1,-2],[2,5],[4,-1]];let t=0;const d=()=>{const B=A.map(p=>[p[0]+(p[1]-p[0])*t,p[1]+(p[0]-p[1])*t]);plot(s,{R:7,fns:[{f:ID,c:'#f43b3b',dash:1}],poly:[{p:A,c:'#2f6bff'}].concat(t>0?[{p:B,c:'#16b65c'}]:[]),pts:A.map((p,i)=>[p[0],p[1],'#2f6bff','ABC'[i]]).concat(t>=1?B.map((p,i)=>[p[0],p[1],'#16b65c','ABC'[i]+"'"]):[])})};d();
+ el.addEventListener('step',e=>{if(e.detail===5){t=0;const a=()=>{t=Math.min(1,t+0.03);d();if(t<1)requestAnimationFrame(a)};a()}else if(e.detail===0){t=0;d()}})}});
+
+add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 1',id:'r1',h:()=>act('r1',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>هل فهمتِ فكرة العلاقة العكسية؟</h2><div class="card">${mcq(8)}</div>`)});
+
+add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 1',id:'c1',h:()=>act('c1',{st:'فكّري – زاوجي – شاركي',how:'فكّري وحدك دقيقة، ثم ناقشي زميلتك، ثم شاركا الحل مع الصف بتصويره ورفعه عبر الباركود.',m:7},R`
+<span class="tag" style="background:var(--or)">تحقق من فهمك</span>
+<div class="card"><p style="margin-top:0" class="big">1) هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.</p>
+${reveal('عرض الحل',R`العلاقة العكسية: $\{(-3,-8),(-6,-8),(-6,-3)\}$<br>تمثيلها مثلث قائم الزاوية أيضًا، وهو انعكاس المثلث الأصلي حول المستقيم $y=x$.`)}
+<button class="btn cy" id="g1">إظهار التمثيل</button><svg class="plot" id="c1p" hidden style="max-width:430px;margin-top:10px"></svg></div>`),
+on:el=>{$('#g1',el).onclick=()=>{const s=$('#c1p',el);s.hidden=!s.hidden;const A=[[-8,-3],[-8,-6],[-3,-6]];plot(s,{fns:[{f:ID,c:'#f43b3b',dash:1}],poly:[{p:A,c:'#2f6bff'},{p:A.map(p=>[p[1],p[0]]),c:'#16b65c'}]})}}});
+
+add({s:1,sec:'مفهوم',t:'مفهوم أساسي: خواص الدالة العكسية',h:()=>R`
+<span class="tag" style="background:var(--bl)">مفهوم أساسي — عرض تفاعلي</span>
+<h2>خواص الدالة العكسية</h2>
+<div class="card" style="font-size:27px">إذا كانت كلٌّ من $f$ و $f^{-1}$ دالة عكسية للأخرى، فإن $f(a)=b$ <b>إذا وفقط إذا</b> كان $f^{-1}(b)=a$.</div>
+<div class="card" style="margin-top:16px">
+ <div class="row" style="justify-content:space-between"><div>مثال: $f(x)=x-4$ ودالتها العكسية $f^{-1}(x)=x+4$</div><label class="row" style="font-size:24px">أدخلي $a$: <input type="number" id="fa" value="6" style="width:110px"></label></div>
+ <div class="row" style="justify-content:center;gap:14px;margin-top:16px;font-size:34px;font-weight:900">
+  <div class="mach" style="background:#fff3d6;border-radius:20px;padding:10px 30px" id="v1">6</div>
+  <div style="color:var(--pk)">←</div>
+  <div style="background:var(--pk);color:#fff;border-radius:20px;padding:10px 30px">$f$ : $-4$</div>
+  <div style="color:var(--pk)">←</div>
+  <div style="background:#e3f8fd;border-radius:20px;padding:10px 30px" id="v2">2</div>
+  <div style="color:var(--cy)">←</div>
+  <div style="background:var(--cy);color:#fff;border-radius:20px;padding:10px 30px">$f^{-1}$ : $+4$</div>
+  <div style="color:var(--cy)">←</div>
+  <div style="background:#fff3d6;border-radius:20px;padding:10px 30px" id="v3">6</div>
+ </div>
+ <p style="text-align:center;font-size:30px;margin-bottom:0" id="ftxt"></p>
+</div>
+<div class="card mut" style="margin-top:14px">إرشاد للدراسة: الرمز $f^{-1}$ لا يعني $\dfrac{1}{f}$ ، بل يعني الدالة العكسية للدالة $f$.</div>`,
+on:el=>{const i=$('#fa',el),u=()=>{const a=+i.value||0,b=a-4;$('#v1',el).textContent=fmt(a);$('#v2',el).textContent=fmt(b);$('#v3',el).textContent=fmt(b+4);$('#ftxt',el).innerHTML=`$f(${a})=${b}$ \\iff $f^{-1}(${b})=${a}$`;math($('#ftxt',el))};i.oninput=u;u()}});
+
+add({s:1,sec:'مفهوم',t:'اختبار الخط الأفقي',h:()=>R`
+<span class="tag" style="background:var(--bl)">عرض بصري تفاعلي</span>
+<h2>اختبار الخط الأفقي</h2>
+<div class="g2" style="grid-template-columns:1fr 1fr">
+ <div class="card">
+  <p style="margin-top:0;font-size:25px">إذا كان معكوس دالة يمثّل دالة أيضًا، فإن الدالة الأصلية تكون <b>متباينة</b>: <b style="color:var(--or)">لا يقطع أي مستقيم أفقي منحناها في أكثر من نقطة.</b></p>
+  <div class="row" id="hsel" style="gap:10px">${HF.map((h,i)=>`<button class="btn ${i?'ghost':'pk'}" data-h="${i}">${h.n}</button>`).join('')}</div>
+  <label class="row" style="margin-top:14px;font-size:24px">حرّكي المستقيم الأفقي: <input type="range" id="hk" min="-8" max="8" step="0.5" value="1" style="flex:1"></label>
+  <p class="big" id="hres" style="margin:10px 0 0"></p>
+  <p id="hv" style="font-size:25px;margin:6px 0 0"></p>
+ </div>
+ <svg class="plot" id="hp" style="max-height:640px"></svg>
+</div>`,on:el=>{let c=0;const k=$('#hk',el),d=()=>{const h=HF[c],y=+k.value;let n=0,p=h.f(-10)-y;for(let i=1;i<=4000;i++){const x=-10+20*i/4000,q=h.f(x)-y;if(isFinite(q)&&isFinite(p)&&(p===0||p*q<0))n++;p=q}
+ plot($('#hp',el),{fns:[{f:h.f,c:'#2f6bff',d:h.d}],hl:y});$('#hres',el).innerHTML=`عدد نقاط التقاطع: <span style="color:var(--or)">${n}</span>`;$('#hv',el).innerHTML=h.ok?'<b style="color:var(--gr)">الدالة متباينة ← معكوسها دالة.</b>':'<b style="color:var(--rd)">يوجد مستقيم أفقي يقطعها في أكثر من نقطة ← معكوسها ليس دالة.</b>'};
+ $('#hsel',el).onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;c=+b.dataset.h;$$('#hsel button',el).forEach(x=>x.className='btn ghost');b.className='btn pk';d()};k.oninput=d;d()}});
+const HF=[{n:'y = f(x)',f:x=>-(x**3)/12+1,ok:1},{n:'y = g(x)',f:x=>0.06*x**4-1.1*x**2+1,ok:0},{n:'2x − 5',f:x=>2*x-5,ok:1},{n:'x² + 1',f:x=>x*x+1,ok:0}];
+
+add({s:1,sec:'مثال',t:'مثال 2: إيجاد معكوس الدالة وتمثيله',h:()=>R`
+<span class="tag" style="background:var(--pk)">مثال 2</span>
+<h2 style="font-size:38px">أوجدي معكوس كلٍّ من الدالتين، ثم مثّلي الدالة ومعكوسها على مستوى إحداثي واحد</h2>
+<div class="row" id="e2t" style="margin-bottom:10px"><button class="btn pk" data-p="a">a) $f(x)=2x-5$</button><button class="btn ghost" data-p="b">b) $f(x)=x^2+1$</button></div>
+<div class="g2" style="grid-template-columns:1.05fr .95fr">
+ <div class="card" id="e2s"></div>
+ <div><div class="leg" id="e2l"></div><svg class="plot" id="e2p" style="max-height:560px;margin-top:8px"></svg></div>
+</div>`,on:el=>{const P={a:{s:[R`$y=2x-5$`,R`بدّلي $x$ و $y$: &emsp; $x=2y-5$`,R`$x+5=2y$`,R`$\dfrac{x+5}{2}=y$`,R`<b style="color:var(--pk)">$f^{-1}(x)=\dfrac{x+5}{2}=\dfrac12x+\dfrac52$</b>`],f:[{n:'f(x)',f:x=>2*x-5,c:'#2f6bff'},{n:'f⁻¹(x)',f:x=>(x+5)/2,c:'#ff2e88'},{n:'y = x',f:ID,c:'#ffc21a',dash:1}]},
+ b:{s:[R`$y=x^2+1$`,R`بدّلي $x$ و $y$: &emsp; $x=y^2+1$`,R`$x-1=y^2$`,R`$\pm\sqrt{x-1}=y$`,R`<b style="color:var(--pk)">المعكوس $y=\pm\sqrt{x-1}$ وهو ليس دالة</b>؛ لأن $f$ لا تحقق اختبار الخط الأفقي (ومعكوسها لا يحقق اختبار الخط الرأسي).`],f:[{n:'f(x)',f:x=>x*x+1,c:'#2f6bff'},{n:'المعكوس',f:x=>Math.sqrt(x-1),c:'#ff2e88',d:[1,10]},{n:'',f:x=>-Math.sqrt(x-1),c:'#ff2e88',d:[1,10],sub:1},{n:'y = x',f:ID,c:'#ffc21a',dash:1}]}};
+ let cur='a';const draw=()=>{const p=P[cur];$('#e2l',el).innerHTML=p.f.filter(f=>!f.sub).map((f,i)=>`<button style="color:${f.c}" class="${f.off?'off':''}" data-f="${i}">${f.n}</button>`).join('');plot($('#e2p',el),{fns:p.f.map(f=>f.sub?{...f,off:p.f[1].off}:f)})};
+ const load=()=>{$('#e2s',el).innerHTML=steps(P[cur].s);math($('#e2s',el));P[cur].f.forEach(f=>f.off=f.n!=='f(x)'&&f.n!=='y = x');draw()};
+ $('#e2t',el).onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=b.dataset.p;$$('#e2t button',el).forEach(x=>x.className='btn ghost');b.className='btn pk';load()};
+ $('#e2l',el).onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=P[cur].f.filter(f=>!f.sub)[b.dataset.f];f.off=!f.off;draw()};
+ el.addEventListener('step',e=>{if(e.detail===P[cur].s.length){P[cur].f.forEach(f=>f.off=false);draw()}});load()}});
+
+add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 2',id:'r2',h:()=>act('r2',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>إيجاد الدالة العكسية</h2><div class="card">${mcq(1)}</div>`)});
+
+add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 2',id:'c2',h:()=>act('c2',{st:'فكّري – زاوجي – شاركي',how:'كل طالبة تحل فرعًا، ثم تتبادلان الحل للتدقيق، ثم تصوّران الحل وترفعانه عبر الباركود.',m:7},R`
+<span class="tag" style="background:var(--or)">تحقق من فهمك</span>
+<div class="card"><p style="margin-top:0" class="big">أوجدي معكوس كلٍّ من الدالتين الآتيتين، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد:</p>
+<div class="g2"><div style="font-size:34px;text-align:center">2A) $f(x)=\dfrac{x-3}{5}$</div><div style="font-size:34px;text-align:center">2B) $f(x)=3x^2$</div></div>
+${reveal('عرض الحل',R`2A) $x=\dfrac{y-3}{5}\Rightarrow f^{-1}(x)=5x+3$ &emsp; 2B) $x=3y^2\Rightarrow y=\pm\sqrt{\dfrac{x}{3}}$ ، وهو ليس دالة.`)}
+<svg class="plot" id="c2p" style="max-width:400px;margin-top:10px" hidden></svg></div>`),
+on:el=>{const r=$('.rv',el);r.addEventListener('click',()=>{const s=$('#c2p',el);s.hidden=false;plot(s,{fns:[{f:x=>(x-3)/5,c:'#2f6bff'},{f:x=>5*x+3,c:'#ff2e88'},{f:x=>3*x*x,c:'#00a99d'},{f:x=>Math.sqrt(x/3),c:'#ff7a00',d:[0,10]},{f:x=>-Math.sqrt(x/3),c:'#ff7a00',d:[0,10]},{f:ID,c:'#ffc21a',dash:1}]})})}});
+
+add({s:1,sec:'تعليم متمايز',t:'تعليم متمايز: مستويات تفكير متدرجة (1)',id:'d1',h:()=>act('d1',{st:'التعليم المتمايز',how:'تختار كل مجموعة المستوى المناسب لها، ثم تنتقل للمستوى الأعلى. تصوّر الطالبة حلّها وترسله، وتعتمدين الحلول الصحيحة.',m:8},R`
+<span class="tag" style="background:var(--tl)">تعليم متمايز — من تمارين «تدرب وحل المسائل»</span>
+<div class="g3">
+ <div class="lv" style="--c:#16b65c"><h3>المستوى ١ — تذكّر وفهم</h3><div class="q">9) أوجدي العلاقة العكسية: $\{(1,-5),(2,6),(3,-7),(4,8),(5,-9)\}$</div><div class="q">11) $f(x)=x+2$</div><div class="q">12) $g(x)=5x$</div>
+ ${reveal('الحلول',R`9) $\{(-5,1),(6,2),(-7,3),(8,4),(-9,5)\}$<br>11) $f^{-1}(x)=x-2$<br>12) $g^{-1}(x)=\dfrac{x}{5}$`)}</div>
+ <div class="lv" style="--c:#ff7a00"><h3>المستوى ٢ — تطبيق</h3><div class="q">13) $l(x)=-2x+1$</div><div class="q">14) $h(x)=\dfrac{x-4}{3}$</div><div class="q">15) $k(x)=-\dfrac53x-8$</div>
+ ${reveal('الحلول',R`13) $l^{-1}(x)=\dfrac{1-x}{2}$<br>14) $h^{-1}(x)=3x+4$<br>15) $k^{-1}(x)=-\dfrac35x-\dfrac{24}{5}$`)}</div>
+ <div class="lv" style="--c:#ff2e88"><h3>المستوى ٣ — تحليل واستدلال</h3><div class="q">19) $f(x)=(x+1)^2+3$</div><div class="q">27) هندسة: $A=\pi r^2$. أوجدي معكوس الدالة، ثم نصف قطر دائرة مساحتها $36\,\text{cm}^2$</div>
+ ${reveal('الحلول',R`19) $y=-1\pm\sqrt{x-3}$ (ليس دالة)<br>27) $r=\sqrt{\dfrac{A}{\pi}}$ ، $r=\sqrt{\dfrac{36}{\pi}}\approx3.39\,\text{cm}$`)}</div>
+</div>`)});
+
+add({s:1,sec:'تقويم',t:'التقويم الفردي — الحصة الأولى',id:'i1',h:()=>act('i1',{st:'عمل فردي',how:'تحل كل طالبة وحدها في دفترها، ثم تصوّر حلها وترفعه عبر الباركود. تُحسب النقاط لمجموعتها.',m:10},R`
+<span class="tag" style="background:var(--ink)">تأكد — تقويم فردي</span>
+<div class="card">
+ <h3>أوجدي العلاقة العكسية لكلٍّ من العلاقتين:</h3>
+ <div class="g2" style="font-size:28px"><div>1) $\{(-9,10),(1,-3),(8,-5)\}$</div><div>2) $\{(-2,9),(4,-1),(-7,9),(7,0)\}$</div></div>
+ <h3 style="margin-top:14px">أوجدي معكوس كلٍّ من الدالتين، ثم مثّلي الدالة ومعكوسها بيانيًا:</h3>
+ <div class="g2" style="font-size:30px"><div>3) $f(x)=-3x$</div><div>4) $g(x)=4x-6$</div></div>
+ ${reveal('عرض الحلول',R`1) $\{(10,-9),(-3,1),(-5,8)\}$ &emsp; 2) $\{(9,-2),(-1,4),(9,-7),(0,7)\}$<br>3) $f^{-1}(x)=-\dfrac{x}{3}$ &emsp; 4) $g^{-1}(x)=\dfrac{x+6}{4}$`)}
+</div>`)});
+
+add({s:1,sec:'ختامي',t:'التقويم الختامي — الحصة الأولى',id:'f1',h:()=>act('f1',{st:'بطاقة الخروج',how:'تجيب الطالبة عن سؤال التفكير العليا في بطاقة وترفعها عبر الباركود قبل نهاية الحصة.',m:5},R`
+<span class="tag" style="background:#9b5de5">مهارات تفكير عليا</span>
+<div class="card"><p style="margin-top:0" class="big">تبرير: هل للدالة $f(x)=x^2$ دالة عكسية؟ وضّحي إجابتك، ثم اقترحي تقييدًا لمجالها يجعل معكوسها دالة، واكتبيها.</p>
+${reveal('إجابة مقترحة',R`لا؛ لأن المستقيم الأفقي $y=4$ يقطع منحناها في نقطتين $(-2,4),(2,4)$. إذا قيّدنا المجال بـ $x\ge0$ تصبح متباينة، ومعكوسها $f^{-1}(x)=\sqrt{x}$.`)}</div>
+<div class="card" style="margin-top:16px">${mcq(6,'سؤال تحصيلي')}</div>`)});
+
+/* ---------- الحصة الثانية ---------- */
+add({s:2,sec:'ذكريات',t:'شريط الذكريات',id:'m2',h:()=>act('m2',{st:'شريط الذكريات',how:'نسترجع الحصة السابقة بثلاث لقطات. اضغطي على اللقطة لتظهر، والمجموعة التي تجيب أولًا تحصل على نقطة.',m:5},R`
+<span class="tag" style="background:var(--cy)">بداية الحصة الثانية</span>
+<h2>شريط الذكريات: ماذا تعلّمنا في الحصة السابقة؟</h2>
+<div class="film">${[3,4,5].map((n,i)=>`<button class="fr" data-fr="${n}"><div class="fn">لقطة ${i+1}</div><div>${T[n].s}</div></button>`).join('')}</div>
+<div class="card" id="frq" style="margin-top:16px"><div class="mut">اضغطي على لقطة من الشريط…</div></div>`),
+on:el=>{$('.film',el).onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;b.classList.add('done');$('#frq',el).innerHTML=mcq(+b.dataset.fr,'مراجعة');math($('#frq',el))}}});
+
+add({s:2,sec:'مفهوم',t:'مفهوم أساسي: التحقق بالتركيب',h:()=>R`
+<span class="tag" style="background:var(--bl)">مفهوم أساسي — عرض تفاعلي</span>
+<h2>الدالة العكسية والتركيب</h2>
+<div class="card" style="font-size:26px">تكون كلٌّ من الدالتين $f$ و $g$ دالة عكسية للأخرى <b>إذا وفقط إذا</b> كان تركيب كلٍّ منهما يساوي الدالة المحايدة: $\;[f\circ g](x)=x\;$ و $\;[g\circ f](x)=x$</div>
+<div class="card" style="margin-top:14px">
+ <div class="row" id="cps" style="gap:10px">${CP.map((c,i)=>`<button class="btn ${i?'ghost':'pk'}" data-c="${i}">${c.n}</button>`).join('')}</div>
+ <div style="margin:10px 0 0;font-size:26px" id="cpf"></div>
+ <label class="row" style="font-size:24px;margin-top:6px">اختاري قيمة $x$: <input type="range" id="cx" min="-4" max="6" step="1" value="2" style="flex:1"><b id="cxv">2</b></label>
+ <div class="g2" style="margin-top:10px;font-size:28px;font-weight:700">
+  <div style="background:#e3f8fd;border-radius:18px;padding:12px;text-align:center" id="fg"></div>
+  <div style="background:#ffe6f1;border-radius:18px;padding:12px;text-align:center" id="gf"></div>
+ </div>
+ <p class="big" id="cpv" style="text-align:center;margin:12px 0 0"></p>
+</div>`,on:el=>{let c=0;const x=$('#cx',el),d=()=>{const p=CP[c],v=+x.value;$('#cxv',el).textContent=v;$('#cpf',el).innerHTML=p.t;math($('#cpf',el));const a=p.g(v),b=p.f(a),a2=p.f(v),b2=p.g(a2);
+ $('#fg',el).innerHTML=`<div class="mut">$[f\\circ g](x)$</div><div dir="ltr">${fmt(v)} → g → ${fmt(a)} → f → <span style="color:var(--pk);font-size:36px">${fmt(b)}</span></div>`;
+ $('#gf',el).innerHTML=`<div class="mut">$[g\\circ f](x)$</div><div dir="ltr">${fmt(v)} → f → ${fmt(a2)} → g → <span style="color:var(--pk);font-size:36px">${fmt(b2)}</span></div>`;math($('#fg',el));math($('#gf',el));
+ const ok=Math.abs(b-v)<1e-9&&Math.abs(b2-v)<1e-9;$('#cpv',el).innerHTML=ok?`<span style="color:var(--gr)">رجعنا إلى $x$ نفسها في المسارين ✓</span>`:`<span style="color:var(--rd)">لم نرجع إلى $x$ ← ليستا دالتين عكسيتين</span>`;math($('#cpv',el))};
+ $('#cps',el).onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;c=+b.dataset.c;$$('#cps button',el).forEach(q=>q.className='btn ghost');b.className='btn pk';d()};x.oninput=d;d()}});
+const CP=[
+ {n:'مثال 3a',t:R`$f(x)=3x+9$ &emsp; ، &emsp; $g(x)=\tfrac13x-3$`,f:x=>3*x+9,g:x=>x/3-3},
+ {n:'مثال 3b',t:R`$f(x)=4x^2$ &emsp; ، &emsp; $g(x)=2\sqrt{x}$`,f:x=>4*x*x,g:x=>2*Math.sqrt(x)},
+ {n:'تحقق 3A',t:R`$f(x)=3x-3$ &emsp; ، &emsp; $g(x)=\tfrac13x+4$`,f:x=>3*x-3,g:x=>x/3+4},
+ {n:'تحقق 3B',t:R`$f(x)=2x^3-1$ &emsp; ، &emsp; $g(x)=\sqrt[3]{\tfrac{x+1}{2}}$`,f:x=>2*x**3-1,g:x=>Math.cbrt((x+1)/2)}];
+
+add({s:2,sec:'مثال',t:'مثال 3: التأكد أن كل دالة عكسية للأخرى',h:()=>R`
+<span class="tag" style="background:var(--pk)">مثال 3</span>
+<h2 style="font-size:38px">في كل زوج، حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي إجابتك.</h2>
+<div class="g2">
+ <div class="card"><h3>a) $f(x)=3x+9\ ,\ g(x)=\tfrac13x-3$</h3>${steps([R`$[f\circ g](x)=f\!\left(\tfrac13x-3\right)=3\left(\tfrac13x-3\right)+9$`,R`$=x-9+9=x$`,R`$[g\circ f](x)=g(3x+9)=\tfrac13(3x+9)-3$`,R`$=x+3-3=x$`,R`<b style="color:var(--gr)">بما أن $[f\circ g](x)=[g\circ f](x)=x$ فكلٌّ منهما دالة عكسية للأخرى.</b>`])}</div>
+ <div class="card"><h3>b) $f(x)=4x^2\ ,\ g(x)=2\sqrt{x}$</h3>${steps([R`$[f\circ g](x)=f\!\left(2\sqrt{x}\right)=4\left(2\sqrt{x}\right)^2$`,R`$=4(4x)=16x$`,R`<b style="color:var(--rd)">بما أن $[f\circ g](x)\ne x$ فليست أيٌّ منهما دالة عكسية للأخرى.</b>`])}</div>
+</div>`});
+
+add({s:2,sec:'معالجة',t:'سؤال معالجة بعد مثال 3',id:'r3',h:()=>act('r3',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>اختاري، ثم تحقّقي من اختيارك بالتركيب</h2><div class="card">${mcq(2)}</div>`)});
+
+add({s:2,sec:'تحقق من فهمك',t:'تحقق من فهمك 3',id:'c3',h:()=>act('c3',{st:'تعاقب الأدوار',how:'تحل الطالبة الأولى خطوة وتكمل الثانية الخطوة التالية بالتناوب، ثم تدقّقان معًا وترفعان صورة الحل.',m:8},R`
+<span class="tag" style="background:var(--or)">تحقق من فهمك</span>
+<div class="card"><p style="margin-top:0" class="big">حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي إجابتك.</p>
+<div class="g2" style="font-size:30px"><div>3A) $f(x)=3x-3\ ,\ g(x)=\tfrac13x+4$</div><div>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$</div></div>
+${reveal('عرض الحل',R`3A) $[f\circ g](x)=3\left(\tfrac13x+4\right)-3=x+9\ne x$ ← <b>ليستا</b> دالتين عكسيتين.<br>3B) $[f\circ g](x)=2\cdot\dfrac{x+1}{2}-1=x$ ، $[g\circ f](x)=\sqrt[3]{\dfrac{2x^3}{2}}=x$ ← <b>نعم</b> كلٌّ منهما عكسية للأخرى.`)}</div>`)});
+
+add({s:2,sec:'تعليم متمايز',t:'تعليم متمايز: مستويات تفكير متدرجة (2)',id:'d2',h:()=>act('d2',{st:'التعليم المتمايز',how:'تبدأ كل مجموعة بالمستوى المناسب لها وتتدرج. تصوّر الطالبة حلّها وترسله، وتعتمدين الحلول الصحيحة.',m:8},R`
+<span class="tag" style="background:var(--tl)">تعليم متمايز — هل كل دالة عكسية للأخرى؟</span>
+<div class="g3">
+ <div class="lv" style="--c:#16b65c"><h3>المستوى ١ — تطبيق مباشر</h3><div class="q">20) $f(x)=2x+3$ ، $g(x)=2x-3$</div><div class="q">21) $f(x)=-\tfrac13x+3$ ، $g(x)=-3x+9$</div>
+ ${reveal('الحلول',R`20) $[f\circ g](x)=4x-3$ ← لا<br>21) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم`)}</div>
+ <div class="lv" style="--c:#ff7a00"><h3>المستوى ٢ — تحليل</h3><div class="q">22) $f(x)=\dfrac{x+10}{8}$ ، $g(x)=8x-10$</div><div class="q">23) $f(x)=\tfrac23x^3$ ، $g(x)=\sqrt{\tfrac23x}$</div>
+ ${reveal('الحلول',R`22) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم<br>23) $[f\circ g](x)\ne x$ ← لا`)}</div>
+ <div class="lv" style="--c:#ff2e88"><h3>المستوى ٣ — تقييم وإبداع</h3><div class="q">24) $f(x)=(x+6)^2$ ، $g(x)=\sqrt{x}-6$</div><div class="q">25) $f(x)=2\sqrt{x-5}$ ، $g(x)=\tfrac14x^2-5$</div><div class="q">26) وقود: $k(l)=12l$ وسعر اللتر $1.37$. أوجدي دالة سعر الوقود لكل كيلومتر.</div>
+ ${reveal('الحلول',R`24) نعم عند تقييد المجال $x\ge-6$<br>25) لا؛ معكوس $f$ هو $\tfrac14x^2+5$<br>26) $c(l)=1.37l$ ، $l=\dfrac{k}{12}$ ← $c=\dfrac{1.37}{12}k\approx0.114k$`)}</div>
+</div>`)});
+
+add({s:2,sec:'تقويم',t:'التقويم الفردي — الحصة الثانية',id:'i2',h:()=>act('i2',{st:'عمل فردي',how:'تحل كل طالبة وحدها خلال 10 دقائق، ثم تصوّر حلها وترفعه عبر الباركود.',m:10},R`
+<span class="tag" style="background:var(--ink)">تأكد — تقويم فردي</span>
+<div class="card">
+ <h3>أوجدي معكوس الدالة، ثم مثّليها ومعكوسها بيانيًا:</h3><div style="font-size:30px">5) $h(x)=x^2-3$</div>
+ <h3 style="margin-top:12px">حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي:</h3>
+ <div class="g3" style="font-size:27px"><div>6) $f(x)=x-7$<br>$g(x)=x+7$</div><div>7) $f(x)=\tfrac12x+\tfrac34$<br>$g(x)=2x-\tfrac43$</div><div>8) $f(x)=2x^3$<br>$g(x)=\tfrac13\sqrt{x}$</div></div>
+ ${reveal('عرض الحلول',R`5) $y=\pm\sqrt{x+3}$ (ليس دالة)<br>6) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم<br>7) $[f\circ g](x)=x+\tfrac{1}{12}$ ← لا &emsp; 8) $[f\circ g](x)=\tfrac{2}{27}x\sqrt{x}$ ← لا`)}
+</div>`)});
+
+add({s:2,sec:'ختامي',t:'التقويم الختامي — الحصة الثانية',id:'f2',h:()=>act('f2',{st:'الأركان الأربعة',how:'كل ركن في الفصل يمثّل خيارًا (A, B, C, D). تتجه كل طالبة إلى الركن الذي تراه صحيحًا، وتبرّر المجموعات اختيارها.',m:5},R`
+<span class="tag" style="background:#9b5de5">التقويم الختامي</span>
+<div class="card"><p style="margin:0 0 10px" class="big">38) أيٌّ من الدوال الآتية هي دالة عكسية للدالة $f(x)=\dfrac{3x-5}{2}$ ؟</p>
+<div class="corn">${[[R`$g(x)=\dfrac{2x+5}{3}$`,'#ff2e88'],[R`$g(x)=\dfrac{3x+5}{2}$`,'#00b5d8'],[R`$g(x)=2x+5$`,'#ff7a00'],[R`$g(x)=\dfrac{2x-5}{3}$`,'#16b65c']].map((o,i)=>`<button class="cn" data-cn="${i}" style="background:${o[1]}"><b style="font-size:34px">الركن ${'ABCD'[i]}</b><br>${o[0]}</button>`).join('')}</div>
+<p id="cnr" style="font-size:26px;margin:8px 0 0"></p></div>
+<div class="card" style="margin-top:14px"><b style="color:#9b5de5">تفكير عليا — مسألة مفتوحة:</b> اكتبي دالة تكون هي نفسها دالتها العكسية، وتحقّقي من ذلك بالتركيب.
+${reveal('أمثلة',R`$f(x)=-x+4$: &nbsp; $[f\circ f](x)=-(-x+4)+4=x$ &emsp; أو &emsp; $f(x)=\dfrac1x$ ، $x\ne0$`)}</div>
+<div class="card" style="margin-top:14px">${mcq(7,'سؤال تحصيلي')}</div>`),
+on:el=>{$('.corn',el).onclick=e=>{const b=e.target.closest('[data-cn]');if(!b)return;$$('.cn',el).forEach(x=>x.style.opacity=.35);b.style.opacity=1;const ok=b.dataset.cn==='0';$('#cnr',el).innerHTML=ok?R`<b style="color:var(--gr)">صحيح ✓</b> $x=\dfrac{3y-5}{2}\Rightarrow 2x+5=3y\Rightarrow y=\dfrac{2x+5}{3}$`:'<b style="color:var(--rd)">راجعي: بدّلي x و y ثم حلّي بالنسبة لـ y</b>';math($('#cnr',el))}}});
+
+/* ---------- أدوات ---------- */
+add({s:0,sec:'أدوات',t:'لوحة التعزيز',id:'lb',h:()=>R`
+<span class="tag" style="background:var(--sun);color:var(--ink)">لوحة التعزيز</span>
+<div class="g2" style="grid-template-columns:1.25fr .75fr">
+ <div class="card"><h3>ترتيب المجموعات</h3><div id="bars"></div></div>
+ <div class="card"><h3>إدارة المجموعات</h3>
+  <form class="lbadd" style="margin:0 0 10px"><input placeholder="اسم المجموعة" aria-label="اسم المجموعة" style="font-size:22px"><button style="font-size:22px;padding:0 18px">إضافة</button></form>
+  <div class="row" style="gap:8px;margin-bottom:10px">${['النجوم','المبدعات','العباقرة','المتميزات'].map(n=>`<button class="btn ghost" data-qg="${n}" style="font-size:19px;padding:4px 12px">+ ${n}</button>`).join('')}</div>
+  <div id="mg"></div>
+  <div class="row" style="margin-top:14px"><button class="btn or" id="rz">تصفير النقاط</button><button class="btn rd" id="nl">درس جديد</button></div>
+  <p class="mut" style="margin:8px 0 0">«تصفير النقاط» يبقي المجموعات ويصفّر نقاطها ونقاط الطالبات. «درس جديد» يحذف المجموعات أيضًا. كلاهما يبدأ جلسة جديدة بباركودات جديدة.</p>
+ </div>
+</div>`,on:el=>{drawBars(el);$('#rz',el).onclick=()=>ask('تصفير لوحة الصدارة؟ تُصفَّر نقاط المجموعات وتبدأ جلسة جديدة فتختفي نقاط الطالبات السابقة.','تصفير',()=>{newSession();refresh()});$('#nl',el).onclick=()=>ask('بدء درس جديد؟ ستُحذف المجموعات والنقاط وتبدأ جلسة جديدة بباركودات جديدة.','ابدئي درسًا جديدًا',()=>{st.groups=[];newSession();refresh()});
+ el.addEventListener('click',e=>{const q=e.target.closest('[data-qg]');if(q)addG(q.dataset.qg)})}});
+
+add({s:0,sec:'أدوات',t:'الإعدادات والجلسة',id:'set',h:()=>R`
+<span class="tag" style="background:var(--mut)">الإعدادات</span>
+<h2>جلسة الحصة والفيديو</h2>
+<div class="g2" style="grid-template-columns:1fr 1fr">
+ <div class="card" style="font-size:23px;line-height:1.6">
+  <h3>رمز الجلسة الحالية</h3>
+  <div class="big" style="font-size:52px;letter-spacing:6px;color:var(--pk);direction:ltr;text-align:end" id="scode"></div>
+  <p class="mut" style="margin:4px 0 10px">كل الباركودات في الدرس مرتبطة بهذه الجلسة. ابدئي جلسة جديدة مع كل فصل، فتُمسح الحلول والنقاط السابقة من شاشتك.</p>
+  <button class="btn pk" id="nsess">جلسة جديدة لفصل آخر</button>
+  <h3 style="margin-top:18px">رابط فيديو النشاط التشويقي</h3>
+  <form class="row vf2" style="gap:8px;flex-wrap:nowrap"><input id="vl" style="flex:1;direction:ltr" placeholder="https://www.youtube.com/watch?v=..."><button class="btn gr">حفظ</button></form><span id="ok" class="mut"></span>
+ </div>
+ <div class="card" style="font-size:22px;line-height:1.6"><h3>كيف تُرسل الطالبة حلها؟</h3>
+  <ol style="margin:0;padding-inline-start:26px"><li>أضيفي المجموعات من لوحة التعزيز (يمين أي نشاط).</li><li>تمسح الطالبة باركود النشاط بجوالها، فيفتح لها <b>أسئلة هذا النشاط فقط</b> بدون الحلول.</li><li>تكتب اسمها، وتختار مجموعتها، وتجيب عن أسئلة الاختيار وتصوّر حلها المكتوب، ثم ترسل.</li><li>يظهر اسمها ونقاطها فورًا على لوحة التعزيز.</li><li>بعد انتهاء الطالبات اضغطي «إنهاء الاستقبال» ثم «عرض حلول الطالبات» واعتمدي الحلول الصحيحة.</li></ol>
+  <p class="mut" style="margin:8px 0 0">النقاط: نقطة لكل نشاط ترسله الطالبة، ونقطة لكل إجابة اختيار صحيحة، ونقطة إذا اعتمدتِ صورة حلها. نقاط الطالبات تُضاف تلقائيًا لمجموعتها.</p></div>
+</div>`,on:el=>{$('#scode',el).textContent=SESSION;$('#vl',el).value=st.video||'';$('#nsess',el).onclick=()=>ask('بدء جلسة جديدة؟ ستختفي حلول الجلسة الحالية من شاشتك وتتغير الباركودات.','جلسة جديدة',()=>{newSession();go(cur)});
+ $('.vf2',el).onsubmit=e=>{e.preventDefault();const v=$('#vl',el).value.trim();st.video=/^https:\/\//.test(v)?v:'';save();$('#ok',el).textContent=v&&!st.video?'الرابط يجب أن يبدأ بـ https://':'تم الحفظ ✓'}}});
+
+/* ===== المحرك ===== */
+const view=$('#view');let cur=-1,tick=null;
+function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}
+function home(){cur=-1;clearInterval(tick);$('#chip').textContent='الصفحة الرئيسية';$('#chip').style.background='var(--pk)';$('#ttl').textContent='العلاقات والدوال العكسية 4-2';$('#cnt').textContent='';
+ const card=(s,i)=>`<button class="hc" data-go="${i}" style="--c:${SEC[s.sec]}"><i>${i+1} · ${s.sec}</i>${s.t}</button>`;
+ view.innerHTML=`<section class="sl"><div class="sess" style="color:var(--pk)">الحصة الأولى</div><div class="hgrid">${S.map((s,i)=>s.s===1?card(s,i):'').join('')}</div><div class="sess" style="color:var(--cy)">الحصة الثانية</div><div class="hgrid">${S.map((s,i)=>s.s===2?card(s,i):'').join('')}</div><div class="sess" style="color:var(--mut)">أدوات المعلمة</div><div class="hgrid">${S.map((s,i)=>s.s===0?card(s,i):'').join('')}</div></section>`;
+ st.cur=-1;save()}
+function go(i){if(i<0||i>=S.length)return home();cur=i;clearInterval(tick);const s=S[i];
+ $('#chip').textContent=s.s===1?'الحصة الأولى':s.s===2?'الحصة الثانية':'أدوات';$('#chip').style.background=s.s===1?'var(--pk)':s.s===2?'var(--cy)':'var(--mut)';
+ $('#ttl').textContent=s.t;$('#cnt').textContent=`${i+1} من ${S.length}`;
+ view.innerHTML=`<section class="sl">${s.h()}</section>`;const el=$('.sl',view);
+ try{s.on&&s.on(el)}catch(e){console.error(e)}
+ drawLB();drawQR(el);math(el);st.cur=i;save()}
+function refresh(){if(cur<0)return;const el=$('.sl',view);drawLB();drawQR(el);const b=$('#bars',el);if(b)drawBars(el)}
+
+/* لوحة التعزيز */
+function addG(n){n=String(n).trim().slice(0,30);if(!n)return;st.groups.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,p:0,c:GC[st.groups.length%GC.length]});save();refresh()}
+function sorted(){return st.groups.slice().sort((a,b)=>b.p-a.p)}
+/* نقاط الطالبات (تصل من الباركود) + المجموعات */
+function stuTable(){const m={};SUBS.forEach(x=>{const r=REG[x.a];if(!r)return;const o=m[x.d]=m[x.d]||{d:x.d,n:x.n,g:x.g,p:0,k:0};o.n=x.n;if(x.g)o.g=x.g;o.p+=subPts(x);o.k++});return Object.values(m).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n))}
+function gsorted(){const st2=stuTable();return st.groups.map(g=>({...g,sp:st2.filter(x=>x.g===g.n).reduce((a,x)=>a+x.p,0)})).map(g=>({...g,tp:g.p+g.sp})).sort((a,b)=>b.tp-a.tp)}
+function drawLB(){const els=$$('.lbl');if(!els.length)return;const g=gsorted(),stu=stuTable(),aid=($('.qr[data-id]')||{dataset:{}}).dataset.id;
+ const gh=g.length?g.map((x,i)=>`<div class="lr ${i===0&&x.tp>0?'first':''}"><span class="rk">${i+1}</span><span class="nm" style="--gc:${x.c}">${esc(x.n)}</span><span class="pt">${x.tp}</span><div class="pb"><button data-pt="${x.id}" data-d="1">+1</button><button data-pt="${x.id}" data-d="-1">−1</button></div></div>`).join(''):'<div class="empty">أضيفي المجموعات بالأسفل لتختار منها الطالبة عند الإرسال.</div>';
+ const done=new Set(SUBS.filter(x=>x.a===aid).map(x=>x.d));
+ const sh=stu.length?stu.slice(0,40).map((x,i)=>`<div class="sr"><span class="rk">${['١','٢','٣'][i]||i+1}</span><span class="nm">${esc(x.n)}${x.g?`<small>${esc(x.g)}</small>`:''}</span><b>${x.p}</b>${done.has(x.d)?'<i title="أرسلت في هذا النشاط">✓</i>':'<i></i>'}</div>`).join(''):'<div class="empty">تظهر أسماء الطالبات ونقاطهن هنا فور إرسال الحلول.</div>';
+ els.forEach(l=>{l.innerHTML=`<div class="lsub">المجموعات</div>${gh}<div class="lsub">الطالبات</div>${sh}`})}
+
+function drawBars(el){const g=gsorted(),m=Math.max(1,...g.map(x=>x.tp));$('#bars',el).innerHTML=g.length?g.map((x,i)=>`<div style="display:grid;grid-template-columns:46px 190px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:8px 0;font-size:26px"><b style="color:var(--or);font-size:32px">${i+1}</b><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.n)}</b><div style="background:#f1eef8;border-radius:12px;height:44px"><div style="width:${Math.max(3,x.tp/m*100)}%;height:100%;background:${x.c};border-radius:12px;transition:width .5s"></div></div><b style="font-size:32px">${x.tp}</b></div>`).join(''):'<p class="mut">لا توجد مجموعات بعد.</p>';
+ $('#mg',el).innerHTML=g.map(x=>`<div class="row" style="gap:6px;margin:6px 0;flex-wrap:nowrap"><input value="${esc(x.n)}" data-rn="${x.id}" aria-label="اسم المجموعة" style="flex:1;font-size:20px"><input type="number" value="${x.p}" data-sp="${x.id}" aria-label="النقاط" style="width:90px;font-size:20px"><button class="btn rd" data-del="${x.id}" style="font-size:18px;padding:4px 12px">حذف</button></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){const g=st.groups.find(x=>x.id===b.dataset.pt);if(g){g.p=Math.max(0,g.p+ +b.dataset.d);save();refresh()}}
+ const d=e.target.closest('[data-del]');if(d){const g=st.groups.find(x=>x.id===d.dataset.del);ask(`حذف مجموعة «${g?g.n:''}»؟`,'حذف',()=>{st.groups=st.groups.filter(x=>x.id!==d.dataset.del);save();refresh()})}});
+document.addEventListener('change',e=>{const r=e.target.closest('[data-rn]'),p=e.target.closest('[data-sp]');if(r){const g=st.groups.find(x=>x.id===r.dataset.rn);if(g&&r.value.trim()){g.n=r.value.trim().slice(0,30);save();refresh()}}if(p){const g=st.groups.find(x=>x.id===p.dataset.sp);if(g){g.p=Math.max(0,Math.round(+p.value||0));save();refresh()}}});
+document.addEventListener('submit',e=>{const f=e.target.closest('.lbadd');if(!f)return;e.preventDefault();const i=$('input',f);addG(i.value);i.value=''});
+
+/* نافذة تأكيد داخلية */
+function ask(msg,ok,fn){const m=document.createElement('div');m.className='mod';m.innerHTML=`<div class="card"><p class="big" style="margin-top:0"></p><div class="row"><button class="btn rd" data-a="1"></button><button class="btn ghost" data-a="0">إلغاء</button></div></div>`;$('p',m).textContent=msg;$('[data-a="1"]',m).textContent=ok;m.onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===m||a){m.remove();if(a&&a.dataset.a==='1')fn()}};$('#stage').appendChild(m)}
+
+/* ===== أسئلة كل نشاط كما تراها الطالبة (بدون حلول) ===== */
+T[38]={s:R`38) أيٌّ من الدوال الآتية هي دالة عكسية للدالة $f(x)=\dfrac{3x-5}{2}$ ؟`,o:[R`$g(x)=\dfrac{2x+5}{3}$`,R`$g(x)=\dfrac{3x+5}{2}$`,R`$g(x)=2x+5$`,R`$g(x)=\dfrac{2x-5}{3}$`],a:0,w:''};
+const REG={
+ r1:{lab:'سؤال معالجة بعد مثال 1',it:[{t:8}]},
+ c1:{lab:'تحقق من فهمك 1',it:[{w:R`هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.`}]},
+ r2:{lab:'سؤال معالجة بعد مثال 2',it:[{t:1}]},
+ c2:{lab:'تحقق من فهمك 2',it:[{w:R`أوجدي معكوس كلٍّ من الدالتين، ثم مثّلي الدالة ومعكوسها بيانيًا:<br>2A) $f(x)=\dfrac{x-3}{5}$ &emsp; 2B) $f(x)=3x^2$`}]},
+ d1:{lab:'تعليم متمايز (1)',it:[{w:R`اختاري مستواك وحلّي:<br><b>المستوى ١:</b> 9) العلاقة العكسية لـ $\{(1,-5),(2,6),(3,-7),(4,8),(5,-9)\}$ ، 11) $f(x)=x+2$ ، 12) $g(x)=5x$<br><b>المستوى ٢:</b> 13) $l(x)=-2x+1$ ، 14) $h(x)=\dfrac{x-4}{3}$ ، 15) $k(x)=-\dfrac53x-8$<br><b>المستوى ٣:</b> 19) $f(x)=(x+1)^2+3$ ، 27) $A=\pi r^2$: أوجدي المعكوس ونصف قطر دائرة مساحتها $36\,\text{cm}^2$`}]},
+ i1:{lab:'التقويم الفردي — الحصة الأولى',it:[{w:R`أوجدي العلاقة العكسية: 1) $\{(-9,10),(1,-3),(8,-5)\}$ &emsp; 2) $\{(-2,9),(4,-1),(-7,9),(7,0)\}$<br>أوجدي المعكوس ومثّلي بيانيًا: 3) $f(x)=-3x$ &emsp; 4) $g(x)=4x-6$`}]},
+ f1:{lab:'التقويم الختامي — الحصة الأولى',it:[{w:R`تبرير: هل للدالة $f(x)=x^2$ دالة عكسية؟ وضّحي، ثم اقترحي تقييدًا لمجالها يجعل معكوسها دالة، واكتبيها.`},{t:6}]},
+ m2:{lab:'شريط الذكريات',it:[{t:3},{t:4},{t:5}]},
+ r3:{lab:'سؤال معالجة بعد مثال 3',it:[{t:2}]},
+ c3:{lab:'تحقق من فهمك 3',it:[{w:R`حدّدي هل كل دالة عكسية للأخرى؟ ووضّحي:<br>3A) $f(x)=3x-3\ ,\ g(x)=\tfrac13x+4$<br>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$`}]},
+ d2:{lab:'تعليم متمايز (2)',it:[{w:R`هل كل دالة عكسية للأخرى؟ اختاري مستواك:<br><b>المستوى ١:</b> 20) $f=2x+3,\ g=2x-3$ ، 21) $f=-\tfrac13x+3,\ g=-3x+9$<br><b>المستوى ٢:</b> 22) $f=\dfrac{x+10}{8},\ g=8x-10$ ، 23) $f=\tfrac23x^3,\ g=\sqrt{\tfrac23x}$<br><b>المستوى ٣:</b> 24) $f=(x+6)^2,\ g=\sqrt{x}-6$ ، 25) $f=2\sqrt{x-5},\ g=\tfrac14x^2-5$ ، 26) مسألة الوقود`}]},
+ i2:{lab:'التقويم الفردي — الحصة الثانية',it:[{w:R`5) أوجدي معكوس $h(x)=x^2-3$ ومثّليهما.<br>هل كل دالة عكسية للأخرى؟ 6) $f=x-7,\ g=x+7$ &emsp; 7) $f=\tfrac12x+\tfrac34,\ g=2x-\tfrac43$ &emsp; 8) $f=2x^3,\ g=\tfrac13\sqrt{x}$`}]},
+ f2:{lab:'التقويم الختامي — الحصة الثانية',it:[{t:38},{w:R`مسألة مفتوحة: اكتبي دالة تكون هي نفسها دالتها العكسية، وتحقّقي من ذلك بالتركيب.`},{t:7}]}
+};
+const hasW=r=>r.it.some(x=>x.w);
+function subPts(x){const r=REG[x.a];if(!r)return 0;let p=1;r.it.forEach((q,i)=>{if(q.t&&x.cs&&x.cs[i]===T[q.t].a)p++});if(hasW(r)&&MARK[x.a+'|'+x.d])p++;return p}
+
+/* ===== الجلسة والإرسال عبر ntfy.sh (نفس طريقة دروسك السابقة) ===== */
+const prm=new URLSearchParams(location.search),ANS=!!prm.get('a');
+const rnd=(n,al)=>{al=al||'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(n));for(const x of r)s+=al[x%al.length];return s};
+const NTFY='https://ntfy.sh/',topicOf=s=>'inv42v1-Hq7Rz2Kw9m-'+s;
+let SESSION=st.sess||'';if(!SESSION){SESSION=st.sess=rnd(6);save()}
+let RAW=new Map(),SUBS=[],CLOSE={},MARK={},ES=null,ESS='';
+const lsj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function loadLocal(){CLOSE=lsj('inv_close_'+SESSION);MARK=lsj('inv_mark_'+SESSION)}
+function newSession(){SESSION=st.sess=rnd(6);st.groups.forEach(g=>g.p=0);save();if(ES){ES.close();ES=null}RAW.clear();SUBS=[];connect()}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+function rebuild(){const first=new Map();[...RAW.values()].sort((a,b)=>a.t-b.t).forEach(m=>{const ca=CLOSE[m.a];if(ca&&m.t>ca+3000)return;const k=m.a+'|'+m.d;if(!first.has(k))first.set(k,m)});SUBS=[...first.values()];drawLB();refreshAct();const b=$('#bars');if(b)drawBars($('.sl',view))}
+function connect(){if(ES&&ESS===SESSION)return;if(ES)ES.close();ESS=SESSION;RAW.clear();loadLocal();
+ try{ES=new EventSource(NTFY+topicOf(SESSION)+'/sse?since=all')}catch(e){return}
+ ES.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
+  if(o.event!=='message'||RAW.has(o.id)||typeof o.message!=='string'||!o.message.startsWith('IV:'))return;
+  let m;try{m=JSON.parse(b64d(o.message.slice(3)))}catch(x){return}
+  if(!m||m.s!==SESSION||!REG[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{6,24}$/.test(m.d))return;
+  const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.startsWith('https://ntfy.sh/')?o.attachment.url:null;
+  RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:String(m.g||'').slice(0,30),cs:Array.isArray(m.cs)?m.cs.slice(0,4).map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null):[],txt:String(m.txt||'').slice(0,600),url,t:(+o.time||0)*1000});
+  clearTimeout(connect.h);connect.h=setTimeout(rebuild,150)};
+ ES.onopen=()=>{const n=$('#net');if(n)n.className='on'};ES.onerror=()=>{const n=$('#net');if(n)n.className='off'}}
+async function send(meta,img){let blob;if(img){const bin=atob(img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'})}
+ const url=NTFY+topicOf(meta.s)+'?message='+encodeURIComponent('IV:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
+ for(let tr=0;tr<6;tr++){const r=await fetch(url,{method:'POST',body:blob});if(r.ok)return true;
+  if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*3000));continue}throw new Error('http')}throw new Error('busy')}
+
+/* ===== لوحة النشاط على شاشة المعلمة ===== */
+const actUrl=id=>{const g=st.groups.map(x=>x.n).join('|');return location.origin+location.pathname+'?a='+id+'&s='+SESSION+(g?'&g='+encodeURIComponent(g):'')};
+const qrSvg=(u,cell)=>{try{const c=qrcode(0,'M');c.addData(u);c.make();return c.createSvgTag({cellSize:cell||6,margin:2})}catch(e){return''}};
+function drawQR(el){$$('.qr',el).forEach(q=>{const id=q.dataset.id,u=actUrl(id);
+ q.innerHTML=`<b style="font-size:22px">امسحي الباركود وأرسلي حلك</b><button class="qi" data-big="${id}" title="تكبير الباركود" aria-label="تكبير الباركود">${qrSvg(u)}</button><div class="qc" id="qc_${id}"></div><button class="vw" data-gal="${id}">عرض حلول الطالبات</button><button class="ed" data-cl="${id}"></button>`});refreshAct()}
+function refreshAct(){$$('.qr[data-id]').forEach(q=>{const id=q.dataset.id,n=SUBS.filter(x=>x.a===id).length,cl=!!CLOSE[id];const c=$('#qc_'+id);if(c)c.innerHTML=`وصل <b style="font-size:30px;color:var(--pk)">${n}</b> حل${cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':''}`;const b=$('[data-cl]',q);if(b)b.textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال';const v=$('[data-gal]',q);if(v)v.textContent=`عرض حلول الطالبات (${n})`});const g=$('.ovl[data-g]');if(g)gallery(g.dataset.g,g)}
+function gallery(id,o){const r=REG[id],subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
+ if(!o){o=document.createElement('div');o.className='ovl gal';o.dataset.g=id;$('#stage').appendChild(o)}
+ o.innerHTML=`<div class="row"><b style="color:#fff;font-size:28px;flex:1">حلول الطالبات — ${esc(r.lab)} (${subs.length})</b><button class="btn" style="background:var(--sun);color:var(--ink)" data-x="1">إغلاق</button></div><div class="gg">${subs.map(x=>{
+  const mc=r.it.map((q,i)=>q.t?`<span class="mc ${x.cs[i]==null?'':x.cs[i]===T[q.t].a?'ok':'no'}">س${i+1}: ${x.cs[i]==null?'—':'ABCD'[x.cs[i]]}</span>`:'').join('');
+  const k=id+'|'+x.d,mk=MARK[k];
+  return `<div class="gc ${mk?'ok':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font-size:24px">${esc(x.n)}</b><b style="color:var(--pk);font-size:26px">+${subPts(x)}</b></div>${x.g?`<div class="mut" style="font-size:18px">${esc(x.g)}</div>`:''}<div>${mc}</div>${x.txt?`<div class="tx"></div>`:''}${x.url?`<img src="${esc(x.url)}" alt="صورة حل ${esc(x.n)}" data-zoom="1" loading="lazy">`:''}${hasW(r)?`<button class="btn ${mk?'ghost':'gr'}" data-mk="${esc(k)}">${mk?'إلغاء الاعتماد':'✔ حل صحيح (+1)'}</button>`:''}</div>`}).join('')||'<p style="color:#fff;font-size:26px;padding:20px">لم تصل حلول بعد… تتحدّث الصفحة تلقائيًا.</p>'}</div>`;
+ $$('.tx',o).forEach((t,i)=>{t.textContent=subs.filter(x=>x.txt)[i].txt})}
+document.addEventListener('click',e=>{const t=e.target;
+ const bg=t.closest('[data-big]');if(bg){const m=document.createElement('div');m.className='mod';m.innerHTML=`<div class="card" style="width:auto;text-align:center"><div class="bq">${qrSvg(actUrl(bg.dataset.big),14)}</div><p class="big" style="margin:6px 0">${esc(REG[bg.dataset.big].lab)}</p><button class="btn ghost">إغلاق</button></div>`;m.onclick=()=>m.remove();$('#stage').appendChild(m);return}
+ const gl=t.closest('[data-gal]');if(gl){gallery(gl.dataset.gal);return}
+ const cl=t.closest('[data-cl]');if(cl){const id=cl.dataset.cl;if(CLOSE[id])delete CLOSE[id];else CLOSE[id]=Date.now();lss('inv_close_'+SESSION,CLOSE);rebuild();return}
+ const mk=t.closest('[data-mk]');if(mk){const k=mk.dataset.mk;if(MARK[k])delete MARK[k];else MARK[k]=1;lss('inv_mark_'+SESSION,MARK);rebuild();return}
+ if(t.closest('[data-x]')){t.closest('.ovl').remove();return}
+ const z=t.closest('[data-zoom]');if(z){const m=document.createElement('div');m.className='mod';m.innerHTML=`<img src="${esc(z.src)}" alt="" style="max-width:1500px;max-height:860px;border-radius:14px;background:#fff">`;m.onclick=()=>m.remove();$('#stage').appendChild(m)}});
+
+/* ===== صفحة الطالبة: نشاط واحد فقط ===== */
+async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+ for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+ for(const q of [0.72,0.6,0.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<1400000)return d}sc*=0.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
+function answerPage(){
+ const id=(prm.get('a')||'').toLowerCase().replace(/[^a-z0-9]/g,''),s=(prm.get('s')||'').replace(/[^A-Z0-9]/gi,'').slice(0,12).toUpperCase(),r=REG[id];
+ const groups=(prm.get('g')||'').split('|').map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,20);
+ document.body.className='stu';$('#stage').style.display='none';
+ const app=document.createElement('div');app.id='app';document.body.appendChild(app);
+ if(!r||!s){app.innerHTML='<div class="sc"><h2>الرابط غير صحيح</h2><p>اطلبي من المعلمة باركود النشاط مرة أخرى.</p></div>';return}
+ let dev='';try{dev=localStorage.getItem('inv_dev')||''}catch(e){}if(!dev){dev=rnd(16,'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789');try{localStorage.setItem('inv_dev',dev)}catch(e){}}
+ const dk='inv_done_'+s+'_'+id;let done=false;try{done=localStorage.getItem(dk)==='1'}catch(e){}
+ let pn='',pg='';try{pn=localStorage.getItem('inv_name')||'';pg=localStorage.getItem('inv_grp')||''}catch(e){}
+ const cs=r.it.map(()=>null);let photo=null;
+ app.innerHTML=`<div class="sh"><span>4-2 العلاقات والدوال العكسية</span><b>${esc(r.lab)}</b></div>
+ <div class="sc"><label for="nm"><b>اسمك</b></label><input id="nm" maxlength="40" placeholder="اكتبي اسمك الثلاثي" value="${esc(pn)}">
+ ${groups.length?`<label for="gp"><b>مجموعتك</b></label><select id="gp"><option value="">اختاري مجموعتك</option>${groups.map(g=>`<option ${g===pg?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>
+ ${r.it.map((q,i)=>q.t?`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${T[q.t].s}</div><div class="so" data-q="${i}">${T[q.t].o.map((o,j)=>`<button data-j="${j}"><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div></div>`:`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${q.w}</div><p class="sm">حلّي في دفترك ثم صوّري الحل.</p></div>`).join('')}
+ ${hasW(r)?`<div class="sc"><label class="ph">📷 صوّري حلك<input type="file" id="ph" accept="image/*" capture="environment" hidden></label><div id="pv"></div><textarea id="tx" rows="2" maxlength="600" placeholder="أو اكتبي ملاحظة/إجابة مختصرة (اختياري)"></textarea></div>`:''}
+ <button id="go">إرسال الحل</button><div id="msg"></div>`;
+ math(app);
+ const msg=t=>{$('#msg').innerHTML=t};
+ $$('.so',app).forEach(b=>b.onclick=e=>{const x=e.target.closest('[data-j]');if(!x||done)return;cs[+b.dataset.q]=+x.dataset.j;$$('button',b).forEach(y=>y.classList.toggle('sel',y===x))});
+ const ph=$('#ph');if(ph)ph.onchange=async e=>{const f=e.target.files[0];if(!f)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(f);$('#pv').innerHTML=`<img src="${photo}" alt="صورة الحل">`;msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
+ const lock=t=>{done=true;$('#go').disabled=true;$$('#app input,#app textarea,#app select,.so button').forEach(x=>x.disabled=true);msg(t)};
+ if(done)lock('✅ أرسلتِ حلّك لهذا النشاط من هذا الجهاز.');
+ $('#go').onclick=async()=>{const n=$('#nm').value.trim(),g=$('#gp')?$('#gp').value:'';
+  if(!n){msg('اكتبي اسمك أولًا.');return}if(groups.length&&!g){msg('اختاري مجموعتك.');return}
+  const miss=r.it.findIndex((q,i)=>q.t&&cs[i]==null);if(miss>=0){msg(`اختاري إجابة السؤال ${miss+1}.`);return}
+  const txt=$('#tx')?$('#tx').value.trim():'';if(hasW(r)&&!photo&&!txt){msg('صوّري حلك أو اكتبيه قبل الإرسال.');return}
+  try{localStorage.setItem('inv_name',n);localStorage.setItem('inv_grp',g)}catch(e){}
+  $('#go').disabled=true;msg('جارٍ الإرسال…');
+  try{await send({s,a:id,d:dev,n,g,cs,txt},photo);try{localStorage.setItem(dk,'1')}catch(e){}lock('✅ وصل حلّك إلى المعلمة، شكرًا '+esc(n)+'!')}
+  catch(e){$('#go').disabled=false;msg('تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة.')}}}
+
+/* الفيديو */
+function video(box){const u=st.video,yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+ let h='';if(u&&yt&&FILE)h=`<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen title="فيديو الدرس"></iframe>`;
+ else if(u)h=`<a class="btn pk" style="display:block;text-align:center;text-decoration:none;padding:18px;font-size:28px" href="${esc(u)}" target="_blank" rel="noopener">تشغيل الفيديو</a>`;
+ box.innerHTML=`<div id="vz" style="background:#1d1b33;border-radius:16px;min-height:260px;display:grid;place-items:center;color:#fff;padding:10px">${h||'<div style="text-align:center;font-size:22px">مكان الفيديو<br><span style="opacity:.7">الصقي الرابط بالأسفل أو اختاري ملف فيديو من جهازك</span></div>'}</div>
+ <form class="row vf" style="margin-top:10px;gap:8px;flex-wrap:nowrap"><input placeholder="رابط يوتيوب أو أي فيديو" style="flex:1;direction:ltr;font-size:18px" value="${esc(u)}"><button class="btn gr" style="font-size:20px">حفظ</button></form>
+ <label class="btn ghost" style="display:block;text-align:center;margin-top:8px;font-size:20px">أو اختاري ملف فيديو من الجهاز<input type="file" accept="video/*" hidden></label>`;
+ $('.vf',box).onsubmit=e=>{e.preventDefault();const v=$('input',e.target).value.trim();st.video=/^https:\/\//.test(v)?v:'';save();video(box)};
+ $('input[type=file]',box).onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.createElement('video');v.controls=true;v.style.cssText='width:100%;border-radius:14px';v.src=URL.createObjectURL(f);const z=$('#vz',box);z.innerHTML='';z.appendChild(v)}}
+
+/* المؤقت، الخطوات، الإظهار، أسئلة الاختيار */
+document.addEventListener('click',e=>{const t=e.target.closest('.tmr [data-t]');if(t){const w=t.closest('.tmr'),tv=$('.tv',w);const show=()=>{const s=+w.dataset.left;tv.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  if(w.dataset.left==null)w.dataset.left=w.dataset.m*60;
+  if(t.dataset.t==='go'){clearInterval(tick);tick=setInterval(()=>{w.dataset.left=Math.max(0,w.dataset.left-1);show();if(+w.dataset.left===0){clearInterval(tick);w.classList.add('end')}},1000)}
+  if(t.dataset.t==='pa')clearInterval(tick);
+  if(t.dataset.t==='re'){clearInterval(tick);w.dataset.left=w.dataset.m*60;w.classList.remove('end');show()}return}
+ const n=e.target.closest('.nx'),r=e.target.closest('.rs');if(n||r){const c=(n||r).closest('.card,.sl'),ss=$$('.step',c);let k=ss.filter(x=>x.classList.contains('on')).length;if(n&&k<ss.length){ss[k].classList.add('on');k++}if(r){ss.forEach(x=>x.classList.remove('on'));k=0}$('.sl',view).dispatchEvent(new CustomEvent('step',{detail:k}));return}
+ const rv=e.target.closest('.rv');if(rv){const a=rv.nextElementSibling;if(!rv.dataset.l)rv.dataset.l=rv.textContent;a.hidden=!a.hidden;rv.textContent=a.hidden?rv.dataset.l:'إخفاء';return}
+ const op=e.target.closest('.op');if(op){const m=op.closest('.mcq'),q=T[m.dataset.n],i=+op.dataset.i;if(i===q.a){op.classList.add('ok');$('.ans',m).hidden=false}else{op.classList.remove('no');void op.offsetWidth;op.classList.add('no')}return}
+ const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;v==='home'?home():v==='next'?go(cur+1):go(+v)}});
+
+$('#bHome').onclick=home;$('#bPrev').onclick=()=>cur<=0?home():go(cur-1);$('#bNext').onclick=()=>go(cur<0?0:cur+1);
+$('#bLB').onclick=()=>go(S.findIndex(s=>s.id==='lb'));$('#bSet').onclick=()=>go(S.findIndex(s=>s.id==='set'));
+$('#bFS').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='PageDown')$('#bNext').click();if(e.key==='ArrowRight'||e.key==='PageUp')$('#bPrev').click();if(e.key==='Home')home()});
+const fit=()=>{const g=$('#stage');if(!g||ANS)return;const iw=innerWidth,ih=innerHeight,W=Math.round(Math.min(2100,Math.max(1200,900*iw/ih)));g.style.width=W+'px';const sc=Math.min(iw/W,ih/900);g.style.transform=`translate(-50%,-50%) scale(${sc})`};addEventListener('resize',fit);fit();
+if(ANS)answerPage();else{connect();st.cur>=0&&st.cur<S.length?go(st.cur):go(0)}
+addEventListener('load',()=>{const el=$('.sl',view);if(el)math(el)});
+
+}
+</script>
+</body>
+</html>
