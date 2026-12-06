@@ -61,6 +61,9 @@ table.t tr.hide{visibility:hidden}
  <button class="home" id="goHome" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
  <span class="chip" id="pchip">الحصة الأولى</span>
  <span class="ttl" id="ttl">دوال ومتباينات الجذر التربيعي</span>
+ <button class="navb tbb" id="lbBtn" aria-expanded="false">🏆 لوحة التعزيز</button>
+ <button class="navb tbb" id="acBtn" aria-expanded="false" hidden>📋 النشاط <span id="acN"></span></button>
+ <span class="timer tbt" id="tbt" data-sec="180" hidden></span>
  <span class="cnt" id="net"></span>
  <span class="cnt" id="cnt"></span>
  <button class="navb" id="prev" aria-label="السابق">›</button>
@@ -726,6 +729,12 @@ table.t tr.hide{visibility:hidden}
 .lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
 .lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
 .cnt2{margin:.3rem 0;font-weight:700}
+.slide aside.lb{display:none}.withlb{display:block}.act{grid-template-columns:minmax(0,1fr)}
+.qrb{display:none}body.qo .slide.on .qrb{display:block;position:fixed;top:76px;left:12px;width:15rem;z-index:26;box-shadow:0 12px 30px #0004}
+.drw{position:fixed;top:76px;right:12px;width:min(18rem,92vw);max-height:calc(100vh - 90px);overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
+.tbb{background:var(--vi);color:#fff;padding:0 .8rem;font-size:.9rem}.tbb[aria-expanded=true]{background:var(--pk)}
+.tbb.flash{animation:blink .6s 3}
+.tbt[hidden]{display:none}.tbt{font-size:.8rem}.tbt .tv{font-size:1.25rem}
 .jcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;background:var(--card);border:4px solid var(--pk);border-radius:24px;padding:.8rem 1rem;margin-top:1rem}
 .jcard .jqr{background:#fff;border-radius:14px;padding:.4rem;cursor:zoom-in;width:12rem}.jcard .jqr img,.jcard .jqr canvas{width:100%!important;height:auto!important}
 @media(max-width:600px){.jcard{grid-template-columns:1fr}}
@@ -743,6 +752,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
 .dlg .bigqr{background:#fff;padding:1rem;border-radius:18px;display:grid;place-items:center}
 .dlg .bigqr img,.dlg .bigqr canvas{width:min(70vh,80vw)!important;height:auto!important}
 </style>
+<aside class="lb drw" id="lbg" hidden></aside>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in" id="dlgin"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -773,6 +783,7 @@ function show(id,push=true){
  $('#goHome').style.visibility=id==='home'?'hidden':'visible';
  if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
  renderLB();renderQRs(s);window.scrollTo(0,0);
+ {const has=!!$('.act',s)&&LIVE;$('#acBtn').hidden=!has;$('#tbt').hidden=!$('.act',s);if(!has){document.body.classList.remove('qo');$('#acBtn').setAttribute('aria-expanded','false')}}
  if(typeof LIVE!=='undefined'&&LIVE){const ac=$('.act',s);if(ac&&ac.dataset.id!==OPEN)pubOpen(ac.dataset.id);drawJoin()}
 }
 function step(d){const i=order.findIndex(s=>s.id===cur);let n=i<0?(d>0?0:order.length-1):i+d;n=Math.max(0,Math.min(order.length-1,n));show(order[n].id)}
@@ -932,7 +943,7 @@ function connect(){if(ANS)return;if(ES&&ESS===S.sess)return;if(ES)ES.close();ESS
   RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:Number.isInteger(m.g)?m.g:-1,no:String(m.no||'').slice(0,4),txt:String(m.txt||'').slice(0,600),url,t:(+o.time||0)*1000});
   clearTimeout(connect.h);connect.h=setTimeout(rebuild,150)}}
 function rebuild(){const first=new Map();[...RAW.values()].sort((a,b)=>a.t-b.t).forEach(m=>{const ca=S.closed[m.a];if(ca&&m.t>ca+3000)return;const k=m.a+'|'+m.d;if(!first.has(k))first.set(k,m)});
- const before=SUBS.length;SUBS=[...first.values()];const last=SUBS.length>before?SUBS.slice().sort((a,b)=>b.t-a.t)[0]:null;renderLB(last&&last.g>=0?last.g:undefined);drawAct();if(GAL)openGal(GAL)}
+ const before=SUBS.length;SUBS=[...first.values()];const last=SUBS.length>before?SUBS.slice().sort((a,b)=>b.t-a.t)[0]:null;if(last&&$('#lbg').hidden){const b=$('#lbBtn');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}renderLB(last&&last.g>=0?last.g:undefined);drawAct();if(GAL)openGal(GAL)}
 const pts=x=>x.t<S.zt?0:1+(S.marks[x.a+'|'+x.d]?1:0);
 const autoG=i=>SUBS.filter(x=>x.g===i).reduce((s,x)=>s+pts(x),0);
 function students(list){const m={};(list||SUBS).forEach(x=>{const o=m[x.d]=m[x.d]||{n:x.n,g:x.g,p:0,c:0};o.n=x.n;if(x.g>=0)o.g=x.g;o.p+=pts(x);o.c++});return Object.values(m).sort((a,b)=>b.p-a.p)}
@@ -945,7 +956,7 @@ function addPts(i,d){const g=S.groups[i];if(!g)return;g.p=Math.max(-autoG(i),g.p
 function liveList(ids){const subs=SUBS.filter(x=>ids.includes(x.a)).sort((a,b)=>a.t-b.t);
  return '<div class="live"><h4>حلول هذا النشاط <b>'+subs.length+'</b></h4>'+(subs.length?subs.map(x=>'<div class="lv1'+(S.marks[x.a+'|'+x.d]?' ok':'')+'"><span class="nm">'+esc(x.n)+'</span><small>'+esc(gName(x.g))+'</small><b>+'+pts(x)+'</b></div>').join(''):'<small class="note">تظهر أسماء الطالبات هنا فور إرسال الحل.</small>')+'</div>'}
 function renderLB(bump){
- $$('.slide.on .lb').forEach(lb=>{if(lb.id==='podium')return;const ids=$$('.act',lb.closest('.slide')).map(a=>a.dataset.id);
+ [$('#lbg')].forEach(lb=>{const ids=$$('.slide.on .act').map(a=>a.dataset.id);
   lb.innerHTML='<h3>لوحة التعزيز <button class="btn y" data-go="board" style="min-height:34px;padding:0 .5rem;font-size:.7rem">إدارة</button></h3>'+(S.groups.length?ranked().map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="2">+2</button><button data-pt="'+g.i+'" data-d="3">+3</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join(''):'<p class="note">أضيفي مجموعات من «إدارة».</p>')+(ids.length?liveList(ids):'')});
  const pd=$('#podium');const R=ranked();const mx=Math.max(1,...R.map(g=>g.t));
  pd.innerHTML='<h3>ترتيب المجموعات</h3>'+R.map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r===0&&g.t>0?'★':r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bar"><i style="width:'+(Math.max(0,g.t)/mx*100)+'%"></i></div><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="5">+5</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join('');
@@ -966,13 +977,13 @@ $('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة ا�
 const LIVE=/vercel\.app$|^localhost$/.test(location.hostname);
 if(!LIVE&&!ANS){const bn=document.createElement('a');bn.href=SITE;bn.target='_blank';bn.rel='noopener';bn.className='golive';bn.textContent='الباركودات وإرسال الطالبات تعمل من رابط الدرس فقط: اضغطي هنا لفتح الدرس ←';document.body.insertBefore(bn,document.body.firstChild)}
 $$('.act').forEach(a=>{const id=a.dataset.id,q=document.createElement('div');q.className='qrb';
- q.innerHTML='<div class="opn"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn v rop" style="margin-bottom:.3rem;font-size:.8rem">إرسال النشاط للطالبات مجددًا</button><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button><div class="timer" data-sec="180" style="margin-top:.4rem;font-size:.75rem"></div>';
+ q.innerHTML='<div class="opn"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn v rop" style="margin-bottom:.3rem;font-size:.8rem">إرسال النشاط للطالبات مجددًا</button><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button>';
  a.appendChild(q);
  if(!LIVE){q.innerHTML='<b style="color:var(--pk)">الباركود يظهر في رابط الدرس</b><a class="btn p" href="'+SITE+'#'+a.closest('.slide').id+'" target="_blank" rel="noopener" style="display:block;margin-top:.5rem;text-decoration:none">افتحي هذا النشاط في رابط الدرس</a>';return}
  $('.rop',q).onclick=()=>pubOpen(id);
  $('.gal',q).onclick=()=>openGal(id);
  $('.cls',q).onclick=()=>{if(S.closed[id])delete S.closed[id];else S.closed[id]=Date.now();save();rebuild()}});
-$$('.qrb .timer').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span class="tv"></span><button>▶</button><button>↺</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
+$$('.qrb .timer,#tbt').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span class="tv"></span><button>▶</button><button>↺</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
  b1.onclick=()=>{if(id){clearInterval(id);id=null;return}id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;t.classList.add('done')}},1000)};b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;t.classList.remove('done');fmt()}});
 function drawQR(el,u,size){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L});return}catch(e){}}el.innerHTML='<div class="empty">'+esc(u)+'</div>'}
 function redrawQR(){$$('.jqr').forEach(b=>b.dataset.u='');drawJoin()}
@@ -984,13 +995,15 @@ function joinDlg(){$('#dlgin').innerHTML='<h2>امسحي الرمز للدخول
 if(LIVE&&!ANS){const jb=document.createElement('button');jb.id='jbtn';jb.className='navb';jb.style.cssText='background:var(--pk);color:#fff;padding:0 .7rem;font-size:.9rem';jb.innerHTML='📱 باركود الطالبات<span></span>';jb.onclick=joinDlg;$('#top').insertBefore(jb,$('#net'));
  $$('.jhome').forEach(h=>{h.innerHTML='<div class="jcard"><div class="jqr" data-sz="230" title="تكبير"></div><div><h3>باركود الدخول للطالبات</h3><p>تمسحه الطالبة مرة واحدة في بداية الحصة، تكتب اسمها وتختار مجموعتها، ثم تنتظر. كل نشاط تصلين إليه يظهر على جوالها تلقائيًا.</p><p class="jcnt big"></p></div></div>';$('.jqr',h).onclick=joinDlg})}
 function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];const o=$('.opn',q);if(o)o.innerHTML=OPEN===id?'<b style="color:var(--gr)">● النشاط ظاهر الآن على جوالات الطالبات</b>':'<b style="color:var(--mute)">جارٍ فتح النشاط للطالبات…</b>';
- $('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
+ $('#acN').textContent='('+n+')';$('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
 function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
  $('#dlgin').innerHTML='<h2>حلول: '+esc(ACTS[id])+' <span class="chip">'+subs.length+'</span></h2><div class="galg">'+(subs.length?subs.map(x=>{const k=x.a+'|'+x.d,ok=!!S.marks[k];
   return '<div class="gc'+(ok?' ok':'')+'"><div class="gh"><b>'+esc(x.n)+'</b><small>'+esc(gName(x.g))+(x.no?' · رقم '+esc(x.no):'')+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><img src="'+esc(x.url)+'" alt="حل '+esc(x.n)+'"></a>':'')+(x.txt?'<p>'+esc(x.txt)+'</p>':'')+'<button class="btn '+(ok?'y':'g')+'" data-mk="'+esc(k)+'">'+(ok?'إلغاء الاعتماد':'✔ اعتمديه صحيحًا (+1)')+'</button></div>'}).join(''):'<p class="note">لم تصل حلول بعد. تتحدث هذه النافذة تلقائيًا.</p>')+'</div><button class="btn y" id="dc" style="margin-top:.8rem">إغلاق</button>';
  $('#dlg').classList.add('on','wide');$('#dc').onclick=()=>{closeDlg();$('#dlg').classList.remove('wide')};
  $$('[data-mk]',$('#dlgin')).forEach(b=>b.onclick=()=>{const k=b.dataset.mk;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();rebuild()})}
 
+$('#lbBtn').onclick=()=>{const d=$('#lbg'),o=d.hidden;d.hidden=!o;$('#lbBtn').setAttribute('aria-expanded',String(o));$('#lbBtn').classList.remove('flash');renderLB()};
+$('#acBtn').onclick=()=>{const o=document.body.classList.toggle('qo');$('#acBtn').setAttribute('aria-expanded',String(o))};
 /* ---------- صفحة الطالبة: باركود واحد للدخول ثم انتظار المعلمة ---------- */
 async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
  for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
