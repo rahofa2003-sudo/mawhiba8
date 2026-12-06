@@ -181,7 +181,7 @@ h3{font-size:32px;margin:0 0 8px;font-weight:900}
 .lvs .lv .q{border:0;padding:0;font-size:26px}
 .lvs .lv .rv{margin-inline-start:auto}
 .lvs .lv .ans{flex-basis:100%}
-.dgh{width:300px}.dgh h3{width:auto!important}.dgh label{font-size:18px;color:var(--mut);display:block;white-space:nowrap}.dgh input{width:58px;font-size:18px;padding:0 4px;text-align:center;margin:0}
+.dgh{width:300px;display:flex;align-items:center;gap:10px;font-size:27px;color:var(--c)}.dgh .dot{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}.dgh input{width:84px;font-size:26px;font-weight:900;padding:0 6px;text-align:center;margin:0;border:3px solid var(--c);border-radius:22px;color:var(--ink)}
 #d1l .lv{padding:6px 18px;gap:2px 24px}#d1l .q{font-size:23px}#d1l{gap:8px}
 /* شبكة الرسم */
 .pad{position:relative;width:100%;aspect-ratio:1}.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}.pad canvas{touch-action:none;cursor:crosshair}
@@ -2790,15 +2790,15 @@ add({s:1,sec:'مثال',t:'مثال 2: إيجاد معكوس الدالة وتم
 
 add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 2',id:'r2',h:()=>act('r2',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>إيجاد الدالة العكسية</h2><div class="card">${mcq(1)}</div>`)});
 
-add({s:1,sec:'تعليم متمايز',t:'تعليم متمايز: أربع مجموعات حسب رقم الطالبة',id:'d1',h:()=>act('d1',{st:'التعليم المتمايز',how:'تحل كل طالبة أسئلة مجموعتها حسب رقمها في الكشف. عند مسح الباركود تكتب رقمها فتظهر لها أسئلة مجموعتها فقط، ثم تصوّر حلها وترسله.',m:8},R`
-<div class="lvs" id="d1l">${DG.map((g,i)=>`<div class="lv" style="--c:${g.c}"><div class="dgh"><h3>المجموعة ${i+1}</h3><label>الطالبات من <input type="number" min="1" max="99" class="rg" data-i="${i}" data-k="0" value="${rng()[i][0]}" aria-label="من رقم"> إلى <input type="number" min="1" max="99" class="rg" data-i="${i}" data-k="1" value="${rng()[i][1]}" aria-label="إلى رقم"></label></div>${g.q.map(q=>`<div class="q">${q}</div>`).join('')}${reveal('الحلول',g.a)}</div>`).join('')}</div>`),
-on:el=>{el.addEventListener('change',e=>{const x=e.target.closest('.rg');if(!x)return;const r=rng();r[+x.dataset.i][+x.dataset.k]=Math.max(1,Math.min(99,Math.round(+x.value||1)));st.rng=r;save();drawQR()})}});
+add({s:1,sec:'تعليم متمايز',t:'تعليم متمايز حسب رقم الطالبة',id:'d1',h:()=>act('d1',{st:'التعليم المتمايز',how:'تحل كل طالبة الأسئلة الخاصة برقمها. عند مسح الباركود تكتب رقمها فتظهر لها أسئلتها فقط، ثم تصوّر حلها وترسله.',m:8},R`
+<div class="lvs" id="d1l">${DG.map((g,i)=>`<div class="lv" style="--c:${g.c}"><div class="dgh"><span class="dot"></span><b>الطالبات رقم</b><input type="number" min="1" max="99" class="rg" data-i="${i}" value="${nums()[i]}" aria-label="رقم الطالبات"></div>${g.q.map(q=>`<div class="q">${q}</div>`).join('')}${reveal('الحلول',g.a)}</div>`).join('')}</div>`),
+on:el=>{el.addEventListener('change',e=>{const x=e.target.closest('.rg');if(!x)return;const r=nums();r[+x.dataset.i]=Math.max(1,Math.min(99,Math.round(+x.value||1)));x.value=r[+x.dataset.i];st.nums=r;save();drawQR()})}});
 const DG=[
  {c:'#ff2e88',q:[R`1) أوجدي العلاقة العكسية: $\{(-9,10),(1,-3),(8,-5)\}$`,R`4) أوجدي معكوس $g(x)=4x-6$ ، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد`],a:R`1) $\{(10,-9),(-3,1),(-5,8)\}$<br>4) $g^{-1}(x)=\dfrac{x+6}{4}$`},
  {c:'#00b5d8',q:[R`2) أوجدي العلاقة العكسية: $\{(-2,9),(4,-1),(-7,9),(7,0)\}$`,R`5) أوجدي معكوس $h(x)=x^2-3$ ، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد`],a:R`2) $\{(9,-2),(-1,4),(9,-7),(0,7)\}$<br>5) $y=\pm\sqrt{x+3}$ (ليس دالة)`},
  {c:'#16b65c',q:[R`9) أوجدي العلاقة العكسية: $\{(1,-5),(2,6),(3,-7),(4,8),(5,-9)\}$`,R`تحقق 2A) أوجدي معكوس $f(x)=\dfrac{x-3}{5}$ ، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد`],a:R`9) $\{(-5,1),(6,2),(-7,3),(8,4),(-9,5)\}$<br>2A) $x=\dfrac{y-3}{5}\Rightarrow f^{-1}(x)=5x+3$`},
  {c:'#ff7a00',q:[R`10) أوجدي العلاقة العكسية: $\{(3,0),(5,4),(7,-8),(9,12),(11,16)\}$`,R`تحقق 2B) أوجدي معكوس $f(x)=3x^2$ ، ثم مثّلي الدالة ومعكوسها بيانيًا على مستوى إحداثي واحد`],a:R`10) $\{(0,3),(4,5),(-8,7),(12,9),(16,11)\}$<br>2B) $x=3y^2\Rightarrow y=\pm\sqrt{\dfrac{x}{3}}$ (ليس دالة)`}];
-const rng=()=>{const d=[[1,8],[9,16],[17,24],[25,32]];const r=Array.isArray(st.rng)&&st.rng.length===4?st.rng:d;return r.map(x=>[+x[0]||1,+x[1]||1])};
+const nums=()=>{const r=Array.isArray(st.nums)&&st.nums.length===4?st.nums:[1,2,3,4];return r.map(x=>+x||1)};
 
 add({s:1,sec:'تقويم',t:'التقويم الفردي — الحصة الأولى',id:'i1',h:()=>act('i1',{st:'عمل فردي',how:'تجيب كل طالبة وحدها من جوالها عبر الباركود، وتظهر نتيجتها على لوحة التعزيز فورًا.',m:3},R`
 <span class="tag" style="background:var(--ink)">تقويم فردي — سؤال تحصيلي</span>
@@ -2987,7 +2987,7 @@ const REG={
  r1:{lab:'سؤال معالجة بعد مثال 1',it:[{t:8}]},
  c1:{lab:'تحقق من فهمك 1',it:[{w:R`هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.`}]},
  r2:{lab:'سؤال معالجة بعد مثال 2',it:[{t:1}]},
- d1:{lab:'تعليم متمايز — أسئلة مجموعتك',it:[{w:'dg'}]},
+ d1:{lab:'تعليم متمايز — أسئلتك حسب رقمك',it:[{w:'dg'}]},
  i1:{lab:'التقويم الفردي — الحصة الأولى',it:[{t:6}]},
  f1:{lab:'التقويم الختامي — الحصة الأولى',it:[{w:R`تبرير: هل للدالة $f(x)=x^2$ دالة عكسية؟ وضّحي، ثم اقترحي تقييدًا لمجالها يجعل معكوسها دالة، واكتبيها.`},{e:1}]},
  m2:{lab:'شريط الذكريات',it:[{t:3},{t:4},{t:5}]},
@@ -3027,7 +3027,7 @@ async function send(meta,img){let blob;if(img){const bin=atob(img.split(',')[1])
   if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*3000));continue}throw new Error('http')}throw new Error('busy')}
 
 /* ===== لوحة النشاط على شاشة المعلمة ===== */
-const actUrl=id=>{const g=st.groups.map(x=>x.n).join('|');return location.origin+location.pathname+'?a='+id+'&s='+SESSION+(id==='d1'?'&r='+rng().map(x=>x.join('-')).join(','):'')+(g?'&g='+encodeURIComponent(g):'')};
+const actUrl=id=>{const g=st.groups.map(x=>x.n).join('|');return location.origin+location.pathname+'?a='+id+'&s='+SESSION+(id==='d1'?'&r='+nums().join(','):'')+(g?'&g='+encodeURIComponent(g):'')};
 const qrSvg=(u,cell)=>{try{const c=qrcode(0,'M');c.addData(u);c.make();return c.createSvgTag({cellSize:cell||6,margin:2})}catch(e){return''}};
 function drawQR(el){$$('.qr',el).forEach(q=>{const id=q.dataset.id,u=actUrl(id);
  q.innerHTML=`<b style="font-size:22px">${esc(REG[id].lab)}<br>امسحي الباركود وأرسلي حلك</b><button class="qi" data-big="${id}" title="تكبير الباركود" aria-label="تكبير الباركود">${qrSvg(u)}</button><div class="qc" id="qc_${id}"></div><button class="vw" data-gal="${id}">عرض حلول الطالبات</button><button class="ed" data-cl="${id}"></button>`});refreshAct()}
@@ -3037,7 +3037,7 @@ function gallery(id,o){const r=REG[id],subs=SUBS.filter(x=>x.a===id).sort((a,b)=
  o.innerHTML=`<div class="row"><b style="color:#fff;font-size:28px;flex:1">حلول الطالبات — ${esc(r.lab)} (${subs.length})</b><button class="btn" style="background:var(--sun);color:var(--ink)" data-x="1">إغلاق</button></div><div class="gg">${subs.map(x=>{
   const mc=r.it.map((q,i)=>q.t?`<span class="mc ${x.cs[i]==null?'':x.cs[i]===T[q.t].a?'ok':'no'}">س${i+1}: ${x.cs[i]==null?'—':'ABCD'[x.cs[i]]}</span>`:'').join('');
   const k=id+'|'+x.d,mk=MARK[k];
-  return `<div class="gc ${mk?'ok':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font-size:24px">${esc(x.n)}</b><b style="color:var(--pk);font-size:26px">+${subPts(x)}</b></div>${x.g||x.q?`<div class="mut" style="font-size:18px">${x.q?`رقم ${x.q} — المجموعة ${dgOf(x.q,rng())+1||'؟'}`:''}${x.q&&x.g?' · ':''}${esc(x.g)}</div>`:''}<div>${mc}</div>${x.txt?`<div class="tx"></div>`:''}${x.ex?`<div class="tx exv" style="background:#ffe6f1"></div>`:''}${x.url?`<img src="${esc(x.url)}" alt="صورة حل ${esc(x.n)}" data-zoom="1" loading="lazy">`:''}${hasW(r)?`<button class="btn ${mk?'ghost':'gr'}" data-mk="${esc(k)}">${mk?'إلغاء الاعتماد':'✔ حل صحيح (+1)'}</button>`:''}</div>`}).join('')||'<p style="color:#fff;font-size:26px;padding:20px">لم تصل حلول بعد… تتحدّث الصفحة تلقائيًا.</p>'}</div>`;
+  return `<div class="gc ${mk?'ok':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font-size:24px">${esc(x.n)}</b><b style="color:var(--pk);font-size:26px">+${subPts(x)}</b></div>${x.g||x.q?`<div class="mut" style="font-size:18px">${x.q?`الطالبة رقم ${x.q}`:''}${x.q&&x.g?' · ':''}${esc(x.g)}</div>`:''}<div>${mc}</div>${x.txt?`<div class="tx"></div>`:''}${x.ex?`<div class="tx exv" style="background:#ffe6f1"></div>`:''}${x.url?`<img src="${esc(x.url)}" alt="صورة حل ${esc(x.n)}" data-zoom="1" loading="lazy">`:''}${hasW(r)?`<button class="btn ${mk?'ghost':'gr'}" data-mk="${esc(k)}">${mk?'إلغاء الاعتماد':'✔ حل صحيح (+1)'}</button>`:''}</div>`}).join('')||'<p style="color:#fff;font-size:26px;padding:20px">لم تصل حلول بعد… تتحدّث الصفحة تلقائيًا.</p>'}</div>`;
  $$('.gc',o).forEach((c,i)=>{const x=subs[i];const t=$('.tx:not(.exv)',c);if(t)t.textContent=x.txt;const v=$('.exv',c);if(v)v.textContent='انطباعها: '+x.ex})}
 document.addEventListener('click',e=>{const t=e.target;
  const bg=t.closest('[data-big]');if(bg){const m=document.createElement('div');m.className='mod';m.innerHTML=`<div class="card" style="width:auto;text-align:center"><div class="bq">${qrSvg(actUrl(bg.dataset.big),14)}</div><p class="big" style="margin:6px 0">${esc(REG[bg.dataset.big].lab)}</p><button class="btn ghost">إغلاق</button></div>`;m.onclick=()=>m.remove();$('#stage').appendChild(m);return}
@@ -3048,7 +3048,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const z=t.closest('[data-zoom]');if(z){const m=document.createElement('div');m.className='mod';m.innerHTML=`<img src="${esc(z.src)}" alt="" style="max-width:1500px;max-height:860px;border-radius:14px;background:#fff">`;m.onclick=()=>m.remove();$('#stage').appendChild(m)}});
 
 /* ===== صفحة الطالبة: نشاط واحد فقط ===== */
-const dgOf=(n,R)=>R.findIndex(x=>n>=x[0]&&n<=x[1]);
+const dgOf=(n,R)=>R.indexOf(n);
 async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
  for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
  for(const q of [0.72,0.6,0.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<1400000)return d}sc*=0.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
@@ -3065,13 +3065,13 @@ function answerPage(){
  app.innerHTML=`<div class="sh"><span>4-2 العلاقات والدوال العكسية</span><b>${esc(r.lab)}</b></div>
  <div class="sc"><label for="nm"><b>اسمك</b></label><input id="nm" maxlength="40" placeholder="اكتبي اسمك الثلاثي" value="${esc(pn)}">
  ${groups.length?`<label for="gp"><b>مجموعتك</b></label><select id="gp"><option value="">اختاري مجموعتك</option>${groups.map(g=>`<option ${g===pg?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>
- ${r.it.map((q,i)=>q.e?`<div class="sc"><div class="qh" style="background:var(--cy)">بطاقة تعبير</div><div class="qs">${IMP}</div><textarea id="ex" rows="3" maxlength="400" placeholder="اكتبي انطباعك هنا"></textarea></div>`:q.t?`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${T[q.t].s}</div><div class="so" data-q="${i}">${T[q.t].o.map((o,j)=>`<button data-j="${j}"><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div></div>`:(q.w==='dg'?`<div class="sc"><label for="num"><b>رقمك في الكشف</b></label><input id="num" type="number" min="1" max="99" inputmode="numeric" placeholder="اكتبي رقمك"><div class="qs" id="dgq"><span class="sm">اكتبي رقمك لتظهر أسئلة مجموعتك.</span></div><p class="sm">حلّي في دفترك ثم صوّري الحل.</p></div>`:`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${q.w}</div><p class="sm">حلّي في دفترك ثم صوّري الحل.</p></div>`)).join('')}
+ ${r.it.map((q,i)=>q.e?`<div class="sc"><div class="qh" style="background:var(--cy)">بطاقة تعبير</div><div class="qs">${IMP}</div><textarea id="ex" rows="3" maxlength="400" placeholder="اكتبي انطباعك هنا"></textarea></div>`:q.t?`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${T[q.t].s}</div><div class="so" data-q="${i}">${T[q.t].o.map((o,j)=>`<button data-j="${j}"><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div></div>`:(q.w==='dg'?`<div class="sc"><label for="num"><b>رقمك</b></label><input id="num" type="number" min="1" max="99" inputmode="numeric" placeholder="اكتبي رقمك"><div class="qs" id="dgq"><span class="sm">اكتبي رقمك لتظهر أسئلتك.</span></div><p class="sm">حلّي في دفترك ثم صوّري الحل.</p></div>`:`<div class="sc"><div class="qh">السؤال ${i+1}</div><div class="qs">${q.w}</div><p class="sm">حلّي في دفترك ثم صوّري الحل.</p></div>`)).join('')}
  ${hasW(r)?`<div class="sc"><label class="ph">📷 صوّري حلك<input type="file" id="ph" accept="image/*" capture="environment" hidden></label><div id="pv"></div><textarea id="tx" rows="2" maxlength="600" placeholder="أو اكتبي ملاحظة/إجابة مختصرة (اختياري)"></textarea></div>`:''}
  <button id="go">إرسال الحل</button><div id="msg"></div>`;
  math(app);
  const msg=t=>{$('#msg').innerHTML=t};
- const RR=(prm.get('r')||'').split(',').map(x=>x.split('-').map(Number)).filter(x=>x.length===2&&x.every(v=>v>0&&v<100)).slice(0,4);const RG=RR.length===4?RR:rng();
- const numEl=$('#num');if(numEl)numEl.oninput=()=>{const k=dgOf(+numEl.value,RG),b=$('#dgq');if(!numEl.value){b.innerHTML='<span class="sm">اكتبي رقمك لتظهر أسئلة مجموعتك.</span>';return}if(k<0){b.innerHTML='<span class="sm">رقمك غير موجود في تقسيم المجموعات، اسألي المعلمة.</span>';return}b.innerHTML=`<div class="qh" style="background:${DG[k].c}">المجموعة ${k+1}</div>`+DG[k].q.map(q=>`<div style="margin-top:6px">${q}</div>`).join('');math(b)};
+ const RR=(prm.get('r')||'').split(',').map(Number).filter(v=>Number.isInteger(v)&&v>0&&v<100).slice(0,4);const RG=RR.length===4?RR:nums();
+ const numEl=$('#num');if(numEl)numEl.oninput=()=>{const k=dgOf(+numEl.value,RG),b=$('#dgq');if(!numEl.value){b.innerHTML='<span class="sm">اكتبي رقمك لتظهر أسئلتك.</span>';return}if(k<0){b.innerHTML='<span class="sm">هذا الرقم غير موجود، اسألي المعلمة عن رقمك.</span>';return}b.innerHTML=`<div class="qh" style="background:${DG[k].c}">أسئلة الطالبات رقم ${RG[k]}</div>`+DG[k].q.map(q=>`<div style="margin-top:6px">${q}</div>`).join('');math(b)};
  $$('.so',app).forEach(b=>b.onclick=e=>{const x=e.target.closest('[data-j]');if(!x||done)return;cs[+b.dataset.q]=+x.dataset.j;$$('button',b).forEach(y=>y.classList.toggle('sel',y===x))});
  const ph=$('#ph');if(ph)ph.onchange=async e=>{const f=e.target.files[0];if(!f)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(f);$('#pv').innerHTML=`<img src="${photo}" alt="صورة الحل">`;msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
  const lock=t=>{done=true;$('#go').disabled=true;$$('#app input,#app textarea,#app select,.so button').forEach(x=>x.disabled=true);msg(t)};
@@ -3081,7 +3081,7 @@ function answerPage(){
   const miss=r.it.findIndex((q,i)=>q.t&&cs[i]==null);if(miss>=0){msg(`اختاري إجابة السؤال ${miss+1}.`);return}
   const exv=$('#ex')?$('#ex').value.trim():'';if($('#ex')&&!exv){msg('اكتبي انطباعك عن الحصة في بطاقة التعبير.');return}
   const txt=$('#tx')?$('#tx').value.trim():'';if(hasW(r)&&!photo&&!txt){msg('صوّري حلك أو اكتبيه قبل الإرسال.');return}
-  let qn=null;if(numEl){qn=Math.round(+numEl.value);if(!(qn>0&&qn<100)){msg('اكتبي رقمك في الكشف.');return}if(dgOf(qn,RG)<0){msg('رقمك غير موجود في تقسيم المجموعات، اسألي المعلمة.');return}}
+  let qn=null;if(numEl){qn=Math.round(+numEl.value);if(!(qn>0&&qn<100)){msg('اكتبي رقمك.');return}if(dgOf(qn,RG)<0){msg('هذا الرقم غير موجود، اسألي المعلمة عن رقمك.');return}}
   try{localStorage.setItem('inv_name',n);localStorage.setItem('inv_grp',g)}catch(e){}
   $('#go').disabled=true;msg('جارٍ الإرسال…');
   try{await send(Object.assign({s,a:id,d:dev,n,g,cs,txt},qn?{q:qn}:{},exv?{ex:exv}:{}),photo);try{localStorage.setItem(dk,'1')}catch(e){}lock('✅ وصل حلّك إلى المعلمة، شكرًا '+esc(n)+'!')}
