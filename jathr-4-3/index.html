@@ -197,6 +197,9 @@ table.t tr.hide{visibility:hidden}
 .vid input[type=url]{width:100%;border:3px solid var(--line);border-radius:12px;padding:.5rem;font-size:16px;direction:ltr;background:var(--card)}
 .yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
 .vid{text-align:center}
+.vq{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.2rem;align-items:start;margin-top:1rem}
+@media(max-width:800px){.vq{grid-template-columns:1fr}}
+.vqq{border-color:var(--vi);font-size:1.15rem}.vqq ol{margin:.2rem 0 .8rem;padding-inline-start:1.4rem}.vqq li{margin:.45rem 0}
 .vid video{width:100%;border-radius:14px;margin-top:.6rem;background:#000}
 @media(max-width:800px){.hook{grid-template-columns:1fr}}
 </style>
@@ -213,11 +216,6 @@ table.t tr.hide{visibility:hidden}
     <b>توقّعي قبل التجربة:</b> إذا ضاعفنا طول البندول 4 مرات، هل يتضاعف الزمن الدوري 4 مرات؟
     <button class="btn y rev" style="margin-top:.5rem">اكشفي</button>
     <div class="ans" hidden>لا! يتضاعف مرتين فقط، لأن الطول تحت <b>الجذر التربيعي</b>: <span class="m"><i class="r">4</i> = 2</span>. هذا ما سنكتشفه في درس اليوم.</div>
-   </div>
-   <div class="vid">
-    <h3 style="color:var(--pk)">الفيديو التشويقي</h3>
-    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/GWOTmc9xslo?rel=0&playsinline=1" title="الفيديو التشويقي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
-    <a class="btn v" href="https://youtube.com/shorts/GWOTmc9xslo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:.6rem">▶ فتح الفيديو في يوتيوب</a>
    </div>
   </div>
  </div>
@@ -563,6 +561,32 @@ table.t tr.hide{visibility:hidden}
    <span class="m">f = 200<i class="r">3</i> ≈ 346.4</span> اهتزازة في الثانية تقريبًا.</div>
   </div></div>
  </div></div>
+</section>
+
+<section class="slide" id="sv" data-p="2" data-t="فيديو: منطقة الحل في متباينات الجذر التربيعي" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--pk)">فيديو تعليمي</span><h2>سرّ منطقة الحل في متباينات الجذر التربيعي</h2></div>
+ <div class="vq">
+  <div class="vid"><h3 style="color:var(--pk)">شاهدي الفيديو</h3>
+   <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/GWOTmc9xslo?rel=0&playsinline=1" title="فيديو: منطقة الحل في متباينات الجذور التربيعية" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+   <a class="btn v" href="https://youtube.com/shorts/GWOTmc9xslo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:.6rem">▶ فتح الفيديو في يوتيوب</a></div>
+  <div class="box vqq"><h3 style="color:var(--vi)">✍️ أجيبي وأنتِ تشاهدين الفيديو</h3>
+   <ol>
+    <li>ما نقطة بداية منحنى الدالة <span class="m">y = <i class="r">x − 2</i></span>؟ وما مجالها؟</li>
+    <li>متى نرسم الحد بخط <b>متصل</b>؟ ومتى نرسمه بخط <b>متقطّع</b>؟</li>
+    <li>إذا كانت المتباينة «<span class="m">y</span> أكبر من» فأين نظلّل؟ وإذا كانت «<span class="m">y</span> أقل من»؟</li>
+    <li>لماذا لا نظلّل يسار نقطة البداية؟</li>
+    <li>كيف نتحقق أن التظليل صحيح؟</li>
+   </ol>
+   <button class="btn v rev">إظهار الإجابات</button>
+   <div class="ans" hidden><ol style="margin:0">
+    <li>نقطة البداية <span class="m">(2, 0)</span>، والمجال <span class="m">x ≥ 2</span>.</li>
+    <li>متصل مع <span class="m">≤</span> أو <span class="m">≥</span>، ومتقطّع مع <span class="m">&lt;</span> أو <span class="m">&gt;</span>.</li>
+    <li>«أكبر من»: فوق المنحنى. «أقل من»: تحت المنحنى.</li>
+    <li>لأن ما تحت الجذر يكون سالبًا هناك، فالدالة غير معرّفة (خارج المجال).</li>
+    <li>نختار نقطة من المنطقة المظللة ونعوّضها في المتباينة؛ إذا تحققت فالتظليل صحيح.</li>
+   </ol></div>
+  </div>
+ </div>
 </section>
 
 <section class="slide" id="s22" data-p="2" data-t="متباينات الجذر التربيعي" data-c="var(--tq)">
