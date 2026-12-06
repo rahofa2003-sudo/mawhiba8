@@ -35,8 +35,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--cy);outline-off
 .chip{padding:4px 18px;border-radius:30px;font-weight:700;font-size:21px;white-space:nowrap}
 .ttl{flex:1;font-weight:900;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{font-size:20px;opacity:.8;white-space:nowrap}
-.sl{position:absolute;top:86px;inset-inline:0;bottom:0;padding:22px 40px 28px;overflow:auto;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.sl{position:absolute;top:86px;inset-inline:0;bottom:0;padding:22px 40px 28px;overflow:auto}
+@keyframes in{from{opacity:0}}
 .tag{display:inline-block;padding:2px 20px;border-radius:30px;color:#fff;font-weight:900;font-size:24px;margin-bottom:8px}
 h2{font-size:46px;line-height:1.15;margin:0 0 14px;font-weight:900}
 h3{font-size:32px;margin:0 0 8px;font-weight:900}
@@ -65,11 +65,14 @@ h3{font-size:32px;margin:0 0 8px;font-weight:900}
   <span id="net" title="اتصال استقبال الحلول"></span><span class="cnt" id="cnt"></span>
   <button class="ib" id="bPrev" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg></button>
   <button class="ib" id="bNext" title="التالي" aria-label="التالي"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+  <button class="ib" id="bQR" hidden title="باركود النشاط وحلول الطالبات" aria-label="باركود النشاط"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h2v2h-2zm2-3h3v3h-3zm-5 5h2v3h-2zm3 2h3v1h-3zm2-3h1v2h-1z"/></svg><span class="bdg" id="qrn" hidden>0</span></button>
   <button class="ib" id="bLB" title="لوحة التعزيز" aria-label="لوحة التعزيز"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h4zm0 5H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 9V8z"/></svg></button>
   <button class="ib" id="bSet" title="الإعدادات والروابط" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.7a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.7a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   <button class="ib" id="bFS" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
 </header>
 <main id="view"></main>
+<div class="drw" id="dLB" hidden><aside class="lb"><h3>لوحة التعزيز</h3><div class="lbl"></div><form class="lbadd"><input placeholder="مجموعة جديدة" aria-label="اسم المجموعة"><button aria-label="إضافة">+</button></form><button class="btn ghost" id="lbFull" style="width:100%;margin-top:8px;font-size:19px">صفحة لوحة التعزيز وإدارة المجموعات</button></aside></div>
+<div class="drw dq" id="dQR" hidden></div>
 
 <style>
 /* الصفحة الرئيسية */
@@ -127,7 +130,7 @@ h3{font-size:32px;margin:0 0 8px;font-weight:900}
 .op.no{border-color:var(--rd);background:#fff0f0;animation:sh .4s}.op.no b{background:var(--rd)}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .ops.ltr{direction:rtl}
-.actw .ops{grid-template-columns:repeat(2,minmax(0,1fr))}.actw .op{min-height:100px}.op span{max-width:100%;overflow-x:auto}
+
 </style>
 
 <style>
@@ -158,6 +161,26 @@ h3{font-size:32px;margin:0 0 8px;font-weight:900}
 .ovl{position:absolute;inset:86px 0 0 0;background:#fff;z-index:40;display:flex;flex-direction:column}
 .ovl iframe{flex:1;border:0;width:100%}
 .ovl>.row{padding:8px 16px;background:var(--ink)}
+/* الأدراج العلوية */
+.ib{position:relative}.bdg{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--pk);color:#fff;border-radius:20px;min-width:28px;height:28px;font-size:17px;font-weight:900;display:grid;place-items:center;padding:0 6px}
+.drw{position:absolute;top:96px;right:16px;width:380px;max-height:790px;overflow:auto;z-index:35;border-radius:22px;box-shadow:0 18px 50px #1d1b3355}
+.drw .lb{position:static}.drw .lbl{max-height:600px}
+.drw.dq{right:auto;left:16px;width:360px;background:#fff}
+.drw.dq .qr{box-shadow:none}.drw.dq .qr .qi,.drw.dq .qr .qi svg{width:300px;height:300px}
+.abar{display:flex;gap:14px;align-items:stretch;margin-bottom:12px;flex-wrap:wrap}
+.spill{flex:1;background:var(--sun);border-radius:18px;padding:8px 16px;font-size:19px;line-height:1.45;display:flex;flex-direction:column;justify-content:center}.spill b{font-size:23px}
+.abar .tmr{display:flex;align-items:center;gap:12px;padding:6px 14px}.abar .tmr .tv{font-size:40px}.abar .tmr .mut{font-size:17px}
+/* المستويات أفقيًا */
+.lvs{display:flex;flex-direction:column;gap:12px}
+.lvs .lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;border-top:0;border-inline-start:16px solid var(--c);padding:12px 20px}
+.lvs .lv h3{width:250px;margin:0;font-size:27px;line-height:1.3}
+.lvs .lv .q{border:0;padding:0;font-size:26px}
+.lvs .lv .rv{margin-inline-start:auto}
+.lvs .lv .ans{flex-basis:100%}
+/* شبكة الرسم */
+.pad{position:relative;width:100%;aspect-ratio:1}.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}.pad canvas{touch-action:none;cursor:crosshair}
+.ptl{gap:8px;margin-top:8px}.ptl button{height:46px;min-width:46px;padding:0 12px;font-size:19px;font-weight:700;background:#ece8f6;border:3px solid transparent}.ptl button.on{border-color:var(--ink)}
+
 
 /* استقبال الحلول */
 #net{width:16px;height:16px;border-radius:50%;background:#888;flex:none}#net.on{background:#16b65c;box-shadow:0 0 0 4px #16b65c44}#net.off{background:#f43b3b}
@@ -2530,7 +2553,7 @@ const reveal=(label,html,cls='gr')=>`<button class="btn ${cls} rv">${label}</but
 const strat=(name,how)=>`<div class="strat"><b>الاستراتيجية: ${name}</b>${how}</div>`;
 const timer=m=>`<div class="tmr" data-m="${m}"><div class="mut">الزمن ${m} دقائق</div><div class="tv">${String(m).padStart(2,'0')}:00</div><div class="row"><button data-t="go">تشغيل</button><button data-t="pa">إيقاف</button><button data-t="re">إعادة</button></div></div>`;
 const qrBox=id=>`<div class="qr" data-id="${id}"></div>`;
-const act=(id,o,body)=>`<div class="actw"><aside class="lb"><h3>لوحة التعزيز</h3><div class="lbl"></div><form class="lbadd"><input placeholder="مجموعة جديدة" aria-label="اسم المجموعة"><button aria-label="إضافة">+</button></form></aside><div>${body}</div><div class="side2">${o.st?strat(o.st,o.how):''}${o.m?timer(o.m):''}${qrBox(id)}</div></div>`;
+const act=(id,o,body)=>`<div class="abar">${o.st?`<div class="spill"><b>الاستراتيجية: ${o.st}</b><span>${o.how}</span></div>`:''}${o.m?timer(o.m):''}</div>${body}`;
 
 /* راسم المستوى الإحداثي */
 function plot(svg,o){
@@ -2689,12 +2712,14 @@ add({s:1,sec:'مثال',t:'مثال 1: إيجاد العلاقة العكسية'
 
 add({s:1,sec:'معالجة',t:'سؤال معالجة بعد مثال 1',id:'r1',h:()=>act('r1',{st:'إجابة فردية سريعة',how:'تمسح الطالبة الباركود وتختار الإجابة من جوالها، وتظهر النتائج على لوحة التعزيز فورًا.',m:2},R`<span class="tag" style="background:var(--rd)">قياس الفهم — معالجة</span><h2>هل فهمتِ فكرة العلاقة العكسية؟</h2><div class="card">${mcq(8)}</div>`)});
 
-add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 1',id:'c1',h:()=>act('c1',{st:'فكّري – زاوجي – شاركي',how:'فكّري وحدك دقيقة، ثم ناقشي زميلتك، ثم شاركا الحل مع الصف بتصويره ورفعه عبر الباركود.',m:7},R`
-<span class="tag" style="background:var(--or)">تحقق من فهمك</span>
-<div class="card"><p style="margin-top:0" class="big">1) هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.</p>
+add({s:1,sec:'تحقق من فهمك',t:'تحقق من فهمك 1',id:'c1',h:()=>act('c1',{st:'فكّري – زاوجي – شاركي',how:'فكّري وحدك دقيقة، ثم ناقشي زميلتك، ثم شاركا الحل مع الصف بتصويره وإرساله عبر الباركود.',m:7},R`
+<div class="g2" style="grid-template-columns:minmax(0,1fr) 560px;align-items:start">
+<div class="card"><span class="tag" style="background:var(--or)">تحقق من فهمك</span><p style="margin-top:0" class="big">1) هندسة: إذا كانت الأزواج المرتبة للعلاقة $\{(-8,-3),(-8,-6),(-3,-6)\}$ تمثّل إحداثيات رؤوس مثلث قائم الزاوية، فأوجدي العلاقة العكسية لها، وصفي تمثيلها البياني.</p>
 ${reveal('عرض الحل',R`العلاقة العكسية: $\{(-3,-8),(-6,-8),(-6,-3)\}$<br>تمثيلها مثلث قائم الزاوية أيضًا، وهو انعكاس المثلث الأصلي حول المستقيم $y=x$.`)}
-<button class="btn cy" id="g1">إظهار التمثيل</button><svg class="plot" id="c1p" hidden style="max-width:430px;margin-top:10px"></svg></div>`),
-on:el=>{$('#g1',el).onclick=()=>{const s=$('#c1p',el);s.hidden=!s.hidden;const A=[[-8,-3],[-8,-6],[-3,-6]];plot(s,{fns:[{f:ID,c:'#f43b3b',dash:1}],poly:[{p:A,c:'#2f6bff'},{p:A.map(p=>[p[1],p[0]]),c:'#16b65c'}]})}}});
+<div class="row" style="margin-top:10px"><button class="btn cy" id="g1">إظهار التمثيل على الشبكة</button></div>
+<p class="mut" style="margin:10px 0 0">ارسمي على الشبكة بالقلم، أو اختاري «نقطة» لتثبيت الرؤوس على نقاط الشبكة.</p></div>
+<div id="c1pad"></div></div>`),
+on:el=>{const p=pad($('#c1pad',el));let on=false;$('#g1',el).onclick=()=>{on=!on;const A=[[-8,-3],[-8,-6],[-3,-6]];p.bg(on?{fns:[{f:ID,c:'#f43b3b',dash:1}],poly:[{p:A,c:'#2f6bff'},{p:A.map(q=>[q[1],q[0]]),c:'#16b65c'}]}:{});$('#g1',el).textContent=on?'إخفاء التمثيل':'إظهار التمثيل على الشبكة'}}});
 
 add({s:1,sec:'مفهوم',t:'مفهوم أساسي: خواص الدالة العكسية',h:()=>R`
 <span class="tag" style="background:var(--bl)">مفهوم أساسي — عرض تفاعلي</span>
@@ -2762,7 +2787,7 @@ on:el=>{const r=$('.rv',el);r.addEventListener('click',()=>{const s=$('#c2p',el)
 
 add({s:1,sec:'تعليم متمايز',t:'تعليم متمايز: مستويات تفكير متدرجة (1)',id:'d1',h:()=>act('d1',{st:'التعليم المتمايز',how:'تختار كل مجموعة المستوى المناسب لها، ثم تنتقل للمستوى الأعلى. تصوّر الطالبة حلّها وترسله، وتعتمدين الحلول الصحيحة.',m:8},R`
 <span class="tag" style="background:var(--tl)">تعليم متمايز — من تمارين «تدرب وحل المسائل»</span>
-<div class="g3">
+<div class="lvs">
  <div class="lv" style="--c:#16b65c"><h3>المستوى ١ — تذكّر وفهم</h3><div class="q">9) أوجدي العلاقة العكسية: $\{(1,-5),(2,6),(3,-7),(4,8),(5,-9)\}$</div><div class="q">11) $f(x)=x+2$</div><div class="q">12) $g(x)=5x$</div>
  ${reveal('الحلول',R`9) $\{(-5,1),(6,2),(-7,3),(8,4),(-9,5)\}$<br>11) $f^{-1}(x)=x-2$<br>12) $g^{-1}(x)=\dfrac{x}{5}$`)}</div>
  <div class="lv" style="--c:#ff7a00"><h3>المستوى ٢ — تطبيق</h3><div class="q">13) $l(x)=-2x+1$</div><div class="q">14) $h(x)=\dfrac{x-4}{3}$</div><div class="q">15) $k(x)=-\dfrac53x-8$</div>
@@ -2814,16 +2839,16 @@ add({s:2,sec:'مفهوم',t:'مفهوم أساسي: التحقق بالتركي�
  const ok=Math.abs(b-v)<1e-9&&Math.abs(b2-v)<1e-9;$('#cpv',el).innerHTML=ok?`<span style="color:var(--gr)">رجعنا إلى $x$ نفسها في المسارين ✓</span>`:`<span style="color:var(--rd)">لم نرجع إلى $x$ ← ليستا دالتين عكسيتين</span>`;math($('#cpv',el))};
  $('#cps',el).onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;c=+b.dataset.c;$$('#cps button',el).forEach(q=>q.className='btn ghost');b.className='btn pk';d()};x.oninput=d;d()}});
 const CP=[
- {n:'مثال 3a',t:R`$f(x)=3x+9$ &emsp; ، &emsp; $g(x)=\tfrac13x-3$`,f:x=>3*x+9,g:x=>x/3-3},
+ {n:'مثال 3a',t:R`$f(x)=3x+9$ &emsp; ، &emsp; $g(x)=\dfrac13x-3$`,f:x=>3*x+9,g:x=>x/3-3},
  {n:'مثال 3b',t:R`$f(x)=4x^2$ &emsp; ، &emsp; $g(x)=2\sqrt{x}$`,f:x=>4*x*x,g:x=>2*Math.sqrt(x)},
- {n:'تحقق 3A',t:R`$f(x)=3x-3$ &emsp; ، &emsp; $g(x)=\tfrac13x+4$`,f:x=>3*x-3,g:x=>x/3+4},
- {n:'تحقق 3B',t:R`$f(x)=2x^3-1$ &emsp; ، &emsp; $g(x)=\sqrt[3]{\tfrac{x+1}{2}}$`,f:x=>2*x**3-1,g:x=>Math.cbrt((x+1)/2)}];
+ {n:'تحقق 3A',t:R`$f(x)=3x-3$ &emsp; ، &emsp; $g(x)=\dfrac13x+4$`,f:x=>3*x-3,g:x=>x/3+4},
+ {n:'تحقق 3B',t:R`$f(x)=2x^3-1$ &emsp; ، &emsp; $g(x)=\sqrt[3]{\dfrac{x+1}{2}}$`,f:x=>2*x**3-1,g:x=>Math.cbrt((x+1)/2)}];
 
 add({s:2,sec:'مثال',t:'مثال 3: التأكد أن كل دالة عكسية للأخرى',h:()=>R`
 <span class="tag" style="background:var(--pk)">مثال 3</span>
 <h2 style="font-size:38px">في كل زوج، حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي إجابتك.</h2>
 <div class="g2">
- <div class="card"><h3>a) $f(x)=3x+9\ ,\ g(x)=\tfrac13x-3$</h3>${steps([R`$[f\circ g](x)=f\!\left(\tfrac13x-3\right)=3\left(\tfrac13x-3\right)+9$`,R`$=x-9+9=x$`,R`$[g\circ f](x)=g(3x+9)=\tfrac13(3x+9)-3$`,R`$=x+3-3=x$`,R`<b style="color:var(--gr)">بما أن $[f\circ g](x)=[g\circ f](x)=x$ فكلٌّ منهما دالة عكسية للأخرى.</b>`])}</div>
+ <div class="card"><h3>a) $f(x)=3x+9\ ,\ g(x)=\dfrac13x-3$</h3>${steps([R`$[f\circ g](x)=f\!\left(\dfrac13x-3\right)=3\left(\dfrac13x-3\right)+9$`,R`$=x-9+9=x$`,R`$[g\circ f](x)=g(3x+9)=\dfrac13(3x+9)-3$`,R`$=x+3-3=x$`,R`<b style="color:var(--gr)">بما أن $[f\circ g](x)=[g\circ f](x)=x$ فكلٌّ منهما دالة عكسية للأخرى.</b>`])}</div>
  <div class="card"><h3>b) $f(x)=4x^2\ ,\ g(x)=2\sqrt{x}$</h3>${steps([R`$[f\circ g](x)=f\!\left(2\sqrt{x}\right)=4\left(2\sqrt{x}\right)^2$`,R`$=4(4x)=16x$`,R`<b style="color:var(--rd)">بما أن $[f\circ g](x)\ne x$ فليست أيٌّ منهما دالة عكسية للأخرى.</b>`])}</div>
 </div>`});
 
@@ -2832,18 +2857,18 @@ add({s:2,sec:'معالجة',t:'سؤال معالجة بعد مثال 3',id:'r3',
 add({s:2,sec:'تحقق من فهمك',t:'تحقق من فهمك 3',id:'c3',h:()=>act('c3',{st:'تعاقب الأدوار',how:'تحل الطالبة الأولى خطوة وتكمل الثانية الخطوة التالية بالتناوب، ثم تدقّقان معًا وترفعان صورة الحل.',m:8},R`
 <span class="tag" style="background:var(--or)">تحقق من فهمك</span>
 <div class="card"><p style="margin-top:0" class="big">حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي إجابتك.</p>
-<div class="g2" style="font-size:30px"><div>3A) $f(x)=3x-3\ ,\ g(x)=\tfrac13x+4$</div><div>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$</div></div>
-${reveal('عرض الحل',R`3A) $[f\circ g](x)=3\left(\tfrac13x+4\right)-3=x+9\ne x$ ← <b>ليستا</b> دالتين عكسيتين.<br>3B) $[f\circ g](x)=2\cdot\dfrac{x+1}{2}-1=x$ ، $[g\circ f](x)=\sqrt[3]{\dfrac{2x^3}{2}}=x$ ← <b>نعم</b> كلٌّ منهما عكسية للأخرى.`)}</div>`)});
+<div class="g2" style="font-size:30px"><div>3A) $f(x)=3x-3\ ,\ g(x)=\dfrac13x+4$</div><div>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$</div></div>
+${reveal('عرض الحل',R`3A) $[f\circ g](x)=3\left(\dfrac13x+4\right)-3=x+9\ne x$ ← <b>ليستا</b> دالتين عكسيتين.<br>3B) $[f\circ g](x)=2\cdot\dfrac{x+1}{2}-1=x$ ، $[g\circ f](x)=\sqrt[3]{\dfrac{2x^3}{2}}=x$ ← <b>نعم</b> كلٌّ منهما عكسية للأخرى.`)}</div>`)});
 
 add({s:2,sec:'تعليم متمايز',t:'تعليم متمايز: مستويات تفكير متدرجة (2)',id:'d2',h:()=>act('d2',{st:'التعليم المتمايز',how:'تبدأ كل مجموعة بالمستوى المناسب لها وتتدرج. تصوّر الطالبة حلّها وترسله، وتعتمدين الحلول الصحيحة.',m:8},R`
 <span class="tag" style="background:var(--tl)">تعليم متمايز — هل كل دالة عكسية للأخرى؟</span>
-<div class="g3">
- <div class="lv" style="--c:#16b65c"><h3>المستوى ١ — تطبيق مباشر</h3><div class="q">20) $f(x)=2x+3$ ، $g(x)=2x-3$</div><div class="q">21) $f(x)=-\tfrac13x+3$ ، $g(x)=-3x+9$</div>
+<div class="lvs">
+ <div class="lv" style="--c:#16b65c"><h3>المستوى ١ — تطبيق مباشر</h3><div class="q">20) $f(x)=2x+3$ ، $g(x)=2x-3$</div><div class="q">21) $f(x)=-\dfrac13x+3$ ، $g(x)=-3x+9$</div>
  ${reveal('الحلول',R`20) $[f\circ g](x)=4x-3$ ← لا<br>21) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم`)}</div>
- <div class="lv" style="--c:#ff7a00"><h3>المستوى ٢ — تحليل</h3><div class="q">22) $f(x)=\dfrac{x+10}{8}$ ، $g(x)=8x-10$</div><div class="q">23) $f(x)=\tfrac23x^3$ ، $g(x)=\sqrt{\tfrac23x}$</div>
+ <div class="lv" style="--c:#ff7a00"><h3>المستوى ٢ — تحليل</h3><div class="q">22) $f(x)=\dfrac{x+10}{8}$ ، $g(x)=8x-10$</div><div class="q">23) $f(x)=\dfrac23x^3$ ، $g(x)=\sqrt{\dfrac23x}$</div>
  ${reveal('الحلول',R`22) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم<br>23) $[f\circ g](x)\ne x$ ← لا`)}</div>
- <div class="lv" style="--c:#ff2e88"><h3>المستوى ٣ — تقييم وإبداع</h3><div class="q">24) $f(x)=(x+6)^2$ ، $g(x)=\sqrt{x}-6$</div><div class="q">25) $f(x)=2\sqrt{x-5}$ ، $g(x)=\tfrac14x^2-5$</div><div class="q">26) وقود: $k(l)=12l$ وسعر اللتر $1.37$. أوجدي دالة سعر الوقود لكل كيلومتر.</div>
- ${reveal('الحلول',R`24) نعم عند تقييد المجال $x\ge-6$<br>25) لا؛ معكوس $f$ هو $\tfrac14x^2+5$<br>26) $c(l)=1.37l$ ، $l=\dfrac{k}{12}$ ← $c=\dfrac{1.37}{12}k\approx0.114k$`)}</div>
+ <div class="lv" style="--c:#ff2e88"><h3>المستوى ٣ — تقييم وإبداع</h3><div class="q">24) $f(x)=(x+6)^2$ ، $g(x)=\sqrt{x}-6$</div><div class="q">25) $f(x)=2\sqrt{x-5}$ ، $g(x)=\dfrac14x^2-5$</div><div class="q">26) وقود: $k(l)=12l$ وسعر اللتر $1.37$. أوجدي دالة سعر الوقود لكل كيلومتر.</div>
+ ${reveal('الحلول',R`24) نعم عند تقييد المجال $x\ge-6$<br>25) لا؛ معكوس $f$ هو $\dfrac14x^2+5$<br>26) $c(l)=1.37l$ ، $l=\dfrac{k}{12}$ ← $c=\dfrac{1.37}{12}k\approx0.114k$`)}</div>
 </div>`)});
 
 add({s:2,sec:'تقويم',t:'التقويم الفردي — الحصة الثانية',id:'i2',h:()=>act('i2',{st:'عمل فردي',how:'تحل كل طالبة وحدها خلال 10 دقائق، ثم تصوّر حلها وترفعه عبر الباركود.',m:10},R`
@@ -2851,8 +2876,8 @@ add({s:2,sec:'تقويم',t:'التقويم الفردي — الحصة الثا
 <div class="card">
  <h3>أوجدي معكوس الدالة، ثم مثّليها ومعكوسها بيانيًا:</h3><div style="font-size:30px">5) $h(x)=x^2-3$</div>
  <h3 style="margin-top:12px">حدّدي هل كل دالة تمثّل دالة عكسية للأخرى أم لا؟ ووضّحي:</h3>
- <div class="g3" style="font-size:27px"><div>6) $f(x)=x-7$<br>$g(x)=x+7$</div><div>7) $f(x)=\tfrac12x+\tfrac34$<br>$g(x)=2x-\tfrac43$</div><div>8) $f(x)=2x^3$<br>$g(x)=\tfrac13\sqrt{x}$</div></div>
- ${reveal('عرض الحلول',R`5) $y=\pm\sqrt{x+3}$ (ليس دالة)<br>6) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم<br>7) $[f\circ g](x)=x+\tfrac{1}{12}$ ← لا &emsp; 8) $[f\circ g](x)=\tfrac{2}{27}x\sqrt{x}$ ← لا`)}
+ <div class="g3" style="font-size:27px"><div>6) $f(x)=x-7$<br>$g(x)=x+7$</div><div>7) $f(x)=\dfrac12x+\dfrac34$<br>$g(x)=2x-\dfrac43$</div><div>8) $f(x)=2x^3$<br>$g(x)=\dfrac13\sqrt{x}$</div></div>
+ ${reveal('عرض الحلول',R`5) $y=\pm\sqrt{x+3}$ (ليس دالة)<br>6) $[f\circ g](x)=[g\circ f](x)=x$ ← نعم<br>7) $[f\circ g](x)=x+\dfrac{1}{12}$ ← لا &emsp; 8) $[f\circ g](x)=\dfrac{2}{27}x\sqrt{x}$ ← لا`)}
 </div>`)});
 
 add({s:2,sec:'ختامي',t:'التقويم الختامي — الحصة الثانية',id:'f2',h:()=>act('f2',{st:'الأركان الأربعة',how:'كل ركن في الفصل يمثّل خيارًا (A, B, C, D). تتجه كل طالبة إلى الركن الذي تراه صحيحًا، وتبرّر المجموعات اختيارها.',m:5},R`
@@ -2898,10 +2923,20 @@ add({s:0,sec:'أدوات',t:'الإعدادات والجلسة',id:'set',h:()=>R
 </div>`,on:el=>{$('#scode',el).textContent=SESSION;$('#vl',el).value=st.video||'';$('#nsess',el).onclick=()=>ask('بدء جلسة جديدة؟ ستختفي حلول الجلسة الحالية من شاشتك وتتغير الباركودات.','جلسة جديدة',()=>{newSession();go(cur)});
  $('.vf2',el).onsubmit=e=>{e.preventDefault();const v=$('#vl',el).value.trim();st.video=/^https:\/\//.test(v)?v:'';save();$('#ok',el).textContent=v&&!st.video?'الرابط يجب أن يبدأ بـ https://':'تم الحفظ ✓'}}});
 
+/* شبكة تربيع للرسم */
+function pad(box,R0){R0=R0||10;box.innerHTML=`<div class="pad"><svg class="plot"></svg><canvas width="900" height="900" aria-label="شبكة للرسم"></canvas></div><div class="row ptl">${[['#2f6bff','أزرق'],['#ff2e88','وردي'],['#16b65c','أخضر'],['#1d1b33','أسود']].map(([c,n],i)=>`<button data-c="${c}" class="${i?'':'on'}" style="background:${c}" aria-label="قلم ${n}"></button>`).join('')}<button data-m="pt">نقطة</button><button data-m="er">ممحاة</button><button data-m="cl">مسح الكل</button></div>`;
+ const svg=$('svg',box),cv=$('canvas',box),g=cv.getContext('2d');let col='#2f6bff',mode='pen',dn=false,last=null;const bg=o=>plot(svg,{R:R0,...o});bg({});
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*900]};
+ cv.onpointerdown=e=>{const p=pos(e);if(mode==='pt'){const k=900/(2*R0),x=Math.round(p[0]/k)*k,y=Math.round(p[1]/k)*k;g.globalCompositeOperation='source-over';g.fillStyle=col;g.beginPath();g.arc(x,y,9,0,7);g.fill();return}dn=true;last=p;try{cv.setPointerCapture(e.pointerId)}catch(x){}};
+ cv.onpointermove=e=>{if(!dn)return;const p=pos(e);g.lineCap='round';g.lineJoin='round';g.globalCompositeOperation=mode==='er'?'destination-out':'source-over';g.lineWidth=mode==='er'?42:6;g.strokeStyle=col;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+ $('.ptl',box).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='cl'){g.clearRect(0,0,900,900);return}$$('.ptl button',box).forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.dataset.c){col=b.dataset.c;if(mode==='er')mode='pen'}else mode=b.dataset.m};
+ return{bg}}
 /* ===== المحرك ===== */
+let CURACT='';
 const view=$('#view');let cur=-1,tick=null;
 function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}
-function home(){cur=-1;clearInterval(tick);$('#chip').textContent='الصفحة الرئيسية';$('#chip').style.background='var(--pk)';$('#ttl').textContent='العلاقات والدوال العكسية 4-2';$('#cnt').textContent='';
+function home(){cur=-1;CURACT='';$('#bQR').hidden=true;$('#dQR').hidden=true;clearInterval(tick);$('#chip').textContent='الصفحة الرئيسية';$('#chip').style.background='var(--pk)';$('#ttl').textContent='العلاقات والدوال العكسية 4-2';$('#cnt').textContent='';
  const card=(s,i)=>`<button class="hc" data-go="${i}" style="--c:${SEC[s.sec]}"><i>${i+1} · ${s.sec}</i>${s.t}</button>`;
  view.innerHTML=`<section class="sl"><div class="sess" style="color:var(--pk)">الحصة الأولى</div><div class="hgrid">${S.map((s,i)=>s.s===1?card(s,i):'').join('')}</div><div class="sess" style="color:var(--cy)">الحصة الثانية</div><div class="hgrid">${S.map((s,i)=>s.s===2?card(s,i):'').join('')}</div><div class="sess" style="color:var(--mut)">أدوات المعلمة</div><div class="hgrid">${S.map((s,i)=>s.s===0?card(s,i):'').join('')}</div></section>`;
  st.cur=-1;save()}
@@ -2910,8 +2945,10 @@ function go(i){if(i<0||i>=S.length)return home();cur=i;clearInterval(tick);const
  $('#ttl').textContent=s.t;$('#cnt').textContent=`${i+1} من ${S.length}`;
  view.innerHTML=`<section class="sl">${s.h()}</section>`;const el=$('.sl',view);
  try{s.on&&s.on(el)}catch(e){console.error(e)}
- drawLB();drawQR(el);math(el);st.cur=i;save()}
-function refresh(){if(cur<0)return;const el=$('.sl',view);drawLB();drawQR(el);const b=$('#bars',el);if(b)drawBars(el)}
+ CURACT=s.id&&REG[s.id]?s.id:'';$('#bQR').hidden=!CURACT;$('#dQR').innerHTML=CURACT?`<div class="qr" data-id="${CURACT}"></div>`:'';if(!CURACT)$('#dQR').hidden=true;
+ drawLB();drawQR();math(el);repaint(el);st.cur=i;save()}
+function repaint(el){const f=()=>{el.style.outline='1px solid transparent';requestAnimationFrame(()=>{el.style.outline=''})};requestAnimationFrame(f);setTimeout(f,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)}
+function refresh(){drawLB();drawQR();if(cur<0)return;const el=$('.sl',view);const b=$('#bars',el);if(b)drawBars(el)}
 
 /* لوحة التعزيز */
 function addG(n){n=String(n).trim().slice(0,30);if(!n)return;st.groups.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,p:0,c:GC[st.groups.length%GC.length]});save();refresh()}
@@ -2919,7 +2956,7 @@ function sorted(){return st.groups.slice().sort((a,b)=>b.p-a.p)}
 /* نقاط الطالبات (تصل من الباركود) + المجموعات */
 function stuTable(){const m={};SUBS.forEach(x=>{const r=REG[x.a];if(!r)return;const o=m[x.d]=m[x.d]||{d:x.d,n:x.n,g:x.g,p:0,k:0};o.n=x.n;if(x.g)o.g=x.g;o.p+=subPts(x);o.k++});return Object.values(m).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n))}
 function gsorted(){const st2=stuTable();return st.groups.map(g=>({...g,sp:st2.filter(x=>x.g===g.n).reduce((a,x)=>a+x.p,0)})).map(g=>({...g,tp:g.p+g.sp})).sort((a,b)=>b.tp-a.tp)}
-function drawLB(){const els=$$('.lbl');if(!els.length)return;const g=gsorted(),stu=stuTable(),aid=($('.qr[data-id]')||{dataset:{}}).dataset.id;
+function drawLB(){const els=$$('.lbl');if(!els.length)return;const g=gsorted(),stu=stuTable(),aid=CURACT;
  const gh=g.length?g.map((x,i)=>`<div class="lr ${i===0&&x.tp>0?'first':''}"><span class="rk">${i+1}</span><span class="nm" style="--gc:${x.c}">${esc(x.n)}</span><span class="pt">${x.tp}</span><div class="pb"><button data-pt="${x.id}" data-d="1">+1</button><button data-pt="${x.id}" data-d="-1">−1</button></div></div>`).join(''):'<div class="empty">أضيفي المجموعات بالأسفل لتختار منها الطالبة عند الإرسال.</div>';
  const done=new Set(SUBS.filter(x=>x.a===aid).map(x=>x.d));
  const sh=stu.length?stu.slice(0,40).map((x,i)=>`<div class="sr"><span class="rk">${['١','٢','٣'][i]||i+1}</span><span class="nm">${esc(x.n)}${x.g?`<small>${esc(x.g)}</small>`:''}</span><b>${x.p}</b>${done.has(x.d)?'<i title="أرسلت في هذا النشاط">✓</i>':'<i></i>'}</div>`).join(''):'<div class="empty">تظهر أسماء الطالبات ونقاطهن هنا فور إرسال الحلول.</div>';
@@ -2947,9 +2984,9 @@ const REG={
  f1:{lab:'التقويم الختامي — الحصة الأولى',it:[{w:R`تبرير: هل للدالة $f(x)=x^2$ دالة عكسية؟ وضّحي، ثم اقترحي تقييدًا لمجالها يجعل معكوسها دالة، واكتبيها.`},{t:6}]},
  m2:{lab:'شريط الذكريات',it:[{t:3},{t:4},{t:5}]},
  r3:{lab:'سؤال معالجة بعد مثال 3',it:[{t:2}]},
- c3:{lab:'تحقق من فهمك 3',it:[{w:R`حدّدي هل كل دالة عكسية للأخرى؟ ووضّحي:<br>3A) $f(x)=3x-3\ ,\ g(x)=\tfrac13x+4$<br>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$`}]},
- d2:{lab:'تعليم متمايز (2)',it:[{w:R`هل كل دالة عكسية للأخرى؟ اختاري مستواك:<br><b>المستوى ١:</b> 20) $f=2x+3,\ g=2x-3$ ، 21) $f=-\tfrac13x+3,\ g=-3x+9$<br><b>المستوى ٢:</b> 22) $f=\dfrac{x+10}{8},\ g=8x-10$ ، 23) $f=\tfrac23x^3,\ g=\sqrt{\tfrac23x}$<br><b>المستوى ٣:</b> 24) $f=(x+6)^2,\ g=\sqrt{x}-6$ ، 25) $f=2\sqrt{x-5},\ g=\tfrac14x^2-5$ ، 26) مسألة الوقود`}]},
- i2:{lab:'التقويم الفردي — الحصة الثانية',it:[{w:R`5) أوجدي معكوس $h(x)=x^2-3$ ومثّليهما.<br>هل كل دالة عكسية للأخرى؟ 6) $f=x-7,\ g=x+7$ &emsp; 7) $f=\tfrac12x+\tfrac34,\ g=2x-\tfrac43$ &emsp; 8) $f=2x^3,\ g=\tfrac13\sqrt{x}$`}]},
+ c3:{lab:'تحقق من فهمك 3',it:[{w:R`حدّدي هل كل دالة عكسية للأخرى؟ ووضّحي:<br>3A) $f(x)=3x-3\ ,\ g(x)=\dfrac13x+4$<br>3B) $f(x)=2x^3-1\ ,\ g(x)=\sqrt[3]{\dfrac{x+1}{2}}$`}]},
+ d2:{lab:'تعليم متمايز (2)',it:[{w:R`هل كل دالة عكسية للأخرى؟ اختاري مستواك:<br><b>المستوى ١:</b> 20) $f=2x+3,\ g=2x-3$ ، 21) $f=-\dfrac13x+3,\ g=-3x+9$<br><b>المستوى ٢:</b> 22) $f=\dfrac{x+10}{8},\ g=8x-10$ ، 23) $f=\dfrac23x^3,\ g=\sqrt{\dfrac23x}$<br><b>المستوى ٣:</b> 24) $f=(x+6)^2,\ g=\sqrt{x}-6$ ، 25) $f=2\sqrt{x-5},\ g=\dfrac14x^2-5$ ، 26) مسألة الوقود`}]},
+ i2:{lab:'التقويم الفردي — الحصة الثانية',it:[{w:R`5) أوجدي معكوس $h(x)=x^2-3$ ومثّليهما.<br>هل كل دالة عكسية للأخرى؟ 6) $f=x-7,\ g=x+7$ &emsp; 7) $f=\dfrac12x+\dfrac34,\ g=2x-\dfrac43$ &emsp; 8) $f=2x^3,\ g=\dfrac13\sqrt{x}$`}]},
  f2:{lab:'التقويم الختامي — الحصة الثانية',it:[{t:38},{w:R`مسألة مفتوحة: اكتبي دالة تكون هي نفسها دالتها العكسية، وتحقّقي من ذلك بالتركيب.`},{t:7}]}
 };
 const hasW=r=>r.it.some(x=>x.w);
@@ -2985,8 +3022,8 @@ async function send(meta,img){let blob;if(img){const bin=atob(img.split(',')[1])
 const actUrl=id=>{const g=st.groups.map(x=>x.n).join('|');return location.origin+location.pathname+'?a='+id+'&s='+SESSION+(g?'&g='+encodeURIComponent(g):'')};
 const qrSvg=(u,cell)=>{try{const c=qrcode(0,'M');c.addData(u);c.make();return c.createSvgTag({cellSize:cell||6,margin:2})}catch(e){return''}};
 function drawQR(el){$$('.qr',el).forEach(q=>{const id=q.dataset.id,u=actUrl(id);
- q.innerHTML=`<b style="font-size:22px">امسحي الباركود وأرسلي حلك</b><button class="qi" data-big="${id}" title="تكبير الباركود" aria-label="تكبير الباركود">${qrSvg(u)}</button><div class="qc" id="qc_${id}"></div><button class="vw" data-gal="${id}">عرض حلول الطالبات</button><button class="ed" data-cl="${id}"></button>`});refreshAct()}
-function refreshAct(){$$('.qr[data-id]').forEach(q=>{const id=q.dataset.id,n=SUBS.filter(x=>x.a===id).length,cl=!!CLOSE[id];const c=$('#qc_'+id);if(c)c.innerHTML=`وصل <b style="font-size:30px;color:var(--pk)">${n}</b> حل${cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':''}`;const b=$('[data-cl]',q);if(b)b.textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال';const v=$('[data-gal]',q);if(v)v.textContent=`عرض حلول الطالبات (${n})`});const g=$('.ovl[data-g]');if(g)gallery(g.dataset.g,g)}
+ q.innerHTML=`<b style="font-size:22px">${esc(REG[id].lab)}<br>امسحي الباركود وأرسلي حلك</b><button class="qi" data-big="${id}" title="تكبير الباركود" aria-label="تكبير الباركود">${qrSvg(u)}</button><div class="qc" id="qc_${id}"></div><button class="vw" data-gal="${id}">عرض حلول الطالبات</button><button class="ed" data-cl="${id}"></button>`});refreshAct()}
+function refreshAct(){const bn=$('#qrn');if(bn){const n=CURACT?SUBS.filter(x=>x.a===CURACT).length:0;bn.textContent=n;bn.hidden=!n}$$('.qr[data-id]').forEach(q=>{const id=q.dataset.id,n=SUBS.filter(x=>x.a===id).length,cl=!!CLOSE[id];const c=$('#qc_'+id);if(c)c.innerHTML=`وصل <b style="font-size:30px;color:var(--pk)">${n}</b> حل${cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':''}`;const b=$('[data-cl]',q);if(b)b.textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال';const v=$('[data-gal]',q);if(v)v.textContent=`عرض حلول الطالبات (${n})`});const g=$('.ovl[data-g]');if(g)gallery(g.dataset.g,g)}
 function gallery(id,o){const r=REG[id],subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
  if(!o){o=document.createElement('div');o.className='ovl gal';o.dataset.g=id;$('#stage').appendChild(o)}
  o.innerHTML=`<div class="row"><b style="color:#fff;font-size:28px;flex:1">حلول الطالبات — ${esc(r.lab)} (${subs.length})</b><button class="btn" style="background:var(--sun);color:var(--ink)" data-x="1">إغلاق</button></div><div class="gg">${subs.map(x=>{
@@ -3059,7 +3096,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tmr [data-t]');
  const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;v==='home'?home():v==='next'?go(cur+1):go(+v)}});
 
 $('#bHome').onclick=home;$('#bPrev').onclick=()=>cur<=0?home():go(cur-1);$('#bNext').onclick=()=>go(cur<0?0:cur+1);
-$('#bLB').onclick=()=>go(S.findIndex(s=>s.id==='lb'));$('#bSet').onclick=()=>go(S.findIndex(s=>s.id==='set'));
+$('#bLB').onclick=()=>{const d=$('#dLB');d.hidden=!d.hidden;drawLB()};$('#bQR').onclick=()=>{const d=$('#dQR');d.hidden=!d.hidden;drawQR()};$('#lbFull').onclick=()=>{$('#dLB').hidden=true;go(S.findIndex(s=>s.id==='lb'))};$('#bSet').onclick=()=>go(S.findIndex(s=>s.id==='set'));
 $('#bFS').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='PageDown')$('#bNext').click();if(e.key==='ArrowRight'||e.key==='PageUp')$('#bPrev').click();if(e.key==='Home')home()});
 const fit=()=>{const g=$('#stage');if(!g||ANS)return;const iw=innerWidth,ih=innerHeight,W=Math.round(Math.min(2100,Math.max(1200,900*iw/ih)));g.style.width=W+'px';const sc=Math.min(iw/W,ih/900);g.style.transform=`translate(-50%,-50%) scale(${sc})`};addEventListener('resize',fit);fit();
