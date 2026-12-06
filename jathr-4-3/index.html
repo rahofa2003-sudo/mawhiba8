@@ -195,6 +195,8 @@ table.t tr.hide{visibility:hidden}
 .sl input[type=range]{flex:1;min-width:8rem;accent-color:var(--pk);height:2rem}
 .vid{border:4px dashed var(--pk);border-radius:22px;padding:1rem;background:light-dark(#fff0f7,#2e1426)}
 .vid input[type=url]{width:100%;border:3px solid var(--line);border-radius:12px;padding:.5rem;font-size:16px;direction:ltr;background:var(--card)}
+.yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
+.vid{text-align:center}
 .vid video{width:100%;border-radius:14px;margin-top:.6rem;background:#000}
 @media(max-width:800px){.hook{grid-template-columns:1fr}}
 </style>
@@ -213,15 +215,9 @@ table.t tr.hide{visibility:hidden}
     <div class="ans" hidden>لا! يتضاعف مرتين فقط، لأن الطول تحت <b>الجذر التربيعي</b>: <span class="m"><i class="r">4</i> = 2</span>. هذا ما سنكتشفه في درس اليوم.</div>
    </div>
    <div class="vid">
-    <h3 style="color:var(--pk)">مكان الفيديو التشويقي</h3>
-    <label for="vurl" class="note">الصقي رابط الفيديو (يوتيوب أو غيره):</label>
-    <input type="url" id="vurl" placeholder="https://">
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
-     <button class="btn p" id="vsave">حفظ الرابط</button>
-     <a class="btn v" id="vopen" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:none;align-items:center">▶ تشغيل الفيديو</a>
-     <label class="btn y" style="display:inline-flex;align-items:center">أو اختاري ملف فيديو من جهازك<input type="file" id="vfile" accept="video/*" hidden></label>
-    </div>
-    <video id="vplay" controls hidden></video>
+    <h3 style="color:var(--pk)">الفيديو التشويقي</h3>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/GWOTmc9xslo?rel=0&playsinline=1" title="الفيديو التشويقي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+    <a class="btn v" href="https://youtube.com/shorts/GWOTmc9xslo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:.6rem">▶ فتح الفيديو في يوتيوب</a>
    </div>
   </div>
  </div>
@@ -906,7 +902,7 @@ $$('.tester').forEach(b=>{const c=JSON.parse(b.dataset.g);b.innerHTML='<svg clas
   k.innerHTML='<span class="chip" style="background:'+l[3]+'">'+(i<2?'درس سابق':i===2?'درسنا اليوم':'درس لاحق')+'</span><h3 style="margin-top:.4rem">الدرس '+l[0]+': '+l[1]+'</h3><p><b>الفكرة الأساسية:</b> '+l[2]+'</p>'+(i===1?'<p class="note">سنحتاجها في سؤال تحصيلي 5 (مجال الدالة العكسية).</p>':i===4?'<p class="note">يستعمل ما نتعلمه اليوم عن الجذور.</p>':'')});}
 
 /* ---------- الفيديو ---------- */
-{const u=$('#vurl'),o=$('#vopen');const upd=()=>{const ok=/^https:\/\//.test(S.video||'');o.style.display=ok?'inline-flex':'none';if(ok)o.href=S.video};u.value=S.video||'';upd();
+if(document.getElementById('vurl')){const u=$('#vurl'),o=$('#vopen');const upd=()=>{const ok=/^https:\/\//.test(S.video||'');o.style.display=ok?'inline-flex':'none';if(ok)o.href=S.video};u.value=S.video||'';upd();
  $('#vsave').onclick=()=>{S.video=u.value.trim();save();upd()};
  $('#vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$('#vplay');v.src=URL.createObjectURL(f);v.hidden=false}}
 

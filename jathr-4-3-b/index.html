@@ -270,6 +270,8 @@ table.t tr.hide{visibility:hidden}
 .lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
 .lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
 .cnt2{margin:.3rem 0;font-weight:700}
+.yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
+.vid{text-align:center}
 .slide aside.lb{display:none}.withlb{display:block}.act{grid-template-columns:minmax(0,1fr)}
 .qrb{display:none}body.qo .slide.on .qrb{display:block;position:fixed;top:76px;left:12px;width:15rem;z-index:26;box-shadow:0 12px 30px #0004}
 .drw{position:fixed;top:76px;right:12px;width:min(18rem,92vw);max-height:calc(100vh - 90px);overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
@@ -359,6 +361,40 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
   <button class="btn v rev" style="margin-top:1.4rem;font-size:1.3rem">إظهار الأهداف</button>
   <div class="ans big" hidden style="text-align:start"><b>🎯 أهداف الدرس:</b><ul style="margin:.3rem 0 0"><li>أمثّل بيانيًا دوال الجذور التربيعية وأحلّلها.</li><li>أمثّل بيانيًا متباينات الجذور التربيعية.</li></ul></div>
  </div></div>
+</section>
+<style>
+.hook{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+#pend svg{width:100%;max-height:360px;display:block}
+.sl{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-weight:900}
+.sl input[type=range]{flex:1;min-width:8rem;accent-color:var(--pk);height:2rem}
+.vid{border:4px dashed var(--pk);border-radius:22px;padding:1rem;background:light-dark(#fff0f7,#2e1426)}
+.vid input[type=url]{width:100%;border:3px solid var(--line);border-radius:12px;padding:.5rem;font-size:16px;direction:ltr;background:var(--card)}
+.yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
+.vid{text-align:center}
+.vid video{width:100%;border-radius:14px;margin-top:.6rem;background:#000}
+@media(max-width:800px){.hook{grid-template-columns:1fr}}
+</style>
+<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: لغز البندول" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · لماذا؟</span><h2>لماذا تتأرجح بعض البناديل أبطأ من غيرها؟</h2></div>
+ <div class="hook">
+  <div class="box" style="border-color:var(--pk)">
+   <div id="pend"></div>
+   <div class="sl">طول البندول L = <span id="pl" class="m">8</span> قدم <input type="range" id="pL" min="1" max="10" step="1" value="8" aria-label="طول البندول"></div>
+   <div class="big" style="margin-top:.4rem">الزمن الدوري <span class="m">T = 2π<i class="r">L/32</i></span> ≈ <b id="pT" class="m" style="color:var(--pk)">3.14</b> ث</div>
+  </div>
+  <div>
+   <div class="box" style="border-color:var(--yl);margin-bottom:1rem">
+    <b>توقّعي قبل التجربة:</b> إذا ضاعفنا طول البندول 4 مرات، هل يتضاعف الزمن الدوري 4 مرات؟
+    <button class="btn y rev" style="margin-top:.5rem">اكشفي</button>
+    <div class="ans" hidden>لا! يتضاعف مرتين فقط، لأن الطول تحت <b>الجذر التربيعي</b>: <span class="m"><i class="r">4</i> = 2</span>. هذا ما سنكتشفه في درس اليوم.</div>
+   </div>
+   <div class="vid">
+    <h3 style="color:var(--pk)">الفيديو التشويقي</h3>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/GWOTmc9xslo?rel=0&playsinline=1" title="الفيديو التشويقي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+    <a class="btn v" href="https://youtube.com/shorts/GWOTmc9xslo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:.6rem">▶ فتح الفيديو في يوتيوب</a>
+   </div>
+  </div>
+ </div>
 </section>
 <style>.ribt{display:block;width:100%;max-width:1400px;margin:auto;border-radius:24px;border:4px solid var(--or);background:#fff;cursor:zoom-in}</style>
 <section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والوطن" data-c="var(--or)">
