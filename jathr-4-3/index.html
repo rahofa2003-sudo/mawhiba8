@@ -253,15 +253,40 @@ table.t tr.hide{visibility:hidden}
 .lk li{margin-bottom:.4rem}
 .lk .ic{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;display:grid;place-items:center}
 </style>
-<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والوطن والمواد الأخرى" data-c="var(--or)">
- <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>أين نجد دوال الجذر التربيعي؟</h2></div>
- <div class="links">
-  <div class="lk" style="background:#9fefff"><h3><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#007f92" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>بالحياة</h3>
-   <ul><li>ساعات البندول: الزمن الدوري يعتمد على <span class="m"><i class="r">L</i></span>.</li><li>تقدير سرعة السيارة من طول أثر الفرامل <span class="m">v=<i class="r">30fd</i></span> (تدرّب 30).</li><li>سرعة العربة الدوّارة في مدينة الألعاب (تدرّب 23).</li></ul></div>
-  <div class="lk" style="background:#a6f0c6"><h3><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a7a46" stroke-width="2.4"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>بالوطن</h3>
-   <ul><li>السلامة المرورية من مستهدفات رؤية المملكة 2030، ومحقّقو الحوادث يستعملون علاقات جذرية لتقدير سرعة المركبة.</li><li>دراسة الأمواج على سواحل البحر الأحمر والخليج العربي: سرعة الموجة تعتمد على جذر العمق (تأكد 8).</li></ul></div>
-  <div class="lk" style="background:#ffd0e6"><h3><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b0105e" stroke-width="2.4"><path d="M4 19V5h6a3 3 0 0 1 3 3v11M20 19V5h-4a3 3 0 0 0-3 3"/></svg></span>بالمواد الأخرى</h3>
-   <ul><li><b>الفيزياء:</b> البندول البسيط، وزمن السقوط الحر <span class="m">t=<i class="r">d/16</i></span> (تدرّب 22).</li><li><b>علوم الأرض:</b> سرعة موجات تسونامي <span class="m">v=356<i class="r">d</i></span>.</li><li><b>الصوت والموسيقى:</b> تردد اهتزاز الوتر <span class="m">f=200<i class="r">m</i></span> (تحقق 3).</li></ul></div>
+<style>
+.rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:900px){.rb3{grid-template-columns:1fr}}
+.rbc{background:var(--card);border:4px solid var(--c);border-radius:26px;padding:0 0 1rem;overflow:hidden;display:flex;flex-direction:column}
+.rbc>*:not(.rbh):not(img){margin-inline:1rem}
+.rbh{background:var(--c);color:#fff;font-weight:800;font-size:1.15rem;padding:.45rem 1rem;text-align:center}
+.rbc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rbc p{margin:.7rem 1rem .4rem;line-height:1.7}
+.rbc .btn{align-self:flex-start;margin-top:auto}
+.ayah{margin:1rem;padding:1rem;text-align:center;font-size:1.5rem;font-weight:800;color:var(--c);background:light-dark(#fdeef4,#2e1426);border-radius:18px;line-height:1.9}.ayah small{display:block;font-size:.8rem;color:var(--mute);font-weight:700}
+</style>
+<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والدين والوطن" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>أين نجد الجذر التربيعي حولنا؟</h2></div>
+ <div class="rb3">
+  <div class="rbc" style="--c:var(--tq)">
+   <div class="rbh">أولًا: الربط بالحياة</div>
+   <img src="haram.jpg" alt="صورة جوية للمسجد الحرام">
+   <p>لو أردنا تصميم ساحة <b>مربعة</b> لاستقبال ضيوف الرحمن، مساحتها <span class="m">2500</span> متر مربع، فكيف نحسب طول ضلعها؟</p>
+   <button class="btn rev">الإجابة</button>
+   <div class="ans" hidden>طول الضلع <span class="m">= <i class="r">2500</i> = 50</span> مترًا.</div>
+  </div>
+  <div class="rbc" style="--c:var(--vi)">
+   <div class="rbh">ثانيًا: الربط بالدين</div>
+   <div class="ayah">﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾<small>سورة القمر، الآية 49</small></div>
+   <p><b>الربط:</b> نتأمل دقة خلق الله سبحانه وتعالى، ونتعلم أهمية القياس والتقدير والدقة في الحسابات الرياضية.</p>
+   <p>وكما أن لدالة الجذر التربيعي شروطًا رياضية لا بد من مراعاتها (مجالها)، فإن في حياتنا ضوابط شرعية تنظم سلوكنا.</p>
+  </div>
+  <div class="rbc" style="--c:var(--gr)">
+   <div class="rbh">ثالثًا: الربط بالوطن ورؤية 2030</div>
+   <img src="park.jpg" alt="حديقة خضراء ضمن مبادرة السعودية الخضراء">
+   <p><b>مبادرة السعودية الخضراء:</b> ضمن جهود المملكة لزيادة المساحات الخضراء، افترضي تصميم حديقة مربعة بحيث لا يقل طول ضلعها عن <span class="m">20</span> مترًا. إذا كانت مساحة الحديقة <span class="m">x</span>، فما المتباينة التي تمثل الموقف؟</p>
+   <button class="btn g rev">الإجابة</button>
+   <div class="ans" hidden><span class="m"><i class="r">x</i> ≥ 20</span>، أي أن المساحة <span class="m">x ≥ 400</span> متر مربع.</div>
+  </div>
  </div>
 </section>
 
