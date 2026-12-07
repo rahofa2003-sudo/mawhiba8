@@ -372,18 +372,18 @@ addEventListener('keydown',e=>{if((e.key=='f'||e.key=='F')&&!/INPUT|TEXTAREA/.te
 
 const TX4=(x,y,t,c)=>`<text x="${x}" y="${y}" font-size="13" font-weight="800" fill="${c||'#d6336c'}" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`;
 const L4=[[
- `<polygon points="202,152 177,210 247,252" fill="#ff922b33" stroke="#f76707" stroke-width="3"/>`,
- TX4(146,182,'JE = ?','#f76707'),
+ `<polygon points="201,151 167,210 245,260" fill="#ff922b33" stroke="#f76707" stroke-width="3"/>`,
+ TX4(148,184,'JE = ?','#f76707'),
  '','',
- TX4(146,182,'JE = 9','#2e9e6f'),
- `<line x1="202" y1="152" x2="268" y2="166" stroke="#2e9e6f" stroke-width="5"/>`+TX4(238,150,'JF = 9','#2e9e6f')
+ TX4(148,184,'JE = 9','#2e9e6f'),
+ `<line x1="201" y1="151" x2="269" y2="169" stroke="#2e9e6f" stroke-width="5"/>`+TX4(246,138,'JF = 9','#2e9e6f')
 ],[
- `<line x1="50" y1="145" x2="300" y2="12" stroke="#7048e8" stroke-width="3"/><line x1="50" y1="145" x2="247" y2="252" stroke="#7048e8" stroke-width="3"/>`+TX4(90,104,'2×28° = 56°','#7048e8'),
- TX4(205,30,'2×25° = 50°','#d6336c'),
- `<polygon points="50,145 300,12 247,252" fill="#228be622" stroke="#228be6" stroke-width="3" stroke-dasharray="7 4"/>`,
+ `<line x1="50" y1="143" x2="305" y2="23" stroke="#7048e8" stroke-width="3"/><line x1="50" y1="143" x2="245" y2="260" stroke="#7048e8" stroke-width="3"/>`+TX4(92,106,'2×28° = 56°','#7048e8'),
+ TX4(205,32,'2×25° = 50°','#d6336c'),
+ `<polygon points="50,143 305,23 245,260" fill="#228be622" stroke="#228be6" stroke-width="3" stroke-dasharray="7 4"/>`,
  '','',
- TX4(222,252,'74°','#2e9e6f'),
- `<line x1="202" y1="152" x2="247" y2="252" stroke="#2e9e6f" stroke-width="5"/>`+TX4(262,215,'37°','#2e9e6f')
+ TX4(280,254,'74°','#2e9e6f'),
+ `<line x1="201" y1="151" x2="245" y2="260" stroke="#2e9e6f" stroke-width="5"/>`+TX4(282,222,'37°','#2e9e6f')
 ]];
 function ov4(id){const c=document.querySelectorAll('#'+id+' .st:not(.hide)').length,L=L4[id=='s4a'?0:1];document.getElementById('ov_'+id).innerHTML=L.slice(0,c).join('')}
 function nx4(id){nx(id);ov4(id)}
