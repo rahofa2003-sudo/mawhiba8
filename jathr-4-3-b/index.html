@@ -12,11 +12,11 @@
    PICTURE: منحنى الجذر التربيعي الحي، البندول، لوحات المجموعات
    COLOUR and TYPE: فيروزي، وردي فوشيا، أصفر شمسي، برتقالي، بنفسجي، أخضر — Tajawal عريض كبير، STIX للرياضيات
    LAYOUT: شريط علوي ثابت فيه البيت والتنقل، شريحة واحدة تملأ الشاشة، لوحة التعزيز يمين الأنشطة */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#1d1a2c,#f6f3ff);--mute:light-dark(#5b5670,#bdb6d6);--line:light-dark(#e7e2f2,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
---tq:#00a8c0;--pk:#e8157f;--yl:#ffc21a;--or:#ff6a1f;--vi:#7a3ff0;--gr:#16b06b;--rd:#ef2d4a;--bl:#1e74ff}
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#1d1a2c,#f6f3ff);--mute:light-dark(#5b5670,#bdb6d6);--line:light-dark(#f5d3e1,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
+--tq:#c0588c;--pk:#d6336c;--yl:#f8bbd0;--or:#d4577f;--vi:#9c3d72;--gr:#b04a7e;--rd:#c2185b;--bl:#ad1457}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{font-size:clamp(17px,1.42vw,27px)}
+html{font-size:clamp(21px,1.85vw,34px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
@@ -47,11 +47,11 @@ h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
 .btn{border:0;border-radius:14px;padding:.45rem 1.1rem;font-weight:900;cursor:pointer;min-height:44px;background:var(--tq);color:#fff}
 .btn.y{background:var(--yl);color:#1d1a2c}.btn.p{background:var(--pk)}.btn.v{background:var(--vi)}.btn.g{background:var(--gr)}.btn.o{background:var(--or)}.btn.r2{background:var(--rd)}
 .btn:focus-visible,.navb:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--bl);outline-offset:2px}
-.ans{font-size:1.3rem;line-height:1.8;margin-top:.7rem;background:light-dark(#eafff4,#12301f);border:3px dashed var(--gr);border-radius:18px;padding:.7rem 1rem}
+.ans{font-size:1.3rem;line-height:1.8;margin-top:.7rem;background:light-dark(#fdeef4,#12301f);border:3px dashed var(--gr);border-radius:18px;padding:.7rem 1rem}
 .big{font-size:1.35rem}
-.strat{display:inline-flex;align-items:center;gap:.5rem;background:light-dark(#fff3c4,#3a3110);border:3px solid var(--yl);border-radius:16px;padding:.3rem .9rem;font-weight:900}
+.strat{display:inline-flex;align-items:center;gap:.5rem;background:light-dark(#fde4ee,#3a3110);border:3px solid var(--yl);border-radius:16px;padding:.3rem .9rem;font-weight:900}
 .note{color:var(--mute);font-size:.85rem}
-.gph{direction:ltr;width:100%;max-width:440px;aspect-ratio:1;display:block;margin:auto;background:var(--card);border-radius:14px}
+.gph{direction:ltr;width:100%;max-width:580px;aspect-ratio:1;display:block;margin:auto;background:var(--card);border-radius:14px}
 table.t{direction:ltr;border-collapse:collapse;font-family:"STIX Two Text",serif;font-size:1.05rem}
 table.t th{background:var(--tq);color:#fff;padding:.2rem .9rem}table.t td{border:2px solid var(--line);padding:.15rem .9rem;text-align:center}
 table.t tr.hide{visibility:hidden}
@@ -164,7 +164,7 @@ table.t tr.hide{visibility:hidden}
 <style>
 .steps .st{display:none;margin:.5rem 0;padding:.6rem 1rem;border-radius:16px;background:var(--card);border-inline-start:8px solid var(--c,var(--gr));font-size:1.1rem}
 .steps .st.on{display:block;animation:in .35s}
-.exh{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--gr),#5bd88f);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.exh{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--gr),#d98fb3);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
 .exh h2{margin:0;font-size:1.7rem}
 .exh .n{background:#fff;color:var(--gr);border-radius:12px;padding:0 .8rem;font-weight:900;font-size:1.3rem}
 .q{font-size:1.4rem;font-weight:900;margin:.4rem 0 .8rem}
@@ -195,10 +195,10 @@ table.t tr.hide{visibility:hidden}
 .prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
 .prob>div{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:.6rem .9rem;font-size:1.25rem}
 .prob .lbl{background:var(--pk);color:#fff;border-radius:10px;padding:0 .5rem;font-weight:900;font-family:sans-serif;font-size:.9rem;margin-inline-end:.4rem}
-.chk{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--pk),#ff5aa8);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.chk{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--pk),#e57ba3);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
 .chk h2{margin:0;font-size:1.7rem}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
-.mini .gph{max-width:300px}
+.mini .gph{max-width:400px}
 </style>
 <style>
 .bld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
@@ -298,7 +298,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
 .dlg .bigqr{background:#fff;padding:1rem;border-radius:18px;display:grid;place-items:center}
 .dlg .bigqr img,.dlg .bigqr canvas{width:min(70vh,80vw)!important;height:auto!important}
 </style>
-<style>.goalbar{display:none;flex-basis:100%;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;background:light-dark(#eafff4,#12301f);border:3px solid var(--gr);border-radius:14px;padding:.2rem .9rem;font-size:.9rem}body.sg .goalbar{display:flex}.goalbar span::before{content:"✔ ";color:var(--gr)}
+<style>.goalbar{display:none;flex-basis:100%;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;background:light-dark(#fdeef4,#12301f);border:3px solid var(--gr);border-radius:14px;padding:.2rem .9rem;font-size:.9rem}body.sg .goalbar{display:flex}.goalbar span::before{content:"✔ ";color:var(--gr)}
 .peer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.8rem 0}.peer div{border:4px solid var(--c);border-radius:20px;padding:.6rem 1rem;background:var(--card);display:grid}.peer b:first-child{color:var(--c);font-size:1.2rem}
 .psteps{font-size:1.05rem;margin:.2rem 0 .8rem}.psteps li{margin:.25rem 0}
 .actx{display:block}</style>
@@ -314,9 +314,9 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
    <g stroke="#ffffff55" stroke-width="1">
     <path d="M20 20V180M60 20V180M100 20V180M140 20V180M180 20V180M220 20V180M260 20V180M300 20V180M20 20H300M20 60H300M20 100H300M20 140H300M20 180H300"/></g>
    <path d="M20 180H305M60 190V12" stroke="#fff" stroke-width="3"/>
-   <path d="M60 140 C 70 100, 100 90, 140 80 S 250 58, 300 50 V180 H60Z" fill="#ffc21a55"/>
-   <path d="M60 140 C 70 100, 100 90, 140 80 S 250 58, 300 50" fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/>
-   <circle cx="60" cy="140" r="10" fill="#fff" stroke="#e8157f" stroke-width="5"/>
+   <path d="M60 140 C 70 100, 100 90, 140 80 S 250 58, 300 50 V180 H60Z" fill="#f8bbd055"/>
+   <path d="M60 140 C 70 100, 100 90, 140 80 S 250 58, 300 50" fill="none" stroke="#f8bbd0" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="60" cy="140" r="10" fill="#fff" stroke="#d6336c" stroke-width="5"/>
   </svg>
  </div>
  <div class="tools">
@@ -344,7 +344,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
  <div class="box" id="vcard"><h3>أي درس نبدأ به؟</h3><p>لاحظي كيف يُبنى كل درس على ما قبله، ويمهّد لما بعده.</p></div>
  <div class="legend" style="margin-top:.8rem"><span style="color:var(--gr)">⬤ درس سابق</span><span style="color:var(--or)">⬤ درسنا اليوم (4-3)</span><span style="color:var(--vi)">⬤ درس لاحق</span></div>
 </section>
-<section class="slide" id="s18" data-p="1" data-t="شريط الذكريات: مراجعة الحصة السابقة" data-c="var(--yl)">
+<section class="slide" id="s18" data-p="1" data-t="شريط الذكريات: مراجعة الحصة السابقة" data-c="var(--or)">
  <div class="withlb"><aside class="lb"></aside><div>
   <div class="hd"><span class="tag" style="background:var(--or)">استراتيجية شريط الذكريات</span><h2>نتذكّر ما تعلّمناه في الحصة السابقة</h2></div>
   <p class="note">ثلاث لقطات من الحصة السابقة، من ورقة التحصيلي. أجيبي، والمجموعة الأسرع والأدق تكسب النقاط.</p>
@@ -355,7 +355,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
   </div>
  </div></div>
 </section>
-<section class="slide" id="s3" data-p="1" data-t="استراتيجية التصفح" data-c="var(--yl)">
+<section class="slide" id="s3" data-p="1" data-t="استراتيجية التصفح" data-c="var(--or)">
  <div class="hd"><span class="tag" style="background:var(--or)">استراتيجية التصفح</span></div>
  <div class="cover" style="min-height:55vh"><div>
   <div class="box" style="border-color:var(--yl);border-width:5px;padding:2rem 2.4rem">
@@ -443,7 +443,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
 </section>
 <section class="slide" id="s25" data-p="1" data-t="تحقق من فهمك 4" data-c="var(--pk)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 4</h2></div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#d6336c" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 4</h2></div>
   <div class="strat">الاستراتيجية: السبورات الصغيرة + تقويم الأقران</div>
   <div class="peer"><div style="--c:var(--tq)"><b>المجموعات 1، 2، 3</b><span>تحلّ الفقرة <b>4A</b> على السبورة الصغيرة</span></div><div style="--c:var(--pk)"><b>المجموعات 4، 5، 6</b><span>تحلّ الفقرة <b>4B</b> على السبورة الصغيرة</span></div></div>
   <ol class="psteps"><li>كل مجموعة تحلّ فقرتها على سبورتها الصغيرة.</li><li>تتبادل المجموعات السبورات: <span class="m">1 ↔ 4 ، 2 ↔ 5 ، 3 ↔ 6</span></li><li>تقيّم كل مجموعة حلّ زميلاتها: الحد (متصل/متقطّع)، نقطة البداية، اتجاه التظليل، المجال.</li><li>تكتب المجموعة عبارة تعزيز أو تصحيحًا، وتمنح المعلمة النقاط على لوحة التعزيز.</li></ol>
@@ -502,7 +502,7 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
   </div>
  </div>
 </section>
-<section class="slide" id="board" data-p="0" data-t="لوحة التعزيز والمجموعات" data-c="var(--yl)">
+<section class="slide" id="board" data-p="0" data-t="لوحة التعزيز والمجموعات" data-c="var(--or)">
  <div class="hd"><span class="tag" style="background:var(--or)">لوحة التعزيز</span><h2>لوحة الصدارة والمجموعات</h2></div>
  <div class="brd">
   <div class="lb podium" id="podium" style="position:static"></div>
@@ -526,10 +526,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NS='http://www.w3.org/2000/svg';
 /* ---------- التخزين ---------- */
 const KEY='sqrt-lesson-khulood-v1';
-const COLS=['#e8157f','#00a8c0','#ff6a1f','#7a3ff0','#16b06b','#1e74ff','#ef2d4a','#d4a000'];
+const COLS=['#e75480','#b5639a','#f08080','#8e3b6e','#d98fb3','#c2185b','#e48aa8','#ad1457'];
+const OLDC=['#e8157f','#00a8c0','#ff6a1f','#7a3ff0','#16b06b','#1e74ff'];
 let S={groups:[1,2,3,4,5,6].map(i=>({n:'مجموعة '+i,c:COLS[i-1],p:0})),def:'',links:{},video:'',nums:{}};
 try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.groups))S=Object.assign(S,t);}catch(e){}
-S.nums=S.nums||{};{const old=['مجموعة الجذور','مجموعة المنحنيات','مجموعة المتباينات','مجموعة المجالات'];S.groups.forEach(g=>{const i=old.indexOf(g.n);if(i>=0)g.n='مجموعة '+(i+1)});}
+S.nums=S.nums||{};S.groups.forEach(g=>{const i=OLDC.indexOf(String(g.c).toLowerCase());if(i>=0)g.c=COLS[i]});{const old=['مجموعة الجذور','مجموعة المنحنيات','مجموعة المتباينات','مجموعة المجالات'];S.groups.forEach(g=>{const i=old.indexOf(g.n);if(i>=0)g.n='مجموعة '+(i+1)});}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- التنقل ---------- */
@@ -583,7 +584,7 @@ function graph(svg,c,opt={}){
  const gc=dk?'#3a3654':'#dde7f0',ac=dk?'#f6f3ff':'#1d1a2c';
  const id='c'+Math.random().toString(36).slice(2,8);
  const df=mk('defs',{},svg);const cp=mk('clipPath',{id},df);mk('rect',{x:P,y:P,width:W-2*P,height:H-2*P},cp);
- const mkid='m'+id;const mm=mk('marker',{id:mkid,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},df);mk('path',{d:'M0 0L10 5L0 10z',fill:'#1e74ff'},mm);
+ const mkid='m'+id;const mm=mk('marker',{id:mkid,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},df);mk('path',{d:'M0 0L10 5L0 10z',fill:'#ad1457'},mm);
  const lx=(x2-x1)>14?2:1,ly=((y2-y1)/ys)>14?2*ys:ys;
  for(let x=Math.ceil(x1);x<=x2;x++)mk('line',{x1:sx(x),x2:sx(x),y1:P,y2:H-P,stroke:gc,'stroke-width':1},svg);
  for(let y=Math.ceil(y1/ys)*ys;y<=y2;y+=ys)mk('line',{x1:P,x2:W-P,y1:sy(y),y2:sy(y),stroke:gc,'stroke-width':1},svg);
@@ -596,18 +597,18 @@ function graph(svg,c,opt={}){
  const f=x=>c.a*Math.sqrt(Math.max(0,c.b*x+c.c))+c.k,x0=-c.c/c.b,xe=c.xe!=null?c.xe:x2+1;
  const pts=[];const N=180;for(let i=0;i<=N;i++){const x=x0+(Math.min(xe,x2+1)-x0)*(i/N)**2;pts.push([sx(x),sy(f(x))])}
  const g=mk('g',{'clip-path':'url(#'+id+')'},svg);
- if(c.dom){mk('rect',{x:sx(x0),y:P,width:W-P-sx(x0),height:H-2*P,fill:'#ffc21a','fill-opacity':.18},g);mk('line',{x1:sx(x0),x2:sx(x0),y1:P,y2:H-P,stroke:'#ff6a1f','stroke-width':3,'stroke-dasharray':'4 5'},g);tx('x ≥ '+String(x0).replace('-','−'),sx(x0)+6,H-P-8,'start',16,'#ff6a1f',700)}
+ if(c.dom){mk('rect',{x:sx(x0),y:P,width:W-P-sx(x0),height:H-2*P,fill:'#f8bbd0','fill-opacity':.18},g);mk('line',{x1:sx(x0),x2:sx(x0),y1:P,y2:H-P,stroke:'#d4577f','stroke-width':3,'stroke-dasharray':'4 5'},g);tx('x ≥ '+String(x0).replace('-','−'),sx(x0)+6,H-P-8,'start',16,'#d4577f',700)}
  if(c.in&&!c.noShade){const up=c.in[0]==='g';const yb=up?P-50:H-P+50;
-  mk('path',{d:'M'+pts.map(p=>p.join(' ')).join('L')+'L'+sx(x2+1)+' '+yb+'L'+sx(x0)+' '+yb+'Z',fill:'#7a3ff0','fill-opacity':.22},g)}
+  mk('path',{d:'M'+pts.map(p=>p.join(' ')).join('L')+'L'+sx(x2+1)+' '+yb+'L'+sx(x0)+' '+yb+'Z',fill:'#9c3d72','fill-opacity':.22},g)}
  const strict=c.in==='lt'||c.in==='gt';
- const pa={d:'M'+pts.map(p=>p.join(' ')).join('L'),fill:'none',stroke:'#1e74ff','stroke-width':4,'stroke-linecap':'round'};
+ const pa={d:'M'+pts.map(p=>p.join(' ')).join('L'),fill:'none',stroke:'#ad1457','stroke-width':4,'stroke-linecap':'round'};
  if(strict)pa['stroke-dasharray']='10 8';if(c.xe==null)pa['marker-end']='url(#'+mkid+')';
  if(!c.noCurve){mk('path',pa,g);
- mk('circle',{cx:sx(x0),cy:sy(c.k),r:6.5,fill:strict?(dk?'#211e33':'#fff'):'#1e74ff',stroke:'#1e74ff','stroke-width':3},svg);
+ mk('circle',{cx:sx(x0),cy:sy(c.k),r:6.5,fill:strict?(dk?'#211e33':'#fff'):'#ad1457',stroke:'#ad1457','stroke-width':3},svg);
  }
- if(c.xe!=null)mk('circle',{cx:sx(c.xe),cy:sy(f(c.xe)),r:6,fill:'#1e74ff'},svg);
- (c.pts||[]).forEach(p=>{mk('circle',{cx:sx(p[0]),cy:sy(p[1]),r:7,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg);tx('('+p[0]+', '+String(p[1]).replace('-','−')+')',sx(p[0])+9,sy(p[1])-9,'start',14,'#e8157f',700)});
- if(c.lab){const L=tx(c.lab,W-P-6,P+18,'end',16,'#1e74ff',700);L.setAttribute('direction','ltr')}
+ if(c.xe!=null)mk('circle',{cx:sx(c.xe),cy:sy(f(c.xe)),r:6,fill:'#ad1457'},svg);
+ (c.pts||[]).forEach(p=>{mk('circle',{cx:sx(p[0]),cy:sy(p[1]),r:7,fill:'#d6336c',stroke:'#fff','stroke-width':2},svg);tx('('+p[0]+', '+String(p[1]).replace('-','−')+')',sx(p[0])+9,sy(p[1])-9,'start',14,'#d6336c',700)});
+ if(c.lab){const L=tx(c.lab,W-P-6,P+18,'end',16,'#ad1457',700);L.setAttribute('direction','ltr')}
  return {sx,sy,f,x0,P,W,H,x1,x2,y1,y2,clip:id};
 }
 const renderG=root=>$$('svg.gph[data-g]',root).forEach(s=>{try{graph(s,JSON.parse(s.dataset.g))}catch(e){}});
@@ -637,8 +638,8 @@ $$('.exp').forEach(box=>{const iq=box.dataset.ineq==='1';
 $$('.bld').forEach(b=>{const c=JSON.parse(b.dataset.g),rows=JSON.parse(b.dataset.rows);
  b.innerHTML='<div><table class="t"><tr><th>x</th><th>y</th></tr>'+rows.map(r=>'<tr class="hide"><td>'+String(r[0]).replace('-','−')+'</td><td>'+String(r[1]).replace('-','−')+'</td></tr>').join('')+'</table><button class="btn g" style="margin-top:.5rem">أضيفي نقطة</button></div><svg class="gph"></svg>';
  const svg=$('svg',b),btn=$('button',b),trs=$$('tr.hide',b);let n=0;
- const draw=()=>{const g=graph(svg,Object.assign({},c,{lab:n>rows.length?c.lab:''}));if(n<=rows.length){$$('path',svg).forEach(p=>{if(p.getAttribute('stroke')==='#1e74ff')p.remove()});$$('circle',svg).forEach(x=>x.remove())}
-  rows.slice(0,Math.min(n,rows.length)).forEach(r=>mk('circle',{cx:g.sx(r[0]),cy:g.sy(r[1]),r:6.5,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg))};
+ const draw=()=>{const g=graph(svg,Object.assign({},c,{lab:n>rows.length?c.lab:''}));if(n<=rows.length){$$('path',svg).forEach(p=>{if(p.getAttribute('stroke')==='#ad1457')p.remove()});$$('circle',svg).forEach(x=>x.remove())}
+  rows.slice(0,Math.min(n,rows.length)).forEach(r=>mk('circle',{cx:g.sx(r[0]),cy:g.sy(r[1]),r:6.5,fill:'#d6336c',stroke:'#fff','stroke-width':2},svg))};
  btn.onclick=()=>{if(n>rows.length){n=0;trs.forEach(t=>t.classList.add('hide'));btn.textContent='أضيفي نقطة';draw();return}n++;if(trs[n-1])trs[n-1].classList.remove('hide');if(n===rows.length)btn.textContent='صِلي النقاط بمنحنى';if(n>rows.length)btn.textContent='إعادة';draw()};draw();});
 
 /* ---------- مثال 3 ---------- */
@@ -646,7 +647,7 @@ if(document.getElementById('e3g')){const svg=$('#e3g'),r=$('#e3L'),v=$('#e3v');c
  const d=()=>{const L=+r.value,T=2*Math.PI*Math.sqrt(L/32);graph(svg,Object.assign({},c,{pts:[[L,+T.toFixed(2)]]}));v.textContent='T ≈ '+T.toFixed(2)};r.oninput=d;d();}
 
 /* ---------- البندول ---------- */
-if(document.getElementById('pend')){const box=$('#pend');box.innerHTML='<svg viewBox="0 0 400 330"><rect x="40" y="10" width="320" height="16" rx="8" fill="#7a3ff0"/><g id="arm"><line id="rod" x1="200" y1="26" x2="200" y2="260" stroke="#1d1a2c" stroke-width="5"/><circle id="bob" cx="200" cy="260" r="26" fill="#ffc21a" stroke="#ff6a1f" stroke-width="6"/></g><path id="arc" fill="none" stroke="#e8157f" stroke-width="3" stroke-dasharray="6 6"/></svg>';
+if(document.getElementById('pend')){const box=$('#pend');box.innerHTML='<svg viewBox="0 0 400 330"><rect x="40" y="10" width="320" height="16" rx="8" fill="#9c3d72"/><g id="arm"><line id="rod" x1="200" y1="26" x2="200" y2="260" stroke="#1d1a2c" stroke-width="5"/><circle id="bob" cx="200" cy="260" r="26" fill="#f8bbd0" stroke="#d4577f" stroke-width="6"/></g><path id="arc" fill="none" stroke="#d6336c" stroke-width="3" stroke-dasharray="6 6"/></svg>';
  const r=$('#pL'),arm=$('#arm'),rod=$('#rod'),bob=$('#bob'),arc=$('#arc');let L=8,T=2*Math.PI*Math.sqrt(L/32),t0=performance.now();
  const set=()=>{L=+r.value;T=2*Math.PI*Math.sqrt(L/32);const len=50+L*26;rod.setAttribute('y2',26+len);bob.setAttribute('cy',26+len);const A=0.42,dx=Math.sin(A)*len,dy=Math.cos(A)*len;arc.setAttribute('d','M'+(200-dx)+' '+(26+dy)+'A'+len+' '+len+' 0 0 0 '+(200+dx)+' '+(26+dy));$('#pl').textContent=L;$('#pT').textContent=T.toFixed(2)};
  r.oninput=()=>{set();t0=performance.now()};set();
@@ -657,9 +658,9 @@ if(document.getElementById('pend')){const box=$('#pend');box.innerHTML='<svg vie
 $$('.tester').forEach(b=>{const c=JSON.parse(b.dataset.g);b.innerHTML='<svg class="gph" style="max-width:520px"></svg>';const svg=$('svg',b);const tested=[];const sl=b.closest('.slide');let stg=0;
  const pts=[[4,-6],[5,-5],[8,-4]];
  const draw=()=>{const cfg=Object.assign({},c,{noCurve:stg<2,noShade:stg<4,dom:stg===3,pts:stg>=5?[[7,-5]]:[]});const g=graph(svg,cfg);
-  if(stg>=1&&stg<4)pts.forEach(p=>mk('circle',{cx:g.sx(p[0]),cy:g.sy(p[1]),r:7,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg));
-  if(stg>=2&&stg<4){const t=mk('text',{x:g.sx(10),y:g.sy(-2.2),'text-anchor':'end','font-size':17,fill:'#1e74ff','font-weight':700,'font-family':'STIX Two Text,serif',direction:'ltr'},svg);t.textContent='y = √(x − 4) − 6'}
-  tested.forEach(p=>mk('circle',{cx:g.sx(p.x),cy:g.sy(p.y),r:8,fill:p.ok?'#16b06b':'#ef2d4a',stroke:'#fff','stroke-width':2},svg));return g};let g=draw();
+  if(stg>=1&&stg<4)pts.forEach(p=>mk('circle',{cx:g.sx(p[0]),cy:g.sy(p[1]),r:7,fill:'#d6336c',stroke:'#fff','stroke-width':2},svg));
+  if(stg>=2&&stg<4){const t=mk('text',{x:g.sx(10),y:g.sy(-2.2),'text-anchor':'end','font-size':17,fill:'#ad1457','font-weight':700,'font-family':'STIX Two Text,serif',direction:'ltr'},svg);t.textContent='y = √(x − 4) − 6'}
+  tested.forEach(p=>mk('circle',{cx:g.sx(p.x),cy:g.sy(p.y),r:8,fill:p.ok?'#b04a7e':'#c2185b',stroke:'#fff','stroke-width':2},svg));return g};let g=draw();
  $('.nx',sl).addEventListener('click',()=>setTimeout(()=>{stg=$$('.st.on',sl).length;g=draw()},0));
  svg.addEventListener('click',e=>{if(stg<4)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
   const x=Math.round(c.xr[0]+(q.x-g.P)/(g.W-2*g.P)*(c.xr[1]-c.xr[0])),y=Math.round(c.yr[0]+(g.H-g.P-q.y)/(g.H-2*g.P)*(c.yr[1]-c.yr[0]));
