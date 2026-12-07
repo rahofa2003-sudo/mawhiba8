@@ -20,6 +20,7 @@ html{font-size:clamp(24px,2.15vw,40px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:700 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+.m .katex{font-size:1.08em;direction:ltr}.m[data-tx]{unicode-bidi:isolate}
 .m{direction:ltr;unicode-bidi:isolate-override;display:inline-block;font-weight:700;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
 .r{font-style:normal;display:inline-block;border-top:.09em solid currentColor;padding:0 .12em;margin-left:.62em;position:relative;line-height:1.15}
 .r::before{content:"√";position:absolute;left:-.62em;top:-.12em;font-size:1.05em}
@@ -518,6 +519,8 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
 <aside class="lb drw" id="lbg" hidden></aside>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in" id="dlgin"></div></div>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
@@ -558,6 +561,14 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 ['th1'].forEach((t,k)=>{$('#'+t).innerHTML=order.filter(s=>s.dataset.p===String(k+1)).map(s=>'<button class="th" data-go="'+s.id+'" style="--c:'+(s.dataset.c||'var(--tq)')+'"><b>شريحة '+(order.indexOf(s)+1)+'</b><span>'+s.dataset.t+'</span></button>').join('')});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)show(h,false)});
 
+/* ---------- كتابة الرياضيات كمعادلات (KaTeX) ---------- */
+const TXM={'−':'-','–':'-','≥':'\\geq ','≤':'\\leq ','≈':'\\approx ','∞':'\\infty ','π':'\\pi ','⇒':'\\Rightarrow ','↔':'\\leftrightarrow ','→':'\\to ','±':'\\pm ','½':'\\tfrac{1}{2}','²':'^{2}','{':'\\{','}':'\\}','|':'\\mid ','%':'\\%','&':'\\&','#':'\\#','_':'\\_','×':'\\times ','÷':'\\div ','·':'\\cdot ','…':'\\ldots '};
+function toTex(n){if(n.nodeType===3)return [...n.data].map(c=>TXM[c]!==undefined?TXM[c]:c).join('');if(n.nodeType!==1)return'';
+ const inner=[...n.childNodes].map(toTex).join('');const t=n.tagName;
+ if(n.classList.contains('r'))return '\\sqrt{'+inner+'}';if(t==='SUB')return '_{'+inner+'}';if(t==='SUP')return '^{'+inner+'}';if(t==='B')return '\\boldsymbol{'+inner+'}';return inner}
+function texify(el){if(!window.katex||!el||el.dataset.tx||/[؀-ۿ]/.test(el.textContent))return;
+ try{const tex=[...el.childNodes].map(toTex).join('');const html=katex.renderToString(tex,{throwOnError:true,strict:false});el.innerHTML=html;el.dataset.tx='1'}catch(e){}}
+function texAll(root){(root||document).querySelectorAll('.m').forEach(m=>{if(m.id||m.classList.length>1)return;texify(m)})}
 /* ---------- عناصر عامة ---------- */
 document.addEventListener('click',e=>{
  const r=e.target.closest('.rev');if(r){const a=r.nextElementSibling;if(a){a.hidden=!a.hidden;r.classList.toggle('y');}}
@@ -630,6 +641,7 @@ $$('.exp').forEach(box=>{const iq=box.dataset.ineq==='1';
   const n=x=>String(x).replace('-','−');
   const inner=v.h===0?'x':v.h>0?'x − '+v.h:'x + '+(-v.h);const aa=v.a===1?'':v.a===-1?'−':n(v.a);const kk=v.k===0?'':v.k>0?' + '+v.k:' − '+(-v.k);
   $('.eq',box).innerHTML='<span class="m">'+(iq?'y '+esc(SYM[t])+' ':'f(x) = ')+aa+'<i class="r">'+inner+'</i>'+kk+'</span>';
+  texAll($('.eq',box));
   $('.sp',box).textContent='('+n(v.h)+', '+n(v.k)+')';$('.dm',box).textContent='x ≥ '+n(v.h);$('.rg',box).textContent=(v.a>0?'y ≥ ':'y ≤ ')+n(v.k);
   $('.ds',box).textContent=iq?((t==='lt'||t==='gt')?'متقطّع، ':'متصل، ')+(t[0]==='g'?'نظلّل فوق':'نظلّل تحت'):(v.a>0?'يتجه للأعلى':'يتجه للأسفل (a سالب)');};
  box.addEventListener('input',draw);$('.rs',box).onclick=()=>{$$('input[type=range]',box).forEach(r=>r.value=r.dataset.v==='a'?1:0);draw()};draw();});
@@ -830,6 +842,7 @@ function studentApp(){
 /* ---------- أرقام الطالبات ---------- */
 $$('.sn').forEach(i=>{if(S.nums[i.dataset.sn])i.value=S.nums[i.dataset.sn];i.addEventListener('change',()=>{S.nums[i.dataset.sn]=i.value.trim();save()})});
 /* ---------- البدء ---------- */
+texAll(document);
 if(ANS)studentApp();else{const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
 }
 </script>
