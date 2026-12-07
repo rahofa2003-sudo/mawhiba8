@@ -206,7 +206,8 @@ demo(['ab','abc'],'منصّف الزاوية',2),
 demo(['ic'],'مركز الدائرة الداخلية',2),
 {t:'مثال 4a: مركز الدائرة الداخلية',s:2,h:()=>ex4('s4a',E4[0],L4[0],'a) JF')},
 {t:'مثال 4b: مركز الدائرة الداخلية',s:2,h:()=>ex4('s4b',E4[1],L4[1],'b) m∠JAC')+q4},
-{t:'تحقق من فهمك (4A–4B)',s:2,h:()=>`<div class="card">إذا كانت P مركز الدائرة الداخلية لـ △XYZ ، فأوجد القياسين الآتيين: &nbsp; <b>4A)</b> PK &nbsp; <b>4B)</b> ∠LZP</div>${im('c4')}<b>4A) PK</b>${stp('s4c',E5[0])}<b>4B) ∠LZP</b>${stp('s4d',E5[1])}`},
+{t:'تحقق من فهمك 4A',s:2,h:()=>ex4('s4c',E5[0],L4[2],'4A) PK','c4',302,217,'إذا كانت P مركز الدائرة الداخلية لـ △XYZ ، فأوجد:')},
+{t:'تحقق من فهمك 4B',s:2,h:()=>ex4('s4d',E5[1],L4[3],'4B) ∠LZP','c4',302,217,'إذا كانت P مركز الدائرة الداخلية لـ △XYZ ، فأوجد:')},
 {t:'تأكد (5، 6، 8) – رولت',s:2,h:()=>roul()+'<div class="card"><b>تأكد:</b> أوجد كل قياس مما يأتي:</div>'+Q('f5','أوجد CP',['4','8','16','2'],1,'تأكد 5','tk5')+Q('f6','أوجد m∠WYZ',['23°','46°','11.5°','4°'],0,'تأكد 6','tk6')+`<div class="card"><b>تأكد 8:</b> إذا كانت Q مركز الدائرة الداخلية لـ △JLN ، فأوجد طول JQ.${im('tq8')}${rev('الحل','9')}</div>`},
 {t:'تقويم فردي (تأكد 7)',s:2,h:()=>'<div class="card"><b>تأكد:</b> أوجد القياس الآتي:</div>'+W('i7','تأكد 7)','أوجد QM',{n:12},'tk7','12')},
 {t:'مخطط الدرس التفاعلي',s:2,h:mm},
@@ -384,10 +385,18 @@ const L4=[[
  '','',
  TX4(280,254,'74°','#2e9e6f'),
  `<line x1="201" y1="151" x2="245" y2="260" stroke="#2e9e6f" stroke-width="5"/>`+TX4(282,222,'37°','#2e9e6f')
+],[
+ `<line x1="138" y1="126" x2="168" y2="73" stroke="#2e9e6f" stroke-width="4"/><line x1="138" y1="126" x2="157" y2="182" stroke="#2e9e6f" stroke-width="4"/>`+TX4(214,122,'PK = PJ','#2e9e6f'),
+ `<polygon points="80,208 157,182 138,126" fill="#ff922b33" stroke="#f76707" stroke-width="3"/>`,
+ TX4(200,205,'PJ² = 324','#f76707'),
+ TX4(232,50,'PK = 18','#2e9e6f')
+],[
+ `<polygon points="73,19 287,140 80,208" fill="#228be622" stroke="#228be6" stroke-width="3" stroke-dasharray="7 4"/>`+TX4(91,160,'74°','#d6336c'),
+ `<line x1="80" y1="208" x2="138" y2="126" stroke="#2e9e6f" stroke-width="5"/>`+TX4(122,182,'37°','#2e9e6f')
 ]];
-function ov4(id){const c=document.querySelectorAll('#'+id+' .st:not(.hide)').length,L=L4[id=='s4a'?0:1];document.getElementById('ov_'+id).innerHTML=L.slice(0,c).join('')}
+function ov4(id){const c=document.querySelectorAll('#'+id+' .st:not(.hide)').length,L=L4[{s4a:0,s4b:1,s4c:2,s4d:3}[id]];document.getElementById('ov_'+id).innerHTML=L.slice(0,c).join('')}
 function nx4(id){nx(id);ov4(id)}
-function ex4(id,steps,L,part){return `<div class="ex4g"><div><div class="card" style="font-size:24px">أوجد كلاً من القياسين الآتيين، إذا كانت J مركز الدائرة الداخلية لـ △ABC.<br><b>${part}</b></div><div class="card ex4s" id="${id}">${steps.map(x=>`<div class="st hide"><span>${x[0]}</span><span dir="ltr">${x[1]}</span></div>`).join('')}<button onclick="nx4('${id}')">➕ الخطوة التالية</button> <button onclick="document.querySelectorAll('#${id} .st').forEach(e=>e.classList.add('hide'));ov4('${id}')">↺ من البداية</button></div></div><div class="ex4f"><div style="position:relative;display:block;width:100%;line-height:0">${im('e4').replace('<img','<img style="display:block;width:100%"')}<svg id="ov_${id}" viewBox="0 0 312 264" style="direction:ltr;position:absolute;left:0;top:0;width:100%;height:100%"></svg></div></div></div>`}
+function ex4(id,steps,L,part,key,w,hh,stmt){key=key||'e4';w=w||312;hh=hh||264;return `<div class="ex4g"><div><div class="card" style="font-size:24px">${stmt||'أوجد كلاً من القياسين الآتيين، إذا كانت J مركز الدائرة الداخلية لـ △ABC.'}<br><b>${part}</b></div><div class="card ex4s" id="${id}">${steps.map(x=>`<div class="st hide"><span>${x[0]}</span><span dir="ltr">${x[1]}</span></div>`).join('')}<button onclick="nx4('${id}')">➕ الخطوة التالية</button> <button onclick="document.querySelectorAll('#${id} .st').forEach(e=>e.classList.add('hide'));ov4('${id}')">↺ من البداية</button></div></div><div class="ex4f"><div style="position:relative;display:block;width:100%;line-height:0">${im(key).replace('<img','<img style="display:block;width:100%"')}<svg id="ov_${id}" viewBox="0 0 ${w} ${hh}" style="direction:ltr;position:absolute;left:0;top:0;width:100%;height:100%"></svg></div></div></div>`}
 
 const _m=/^#s(\d+)(?:~(\w+))?$/.exec(location.hash),_j=/^#join(?:~(\w+))?$/.exec(location.hash);
 function stuCls(c){if(c){STUC=c;if(me&&me.cls!==c){me=null;saveMe()}}}
