@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دوال ومتباينات الجذر التربيعي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: مرح، واضح، صفي — درس يُعرض على شاشة الفصل
    IDEA: دفتر رياضيات ملوّن بشبكة إحداثيات، كل شريحة صفحة منه
    PICTURE: منحنى الجذر التربيعي الحي، البندول، لوحات المجموعات
    COLOUR and TYPE: فيروزي، وردي فوشيا، أصفر شمسي، برتقالي، بنفسجي، أخضر — Tajawal عريض كبير، STIX للرياضيات
    LAYOUT: شريط علوي ثابت فيه البيت والتنقل، شريحة واحدة تملأ الشاشة، لوحة التعزيز يمين الأنشطة */
-:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#1d1a2c,#f6f3ff);--mute:light-dark(#5b5670,#bdb6d6);--line:light-dark(#f5d3e1,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#0d0810,#ffffff);--mute:light-dark(#2b2233,#e2dcf0);--line:light-dark(#f5d3e1,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
 --tq:#c0588c;--pk:#d6336c;--yl:#f8bbd0;--or:#d4577f;--vi:#9c3d72;--gr:#b04a7e;--rd:#c2185b;--bl:#ad1457}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{font-size:clamp(21px,1.85vw,34px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+html{font-size:clamp(24px,2.15vw,40px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
-.m{direction:ltr;unicode-bidi:isolate-override;display:inline-block;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate-override;display:inline-block;font-weight:700;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
 .r{font-style:normal;display:inline-block;border-top:.09em solid currentColor;padding:0 .12em;margin-left:.62em;position:relative;line-height:1.15}
 .r::before{content:"√";position:absolute;left:-.62em;top:-.12em;font-size:1.05em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -174,13 +174,13 @@ table.t tr.hide{visibility:hidden}
 .withlb{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:start}
 @media(max-width:850px){.withlb{grid-template-columns:1fr}}
 .lb{background:var(--card);border:4px solid var(--yl);border-radius:22px;padding:.7rem;position:sticky;top:76px}
-.lb h3{font-size:1.1rem;margin:0 0 .5rem;display:flex;justify-content:space-between;align-items:center}
-.lb .row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:.3rem .4rem;border-radius:12px;margin-bottom:.3rem;background:color-mix(in srgb,var(--gc) 18%,transparent);border-inline-start:6px solid var(--gc)}
+.lb h3{font-size:1.45rem;margin:0 0 .5rem;display:flex;justify-content:space-between;align-items:center}
+.lb .row{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.5rem;padding:.5rem .6rem;border-radius:12px;margin-bottom:.3rem;background:color-mix(in srgb,var(--gc) 18%,transparent);border-inline-start:6px solid var(--gc)}
 .lb .row .rk{font-weight:900;color:var(--gc)}
-.lb .row .nm{font-weight:900;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb .row .pt{font-weight:900;font-size:1.15rem;font-family:"STIX Two Text",serif}
+.lb .row .nm{font-weight:900;font-size:1.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .row .pt{font-weight:900;font-size:1.8rem;font-family:"STIX Two Text",serif}
 .lb .bt{grid-column:1/-1;display:flex;gap:.3rem;direction:ltr}
-.lb .bt button{flex:1;border:0;border-radius:9px;min-height:36px;font-weight:900;cursor:pointer;background:var(--gc);color:#fff}
+.lb .bt button{flex:1;border:0;border-radius:12px;min-height:52px;font-size:1.15rem;font-weight:900;cursor:pointer;background:var(--gc);color:#fff}
 .lb .bt button.mn{background:var(--line);color:var(--ink);flex:.6}
 .row.bump{animation:bump .6s}
 @keyframes bump{40%{transform:scale(1.07);box-shadow:0 0 0 6px var(--yl)}}
@@ -278,7 +278,8 @@ table.t tr.hide{visibility:hidden}
 .vqq{border-color:var(--vi);font-size:1.15rem}.vqq ol{margin:.2rem 0 .8rem;padding-inline-start:1.4rem}.vqq li{margin:.45rem 0}
 .slide aside.lb{display:none}.withlb{display:block}.act{grid-template-columns:minmax(0,1fr)}
 .qrb{display:none}body.qo .slide.on .qrb{display:block;position:fixed;top:76px;left:12px;width:15rem;z-index:26;box-shadow:0 12px 30px #0004}
-.drw{position:fixed;top:76px;right:12px;width:min(18rem,92vw);max-height:calc(100vh - 90px);overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
+.top .ttl{display:none}.top{justify-content:space-between}.top .tbb{font-size:.75rem;padding:0 .6rem}.top .home{font-size:.85rem;padding:.25rem .7rem}.top .chip{font-size:.7rem}.tbt .tv{font-size:1rem!important}.tbt button{min-height:34px!important}
+.drw{position:fixed;top:76px;right:12px;width:min(34rem,96vw);max-height:calc(100vh - 90px);padding:1rem;overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
 .tbb{background:var(--vi);color:#fff;padding:0 .8rem;font-size:.9rem}.tbb[aria-expanded=true]{background:var(--pk)}
 .tbb.flash{animation:blink .6s 3}
 .tbt[hidden]{display:none}.tbt{font-size:.8rem}.tbt .tv{font-size:1.25rem}
@@ -582,7 +583,7 @@ function graph(svg,c,opt={}){
  const [x1,x2]=c.xr,[y1,y2]=c.yr,ys=c.ys||1;
  const sx=x=>P+(x-x1)/(x2-x1)*(W-2*P),sy=y=>H-P-(y-y1)/(y2-y1)*(H-2*P);
  const dk=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
- const gc=dk?'#3a3654':'#dde7f0',ac=dk?'#f6f3ff':'#1d1a2c';
+ const gc=dk?'#3a3654':'#d9cfd6',ac=dk?'#ffffff':'#0d0810';
  const id='c'+Math.random().toString(36).slice(2,8);
  const df=mk('defs',{},svg);const cp=mk('clipPath',{id},df);mk('rect',{x:P,y:P,width:W-2*P,height:H-2*P},cp);
  const mkid='m'+id;const mm=mk('marker',{id:mkid,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},df);mk('path',{d:'M0 0L10 5L0 10z',fill:'#ad1457'},mm);
