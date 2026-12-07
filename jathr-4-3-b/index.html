@@ -404,10 +404,41 @@ body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
   </div>
  </div>
 </section>
-<style>.ribt{display:block;width:100%;max-width:1400px;margin:auto;border-radius:24px;border:4px solid var(--or);background:#fff;cursor:zoom-in}</style>
-<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والوطن" data-c="var(--or)">
- <div class="hd"><span class="tag" style="background:var(--or)">الربط بالحياة والوطن</span><h2>أين نجد دوال الجذر التربيعي؟</h2></div>
- <a href="ribt.jpg" target="_blank" rel="noopener"><img class="ribt" src="ribt.jpg" alt="إنفوجرافيك: ربط دوال الجذر التربيعي بالحياة والتكنولوجيا ورؤية المملكة 2030"></a>
+<style>
+.rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:900px){.rb3{grid-template-columns:1fr}}
+.rbc{background:var(--card);border:4px solid var(--c);border-radius:26px;padding:0 0 1rem;overflow:hidden;display:flex;flex-direction:column}
+.rbc>*:not(.rbh):not(img){margin-inline:1rem}
+.rbh{background:var(--c);color:#fff;font-weight:800;font-size:1.15rem;padding:.45rem 1rem;text-align:center}
+.rbc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rbc p{margin:.7rem 1rem .4rem;line-height:1.7}
+.rbc .btn{align-self:flex-start;margin-top:auto}
+.ayah{margin:1rem;padding:1rem;text-align:center;font-size:1.5rem;font-weight:800;color:var(--c);background:light-dark(#fdeef4,#2e1426);border-radius:18px;line-height:1.9}.ayah small{display:block;font-size:.8rem;color:var(--mute);font-weight:700}
+.ribt{display:block;width:100%;max-width:1400px;margin:auto;border-radius:24px;border:4px solid var(--or);background:#fff;cursor:zoom-in}</style>
+<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والدين والوطن" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>أين نجد الجذر التربيعي حولنا؟</h2></div>
+ <div class="rb3">
+  <div class="rbc" style="--c:var(--tq)">
+   <div class="rbh">أولًا: الربط بالحياة</div>
+   <img src="haram.jpg" alt="صورة جوية للمسجد الحرام">
+   <p>لو أردنا تصميم ساحة <b>مربعة</b> لاستقبال ضيوف الرحمن، مساحتها <span class="m">2500</span> متر مربع، فكيف نحسب طول ضلعها؟</p>
+   <button class="btn rev">الإجابة</button>
+   <div class="ans" hidden>طول الضلع <span class="m">= <i class="r">2500</i> = 50</span> مترًا.</div>
+  </div>
+  <div class="rbc" style="--c:var(--vi)">
+   <div class="rbh">ثانيًا: الربط بالدين</div>
+   <div class="ayah">﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾<small>سورة القمر، الآية 49</small></div>
+   <p><b>الربط:</b> نتأمل دقة خلق الله سبحانه وتعالى، ونتعلم أهمية القياس والتقدير والدقة في الحسابات الرياضية.</p>
+   <p>وكما أن لدالة الجذر التربيعي شروطًا رياضية لا بد من مراعاتها (مجالها)، فإن في حياتنا ضوابط شرعية تنظم سلوكنا.</p>
+  </div>
+  <div class="rbc" style="--c:var(--gr)">
+   <div class="rbh">ثالثًا: الربط بالوطن ورؤية 2030</div>
+   <img src="park.jpg" alt="حديقة خضراء ضمن مبادرة السعودية الخضراء">
+   <p><b>مبادرة السعودية الخضراء:</b> ضمن جهود المملكة لزيادة المساحات الخضراء، افترضي تصميم حديقة مربعة بحيث لا يقل طول ضلعها عن <span class="m">20</span> مترًا. إذا كانت مساحة الحديقة <span class="m">x</span>، فما المتباينة التي تمثل الموقف؟</p>
+   <button class="btn g rev">الإجابة</button>
+   <div class="ans" hidden><span class="m"><i class="r">x</i> ≥ 20</span>، أي أن المساحة <span class="m">x ≥ 400</span> متر مربع.</div>
+  </div>
+ </div>
 </section>
 <section class="slide" id="s22" data-p="1" data-t="متباينات الجذر التربيعي" data-c="var(--tq)">
  <div class="hd"><span class="tag" style="background:var(--tq)">مفهوم جديد · عرض بصري تفاعلي</span><h2>متباينات الجذر التربيعي</h2></div>
