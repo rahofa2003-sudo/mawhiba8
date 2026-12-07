@@ -11,7 +11,7 @@ h1,h2{color:var(--p);margin:.2em 0}button{font:inherit;cursor:pointer;border:1px
 button.pr{background:var(--p);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ok{background:#2e9e6f!important;color:#fff}.no{background:var(--a)!important;color:#fff}.hide{display:none}
 .ph{border:2px dashed var(--p);border-radius:10px;padding:18px;text-align:center}
-#home{float:left;font-size:20px}.nav{display:flex;justify-content:space-between;margin-top:10px}
+#home{float:left;font-size:20px}.fsb{float:left;font-size:20px;margin-left:8px}.nav{display:flex;justify-content:space-between;margin-top:10px}
 .gi{display:flex;align-items:center;justify-content:space-between;margin:4px 0;font-size:14px}
 input{font:inherit;padding:6px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
 body{font-size:21px}img{max-width:100%}.bg{font-size:34px;text-align:center;color:var(--p)}
@@ -255,8 +255,8 @@ const lbSlide={t:'🏆 لوحة المجموعات',s:3,h:()=>`<div class="card"
 S.push(lbSlide);
 let cur=-1;
 function kc(t){return /عرض تفاعلي/.test(t)?'hv':/مثال/.test(t)?'hg':/تحقق/.test(t)?'ho':/تأكد|رولت/.test(t)?'hp':/تقويم/.test(t)?'hr':/الذكريات/.test(t)?'hy':'hb'}
-function go(i){if(window.lbUn){window.lbUn();window.lbUn=null}cur=i;main.innerHTML='';if(i<0){main.innerHTML=`<div class="card"><h1>🔺 المنصّفات في المثلث (4-1)</h1><h2>الحصة الأولى</h2><div class="grid">${S.map((s,k)=>s.s==1?`<button class="hm ${kc(s.t)}" onclick="go(${k})">${k+1}. ${s.t}</button>`:'').join('')}</div><h2>الحصة الثانية</h2><div class="grid">${S.map((s,k)=>s.s==2?`<button class="hm ${kc(s.t)}" onclick="go(${k})">${k+1}. ${s.t}</button>`:'').join('')}</div><h2>أدوات الصف</h2><div class="grid">${S.map((s,k)=>s.s==3?`<button class="hm hy" onclick="go(${k})">${s.t}</button>`:'').join('')}</div><div class="card"><small>النقاط تُضاف يدوياً للمجموعات من الشريط السفلي. الزر الآتي يصفّر نقاط المجموعات لتبدأ درساً جديداً.</small></div><div class="card"><button id="rsb" onclick="resetAll()">🗑 تصفير لوحة الصدارة وبدء حصة جديدة</button><div id="rs"></div></div></div>`;return}
-const html=S[i].h();main.innerHTML=`<div class="card"><button id="home" onclick="home()" title="الرئيسية">🏠</button><h2>${S[i].t}</h2>${(i>2&&S[i].s!=3)?'<div class="card" style="font-size:18px;padding:8px 12px;border-color:var(--p)">🎯 <b>الأهداف:</b> أتعرّف الأعمدة المنصّفة في المثلثات وأستعملها • أتعرّف منصّفات الزوايا في المثلثات وأستعملها.</div>':''}${stuBar()}${html}${qrBlock(i,html)}<div class="nav"><button ${i?'':'disabled'} onclick="go(${i-1})">→ السابق</button><button class="pr" ${i<S.length-1?'':'disabled'} onclick="go(${i+1})">التالي ←</button></div></div>`;
+function go(i){if(window.lbUn){window.lbUn();window.lbUn=null}cur=i;main.innerHTML='';if(i<0){main.innerHTML=`<div class="card"><button class="fsb" onclick="fsT()" title="ملء الشاشة">⛶ ملء الشاشة</button><h1>🔺 المنصّفات في المثلث (4-1)</h1><h2>الحصة الأولى</h2><div class="grid">${S.map((s,k)=>s.s==1?`<button class="hm ${kc(s.t)}" onclick="go(${k})">${k+1}. ${s.t}</button>`:'').join('')}</div><h2>الحصة الثانية</h2><div class="grid">${S.map((s,k)=>s.s==2?`<button class="hm ${kc(s.t)}" onclick="go(${k})">${k+1}. ${s.t}</button>`:'').join('')}</div><h2>أدوات الصف</h2><div class="grid">${S.map((s,k)=>s.s==3?`<button class="hm hy" onclick="go(${k})">${s.t}</button>`:'').join('')}</div><div class="card"><small>النقاط تُضاف يدوياً للمجموعات من الشريط السفلي. الزر الآتي يصفّر نقاط المجموعات لتبدأ درساً جديداً.</small></div><div class="card"><button id="rsb" onclick="resetAll()">🗑 تصفير لوحة الصدارة وبدء حصة جديدة</button><div id="rs"></div></div></div>`;return}
+const html=S[i].h();main.innerHTML=`<div class="card"><button id="home" onclick="home()" title="الرئيسية">🏠</button><button class="fsb" onclick="fsT()" title="ملء الشاشة">⛶</button><h2>${S[i].t}</h2>${(i>2&&S[i].s!=3)?'<div class="card" style="font-size:18px;padding:8px 12px;border-color:var(--p)">🎯 <b>الأهداف:</b> أتعرّف الأعمدة المنصّفة في المثلثات وأستعملها • أتعرّف منصّفات الزوايا في المثلثات وأستعملها.</div>':''}${stuBar()}${html}${qrBlock(i,html)}<div class="nav"><button ${i?'':'disabled'} onclick="go(${i-1})">→ السابق</button><button class="pr" ${i<S.length-1?'':'disabled'} onclick="go(${i+1})">التالي ←</button></div></div>`;
 main.querySelectorAll('script').forEach(s=>{const n=document.createElement('script');n.textContent=s.textContent;s.replaceWith(n)})}
 /* ===== باركود لكل نشاط + إرسال الحل + أسماء ونقاط الطالبات (API: /api/u4) ===== */
 const API='/api/u4',prm=new URLSearchParams(location.search),ANSMODE=!!prm.get('a');
@@ -364,6 +364,10 @@ function fixBidi(root){if(!root)return;const w=document.createTreeWalker(root,No
  L.forEach(n=>{const t=n.nodeValue;let last=0,fr=document.createDocumentFragment(),any=false;t.replace(BD,(m,off)=>{if(off>last)fr.appendChild(document.createTextNode(t.slice(last,off)));const lead=m.match(/^\s*/)[0],trail=m.match(/\s*$/)[0],core=m.trim();if(lead)fr.appendChild(document.createTextNode(lead));const s=document.createElement('span');s.dir='ltr';s.className='bdx';s.style.unicodeBidi='isolate';s.textContent=core;fr.appendChild(s);if(trail)fr.appendChild(document.createTextNode(trail));last=off+m.length;any=true;return m});
   if(!any)return;if(last<t.length)fr.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(fr,n)})}
 {const g0=go;go=function(i){g0(i);fixBidi(main)}}
+
+function fsT(){const d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;try{if(on)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else (e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}}
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))document.head.insertAdjacentHTML('beforeend','<style>.fsb{display:none}</style>');
+addEventListener('keydown',e=>{if((e.key=='f'||e.key=='F')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))fsT()});
 
 const _m=/^#s(\d+)(?:~(\w+))?$/.exec(location.hash),_j=/^#join(?:~(\w+))?$/.exec(location.hash);
 function stuCls(c){if(c){STUC=c;if(me&&me.cls!==c){me=null;saveMe()}}}
