@@ -74,6 +74,7 @@ table.t tr.hide{visibility:hidden}
  <button class="home" id="goHome" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
  <span class="chip" id="pchip">الحصة الأولى</span>
  <span class="ttl" id="ttl">دوال ومتباينات الجذر التربيعي</span>
+ <button class="navb tbb" id="fsBtn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
  <button class="navb tbb" id="lbBtn" aria-expanded="false">🏆 لوحة التعزيز</button>
  <button class="navb tbb" id="acBtn" aria-expanded="false" hidden>📋 النشاط <span id="acN"></span></button>
  <span class="timer tbt" id="tbt" data-sec="180" hidden></span>
@@ -1126,6 +1127,10 @@ function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-
  $('#dlg').classList.add('on','wide');$('#dc').onclick=()=>{closeDlg();$('#dlg').classList.remove('wide')};
  $$('[data-mk]',$('#dlgin')).forEach(b=>b.onclick=()=>{const k=b.dataset.mk;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();rebuild()})}
 
+{const fb=$('#fsBtn'),d=document,el=d.documentElement;const on=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+ const tog=()=>{try{if(on())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else (el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}};
+ if(fb){fb.onclick=tog;const upd=()=>{fb.textContent=on()?'⛶ خروج من ملء الشاشة':'⛶ ملء الشاشة'};d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+ d.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F'||e.key==='ب')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))tog()});}}
 $('#lbBtn').onclick=()=>{const d=$('#lbg'),o=d.hidden;d.hidden=!o;$('#lbBtn').setAttribute('aria-expanded',String(o));$('#lbBtn').classList.remove('flash');renderLB()};
 $('#acBtn').onclick=()=>{const o=document.body.classList.toggle('qo');$('#acBtn').setAttribute('aria-expanded',String(o))};
 /* ---------- صفحة الطالبة: باركود واحد للدخول ثم انتظار المعلمة ---------- */
