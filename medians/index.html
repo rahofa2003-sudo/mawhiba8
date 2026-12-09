@@ -441,7 +441,7 @@ add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: اصطادي المركز
 <div class="gchips" id="icegs"></div>
 <div class="labmsg" id="icemsg" style="margin-top:10px">🎯 اختاري المجموعة ثم اضغطي داخل المثلث</div>
 <div class="row"><button class="btn v" id="icenew">🔄 جولة جديدة</button></div>
-<p class="small">النقاط: داخل الدائرة الصغيرة 10 ، القريبة 5 ، غير ذلك 1 — تُضاف للوحة الصدارة.</p></div></div></div>
+<p class="small">النقاط: داخل الدائرة الخضراء 10 ، داخل الدائرة الصفراء 5 ، أبعد من ذلك 0 — تُضاف للوحة الصدارة.</p></div></div></div>
 <div data-ip="g2" hidden><p style="margin-top:0">🧍 <b>قفي</b> إذا كانت العبارة صحيحة، و🪑 <b>اجلسي</b> إذا كانت خاطئة!</p>
 <div class="stmt" id="st"></div>
 <div class="row" style="justify-content:center;margin-top:12px"><span class="chip" style="background:var(--ink)" id="stn"></span><button class="btn y" id="strv">اكشفي ✨</button><button class="btn v" id="stnx">العبارة التالية ⬅</button></div></div>`,init:()=>iceBreaker()});
@@ -656,13 +656,14 @@ function iceBreaker(){
  function newT(){const w=W(),h=H();for(let k=0;k<40;k++){T=[[w*(.08+Math.random()*.3),h*(.55+Math.random()*.38)],[w*(.25+Math.random()*.5),h*(.06+Math.random()*.2)],[w*(.62+Math.random()*.32),h*(.45+Math.random()*.45)]];if(Math.abs((T[1][0]-T[0][0])*(T[2][1]-T[0][1])-(T[2][0]-T[0][0])*(T[1][1]-T[0][1]))/2>w*h*.16)break}done=false;
   st.innerHTML=`<svg viewBox="0 0 ${w} ${h}"><polygon points="${T.map(p=>p.join(',')).join(' ')}" fill="#e9f6ff" stroke="#0091ff" stroke-width="5" stroke-linejoin="round"/></svg>`;$('#icemsg').textContent='🎯 اختاري المجموعة ثم اضغطي داخل المثلث'}
  st.onpointerdown=e=>{if(done)return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)*W()/r.width,y=(e.clientY-r.top)*H()/r.height;
-  const g=[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3],d=Math.hypot(x-g[0],y-g[1]),R1=W()*.035,R2=W()*.09;done=true;
-  const pts=d<=R1?10:d<=R2?5:1;let sv=st.querySelector('svg').innerHTML;
+  if(!inTri([x,y],T)){$('#icemsg').innerHTML='<span style="color:var(--red)">اضغطي داخل المثلث 🙂</span>';return}
+  const g=[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3],d=Math.hypot(x-g[0],y-g[1]),m=Math.min(W(),H()),R1=m*.05,R2=m*.11;done=true;
+  const pts=d<=R1?10:d<=R2?5:0;let sv=st.querySelector('svg').innerHTML;
   T.forEach((p,i)=>{const a=T[(i+1)%3],b=T[(i+2)%3];sv+=`<line x1="${p[0]}" y1="${p[1]}" x2="${(a[0]+b[0])/2}" y2="${(a[1]+b[1])/2}" stroke="#ff2e88" stroke-width="4" stroke-dasharray="10 7"/>`});
   sv+=`<circle cx="${g[0]}" cy="${g[1]}" r="${R2}" fill="rgba(255,208,0,.25)"/><circle cx="${g[0]}" cy="${g[1]}" r="${R1}" fill="rgba(0,179,134,.35)"/><circle cx="${g[0]}" cy="${g[1]}" r="9" fill="#00b386"/><line x1="${x}" y1="${y}" x2="${g[0]}" y2="${g[1]}" stroke="#1b1740" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">📍</text>`;
   st.querySelector('svg').innerHTML=sv;
-  const gg=board.groups.find(z=>z.id===gsel);if(gg){board.manual[gg.id]=(+board.manual[gg.id]||0)+pts;saveBoard();renderPanel()}
-  $('#icemsg').innerHTML=(pts===10?'🎯 إصابة مباشرة!':pts===5?'👏 قريبة جدًا!':'🙂 محاولة جميلة!')+` <b style="color:var(--pink)">+${pts}</b>`+(gg?' لـ '+esc(gg.name):'')};
+  const gg=board.groups.find(z=>z.id===gsel);if(gg&&pts){board.manual[gg.id]=(+board.manual[gg.id]||0)+pts;saveBoard();renderPanel()}
+  $('#icemsg').innerHTML=pts===10?`<span style="color:var(--grn)">🎯 إصابة مباشرة! <b>+10</b></span>`+(gg?' لـ '+esc(gg.name):''):pts===5?`<span style="color:#c98a00">👏 قريبة! <b>+5</b></span>`+(gg?' لـ '+esc(gg.name):''):'<span style="color:var(--red)">✖ بعيدة عن المركز — لا نقاط هذه المرة</span><div class="small">المركز هو النقطة الخضراء حيث تتلاقى القطع المتوسطة</div>'};
  $('#icenew').onclick=newT;chips();newT();
  // قفي أو اجلسي
  const L=[['لكل مثلث ثلاث قطع متوسطة',1],['مركز المثلث قد يقع خارج المثلث',0],['يبعد مركز المثلث عن الرأس ثلثي طول القطعة المتوسطة',1],['القطعة المتوسطة عمودية دائمًا على الضلع المقابل',0],['مركز المثلث هو نقطة اتزانه',1],['إذا كان طول القطعة المتوسطة 12 فإن المسافة من المركز إلى المنتصف 4',1]];
