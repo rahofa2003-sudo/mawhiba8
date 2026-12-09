@@ -142,6 +142,22 @@ textarea.inp{min-height:110px}
 .vframe{position:relative;padding-top:177.7%;border-radius:20px;overflow:hidden;background:#000;max-height:70vh}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vq{margin:12px 0 0;padding-inline-start:28px;font-size:24px}.vq li{margin-bottom:10px;background:#f4f1ff;border-radius:14px;padding:8px 12px}
+.cmap{margin-top:22px;text-align:center}
+.cm-root{display:inline-block;background:var(--ink);color:#fff;font:900 28px Tajawal;border-radius:20px;padding:10px 26px}
+.cm-br{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-top:22px;position:relative}
+.cm-br::before{content:"";position:absolute;top:-22px;left:25%;right:25%;height:22px;border:4px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0}
+.cm-br.one{max-width:760px;margin-inline:auto}.cm-br.one::before{left:50%;right:auto;width:0;border-width:0 0 0 4px;border-radius:0}
+.cm-b{background:var(--bg2);border-radius:24px;padding:14px;border:4px solid var(--c);text-align:start}
+.cm-h{background:var(--c);color:#fff;border-radius:16px;padding:8px 14px;font:900 26px Tajawal;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cm-h svg{width:110px;height:auto;background:#fff;border-radius:10px}
+.cm-l{list-style:none;margin:10px 0 0;padding:0 0 0 0;border-inline-start:4px dashed var(--c);margin-inline-start:18px}
+.cm-l li{position:relative;padding-inline-start:18px;margin:10px 0}
+.cm-l li::before{content:"";position:absolute;inset-inline-start:0;top:26px;width:16px;border-top:4px dashed var(--c)}
+.cm-n{width:100%;text-align:start;background:#fff;border:3px solid var(--c);font-size:22px;display:block}
+.cm-n .q{color:var(--c);font-weight:900}
+.cm-n .a{display:none;font-weight:700;margin-top:6px;color:var(--ink)}
+.cm-n.on .a{display:block;animation:pop .35s}
+.cm-n.on{background:var(--bg2)}
 .vid{border:4px dashed var(--sky);border-radius:22px;padding:16px;background:#ecfbff}
 .vid video{width:100%;border-radius:14px;max-height:420px;background:#000}
 
@@ -483,9 +499,10 @@ add({id:'s1-fin',s:S1,k:'eval',t:'التقويم الختامي للحصة ال�
 ${ans('<div class="box g">إجابة <b>عبدالكريم</b> هي الصحيحة؛ فحسب نظرية مركز المثلث: '+M('<i>AP</i> = '+F(2,3)+'<i>AD</i>')+' ، وقد بدّل صفوان أطوال القطع المستقيمة.</div>')}</div>
 <div>${mcq(31,'سؤال تحصيلي')}</div></div>`});
 
-add({id:'s1-end',s:S1,k:'eval',t:'إغلاق الحصة الأولى',h:`
+add({id:'s1-end',s:S1,k:'eval',t:'إغلاق الحصة الأولى',init:()=>wireMap(),h:`
 <div style="text-align:center"><h1 style="color:var(--pink)">نجاحكِ الحقيقي في إدارة الوقت هو نجاحكِ في تحقيق التوازن في حياتكِ</h1>
-<div class="grid3" style="text-align:start;margin-top:20px"><div class="box g"><h3>✅ تعلّمتُ</h3>القطعة المتوسطة، مركز المثلث، ونظرية ${M(F(2,3))}.</div><div class="box y"><h3>❓ ما زلتُ أتساءل</h3>هل للارتفاعات نقطة تلاقٍ أيضًا؟</div><div class="box b"><h3>📚 الواجب</h3>تمارين الكتاب على مركز المثلث.</div></div></div>`});
+<div class="grid3" style="text-align:start;margin-top:20px"><div class="box g"><h3>✅ تعلّمتُ</h3>القطعة المتوسطة، مركز المثلث، ونظرية ${M(F(2,3))}.</div><div class="box y"><h3>❓ ما زلتُ أتساءل</h3>هل للارتفاعات نقطة تلاقٍ أيضًا؟</div><div class="box b"><h3>📚 الواجب</h3>تمارين الكتاب على مركز المثلث.</div></div></div>
+${cmap(false)}`});
 
 /* ---------- الحصة الثانية ---------- */
 add({id:'s2-title',s:S2,k:'intro',t:'افتتاحية الحصة الثانية',h:`
@@ -598,7 +615,8 @@ add({id:'s2-mem3',s:S2,k:'eval',t:'شريط الذكريات لبداية الح
 add({id:'s2-end',s:S2,k:'eval',t:'إغلاق الدرس',h:`
 <div style="text-align:center"><h2 style="color:var(--org)">من أسرار زيادة العلم</h2><div class="ayah">﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾ <span class="small">[إبراهيم: 7]</span></div>
 <p class="big" style="margin-top:16px">قال أبو حنيفة: «إنما أدركت العلم بالحمد والشكر، فكلما فهمت شيئًا من العلوم ووقفت على فقه وحكمة قلت: الحمد لله، فازداد علمي».</p>
-<div class="grid3" style="text-align:start"><div class="box g"><h3>✅ تعلّمتُ</h3>الارتفاع، ملتقى الارتفاعات، وإيجاد المركز وملتقى الارتفاعات إحداثيًّا.</div><div class="box y"><h3>🏆 المجموعة الفائزة</h3><div id="winner" class="big">—</div></div><div class="box b"><h3>📚 الواجب</h3>تمارين تدرّب وحل المسائل في الكتاب.</div></div></div>`,init:()=>{const p=points();const g=[...board.groups].sort((a,b)=>p[b.id]-p[a.id])[0];$('#winner').textContent=g?`${g.name} (${p[g.id]} نقطة)`:'—'}});
+<div class="grid3" style="text-align:start"><div class="box g"><h3>✅ تعلّمتُ</h3>الارتفاع، ملتقى الارتفاعات، وإيجاد المركز وملتقى الارتفاعات إحداثيًّا.</div><div class="box y"><h3>🏆 المجموعة الفائزة</h3><div id="winner" class="big">—</div></div><div class="box b"><h3>📚 الواجب</h3>تمارين تدرّب وحل المسائل في الكتاب.</div></div></div>
+${cmap(true)}`,init:()=>{wireMap();const p=points();const g=[...board.groups].sort((a,b)=>p[b.id]-p[a.id])[0];$('#winner').textContent=g?`${g.name} (${p[g.id]} نقطة)`:'—'}});
 
 
 function sumFig(k){
@@ -619,6 +637,26 @@ function sumFig(k){
   const x0=Math.min(0,X[0]-r-4),y0=Math.min(0,X[1]-r-4),x1=Math.max(250,X[0]+r+4),y1=Math.max(170,X[1]+r+4);s=s.replace('viewBox="0 0 250 170"',`viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}"`)}
  return s+`<circle cx="${X[0].toFixed(1)}" cy="${X[1].toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/></svg>`}
 /* ===================== التفاعل الهندسي ===================== */
+function cmap(full){
+ const B=[{c:'#ff2e88',bg:'#ffe8f3',h:'القطعة المتوسطة ومركز المثلث',fig:FIG.med,n:[
+   ['تعريف القطعة المتوسطة','قطعة طرفاها رأس المثلث ونقطة منتصف الضلع المقابل له.'],
+   ['عددها ونقطة تلاقيها','لكل مثلث 3 قطع متوسطة تلتقي في نقطة واحدة هي <b>مركز المثلث</b>.'],
+   ['موقع مركز المثلث','يقع <b>داخل المثلث دائمًا</b>، وهو نقطة اتزانه.'],
+   ['نظرية مركز المثلث 4.7','يبعد عن كل رأس '+M(F(2,3))+' طول القطعة المتوسطة: '+M('<i>AP</i> = '+F(2,3)+'<i>AK</i>')+' ، '+M('<i>AP</i> = 2<i>PK</i>')],
+   ['المركز في المستوى الإحداثي','متوسط إحداثيات الرؤوس: '+M('( '+F('<i>x</i>₁+<i>x</i>₂+<i>x</i>₃',3)+' , '+F('<i>y</i>₁+<i>y</i>₂+<i>y</i>₃',3)+' )')]]},
+  {c:'#00a37a',bg:'#e0fbf3',h:'الارتفاع وملتقى الارتفاعات',fig:`<svg viewBox="0 0 220 150"><polygon points="20,135 80,15 200,135" fill="#e0fbf3" stroke="#00b386" stroke-width="4"/><line x1="80" y1="15" x2="80" y2="135" stroke="#ff2e88" stroke-width="5"/><rect x="80" y="119" width="16" height="16" fill="none" stroke="#1b1740" stroke-width="3"/></svg>`,n:[
+   ['تعريف الارتفاع','قطعة عمودية نازلة من رأس المثلث إلى المستقيم الذي يحوي الضلع المقابل (أقصر مسافة).'],
+   ['موقع الارتفاع','قد يقع داخل المثلث أو خارجه أو على أحد أضلاعه.'],
+   ['ملتقى الارتفاعات','نقطة تقاطع المستقيمات التي تحوي ارتفاعات المثلث.'],
+   ['موقع ملتقى الارتفاعات','حاد الزوايا: <b>داخله</b> • قائم الزاوية: <b>رأس القائمة</b> • منفرج الزاوية: <b>خارجه</b>'],
+   ['إيجاده في المستوى الإحداثي','نكتب معادلتي ارتفاعين (الميل العمودي) ونحل النظام لإيجاد نقطة التقاطع.']]}];
+ const list=full?B:[B[0]];
+ return `<div class="cmap" data-cmap><div class="row" style="justify-content:center;gap:10px"><div class="cm-root">🗺️ ${full?'قطع مستقيمة خاصة في المثلث':'القطعة المتوسطة ومركز المثلث'}</div><button class="btn y" data-cmall>اكشفي الكل ✨</button><button class="btn w" data-cmhide>إخفاء</button></div>
+ <p class="small" style="margin:6px 0 0">اضغطي على كل فرع لتتذكري المعلومة قبل كشفها</p>
+ <div class="cm-br ${full?'':'one'}" style="--n:${list.length}">${list.map(b=>`<div class="cm-b" style="--c:${b.c};--bg2:${b.bg}"><div class="cm-h"><span>${b.h}</span>${b.fig.replace('class="fig"','')}</div><ul class="cm-l">${b.n.map(x=>`<li><button class="cm-n"><span class="q">${x[0]} ❓</span><div class="a">${x[1]}</div></button></li>`).join('')}</ul></div>`).join('')}</div></div>`}
+function wireMap(){document.querySelectorAll('[data-cmap]').forEach(m=>{m.querySelectorAll('.cm-n').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ m.querySelector('[data-cmall]').onclick=()=>m.querySelectorAll('.cm-n').forEach(b=>b.classList.add('on'));
+ m.querySelector('[data-cmhide]').onclick=()=>m.querySelectorAll('.cm-n').forEach(b=>b.classList.remove('on'))})}
 function balanceLab(){
  const st=$('#bal');if(!st)return;let tries=0,T=null,S=null;
  const W=()=>st.clientWidth,H=()=>st.clientHeight;
