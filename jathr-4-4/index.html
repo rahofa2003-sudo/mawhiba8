@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجذر النوني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح، واضح، صفي — درس يُعرض على شاشة الفصل
+   IDEA: دفتر رياضيات ملوّن بشبكة إحداثيات، كل شريحة صفحة منه
+   PICTURE: منحنى الجذر التربيعي الحي، البندول، لوحات المجموعات
+   COLOUR and TYPE: فيروزي، وردي فوشيا، أصفر شمسي، برتقالي، بنفسجي، أخضر — Tajawal عريض كبير، STIX للرياضيات
+   LAYOUT: شريط علوي ثابت فيه البيت والتنقل، شريحة واحدة تملأ الشاشة، لوحة التعزيز يمين الأنشطة */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#1d1a2c,#f6f3ff);--mute:light-dark(#5b5670,#bdb6d6);--line:light-dark(#e7e2f2,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
+--tq:#00a8c0;--pk:#e8157f;--yl:#ffc21a;--or:#ff6a1f;--vi:#7a3ff0;--gr:#16b06b;--rd:#ef2d4a;--bl:#1e74ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(17px,1.42vw,27px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+.m .katex{font-size:1.08em;direction:ltr}.m[data-tx]{unicode-bidi:isolate}
+.m{direction:ltr;unicode-bidi:isolate-override;display:inline-block;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
+.r{font-style:normal;display:inline-block;border-top:.09em solid currentColor;padding:0 .12em;margin-left:.62em;position:relative;line-height:1.15}
+.r::before{content:"√";position:absolute;left:-.62em;top:-.12em;font-size:1.05em}
+.r[data-n]::after{content:attr(data-n);position:absolute;left:-.75em;top:-.45em;font-size:.55em}.ab{font-style:normal}.ab::before,.ab::after{content:"|"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6rem;padding:.45rem max(2vw,10px);background:var(--card);border-bottom:4px solid var(--yl);flex-wrap:wrap}
+.top .home{display:flex;align-items:center;gap:.4rem;background:var(--vi);color:#fff;border:0;border-radius:14px;padding:.35rem .9rem;font-weight:900;cursor:pointer;min-height:44px}
+.top .home svg{width:1.3em;height:1.3em}
+.top .ttl{flex:1;font-weight:900;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:.1rem .8rem;font-weight:700;font-size:.8rem;color:#fff;background:var(--tq)}
+.navb{border:0;border-radius:12px;min-width:44px;min-height:44px;font-weight:900;font-size:1.2rem;cursor:pointer;background:var(--yl);color:#1d1a2c}
+.cnt{font-weight:700;color:var(--mute);font-size:.85rem}
+.slide{display:none;min-height:calc(100vh - 64px);padding:clamp(14px,2.2vw,40px) max(3vw,14px)}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hd{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.hd h2{font-size:2rem;margin:0}
+.tag{color:#fff;font-weight:900;border-radius:14px;padding:.15rem 1rem;font-size:1.05rem}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:1rem 1.2rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.btn{border:0;border-radius:14px;padding:.45rem 1.1rem;font-weight:900;cursor:pointer;min-height:44px;background:var(--tq);color:#fff}
+.btn.y{background:var(--yl);color:#1d1a2c}.btn.p{background:var(--pk)}.btn.v{background:var(--vi)}.btn.g{background:var(--gr)}.btn.o{background:var(--or)}.btn.r2{background:var(--rd)}
+.btn:focus-visible,.navb:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--bl);outline-offset:2px}
+.ans{font-size:1.3rem;line-height:1.8;margin-top:.7rem;background:light-dark(#eafff4,#12301f);border:3px dashed var(--gr);border-radius:18px;padding:.7rem 1rem}
+.big{font-size:1.35rem}
+.strat{display:inline-flex;align-items:center;gap:.5rem;background:light-dark(#fff3c4,#3a3110);border:3px solid var(--yl);border-radius:16px;padding:.3rem .9rem;font-weight:900}
+.note{color:var(--mute);font-size:.85rem}
+.gph{direction:ltr;width:100%;max-width:440px;aspect-ratio:1;display:block;margin:auto;background:var(--card);border-radius:14px}
+table.t{direction:ltr;border-collapse:collapse;font-family:"STIX Two Text",serif;font-size:1.05rem}
+table.t th{background:var(--tq);color:#fff;padding:.2rem .9rem}table.t td{border:2px solid var(--line);padding:.15rem .9rem;text-align:center}
+table.t tr.hide{visibility:hidden}
+</style>
+
+<header class="top" id="top">
+ <button class="home" id="goHome" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
+ <span class="chip" id="pchip">الدرس 4-4</span>
+ <span class="ttl" id="ttl">الجذر النوني</span>
+ <button class="navb tbb" id="lbBtn" aria-expanded="false">🏆 لوحة التعزيز</button>
+ <button class="navb tbb" id="acBtn" aria-expanded="false" hidden>📋 النشاط <span id="acN"></span></button>
+ <span class="timer tbt" id="tbt" data-sec="180" hidden></span>
+ <span class="cnt" id="net"></span>
+ <span class="cnt" id="cnt"></span>
+ <button class="navb" id="prev" aria-label="السابق">›</button>
+ <button class="navb" id="next" aria-label="التالي">‹</button>
+<div class="goalbar" id="goalbar"><b>🎯 أهداف الدرس:</b><span>أبسّط عبارات جذرية.</span><span>أستعمل الحاسبة لتقريب قيم الجذور.</span></div>
+</header>
+
+<style>
+#home .hero{background:linear-gradient(120deg,var(--tq),var(--vi) 55%,var(--pk));color:#fff;border-radius:28px;padding:1.3rem 1.6rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:center}
+#home .hero h1{font-size:2.5rem;margin:.2rem 0}
+#home .hero svg{width:100%;max-height:220px}
+.per{margin-top:1.3rem}
+.per h3{font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:.7rem}
+.th{border:0;text-align:start;cursor:pointer;border-radius:18px;padding:.6rem .8rem;background:var(--card);border-inline-start:9px solid var(--c,var(--tq));box-shadow:0 3px 0 var(--line);min-height:84px;display:flex;flex-direction:column;gap:.15rem;transition:transform .15s}
+.th:hover{transform:translateY(-3px)}
+.th b{font-size:.75rem;color:var(--c,var(--tq))}
+.th span{font-weight:900;font-size:.92rem;line-height:1.3}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+@media(max-width:700px){#home .hero{grid-template-columns:1fr}#home .hero h1{font-size:1.8rem}}
+</style>
+<style>
+.cover{display:grid;place-items:center;text-align:center;min-height:70vh}
+.cover h1{font-size:3rem;background:linear-gradient(90deg,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.2em}
+.cover .bub{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.cover .bub span{background:var(--card);border:4px solid var(--c);border-radius:20px;padding:.5rem 1.1rem;font-weight:900}
+</style>
+<style>
+.vlist{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+.vbtn{width:5.4rem;height:5.4rem;border-radius:50%;border:0;font-weight:900;font-size:1.4rem;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .15s}
+.vbtn:hover,.vbtn.sel{transform:translateY(-5px) scale(1.06)}
+.vbtn.now{outline:6px solid var(--yl);outline-offset:4px}
+.vline{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--tq),var(--gr),var(--yl),var(--or),var(--pk),var(--vi),var(--bl));margin:-3.2rem 2rem 2.6rem;position:relative;z-index:-1}
+#vcard{min-height:9rem;border-color:var(--yl);font-size:1.15rem}
+#vcard h3{font-size:1.6rem}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;font-weight:700}
+</style>
+<style>
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.flip{border:0;cursor:pointer;border-radius:20px;min-height:8.5rem;padding:.8rem;font-weight:900;font-size:1rem;color:#1d1a2c;background:var(--c);position:relative;text-align:center;display:grid;place-items:center}
+.flip small{display:block;font-weight:700;font-size:.8rem;opacity:.8}
+.flip .bk{display:none}.flip.o .fr{display:none}.flip.o .bk{display:block;font-size:.95rem}
+.timer{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:3px solid var(--or);border-radius:16px;padding:.2rem .6rem;font-weight:900}
+.timer .tv{font-family:"STIX Two Text",serif;font-size:1.4rem;min-width:3.2em;text-align:center;direction:ltr}
+.timer button{border:0;background:var(--or);color:#fff;border-radius:10px;min-height:40px;padding:0 .6rem;font-weight:900;cursor:pointer}
+.timer.done{animation:blink .6s 6}
+@keyframes blink{50%{background:var(--yl)}}
+</style>
+<style>
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.goal .box h3{font-size:1.4rem}
+.vocab{display:grid;gap:.6rem}
+.vocab div{background:light-dark(#fff6c9,#3a3110);border-radius:14px;padding:.4rem .8rem;font-weight:900;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.vocab i{font-style:normal;font-weight:700;color:var(--mute);direction:ltr}
+</style>
+<style>
+.hook{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+#pend svg{width:100%;max-height:360px;display:block}
+.sl{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-weight:900}
+.sl input[type=range]{flex:1;min-width:8rem;accent-color:var(--pk);height:2rem}
+.vid{border:4px dashed var(--pk);border-radius:22px;padding:1rem;background:light-dark(#fff0f7,#2e1426)}
+.vid input[type=url]{width:100%;border:3px solid var(--line);border-radius:12px;padding:.5rem;font-size:16px;direction:ltr;background:var(--card)}
+.yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
+.vid{text-align:center}
+.vq{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.2rem;align-items:start;margin-top:1rem}
+@media(max-width:800px){.vq{grid-template-columns:1fr}}
+.vqq{border-color:var(--vi);font-size:1.15rem}.vqq ol{margin:.2rem 0 .8rem;padding-inline-start:1.4rem}.vqq li{margin:.45rem 0}
+.vid video{width:100%;border-radius:14px;margin-top:.6rem;background:#000}
+@media(max-width:800px){.hook{grid-template-columns:1fr}}
+</style>
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.lk{border-radius:24px;padding:1rem 1.2rem;color:#1d1a2c}
+.lk h3{font-size:1.5rem;display:flex;align-items:center;gap:.5rem}
+.lk ul{margin:0;padding-inline-start:1.1rem}
+.lk li{margin-bottom:.4rem}
+.lk .ic{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;display:grid;place-items:center}
+</style>
+<style>
+.rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:900px){.rb3{grid-template-columns:1fr}}
+.rbc{background:var(--card);border:4px solid var(--c);border-radius:26px;padding:0 0 1rem;overflow:hidden;display:flex;flex-direction:column}
+.rbc>*:not(.rbh):not(img){margin-inline:1rem}
+.rbh{background:var(--c);color:#fff;font-weight:800;font-size:1.15rem;padding:.45rem 1rem;text-align:center}
+.rbc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rbc p{margin:.7rem 1rem .4rem;line-height:1.7}
+.rbc .btn{align-self:flex-start;margin-top:auto}
+.ayah{margin:1rem;padding:1rem;text-align:center;font-size:1.5rem;font-weight:800;color:var(--c);background:light-dark(#fdeef4,#2e1426);border-radius:18px;line-height:1.9}.ayah small{display:block;font-size:.8rem;color:var(--mute);font-weight:700}
+</style>
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1rem;align-items:start}
+.exp .ctl{display:grid;gap:.55rem}
+.exp .eq{font-size:1.7rem;text-align:center;background:var(--card);border:3px solid var(--tq);border-radius:18px;padding:.3rem}
+.exp .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.exp .facts div{background:var(--card);border-radius:14px;border:3px solid var(--c);padding:.3rem .6rem}
+.exp .facts b{display:block;color:var(--c);font-size:.85rem}
+.exp select{border:3px solid var(--line);border-radius:12px;padding:.3rem;background:var(--card);min-height:44px}
+@media(max-width:800px){.exp{grid-template-columns:1fr}}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;font-size:1.05rem}
+.key b{color:var(--tq)}
+</style>
+<style>
+.mcq .qs{font-size:1.35rem;font-weight:900;margin-bottom:.8rem}
+.mcq .op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.7rem}
+.mcq .op button{border:4px solid var(--line);background:var(--card);border-radius:18px;padding:.5rem .7rem;cursor:pointer;font-size:1.2rem;display:flex;gap:.6rem;align-items:center;min-height:60px}
+.mcq .op button b{background:var(--yl);color:#1d1a2c;border-radius:10px;padding:0 .55rem;font-family:sans-serif}
+.mcq .op button.ok{border-color:var(--gr);background:light-dark(#dcffe9,#123b24);animation:pop .4s}
+.mcq .op button.no{border-color:var(--rd);background:light-dark(#ffe1e6,#3d121b);animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mcq .fb{margin-top:.8rem;font-size:1.1rem}
+.rem{border:4px solid var(--or);border-radius:26px;padding:1rem 1.3rem;background:var(--card)}
+.qno{background:var(--or);color:#fff;border-radius:12px;padding:.1rem .7rem;font-weight:900}
+.remwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;align-items:center}
+@media(max-width:800px){.remwrap{grid-template-columns:1fr}}
+</style>
+<style>
+.steps .st{display:none;margin:.5rem 0;padding:.6rem 1rem;border-radius:16px;background:var(--card);border-inline-start:8px solid var(--c,var(--gr));font-size:1.1rem}
+.steps .st.on{display:block;animation:in .35s}
+.exh{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--gr),#5bd88f);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.exh h2{margin:0;font-size:1.7rem}
+.exh .n{background:#fff;color:var(--gr);border-radius:12px;padding:0 .8rem;font-weight:900;font-size:1.3rem}
+.q{font-size:1.4rem;font-weight:900;margin:.4rem 0 .8rem}
+</style>
+<style>
+.withlb{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.withlb{grid-template-columns:1fr}}
+.lb{background:var(--card);border:4px solid var(--yl);border-radius:22px;padding:.7rem;position:sticky;top:76px}
+.lb h3{font-size:1.1rem;margin:0 0 .5rem;display:flex;justify-content:space-between;align-items:center}
+.lb .row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:.3rem .4rem;border-radius:12px;margin-bottom:.3rem;background:color-mix(in srgb,var(--gc) 18%,transparent);border-inline-start:6px solid var(--gc)}
+.lb .row .rk{font-weight:900;color:var(--gc)}
+.lb .row .nm{font-weight:900;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .row .pt{font-weight:900;font-size:1.15rem;font-family:"STIX Two Text",serif}
+.lb .bt{grid-column:1/-1;display:flex;gap:.3rem;direction:ltr}
+.lb .bt button{flex:1;border:0;border-radius:9px;min-height:36px;font-weight:900;cursor:pointer;background:var(--gc);color:#fff}
+.lb .bt button.mn{background:var(--line);color:var(--ink);flex:.6}
+.row.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.07);box-shadow:0 0 0 6px var(--yl)}}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13rem);gap:1rem;align-items:start}
+@media(max-width:700px){.act{grid-template-columns:1fr}}
+.qrb{background:var(--card);border:4px solid var(--pk);border-radius:22px;padding:.7rem;text-align:center}
+.qrb .qr{display:grid;place-items:center;min-height:9rem;background:#fff;border-radius:12px;padding:.4rem;cursor:zoom-in}
+.qrb .qr img,.qrb .qr canvas{width:100%!important;height:auto!important;max-width:12rem}
+.qrb .empty{color:#5b5670;font-size:.8rem;padding:.6rem}
+.qrb a{display:block;margin-top:.4rem;text-decoration:none}
+.qrb details{margin-top:.4rem;font-size:.75rem;text-align:start}
+.qrb details input{width:100%;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:.3rem;direction:ltr;background:var(--bg)}
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.prob>div{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:.6rem .9rem;font-size:1.25rem}
+.prob .lbl{background:var(--pk);color:#fff;border-radius:10px;padding:0 .5rem;font-weight:900;font-family:sans-serif;font-size:.9rem;margin-inline-end:.4rem}
+.chk{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--pk),#ff5aa8);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.chk h2{margin:0;font-size:1.7rem}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.mini .gph{max-width:300px}
+</style>
+<style>
+.bld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:700px){.bld{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.tabs button{border:0;border-radius:14px;padding:.4rem 1rem;font-weight:900;cursor:pointer;background:var(--line);min-height:44px}
+.tabs button.on{background:var(--gr);color:#fff}
+.pane{display:none}.pane.on{display:block}
+</style>
+<style>
+.lv{border-radius:24px;padding:.9rem 1.1rem;border:4px solid var(--c);background:var(--card)}
+.lv h3{color:var(--c);font-size:1.3rem;display:flex;align-items:center;gap:.5rem}
+.lv h3::before{content:"";width:1rem;height:1rem;border-radius:50%;background:var(--c)}
+.lv .pq{font-size:1.2rem;margin:.4rem 0}
+.lv .lvl{font-size:.8rem;color:var(--mute);font-weight:700}
+.dif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
+</style>
+<style>
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem}
+.tk>div{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.5rem .8rem;font-size:1.15rem}
+.tk .lbl{background:var(--rd);color:#fff;border-radius:9px;padding:0 .45rem;font-weight:900;font-family:sans-serif;font-size:.85rem;margin-inline-end:.3rem}
+.ass{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--rd),var(--or));color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.ass h2{margin:0;font-size:1.7rem}
+</style>
+<style>
+.ice{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media(max-width:850px){.ice{grid-template-columns:1fr}}
+.icard{background:linear-gradient(135deg,var(--tq),var(--vi));color:#fff;border-radius:30px;padding:1.6rem;min-height:16rem;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 10px 0 color-mix(in srgb,var(--vi) 60%,#000)}
+.icard .qn{font-size:1rem;opacity:.9;font-weight:700}
+.icard .st{font-size:2.3rem;font-weight:900;margin:.6rem 0;line-height:1.4}
+.icard .st .m{font-size:1.15em}
+.icard .res{font-size:1.4rem;font-weight:800;background:#fff;color:var(--ink);border-radius:18px;padding:.5rem 1rem;margin-top:.6rem}
+.icard .res.t{border:5px solid var(--gr)}.icard .res.f{border:5px solid var(--rd)}
+.ictl{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.irules{background:var(--card);border:4px solid var(--yl);border-radius:24px;padding:1rem 1.2rem;font-size:1.1rem}
+.irules .bd{display:flex;gap:.8rem;margin:.6rem 0}.irules .bd div{flex:1;border-radius:18px;padding:.6rem;text-align:center;font-weight:900;color:#fff;font-size:1.2rem}
+</style>
+<style>
+.film{background:#1d1a2c;border-radius:26px;padding:1.6rem .8rem;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.film::before,.film::after{content:"";position:absolute;inset-inline:1rem;height:.9rem;background:repeating-linear-gradient(90deg,#fff 0 1rem,transparent 1rem 2rem);opacity:.85;border-radius:4px}
+.film::before{top:.35rem}.film::after{bottom:.35rem}
+.frame{background:var(--card);border-radius:16px;padding:.8rem}
+.frame .mcq .qs{font-size:1.1rem}
+.frame .mcq .op{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frame .mcq .op button{font-size:1rem;min-height:50px;padding:.3rem}
+</style>
+<style>
+.e3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start}
+@media(max-width:750px){.e3{grid-template-columns:1fr}}
+</style>
+<style>
+#tlog{display:grid;gap:.3rem;max-height:12rem;overflow:auto;margin-top:.5rem}
+#tlog div{background:var(--card);border-radius:10px;padding:.2rem .6rem;border-inline-start:6px solid var(--c)}
+.tester svg{cursor:crosshair}
+</style>
+<style>.lv .sn{width:3.2rem;font:inherit;font-size:1.2rem;text-align:center;border:3px solid var(--c);border-radius:12px;background:var(--bg);color:var(--c);padding:0}</style>
+<!-- ================= الصفحة الرئيسية ================= -->
+<section class="slide on" id="home" data-t="الصفحة الرئيسية">
+ <div class="hero">
+  <div>
+   <span class="chip" style="background:var(--yl);color:#1d1a2c">الفصل 4 · الدرس 4-4</span>
+   <h1>الجذر النوني</h1>
+   <div style="font-size:1.1rem">nth Root</div>
+   <div style="margin-top:.6rem;font-weight:700">إعداد المعلمة: هند العديني</div>
+  </div>
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+   <g stroke="#ffffff40" stroke-width="1"><path d="M20 20V180M60 20V180M100 20V180M140 20V180M180 20V180M220 20V180M260 20V180M300 20V180M20 20H300M20 60H300M20 100H300M20 140H300M20 180H300"/></g>
+   <path d="M60 118 L82 106 L112 168 L150 34 H292" fill="none" stroke="#ffc21a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="70" y="88" font-family="STIX Two Text,serif" font-style="italic" font-size="44" fill="#fff" font-weight="700">n</text>
+   <text x="170" y="138" font-family="STIX Two Text,serif" font-style="italic" font-size="78" fill="#fff" font-weight="700">a</text>
+  </svg>
+ </div>
+ <div class="jhome"></div>
+ <div class="tools">
+  <button class="btn y" data-go="board">لوحة التعزيز والمجموعات</button>
+  <button class="btn" data-go="s1">ابدئي الدرس</button>
+ </div>
+ <div class="per"><h3><span class="chip">حصة واحدة</span> التمهيد، الأمثلة 1 – 3، التقويم</h3><div class="thumbs" id="th1"></div></div>
+</section>
+
+<!-- ================= الدرس ================= -->
+<section class="slide" id="s1" data-p="1" data-t="غلاف الدرس" data-c="var(--pk)">
+ <div class="cover"><div>
+  <span class="chip" style="font-size:1.1rem">الدرس 4-4</span>
+  <h1>الجذر النوني</h1>
+  <div class="big">تبسيط العبارات الجذرية · تقريب قيم الجذور بالحاسبة</div>
+  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">لماذا؟</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">التقويم</span></div>
+  <p class="note" style="margin-top:1.5rem">إعداد المعلمة: هند العديني</p>
+  <div class="jhome" style="margin-top:1rem;text-align:start"></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s2" data-p="1" data-t="الترابط الرأسي لدروس الفصل" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">الترابط الرأسي</span><h2>دروس الفصل 4: العلاقات والدوال العكسية والجذرية</h2></div>
+ <div class="vlist" id="vlist"></div>
+ <div class="vline"></div>
+ <div class="box" id="vcard"><h3>أي درس نبدأ به؟</h3><p>لاحظي كيف يُبنى كل درس على ما قبله، ويمهّد لما بعده.</p></div>
+ <div class="legend" style="margin-top:.8rem"><span style="color:var(--gr)">⬤ درس سابق</span><span style="color:var(--or)">⬤ درسنا اليوم (4-4)</span><span style="color:var(--vi)">⬤ درس لاحق</span></div>
+</section>
+
+<section class="slide" id="s3" data-p="1" data-t="استراتيجية التصفح" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">استراتيجية التصفح</span><h2>تصفّحي الدرس واستنتجي أهدافه</h2></div>
+ <div class="box" style="border-color:var(--yl);margin-bottom:1rem">
+  <b>المهمة:</b> افتحي الكتاب على الدرس 4-4 «الجذر النوني»، وتصفّحي (العنوان، لماذا؟، المفهوم الأساسي، عناوين الأمثلة، الكلمات الملوّنة) خلال دقيقتين. ثم أجيبي: <b>ماذا سأتعلم اليوم؟</b>
+  <div style="margin-top:.6rem"><span class="timer" data-sec="120"></span></div>
+ </div>
+ <div style="margin-top:1rem;text-align:center"><button class="btn v" data-go="s4">إذن أهدافنا هي… ←</button></div>
+</section>
+
+<style>
+.clouds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-top:1rem}
+.cloud{background:light-dark(#eaf7ff,#14283a);border:4px solid var(--tq);border-radius:40px;padding:1rem 1.3rem;font-size:1.2rem;font-weight:800;color:var(--rd);text-align:center}
+.cloud .ans{color:var(--ink);font-weight:600;text-align:start}
+</style>
+<section class="slide" id="s4" data-p="1" data-t="الأهداف والمفردات" data-c="var(--gr)">
+ <div class="hd"><span class="tag" style="background:var(--gr)">الأهداف والمفردات</span><h2>ماذا سنتعلم؟</h2></div>
+ <div class="goal">
+  <div class="box" style="border-color:var(--tq)"><h3 style="color:var(--tq)">فيما سبق</h3><p>درستِ دوال الجذر التربيعي.</p></div>
+  <div class="box" style="border-color:var(--pk)"><h3 style="color:var(--pk)">والآن</h3><ul style="margin:0;padding-inline-start:1.2rem"><li>أبسّط عبارات جذرية.</li><li>أستعمل الحاسبة لتقريب قيم الجذور.</li></ul></div>
+  <div class="box" style="border-color:var(--yl)"><h3 style="color:var(--or)">المفردات</h3>
+   <div class="vocab"><div>الجذر النوني <i>nth root</i></div><div>رمز الجذر <i>radical sign</i></div><div>الدليل <i>index</i></div><div>ما تحت الجذر <i>radicand</i></div><div>الجذر الرئيس <i>principal root</i></div></div></div>
+ </div>
+ <div class="clouds">
+  <div class="cloud">كيف يتم تحديد مجال دالة الجذر التربيعي؟<br><button class="btn rev" style="margin-top:.5rem">الإجابة</button><div class="ans" hidden>نجعل ما تحت الجذر أكبر من أو يساوي صفرًا، ثم نحل المتباينة. مثلًا <span class="m">f(x) = <i class="r">x − 2</i></span> مجالها <span class="m">x ≥ 2</span>.</div></div>
+  <div class="cloud">كيف تتم عملية تبسيط الجذور التربيعية؟<br><button class="btn rev" style="margin-top:.5rem">الإجابة</button><div class="ans" hidden>نحلّل ما تحت الجذر إلى عوامل أحدها مربع كامل، ثم نخرجه من الجذر. مثلًا <span class="m"><i class="r">50</i> = <i class="r">25 · 2</i> = 5<i class="r">2</i></span>.</div></div>
+ </div>
+</section>
+
+<style>
+#s5 .vq{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media(max-width:850px){#s5 .vq{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;border-color:var(--rd)}
+.why .ic{font-size:3.4rem;line-height:1}
+.why p{margin:0;font-size:1.25rem;line-height:1.9}
+.why .eqb{display:inline-block;background:light-dark(#fff3c4,#3a3110);border:3px solid var(--yl);border-radius:14px;padding:0 .6rem;font-size:1.3rem}
+.vqq li .ans{font-size:1.05rem;margin-top:.3rem;padding:.3rem .7rem}
+</style>
+<section class="slide" id="s5" data-p="1" data-t="فقرة لماذا؟ العجل الذكي وحوادث الدراجات" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--rd)">لماذا؟</span><h2>هل يزيد عدد الحوادث كلما زاد عدد الدراجات؟</h2></div>
+ <div class="box why">
+  <div class="ic">🚲</div>
+  <p>لوحظ تزايد عدد الحوادث بين الدراجات الهوائية والسيارات على الطريق كلما زاد عدد الدراجات. ويمكن تمثيل العلاقة بينهما بالدالة <span class="eqb"><span class="m">c = <i class="r" data-n="5">b<sup>2</sup></i></span></span>، حيث <span class="m">b</span> عدد الدراجات، و<span class="m">c</span> عدد الحوادث.</p>
+ </div>
+ <div class="strat" style="margin-top:1rem">الاستراتيجية: أشاهد وأدوّن</div>
+ <div class="act" data-id="h1"><div>
+ <div class="vq">
+  <div class="vid"><h3 style="color:var(--pk)">شاهدي الفيديو: العجل الذكي… اختراع لتقليل حوادث الدراجات الهوائية</h3>
+   <video src="bike.mp4" controls preload="metadata" playsinline></video>
+  </div>
+  <div class="box vqq"><h3 style="color:var(--vi)">✍️ شاهدي ودوّني إجاباتك</h3>
+   <p style="margin:0;color:var(--mute);font-weight:700">أثناء المشاهدة:</p>
+   <ol>
+    <li>ما المشكلة التي يحاول هذا الاختراع حلّها؟</li>
+    <li>كيف تنبّه الدراجة الذكية راكبها بوجود خطر؟</li>
+    <li>ما فائدة هذا الاختراع لسلامة راكبي الدراجات؟</li>
+   </ol>
+   <p style="margin:0;color:var(--mute);font-weight:700">بعد المشاهدة، من الدالة <span class="m">c = <i class="r" data-n="5">b<sup>2</sup></i></span>:</p>
+   <ol start="4">
+    <li>ما المتغير المستقل في المعادلة؟</li>
+    <li>ما المتغير التابع في المعادلة؟</li>
+    <li>هل تعتقدين أن عدد الحوادث سوف يزيد أو ينقص بازدياد عدد الدراجات؟</li>
+   </ol>
+   <button class="btn v rev">إظهار الإجابات</button>
+   <div class="ans" hidden><ol style="margin:0">
+    <li>حوادث الاصطدام بين الدراجات الهوائية والسيارات.</li>
+    <li>يهتز مقود الدراجة ليُنبّه الراكب عند وجود خطر قريب، مثل سيارة قادمة.</li>
+    <li>يعطي الراكب تنبيهًا مبكرًا فيتصرف قبل وقوع الحادث، فتقل الحوادث.</li>
+    <li>عدد الدراجات <span class="m">b</span>.</li>
+    <li>عدد الحوادث <span class="m">c</span>.</li>
+    <li>يزيد، لكن ببطء؛ لأن عدد الدراجات تحت <b>جذر خامس</b>. وهذا الجذر هو موضوع درسنا اليوم: <b>الجذر النوني</b>.</li>
+   </ol></div>
+  </div>
+ </div>
+ </div></div>
+</section>
+
+<style>
+.rbc .pic{display:grid;place-items:center;aspect-ratio:16/10;background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.rbc .pic svg{width:70%;height:80%}
+</style>
+<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والدين والوطن" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>أين نجد الجذور حولنا؟</h2></div>
+ <div class="rb3">
+  <div class="rbc" style="--c:var(--tq)">
+   <div class="rbh">أولًا: الربط بالحياة</div>
+   <div class="pic"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M60 50 L120 30 L170 50 L110 70 Z" fill="#7fe3f0" stroke="#007f92" stroke-width="4" stroke-linejoin="round"/><path d="M60 50 V110 L110 130 V70 Z" fill="#00a8c0" stroke="#007f92" stroke-width="4" stroke-linejoin="round"/><path d="M110 70 V130 L170 110 V50 Z" fill="#4cc9d9" stroke="#007f92" stroke-width="4" stroke-linejoin="round"/><text x="132" y="100" font-size="18" font-weight="700" fill="#fff" font-family="STIX Two Text,serif">?</text></svg></div>
+   <p>صندوق هدايا على شكل <b>مكعب</b> حجمه <span class="m">125</span> سنتيمترًا مكعبًا. كيف نحسب طول حرفه؟</p>
+   <button class="btn rev">الإجابة</button>
+   <div class="ans" hidden>طول الحرف <span class="m">= <i class="r" data-n="3">125</i> = 5</span> سنتيمترات، لأن <span class="m">5 · 5 · 5 = 125</span>.</div>
+  </div>
+  <div class="rbc" style="--c:var(--vi)">
+   <div class="rbh">ثانيًا: الربط بالدين</div>
+   <div class="ayah">﴿وَكُلُّ شَيْءٍ عِندَهُ بِمِقْدَارٍ﴾<small>سورة الرعد، الآية 8</small></div>
+   <p><b>الربط:</b> كل شيء في خلق الله بقدر محسوب. وفي الرياضيات أيضًا: لكل جذر دليل يحدد نوعه، ولكل عدد جذوره المحددة بدقة.</p>
+   <p>نتعلم من ذلك الدقة والإتقان في الحساب وفي أعمالنا.</p>
+  </div>
+  <div class="rbc" style="--c:var(--gr)">
+   <div class="rbh">ثالثًا: الربط بالوطن ورؤية 2030</div>
+   <div class="pic"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 128 H200" stroke="#16b06b" stroke-width="5"/><rect x="62" y="34" width="76" height="94" fill="#16b06b" opacity=".25"/><path d="M62 52 L100 30 L138 52 V128 H62 Z" fill="#16b06b" stroke="#0d7a4a" stroke-width="4"/><path d="M62 52 L100 74 L138 52 M100 74 V128" fill="none" stroke="#fff" stroke-width="3"/><rect x="20" y="96" width="22" height="32" fill="#0d7a4a"/><rect x="158" y="86" width="22" height="42" fill="#0d7a4a"/></svg></div>
+   <p><b>مبنى «المكعب» في مشروع المربع الجديد بالرياض:</b> لو كان حجم مبنى مكعب الشكل <span class="m">64000000</span> متر مكعب، فما طول حرفه؟</p>
+   <button class="btn g rev">الإجابة</button>
+   <div class="ans" hidden><span class="m"><i class="r" data-n="3">64000000</i> = 400</span> متر، لأن <span class="m">400<sup>3</sup> = 64000000</span>.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ptab{width:100%;border-collapse:separate;border-spacing:0 .4rem;font-size:1.15rem}
+.ptab th{background:var(--tq);color:#fff;padding:.35rem .6rem;font-weight:800}
+.ptab th:first-child{border-radius:0 12px 12px 0}.ptab th:last-child{border-radius:12px 0 0 12px}
+.ptab td{background:var(--card);border-block:3px solid var(--line);padding:.35rem .6rem;text-align:center}
+.ptab tr.hide td{visibility:hidden}
+.ptab tr.gen td{background:light-dark(#fff6c9,#3a3110)}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;align-items:center;margin-top:1rem}
+@media(max-width:800px){.parts{grid-template-columns:1fr}}
+.pbtn{display:flex;gap:.5rem;flex-wrap:wrap}
+.pbtn button{border:4px solid var(--c);background:var(--card);border-radius:16px;padding:.35rem .9rem;font-weight:900;cursor:pointer;min-height:44px;color:var(--ink)}
+.pbtn button.on{background:var(--c);color:#fff}
+#rad svg{width:100%;max-height:230px;direction:ltr}
+#rad text{fill:var(--ink)}#rad path{stroke:var(--ink);fill:none}
+#rad path.lit{stroke:#e8157f}#rad text.lit{fill:#e8157f}
+#pexp{min-height:3rem;margin-top:.6rem;font-size:1.15rem}
+</style>
+<section class="slide" id="s7" data-p="1" data-t="تبسيط الجذور: الجذر النوني وأجزاؤه" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">مفهوم · عرض بصري تفاعلي</span><h2>تبسيط الجذور: الجذر النوني</h2></div>
+ <div class="box" style="border-color:var(--tq)">يُعدّ إيجاد الجذر التربيعي لعددٍ عمليةً عكسية لتربيعه. وبالمثل فإن العملية العكسية لرفع عدد للقوة <span class="m">n</span> هي إيجاد <b style="background:var(--yl);color:#1d1a2c;padding:0 .3rem;border-radius:6px">الجذر النوني</b> للعدد.</div>
+ <table class="ptab" id="ptab" style="margin-top:.8rem">
+  <tr><th>القوى</th><th>العوامل</th><th>التعبير اللفظي</th><th>الجذور</th></tr>
+  <tr class="hide"><td><span class="m">x<sup>3</sup> = 64</span></td><td><span class="m">4 · 4 · 4 = 64</span></td><td>4 هو الجذر التكعيبي للعدد 64</td><td><span class="m"><i class="r" data-n="3">64</i> = 4</span></td></tr>
+  <tr class="hide"><td><span class="m">x<sup>4</sup> = 625</span></td><td><span class="m">5 · 5 · 5 · 5 = 625</span></td><td>5 هو الجذر الرابع للعدد 625</td><td><span class="m"><i class="r" data-n="4">625</i> = 5</span></td></tr>
+  <tr class="hide"><td><span class="m">x<sup>5</sup> = 32</span></td><td><span class="m">2 · 2 · 2 · 2 · 2 = 32</span></td><td>2 هو الجذر الخامس للعدد 32</td><td><span class="m"><i class="r" data-n="5">32</i> = 2</span></td></tr>
+  <tr class="hide gen"><td><span class="m">a<sup>n</sup> = b</span></td><td><span class="m">a · a · a · … · a = b</span><br><small style="color:var(--bl);font-weight:800">n مرة</small></td><td><span class="m">a</span> هو الجذر النوني للعدد <span class="m">b</span></td><td><span class="m"><i class="r" data-n="n">b</i> = a</span></td></tr>
+ </table>
+ <button class="btn" id="prow">اكشفي الصف التالي</button>
+ <div class="parts">
+  <div class="box" style="border-color:var(--pk)">
+   <p style="margin-top:0">يشير الرمز <span class="m"><i class="r" data-n="n">&nbsp;&nbsp;</i></span> إلى الجذر النوني. اضغطي على كل جزء:</p>
+   <div class="pbtn"><button style="--c:var(--pk)" data-part="s">رمز الجذر</button><button style="--c:var(--tq)" data-part="n">الدليل</button><button style="--c:var(--or)" data-part="a">ما تحت الجذر</button></div>
+   <div id="pexp" class="note"></div>
+  </div>
+  <div id="rad"><svg viewBox="0 0 320 170" aria-label="أجزاء الجذر: الدليل n، رمز الجذر، ما تحت الجذر 81">
+   <path data-p="s" class="hl" d="M40 105 L58 96 L82 150 L112 30 H300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+   <text data-p="n" class="hl" x="48" y="82" font-family="STIX Two Text,serif" font-style="italic" font-size="40" font-weight="700">n</text>
+   <text data-p="a" class="hl" x="130" y="142" font-family="STIX Two Text,serif" font-size="98" font-weight="700">81</text>
+  </svg></div>
+ </div>
+</section>
+
+<style>
+.nts{display:grid;gap:.7rem}
+.nt{background:var(--card);border:3px solid var(--line);border-inline-start:9px solid var(--c);border-radius:18px;padding:.6rem 1rem;font-size:1.2rem}
+.nt b.n{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--c);color:#fff;margin-inline-end:.5rem}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem;margin-top:.5rem}
+.cmp div{border-radius:14px;padding:.4rem .7rem;background:light-dark(#eef6ff,#1a2438);text-align:center}
+.cmp small{display:block;color:var(--bl);font-weight:800}
+.wr{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
+.wr .x{color:var(--rd);text-decoration:line-through;text-decoration-thickness:3px}
+.wr .ok{color:var(--gr);font-weight:800}
+</style>
+<section class="slide" id="s8" data-p="1" data-t="ملاحظات مهمة على الجذر النوني" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">ملاحظات</span><h2>انتبهي لهذه الملاحظات!</h2></div>
+ <div class="nts">
+  <div class="nt" style="--c:var(--pk)"><b class="n">1</b>يُرمز للجذر النوني بالرمز <span class="m"><i class="r" data-n="n">&nbsp;&nbsp;</i></span>، و <span class="m">n</span> تشير إلى نوع الجذر، وتُسمّى <b>الدليل</b>.</div>
+  <div class="nt" style="--c:var(--tq)"><b class="n">2</b>كل جذر لا يُكتب دليله فدليله هو العدد <b>2</b> دائمًا: <span class="m"><i class="r">9</i> = <i class="r" data-n="2">9</i> = 3</span></div>
+  <div class="nt" style="--c:var(--rd)"><b class="n">3</b>ليس صحيحًا أن تكتبي: <button class="btn r2 rev" style="min-height:36px;padding:0 .8rem;font-size:.9rem">اكشفي</button>
+   <div class="ans" hidden style="background:var(--card);border-color:var(--rd)">
+    <div class="wr"><span class="x m"><i class="r">16</i> = ±4</span><span>والأصح:</span><span class="ok m"><i class="r">16</i> = <i class="ab">4</i> = 4</span></div>
+    <div class="wr"><span class="x m"><i class="r">(−3)<sup>2</sup></i> = −3</span><span>والأصح:</span><span class="ok m"><i class="r">(−3)<sup>2</sup></i> = <i class="r">9</i> = 3</span></div>
+   </div></div>
+  <div class="nt" style="--c:var(--vi)"><b class="n">4</b>لاحظي الفرق بين:
+   <div class="cmp"><div><span class="m"><i class="r">25</i> = 5</span><small>الجذر التربيعي الرئيس للعدد 25</small></div><div><span class="m">−<i class="r">25</i> = −5</span><small>معكوس الجذر التربيعي الرئيس</small></div><div><span class="m">±<i class="r">25</i> = ±5</span><small>الجذران التربيعيان للعدد 25</small></div></div></div>
+ </div>
+</section>
+
+<style>
+.ntab{width:100%;border-collapse:separate;border-spacing:.35rem;font-size:1.1rem}
+.ntab th{background:var(--bl);color:#fff;padding:.4rem;border-radius:12px}
+.ntab td{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:.45rem .7rem;transition:.25s}
+.ntab td.rh{background:light-dark(#eaf2ff,#1a2438);font-weight:900;text-align:center;width:5.5rem}
+.ntab td.lit{border-color:var(--pk);background:light-dark(#ffe3f1,#3a1430);box-shadow:0 0 0 4px #e8157f55;transform:scale(1.02)}
+.nex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;align-items:start;margin-top:1rem}
+@media(max-width:850px){.nex{grid-template-columns:1fr}}
+.nsel{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.3rem 0}
+.nsel button{border:3px solid var(--c,var(--line));background:var(--card);border-radius:12px;min-width:44px;min-height:44px;font-weight:900;cursor:pointer;font-family:"STIX Two Text",serif;font-size:1.1rem;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.nsel button.on{background:var(--c,var(--tq));color:#fff}
+.nres{font-size:1.5rem;text-align:center;background:var(--card);border:4px solid var(--pk);border-radius:18px;padding:.4rem;margin-top:.5rem}
+#nline{width:100%;display:block;direction:ltr}
+</style>
+<section class="slide" id="s9" data-p="1" data-t="مفهوم أساسي: الجذر النوني الحقيقي" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">مفهوم أساسي · عرض بصري تفاعلي</span><h2>الجذر النوني الحقيقي</h2></div>
+ <p style="margin:.2rem 0">ليكن <span class="m">n</span> عددًا صحيحًا أكبر من 1، و <span class="m">a</span> عددًا حقيقيًا.</p>
+ <table class="ntab" id="ntab">
+  <tr><th><span class="m">a</span></th><th><span class="m">n</span> عدد زوجي</th><th><span class="m">n</span> عدد فردي</th></tr>
+  <tr><td class="rh"><span class="m">a &gt; 0</span></td><td data-c="pe">هناك جذر حقيقي موجب وحيد، وجذر حقيقي سالب وحيد: <span class="m">±<i class="r" data-n="n">a</i></span>، الجذر الموجب هو <b>الجذر الرئيس</b>.</td><td data-c="po">هناك جذر حقيقي موجب وحيد، وليس هناك جذر حقيقي سالب: <span class="m"><i class="r" data-n="n">a</i></span></td></tr>
+  <tr><td class="rh"><span class="m">a &lt; 0</span></td><td data-c="ne">ليس هناك جذور حقيقية.</td><td data-c="no">ليس هناك جذور حقيقية موجبة، وهناك فقط جذر حقيقي سالب وحيد: <span class="m"><i class="r" data-n="n">a</i></span></td></tr>
+  <tr><td class="rh"><span class="m">a = 0</span></td><td data-c="z" colspan="2" style="text-align:center">هناك فقط جذر حقيقي واحد: <span class="m"><i class="r" data-n="n">0</i> = 0</span></td></tr>
+ </table>
+ <div class="nex">
+  <div class="box" style="border-color:var(--tq)">
+   <b>استكشفي:</b> اختاري الدليل <span class="m">n</span> والعدد <span class="m">a</span>، ولاحظي الخلية المضيئة في الجدول.
+   <div class="nsel" id="nsN"><b style="min-width:5.5rem">الدليل n:</b></div>
+   <div class="nsel" id="nsA"><b style="min-width:5.5rem">العدد a:</b></div>
+   <div class="nres" id="nres"></div>
+  </div>
+  <div class="box" style="border-color:var(--pk)"><b>الجذور على خط الأعداد:</b><svg id="nline" viewBox="0 0 520 120"></svg><div id="nwhy" style="font-size:1.1rem"></div></div>
+ </div>
+</section>
+
+<style>
+.how{background:light-dark(#fff3f3,#3a1418);border:4px solid var(--rd);border-radius:20px;padding:.6rem 1rem;font-size:1.15rem}
+.how h3{color:var(--rd);margin:0 0 .3rem}
+.how ol{margin:0;padding-inline-start:1.4rem}
+.e1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:1rem;align-items:start}
+@media(max-width:850px){.e1{grid-template-columns:1fr}}
+.steps .st{font-size:1.3rem}
+.steps .st .m{font-size:1.1em}
+.rule{background:light-dark(#fff6c9,#3a3110);border:4px solid var(--yl);border-radius:20px;padding:.6rem 1rem;font-size:1.2rem;margin-bottom:.8rem}
+</style>
+<section class="slide" id="s10" data-p="1" data-t="مثال 1: إيجاد الجذور" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 1</span><h2>إيجاد الجذور</h2></div>
+ <div class="e1">
+  <div>
+   <div class="q">بسّطي كلًّا مما يأتي:</div>
+   <div class="tabs" data-tabs><button class="on">a) <span class="m">±<i class="r">16x<sup>6</sup></i></span></button><button>b) <span class="m">−<i class="r">(x<sup>2</sup> − 6)<sup>8</sup></i></span></button><button>c) <span class="m"><i class="r" data-n="5">243a<sup>10</sup>b<sup>15</sup></i></span></button><button>d) <span class="m"><i class="r">−16x<sup>4</sup></i></span></button></div>
+   <div class="pane on"><div class="steps">
+    <div class="st"><b>نحلّل ونكتب على صورة أسية:</b> <span class="m">±<i class="r">16x<sup>6</sup></i> = ±<i class="r">(4x<sup>3</sup>)<sup>2</sup></i></span></div>
+    <div class="st"><b>نقسم الأس على الدليل 2:</b> <span class="m">= ±4x<sup>3</sup></span></div>
+    <div class="st" style="--c:var(--pk)">الجذران التربيعيان للعبارة <span class="m">16x<sup>6</sup></span> هما <span class="m">±4x<sup>3</sup></span></div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+   <div class="pane"><div class="steps">
+    <div class="st"><b>نكتب على صورة أسية:</b> <span class="m">−<i class="r">(x<sup>2</sup> − 6)<sup>8</sup></i> = −<i class="r">[(x<sup>2</sup> − 6)<sup>4</sup>]<sup>2</sup></i></span></div>
+    <div class="st"><b>نقسم الأس 8 على الدليل 2:</b> <span class="m">= −(x<sup>2</sup> − 6)<sup>4</sup></span></div>
+    <div class="st" style="--c:var(--pk)">معكوس الجذر التربيعي الرئيس هو <span class="m">−(x<sup>2</sup> − 6)<sup>4</sup></span></div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+   <div class="pane"><div class="steps">
+    <div class="st"><b>نحلّل العدد:</b> <span class="m">243 = 3 · 3 · 3 · 3 · 3 = 3<sup>5</sup></span></div>
+    <div class="st"><b>نكتب على صورة أسية:</b> <span class="m"><i class="r" data-n="5">243a<sup>10</sup>b<sup>15</sup></i> = <i class="r" data-n="5">(3a<sup>2</sup>b<sup>3</sup>)<sup>5</sup></i></span></div>
+    <div class="st"><b>نقسم الأس على الدليل 5:</b> <span class="m">= 3a<sup>2</sup>b<sup>3</sup></span></div>
+    <div class="st" style="--c:var(--pk)">الجذر الخامس الرئيس هو <span class="m">3a<sup>2</sup>b<sup>3</sup></span></div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+   <div class="pane"><div class="steps">
+    <div class="st"><b>ننظر إلى ما تحت الجذر:</b> <span class="m">−16x<sup>4</sup> ≤ 0</span> لأن <span class="m">x<sup>4</sup> ≥ 0</span></div>
+    <div class="st">الدليل <span class="m">2</span> عدد زوجي، وما تحت الجذر سالب (عندما <span class="m">x ≠ 0</span>).</div>
+    <div class="st" style="--c:var(--pk)">إذن: <b>ليس هناك جذور حقيقية</b> للعبارة <span class="m"><i class="r">−16x<sup>4</sup></i></span></div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+  </div>
+  <div class="how"><h3>كيفية إيجاد الجذور</h3><ol><li>حلّلي العدد إلى عوامله الأولية.</li><li>اكتبي العدد على صورة أسية.</li><li>اقسمي الأس على دليل الجذر.</li></ol></div>
+ </div>
+</section>
+
+<section class="slide" id="s11" data-p="1" data-t="سؤال معالجة بعد المثال 1" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 1</h2><span class="qno">سؤال تحصيلي</span></div>
+ <div class="rem mcq" data-a="D">
+  <div class="qs">ما أبسط صورة للمقدار <span class="m"><i class="r">36a<sup>4</sup>b<sup>16</sup></i></span> ؟</div>
+  <div class="op"><button data-k="A"><b>A</b><span class="m">18a<sup>2</sup>b<sup>4</sup></span></button><button data-k="B"><b>B</b><span class="m">18a<sup>2</sup>b<sup>8</sup></span></button><button data-k="C"><b>C</b><span class="m">6a<sup>2</sup>b<sup>4</sup></span></button><button data-k="D"><b>D</b><span class="m">6a<sup>2</sup>b<sup>8</sup></span></button></div>
+  <div class="fb" hidden><span class="m"><i class="r">36</i> = 6</span>، ونقسم كل أس على الدليل 2: <span class="m">a<sup>4</sup> → a<sup>2</sup></span> و <span class="m">b<sup>16</sup> → b<sup>8</sup></span>. انتبهي: 18 هو نصف 36 وليس جذره، و <span class="m">b<sup>4</sup></span> ناتج قسمة الأس على 4 لا على 2.</div>
+ </div>
+</section>
+
+<section class="slide" id="s12" data-p="1" data-t="تحقق من فهمك 1" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 1</h2></div>
+  <div class="strat">الاستراتيجية: الرؤوس المرقّمة</div>
+  <p class="note">كل عضو في المجموعة يأخذ رقمًا، تحلّ المجموعة معًا، ثم تختار المعلمة رقمًا عشوائيًا لتشرح صاحبته الحل.</p>
+  <button class="btn y" data-rand="4" style="margin:.3rem 0">اختيار رقم عشوائي: <b class="rn">؟</b></button>
+  <div class="act" data-id="c1"><div>
+   <p class="big">بسّطي كلًّا مما يأتي:</p>
+   <div class="prob"><div style="font-size:1.6rem"><span class="lbl">1A</span><span class="m"><i class="r" data-n="3">8x<sup>6</sup></i></span></div><div style="font-size:1.6rem"><span class="lbl">1B</span><span class="m">−<i class="r">(y + 7)<sup>16</sup></i></span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden>
+    <b>1A:</b> <span class="m"><i class="r" data-n="3">8x<sup>6</sup></i> = <i class="r" data-n="3">(2x<sup>2</sup>)<sup>3</sup></i> = 2x<sup>2</sup></span><br>
+    <b>1B:</b> <span class="m">−<i class="r">(y + 7)<sup>16</sup></i> = −<i class="r">[(y + 7)<sup>8</sup>]<sup>2</sup></i> = −(y + 7)<sup>8</sup></span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s13" data-p="1" data-t="مثال 2: التبسيط باستعمال القيمة المطلقة" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 2</span><h2>التبسيط باستعمال القيمة المطلقة</h2></div>
+ <div class="rule">⚠️ إذا كان دليل الجذر عددًا <b>زوجيًا</b>، وأسّ ما تحت الجذر عددًا <b>زوجيًا</b>، وكان أسّ الناتج عددًا <b>فرديًا</b>، يجب أن تجدي <b>القيمة المطلقة</b> للناتج؛ لتتأكدي من أن الجواب ليس سالبًا.</div>
+ <div class="q">بسّطي كلًّا مما يأتي:</div>
+ <div class="tabs" data-tabs><button class="on">a) <span class="m"><i class="r" data-n="4">81x<sup>4</sup></i></span></button><button>b) <span class="m"><i class="r" data-n="6">64(x<sup>2</sup> − 3)<sup>18</sup></i></span></button></div>
+ <div class="pane on"><div class="steps">
+  <div class="st"><b>نكتب على صورة أسية:</b> <span class="m">81 = 3<sup>4</sup></span>، إذن <span class="m"><i class="r" data-n="4">81x<sup>4</sup></i> = <i class="r" data-n="4">(3x)<sup>4</sup></i></span></div>
+  <div class="st"><b>نقسم الأس على الدليل 4:</b> الناتج <span class="m">3x</span> وأسّه <span class="m">1</span> عدد فردي، والدليل زوجي.</div>
+  <div class="st"><b>لماذا القيمة المطلقة؟</b> لو كانت <span class="m">x = −2</span>: <span class="m"><i class="r" data-n="4">81 · 16</i> = 6</span> موجب، بينما <span class="m">3x = −6</span> سالب!</div>
+  <div class="st" style="--c:var(--pk)"><b>الناتج:</b> <span class="m"><i class="r" data-n="4">81x<sup>4</sup></i> = 3<i class="ab">x</i></span></div>
+  <button class="btn g nx">الخطوة التالية</button></div></div>
+ <div class="pane"><div class="steps">
+  <div class="st"><b>نكتب على صورة أسية:</b> <span class="m">64 = 2<sup>6</sup></span>، و <span class="m">(x<sup>2</sup> − 3)<sup>18</sup> = [(x<sup>2</sup> − 3)<sup>3</sup>]<sup>6</sup></span></div>
+  <div class="st"><span class="m"><i class="r" data-n="6">64(x<sup>2</sup> − 3)<sup>18</sup></i> = <i class="r" data-n="6">[2(x<sup>2</sup> − 3)<sup>3</sup>]<sup>6</sup></i></span></div>
+  <div class="st"><b>نقسم الأس 18 على الدليل 6:</b> نحصل على الأس <span class="m">3</span> وهو فردي، والدليل زوجي ⇐ نستعمل القيمة المطلقة.</div>
+  <div class="st" style="--c:var(--pk)"><b>الناتج:</b> <span class="m">2<i class="ab">(x<sup>2</sup> − 3)<sup>3</sup></i></span></div>
+  <button class="btn g nx">الخطوة التالية</button></div></div>
+</section>
+
+<section class="slide" id="s14" data-p="1" data-t="سؤال معالجة بعد المثال 2" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 2</h2><span class="qno">سؤال تحصيلي</span></div>
+ <div class="rem mcq" data-a="B">
+  <div class="qs">أبسط قيمة للمقدار <span class="m"><i class="r" data-n="4">16x<sup>4</sup>y<sup>8</sup></i></span> هي:</div>
+  <div class="op"><button data-k="A"><b>A</b><span class="m">4<i class="ab">x</i>y<sup>2</sup></span></button><button data-k="B"><b>B</b><span class="m">2<i class="ab">x</i>y<sup>2</sup></span></button><button data-k="C"><b>C</b><span class="m">4x<sup>2</sup>y<sup>4</sup></span></button><button data-k="D"><b>D</b><span class="m">2xy<sup>2</sup></span></button></div>
+  <div class="fb" hidden><span class="m"><i class="r" data-n="4">16</i> = 2</span>، و <span class="m">x<sup>4</sup> → <i class="ab">x</i></span> (أس فردي ودليل زوجي فنضع القيمة المطلقة)، و <span class="m">y<sup>8</sup> → y<sup>2</sup></span> (أس زوجي فلا نحتاجها). الخيار D نسي القيمة المطلقة.</div>
+ </div>
+</section>
+
+<section class="slide" id="s15" data-p="1" data-t="تحقق من فهمك 2" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 2</h2></div>
+  <div class="strat">الاستراتيجية: أعواد المثلجات (اختيار عشوائي للطالبة)</div>
+  <p class="note">تحلّ الجميع، ثم تُسحب عصا باسم طالبة لتعرض حلها وتشرح متى تحتاج القيمة المطلقة.</p>
+  <div class="act" data-id="c2"><div>
+   <p class="big">بسّطي كلًّا مما يأتي:</p>
+   <div class="prob"><div style="font-size:1.6rem"><span class="lbl">2A</span><span class="m"><i class="r">36y<sup>6</sup></i></span></div><div style="font-size:1.6rem"><span class="lbl">2B</span><span class="m"><i class="r" data-n="4">16(x − 3)<sup>12</sup></i></span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden>
+    <b>2A:</b> <span class="m"><i class="r">36y<sup>6</sup></i> = <i class="r">(6y<sup>3</sup>)<sup>2</sup></i> = 6<i class="ab">y<sup>3</sup></i></span> (الأس 3 فردي والدليل زوجي)<br>
+    <b>2B:</b> <span class="m"><i class="r" data-n="4">16(x − 3)<sup>12</sup></i> = <i class="r" data-n="4">[2(x − 3)<sup>3</sup>]<sup>4</sup></i> = 2<i class="ab">(x − 3)<sup>3</sup></i></span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="sib" data-p="1" data-t="نشاط كسر الجمود: قفي أو اجلسي" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">نشاط كسر الجمود</span><h2>تحدّي البرق: قفي أو اجلسي! ⚡</h2></div>
+ <div class="ice">
+  <div>
+   <div class="icard"><div class="qn" id="iqn"></div><div class="st" id="ist"></div><div class="res" id="ires" hidden></div></div>
+   <div class="ictl"><button class="btn y" id="iprev">› السابقة</button><button class="btn p" id="ishow">إظهار الإجابة</button><button class="btn v" id="inext">التالية ‹</button></div>
+  </div>
+  <div class="irules">
+   <h3 style="margin-top:0">طريقة اللعب</h3>
+   <div class="bd"><div style="background:var(--gr)">العبارة صحيحة ← قفي 🧍‍♀️</div><div style="background:var(--rd)">العبارة خاطئة ← اجلسي 🪑</div></div>
+   <ol style="margin:.4rem 0;padding-inline-start:1.3rem"><li>تظهر عبارة عن قيمة جذر نوني أو تبسيطه.</li><li>لديكِ <b>5 ثوانٍ</b> للتفكير، ثم تقف أو تجلس الجميع في اللحظة نفسها.</li><li>تكشف المعلمة الإجابة، وتشرح إحدى الطالبات السبب.</li><li>المجموعة التي يصيب أكثر أفرادها تكسب نقطة.</li></ol>
+   <div class="timer" data-sec="5"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.e3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.e3{grid-template-columns:1fr}}
+#e3g{width:100%;max-width:470px;display:block;margin:auto;background:var(--card);border-radius:14px;direction:ltr}
+.calc{display:inline-flex;align-items:center;gap:.4rem;background:#1d1a2c;color:#7dffb0;border-radius:12px;padding:.2rem .8rem;font-family:"STIX Two Text",serif;direction:ltr;font-size:1.2rem}
+</style>
+<section class="slide" id="s16" data-p="1" data-t="مثال 3: تقريب الجذور (حوادث الدراجات)" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 3</span><h2>من واقع الحياة: تقريب الجذور</h2></div>
+ <div class="box" style="border-color:var(--yl);margin-bottom:.7rem;font-size:1.1rem"><b style="color:var(--rd)">تقريب الجذور باستعمال الحاسبة:</b> الأعداد الحقيقية التي لا يمكن كتابتها في صورة كسور عشرية منتهية أو دورية تُسمّى <b>أعدادًا غير نسبية</b>، وغالبًا ما نستعمل تقريبها في مسائل من واقع الحياة.</div>
+ <div class="e3">
+  <div>
+   <p style="margin:0 0 .4rem"><b style="color:var(--tq)">حوادث الدراجات:</b> ارجعي إلى فقرة «لماذا؟» في بداية الدرس: <span class="m">c = <i class="r" data-n="5">b<sup>2</sup></i></span></p>
+   <div class="tabs" data-tabs><button class="on">الجزء a: عدد الحوادث</button><button>الجزء b: عدد الدراجات</button></div>
+   <div class="pane on"><p class="big" style="margin:.2rem 0">قدّري عدد الحوادث الشهرية على طريق ما، إذا عُلم أن 1000 دراجة تمرّ خلاله كل شهر.</p><div class="steps">
+    <div class="st"><b>نعوّض</b> <span class="m">b = 1000</span>: <span class="m">c = <i class="r" data-n="5">1000<sup>2</sup></i></span></div>
+    <div class="st"><span class="m">c = <i class="r" data-n="5">1000000</i></span></div>
+    <div class="st"><b>بالحاسبة:</b> <span class="calc">5 ˣ√ 1000000 = 15.85</span></div>
+    <div class="st" style="--c:var(--pk)"><span class="m">c ≈ 15.85 ≈ 16</span> حادثًا تقريبًا كل شهر.</div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+   <div class="pane"><p class="big" style="margin:.2rem 0">إذا كان عدد الحوادث المسجلة على طريق ما في أحد الأشهر 21 حادثًا، فقدّري عدد الدراجات التي مرّت في الطريق خلال ذلك الشهر.</p><div class="steps">
+    <div class="st"><b>نعوّض</b> <span class="m">c = 21</span>: <span class="m">21 = <i class="r" data-n="5">b<sup>2</sup></i></span></div>
+    <div class="st"><b>نرفع الطرفين للقوة 5:</b> <span class="m">21<sup>5</sup> = b<sup>2</sup></span></div>
+    <div class="st"><span class="m">b<sup>2</sup> = 4084101</span></div>
+    <div class="st"><b>نأخذ الجذر التربيعي</b> (عدد الدراجات موجب): <span class="m">b = <i class="r">4084101</i> ≈ 2020.9</span></div>
+    <div class="st" style="--c:var(--pk)">مرّت تقريبًا <b>2021</b> دراجة خلال ذلك الشهر.</div>
+    <button class="btn g nx">الخطوة التالية</button></div></div>
+  </div>
+  <div class="box" style="border-color:var(--tq)"><b>جرّبي:</b> حرّكي عدد الدراجات <span class="m">b</span> وراقبي عدد الحوادث <span class="m">c</span>.
+   <label class="sl" style="margin-top:.4rem">b = <b id="e3b" class="m">1000</b><input type="range" id="e3r" min="0" max="3000" step="50" value="1000" aria-label="عدد الدراجات"></label>
+   <div class="big" style="text-align:center"><span class="m">c = <i class="r" data-n="5">b<sup>2</sup></i></span> ≈ <b id="e3c" style="color:var(--pk)">15.85</b> حادثًا</div>
+   <svg id="e3g" viewBox="0 0 440 300"></svg>
+   <p class="note">لاحظي: يزيد عدد الحوادث بزيادة الدراجات، لكن بمعدل أبطأ فأبطأ.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s17" data-p="1" data-t="تحقق من فهمك 3" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 3</h2></div>
+  <div class="strat">الاستراتيجية: فكّري، اكتبي، ناقشي زميلتك، شاركي الجميع</div>
+  <p class="note">الزمن 7 دقائق: فكّري وحدك، اكتبي حلك، ناقشيه مع زميلتك، ثم شاركي الجميع. صوّري الحل وأرسليه عبر الرمز.</p>
+  <div><span class="timer" data-sec="420"></span></div>
+  <div class="act" data-id="c3"><div>
+   <div class="prob" style="grid-template-columns:1fr">
+    <div><span class="lbl">3A</span><b style="color:var(--tq)">قياس:</b> يمكن إيجاد مساحة سطح كرة إذا عُلم حجمها، باستعمال الدالة <span class="m">S = <i class="r" data-n="3">36πV<sup>2</sup></i></span>، حيث <span class="m">V</span> تمثل حجم الكرة. أوجدي مساحة سطح كرة حجمها <span class="m">200 in<sup>3</sup></span>.</div>
+    <div><span class="lbl">3B</span><b style="color:var(--tq)">قياس:</b> إذا كانت مساحة سطح كرة تساوي <span class="m">214.5 in<sup>2</sup></span>، فأوجدي حجم الكرة.</div>
+   </div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden>
+    <b>3A:</b> <span class="m">S = <i class="r" data-n="3">36π(200)<sup>2</sup></i> = <i class="r" data-n="3">1440000π</i> ≈ 165.4</span> بوصة مربعة.<br>
+    <b>3B:</b> <span class="m">214.5 = <i class="r" data-n="3">36πV<sup>2</sup></i></span><br>
+    <span class="m">214.5<sup>3</sup> = 36πV<sup>2</sup></span><br>
+    <span class="m">V<sup>2</sup> = 214.5<sup>3</sup> ÷ 36π ≈ 87262.9</span><br>
+    <span class="m">V ≈ 295.4</span> بوصة مكعبة.</div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s18" data-p="1" data-t="التعليم المتمايز: مستويات متدرجة" data-c="var(--vi)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="hd"><span class="tag" style="background:var(--vi)">التعليم المتمايز</span><h2>اختاري مستواكِ وابدئي!</h2></div>
+  <div class="strat">الاستراتيجية: المهام المتدرجة (تدرّج مستويات التفكير)</div>
+  <p class="note">كل مستوى يحقق نقاطًا أكثر: الأساسي 1، المتوسط 2، المتقدم 3.</p>
+  <div class="act" data-id="d1"><div class="dif">
+   <div class="lv" style="--c:var(--gr)"><h3>المستوى الأساسي</h3><div class="lvl">تذكّر وتطبيق مباشر</div><div class="pq">أوجدي قيمة كلٍّ مما يأتي: <span class="m"><i class="r" data-n="4">81</i></span> ، <span class="m"><i class="r" data-n="3">−27x<sup>3</sup></i></span></div><button class="btn g rev">الحل</button><div class="ans" hidden><span class="m"><i class="r" data-n="4">81</i> = <i class="r" data-n="4">3<sup>4</sup></i> = 3</span><br><span class="m"><i class="r" data-n="3">−27x<sup>3</sup></i> = <i class="r" data-n="3">(−3x)<sup>3</sup></i> = −3x</span></div></div>
+   <div class="lv" style="--c:var(--or)"><h3>المستوى المتوسط</h3><div class="lvl">تطبيق بخطوات</div><div class="pq">بسّطي: <span class="m"><i class="r">121x<sup>4</sup>y<sup>6</sup></i></span></div><button class="btn o rev">الحل</button><div class="ans" hidden><span class="m"><i class="r">(11x<sup>2</sup>y<sup>3</sup>)<sup>2</sup></i> = 11x<sup>2</sup><i class="ab">y<sup>3</sup></i></span><br>(الأس 2 زوجي فلا نحتاج القيمة المطلقة لـ <span class="m">x<sup>2</sup></span>، والأس 3 فردي فنحتاجها لـ <span class="m">y<sup>3</sup></span>)</div></div>
+   <div class="lv" style="--c:var(--pk)"><h3>المستوى المتقدم</h3><div class="lvl">تحليل وتبرير</div><div class="pq">بسّطي <span class="m"><i class="r" data-n="6">729x<sup>12</sup>y<sup>18</sup></i></span>، ثم فسّري: لماذا نضع القيمة المطلقة على أحد المتغيرين فقط؟</div><button class="btn p rev">الحل</button><div class="ans" hidden><span class="m">729 = 3<sup>6</sup></span>، <span class="m"><i class="r" data-n="6">(3x<sup>2</sup>y<sup>3</sup>)<sup>6</sup></i> = 3x<sup>2</sup><i class="ab">y<sup>3</sup></i></span><br>لأن <span class="m">x<sup>2</sup></span> لا يكون سالبًا أبدًا، أما <span class="m">y<sup>3</sup></span> فقد يكون سالبًا، والدليل 6 زوجي فيجب أن يكون الناتج غير سالب.</div></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s19" data-p="1" data-t="التقويم الفردي: تأكد" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الفردي · تأكد</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي</span></div>
+  <div class="strat">الاستراتيجية: بطاقة الخروج (تحلّ كل طالبة منفردة)</div>
+  <div style="margin:.4rem 0"><span class="timer" data-sec="600"></span></div>
+  <div class="act" data-id="t1"><div>
+   <p><b>بسّطي كلًّا مما يأتي:</b></p>
+   <div class="tk"><div><span class="lbl">1</span><span class="m">±<i class="r">100y<sup>8</sup></i></span></div><div><span class="lbl">2</span><span class="m">−<i class="r">49u<sup>8</sup>v<sup>12</sup></i></span></div><div><span class="lbl">3</span><span class="m"><i class="r">(y − 6)<sup>8</sup></i></span></div><div><span class="lbl">4</span><span class="m"><i class="r" data-n="4">16g<sup>16</sup>h<sup>24</sup></i></span></div><div><span class="lbl">5</span><span class="m"><i class="r" data-n="3">−125</i></span></div><div><span class="lbl">6</span><span class="m"><i class="r" data-n="6">64(2y + 1)<sup>18</sup></i></span></div></div>
+   <p><b>بسّطي كلًّا مما يأتي:</b></p>
+   <div class="tk"><div><span class="lbl">31</span><span class="m"><i class="r">196c<sup>6</sup>d<sup>4</sup></i></span></div><div><span class="lbl">32</span><span class="m"><i class="r" data-n="3">−27a<sup>15</sup>b<sup>9</sup></i></span></div><div><span class="lbl">33</span><span class="m"><i class="r" data-n="3">64(x + y)<sup>6</sup></i></span></div></div>
+   <button class="btn r2 rev" style="margin-top:.8rem">إظهار الحلول</button>
+   <div class="ans" hidden>
+    <b>1)</b> <span class="m">±10y<sup>4</sup></span> · <b>2)</b> <span class="m">−7u<sup>4</sup>v<sup>6</sup></span> · <b>3)</b> <span class="m">(y − 6)<sup>4</sup></span><br>
+    <b>4)</b> <span class="m">2g<sup>4</sup>h<sup>6</sup></span> · <b>5)</b> <span class="m">−5</span> · <b>6)</b> <span class="m">2<i class="ab">(2y + 1)<sup>3</sup></i></span><br>
+    <b>31)</b> <span class="m">14<i class="ab">c<sup>3</sup></i>d<sup>2</sup></span> · <b>32)</b> <span class="m">−3a<sup>5</sup>b<sup>3</sup></span> · <b>33)</b> <span class="m">4(x + y)<sup>2</sup></span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s20" data-p="1" data-t="التقويم الختامي" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الختامي</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي · استراتيجية التصويت 👍👎</span></div>
+  <div class="cols">
+   <div class="box" style="border-color:var(--vi)"><span class="tag" style="background:var(--vi)">مهارات التفكير العليا</span>
+    <p class="big" style="margin-top:.6rem"><b>تبرير:</b> هل العبارة <span class="m"><i class="r" data-n="n">x<sup>n</sup></i> = x</span> صحيحة <b>دائمًا</b> أم <b>أحيانًا</b> أم <b>غير صحيحة أبدًا</b>؟ برّري إجابتك بمثال.</p>
+    <button class="btn v rev">إظهار الحل</button>
+    <div class="ans" hidden><b>أحيانًا.</b> إذا كان <span class="m">n</span> فرديًا فهي صحيحة دائمًا، مثل <span class="m"><i class="r" data-n="3">(−2)<sup>3</sup></i> = −2</span>.<br>وإذا كان <span class="m">n</span> زوجيًا فهي صحيحة فقط عندما <span class="m">x ≥ 0</span>، مثل <span class="m"><i class="r">(−2)<sup>2</sup></i> = 2 ≠ −2</span>، والصحيح <span class="m"><i class="r" data-n="n">x<sup>n</sup></i> = <i class="ab">x</i></span>.</div>
+   </div>
+   <div>
+    <div class="rem mcq" data-a="B"><span class="qno">تدريب على اختبار · 41</span>
+     <div class="qs" style="margin-top:.6rem">أيّ الآتية هو الأقرب إلى قيمة المقدار <span class="m"><i class="r" data-n="3">7.32</i></span> ؟</div>
+     <div class="op"><button data-k="A"><b>A</b><span class="m">1.8</span></button><button data-k="B"><b>B</b><span class="m">1.9</span></button><button data-k="C"><b>C</b><span class="m">2</span></button><button data-k="D"><b>D</b><span class="m">2.1</span></button></div>
+     <div class="fb" hidden><span class="m"><i class="r" data-n="3">7.32</i> ≈ 1.94</span>، وأقرب خيار هو 1.9. تحقّق: <span class="m">1.9<sup>3</sup> ≈ 6.86</span> و <span class="m">2<sup>3</sup> = 8</span>، و 7.32 أقرب إلى 6.86.</div>
+    </div>
+    <div class="rem mcq" data-a="C" style="margin-top:1rem"><span class="qno">تدريب على اختبار · 42</span>
+     <div class="qs" style="margin-top:.6rem">قيمة <span class="m"><i class="r" data-n="4">256x<sup>8</sup>y<sup>16</sup></i></span> هي:</div>
+     <div class="op"><button data-k="A"><b>A</b><span class="m">16x<sup>8</sup>y<sup>16</sup></span></button><button data-k="B"><b>B</b><span class="m">16x<sup>2</sup>y<sup>16</sup></span></button><button data-k="C"><b>C</b><span class="m">4x<sup>2</sup>y<sup>4</sup></span></button><button data-k="D"><b>D</b><span class="m">4x<sup>4</sup>y<sup>4</sup></span></button></div>
+     <div class="fb" hidden><span class="m">256 = 4<sup>4</sup></span>، ونقسم الأسس على الدليل 4: <span class="m">x<sup>8</sup> → x<sup>2</sup></span> و <span class="m">y<sup>16</sup> → y<sup>4</sup></span>. الناتج <span class="m">4x<sup>2</sup>y<sup>4</sup></span>.</div>
+    </div>
+   </div>
+  </div>
+  <div class="act" data-id="f1" style="margin-top:1rem"><div class="box" style="border-color:var(--yl)">صوّري تبريرك لسؤال مهارات التفكير العليا، واكتبي إجابتيكِ للسؤالين 41 و 42، وأرسليها عبر الرمز.</div></div>
+ </div></div>
+</section>
+
+
+<!-- ================= لوحة التعزيز ================= -->
+<style>
+.brd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.brd{grid-template-columns:1fr}}
+.podium .row{grid-template-columns:2.4rem minmax(0,1fr) auto;padding:.6rem .8rem}
+.podium .row .nm{font-size:1.1rem}.podium .row .pt{font-size:1.7rem}
+.podium .bar{grid-column:1/-1;height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}
+.podium .bar i{display:block;height:100%;background:var(--gc);border-radius:9px;transition:width .4s}
+.mg .gr{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 3.2rem auto;gap:.4rem;align-items:center;margin-bottom:.4rem}
+.mg input[type=text]{font-size:16px;border:3px solid var(--line);border-radius:10px;padding:.3rem .5rem;background:var(--card);width:100%}
+.mg input[type=color]{width:2.6rem;height:2.6rem;border:0;background:none;padding:0}
+.mg input[type=number]{font-size:16px;border:3px solid var(--line);border-radius:10px;padding:.3rem;width:100%;background:var(--card)}
+.mg .x{border:0;background:var(--rd);color:#fff;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-weight:900}
+.fld{display:grid;gap:.3rem;margin-top:.8rem}
+.fld input{font-size:16px;border:3px solid var(--line);border-radius:12px;padding:.45rem;direction:ltr;background:var(--card)}
+</style>
+<section class="slide" id="board" data-p="0" data-t="لوحة التعزيز والمجموعات" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">لوحة التعزيز</span><h2>لوحة الصدارة والمجموعات</h2></div>
+ <div class="brd">
+  <div class="lb podium" id="podium" style="position:static"></div>
+  <div class="box"><h3>نجمات الطالبات <small class="note">(تُحسب تلقائيًا من الحلول المرسلة)</small></h3><div id="stl"></div></div>
+  <div class="box mg">
+   <h3>إدارة المجموعات</h3>
+   <div id="mgl"></div>
+   <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem"><button class="btn g" id="addg">+ إضافة مجموعة</button><button class="btn y" id="zero">تصفير لوحة الصدارة</button><button class="btn r2" id="newl">درس جديد</button></div>
+   <p class="note" style="margin-top:.6rem"><b>تصفير لوحة الصدارة:</b> يبدأ النقاط من الصفر مع بقاء الباركودات. <b>درس جديد:</b> يصفّر كل شيء ويغيّر الباركودات.</p>
+  </div>
+ </div>
+</section>
+
+<!-- نافذة -->
+<style>
+.dlg{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:1rem}
+.dlg.on{display:grid}
+.dlg .in{background:var(--card);border-radius:24px;padding:1.2rem;max-width:min(92vw,40rem);text-align:center}
+.dlg.wide .in{max-width:min(96vw,1200px);max-height:92vh;overflow:auto}
+.galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.8rem;text-align:start}
+.gc{border:4px solid var(--line);border-radius:18px;padding:.6rem;background:var(--bg);display:flex;flex-direction:column;gap:.4rem}
+.gc.ok{border-color:var(--gr);background:light-dark(#e3ffef,#123b24)}
+.gc .gh{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap}.gc img{width:100%;border-radius:12px;max-height:16rem;object-fit:contain;background:#fff}.gc p{margin:0;white-space:pre-wrap}
+.live{margin-top:.6rem;border-top:3px dashed var(--line);padding-top:.5rem}.live h4{margin:0 0 .4rem;font-size:.95rem;display:flex;justify-content:space-between}
+.lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
+.lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
+.cnt2{margin:.3rem 0;font-weight:700}
+table.t td:empty{height:1.7em;min-width:3.5em}
+.c2a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem;align-items:start}@media(max-width:800px){.c2a{grid-template-columns:1fr}}
+.goalbar{display:none;flex-basis:100%;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;background:light-dark(#eafff4,#12301f);border:3px solid var(--gr);border-radius:14px;padding:.2rem .9rem;font-size:.9rem}body.sg .goalbar{display:flex}.goalbar span::before{content:"✔ ";color:var(--gr)}
+.slide aside.lb{display:none}.withlb{display:block}.act{grid-template-columns:minmax(0,1fr)}
+.qrb{display:none}body.qo .slide.on .qrb{display:block;position:fixed;top:76px;left:12px;width:15rem;z-index:26;box-shadow:0 12px 30px #0004}
+.drw{position:fixed;top:76px;right:12px;width:min(18rem,92vw);max-height:calc(100vh - 90px);overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
+.tbb{background:var(--vi);color:#fff;padding:0 .8rem;font-size:.9rem}.tbb[aria-expanded=true]{background:var(--pk)}
+.tbb.flash{animation:blink .6s 3}
+.tbt[hidden]{display:none}.tbt{font-size:.8rem}.tbt .tv{font-size:1.25rem}
+.jcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;background:var(--card);border:4px solid var(--pk);border-radius:24px;padding:.8rem 1rem;margin-top:1rem}
+.jcard .jqr{background:#fff;border-radius:14px;padding:.4rem;cursor:zoom-in;width:12rem}.jcard .jqr img,.jcard .jqr canvas{width:100%!important;height:auto!important}
+@media(max-width:600px){.jcard{grid-template-columns:1fr}}
+.waitc{text-align:center;padding:2rem 1rem}.pulse{width:4rem;height:4rem;border-radius:50%;background:var(--pk);margin:0 auto 1rem;animation:pl 1.4s infinite}
+@keyframes pl{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.3);opacity:.2}}
+.golive{position:fixed;bottom:0;left:0;right:0;z-index:30;display:block;text-align:center;background:var(--rd);color:#fff;font-weight:800;padding:.6rem;text-decoration:none;font-size:1.1rem}
+.srow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto minmax(3rem,1fr) 2rem;gap:.4rem;align-items:center;padding:.3rem 0;border-bottom:2px solid var(--line)}
+.sbar{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--pk)}
+body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
+#stu{max-width:760px;margin:auto;padding:12px 12px 60px;display:grid;gap:12px}
+.sthd{background:linear-gradient(120deg,var(--tq),var(--vi));color:#fff;border-radius:20px;padding:.7rem 1rem}.sthd h1{margin:.2rem 0 0;font-size:1.5rem}
+.stuslide .withlb,.stuslide .act{display:block}.stuslide .hd h2,.stuslide .chk h2,.stuslide .ass h2{font-size:1.3rem}
+.stform{display:grid;gap:.4rem}.stform input,.stform select,.stform textarea{font:inherit;font-size:16px;border:3px solid var(--line);border-radius:12px;padding:.55rem;background:var(--card);color:var(--ink);width:100%}
+.phl{display:inline-flex;align-items:center;justify-content:center}
+.dlg .bigqr{background:#fff;padding:1rem;border-radius:18px;display:grid;place-items:center}
+.dlg .bigqr img,.dlg .bigqr canvas{width:min(70vh,80vw)!important;height:auto!important}
+</style>
+<aside class="lb drw" id="lbg" hidden></aside>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in" id="dlgin"></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+/* ---------- التخزين ---------- */
+const KEY='nroot-lesson-hend-v1';
+const COLS=['#e8157f','#00a8c0','#ff6a1f','#7a3ff0','#16b06b','#1e74ff','#ef2d4a','#d4a000'];
+let S={groups:[{n:'مجموعة 1',c:COLS[0],p:0},{n:'مجموعة 2',c:COLS[1],p:0},{n:'مجموعة 3',c:COLS[2],p:0},{n:'مجموعة 4',c:COLS[3],p:0}],def:'',links:{},video:'',nums:{}};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.groups))S=Object.assign(S,t);}catch(e){}
+S.nums=S.nums||{};{const old=['مجموعة الجذور','مجموعة المنحنيات','مجموعة المتباينات','مجموعة المجالات'];S.groups.forEach(g=>{const i=old.indexOf(g.n);if(i>=0)g.n='مجموعة '+(i+1)});}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- التنقل ---------- */
+const slides=$$('.slide');
+const order=slides.filter(s=>s.id!=='home'&&s.id!=='board');
+let cur='home';
+function show(id,push=true){
+ const s=document.getElementById(id);if(!s)return;
+ slides.forEach(x=>x.classList.toggle('on',x===s));cur=id;
+ $('#ttl').textContent=s.dataset.t||'';
+ const p=s.dataset.p;const pc=$('#pchip');
+ pc.textContent='الدرس 4-4';pc.style.background=p==='2'?'var(--pk)':'var(--tq)';
+ const i=order.indexOf(s);$('#cnt').textContent=i>=0?(i+1)+' / '+order.length:'';
+ $('#goHome').style.visibility=id==='home'?'hidden':'visible';
+ if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ renderLB();renderQRs(s);window.scrollTo(0,0);
+ document.body.classList.toggle('sg',i>order.findIndex(x=>x.id==='s3'));
+ {const has=!!$('.act',s)&&LIVE;$('#acBtn').hidden=!has;$('#tbt').hidden=!$('.act',s);if(!has){document.body.classList.remove('qo');$('#acBtn').setAttribute('aria-expanded','false')}}
+ if(typeof LIVE!=='undefined'&&LIVE){const ac=$('.act',s);if(ac&&ac.dataset.id!==OPEN)pubOpen(ac.dataset.id);drawJoin()}
+}
+function step(d){const i=order.findIndex(s=>s.id===cur);let n=i<0?(d>0?0:order.length-1):i+d;n=Math.max(0,Math.min(order.length-1,n));show(order[n].id)}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);$('#goHome').onclick=()=>show('home');
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Escape')closeDlg();if($('#dlg').classList.contains('on'))return;if(e.key==='ArrowLeft'||e.key==='PageDown')step(1);if(e.key==='ArrowRight'||e.key==='PageUp')step(-1);if(e.key==='Home')show('home')});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+['th1'].forEach((t,k)=>{$('#'+t).innerHTML=order.filter(s=>s.dataset.p===String(k+1)).map(s=>'<button class="th" data-go="'+s.id+'" style="--c:'+(s.dataset.c||'var(--tq)')+'"><b>شريحة '+(order.indexOf(s)+1)+'</b><span>'+s.dataset.t+'</span></button>').join('')});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)show(h,false)});
+
+/* ---------- كتابة الرياضيات كمعادلات (KaTeX) ---------- */
+const TXM={'−':'-','–':'-','≥':'\\geq ','≤':'\\leq ','≈':'\\approx ','∞':'\\infty ','π':'\\pi ','⇒':'\\Rightarrow ','↔':'\\leftrightarrow ','→':'\\to ','±':'\\pm ','½':'\\tfrac{1}{2}','\u00a0':'\\;','²':'^{2}','{':'\\{','}':'\\}','|':'\\mid ','%':'\\%','&':'\\&','#':'\\#','_':'\\_','×':'\\times ','÷':'\\div ','·':'\\cdot ','…':'\\ldots '};
+function toTex(n){if(n.nodeType===3)return [...n.data].map(c=>TXM[c]!==undefined?TXM[c]:c).join('');if(n.nodeType!==1)return'';
+ const inner=[...n.childNodes].map(toTex).join('');const t=n.tagName;
+ if(n.classList.contains('r'))return (n.dataset.n?'\\sqrt['+n.dataset.n+']{':'\\sqrt{')+inner+'}';if(n.classList.contains('ab'))return '\\left|'+inner+'\\right|';if(t==='SUB')return '_{'+inner+'}';if(t==='SUP')return '^{'+inner+'}';if(t==='B')return '\\boldsymbol{'+inner+'}';return inner}
+function texify(el){if(!window.katex||!el||el.dataset.tx||/[؀-ۿ]/.test(el.textContent))return;
+ try{const tex=[...el.childNodes].map(toTex).join('');const html=katex.renderToString(tex,{throwOnError:true,strict:false});el.innerHTML=html;el.dataset.tx='1'}catch(e){}}
+function texAll(root){(root||document).querySelectorAll('.m').forEach(m=>{if(m.id||m.classList.length>1)return;texify(m)})}
+/* ---------- عناصر عامة ---------- */
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rev');if(r){const a=r.nextElementSibling;if(a){a.hidden=!a.hidden;r.classList.toggle('y');}}
+ const f=e.target.closest('.flip');if(f)f.classList.toggle('o');
+ const n=e.target.closest('.nx');if(n){const st=$$('.st:not(.on)',n.parentElement);if(st[0])st[0].classList.add('on');if(st.length<=1)n.textContent='تمّ ✓';}
+ const rd=e.target.closest('[data-rand]');if(rd){$('.rn',rd).textContent=1+Math.floor(Math.random()*+rd.dataset.rand)}
+ const qb=e.target.closest('.mcq .op button');if(qb){const m=qb.closest('.mcq');const ok=qb.dataset.k===m.dataset.a;qb.classList.add(ok?'ok':'no');if(ok){$$('button',m).forEach(b=>b.disabled=true);const fb=$('.fb',m);if(fb)fb.hidden=false;const ag=m.parentElement.querySelector('.ansg');if(ag)ag.hidden=false;}}
+ const tb=e.target.closest('[data-tabs] button');if(tb){const w=tb.parentElement;const bs=$$('button',w);const i=bs.indexOf(tb);bs.forEach((b,j)=>b.classList.toggle('on',i===j));let p=w.nextElementSibling,j=0;while(p&&p.classList.contains('pane')){p.classList.toggle('on',j===i);p=p.nextElementSibling;j++}}
+});
+
+/* ---------- المؤقت ---------- */
+$$('.timer').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='المؤقت <span class="tv"></span><button>تشغيل</button><button>إعادة</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);
+ const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
+ b1.onclick=()=>{if(id){clearInterval(id);id=null;b1.textContent='تشغيل';return}b1.textContent='إيقاف';id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;b1.textContent='تشغيل';t.classList.add('done')}},1000)};
+ b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;b1.textContent='تشغيل';t.classList.remove('done');fmt()}});
+
+/* ---------- الرسم البياني ---------- */
+function mk(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+function graph(svg,c,opt={}){
+ const W=400,H=400,P=30;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+ const [x1,x2]=c.xr,[y1,y2]=c.yr,ys=c.ys||1;
+ const sx=x=>P+(x-x1)/(x2-x1)*(W-2*P),sy=y=>H-P-(y-y1)/(y2-y1)*(H-2*P);
+ const dk=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+ const gc=dk?'#3a3654':'#dde7f0',ac=dk?'#f6f3ff':'#1d1a2c';
+ const id='c'+Math.random().toString(36).slice(2,8);
+ const df=mk('defs',{},svg);const cp=mk('clipPath',{id},df);mk('rect',{x:P,y:P,width:W-2*P,height:H-2*P},cp);
+ const mkid='m'+id;const mm=mk('marker',{id:mkid,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},df);mk('path',{d:'M0 0L10 5L0 10z',fill:'#1e74ff'},mm);
+ const lx=(x2-x1)>14?2:1,ly=((y2-y1)/ys)>14?2*ys:ys;
+ for(let x=Math.ceil(x1);x<=x2;x++)mk('line',{x1:sx(x),x2:sx(x),y1:P,y2:H-P,stroke:gc,'stroke-width':1},svg);
+ for(let y=Math.ceil(y1/ys)*ys;y<=y2;y+=ys)mk('line',{x1:P,x2:W-P,y1:sy(y),y2:sy(y),stroke:gc,'stroke-width':1},svg);
+ const ax=Math.min(Math.max(0,x1),x2),ay=Math.min(Math.max(0,y1),y2);
+ mk('line',{x1:P-6,x2:W-P+6,y1:sy(ay),y2:sy(ay),stroke:ac,'stroke-width':2.2},svg);mk('line',{x1:sx(ax),x2:sx(ax),y1:H-P+6,y2:P-6,stroke:ac,'stroke-width':2.2},svg);
+ const tx=(t,x,y,a,s=13,col=ac,w=500)=>{const e=mk('text',{x,y,'text-anchor':a,'font-size':s,fill:col,'font-family':'STIX Two Text,serif','font-weight':w},svg);e.textContent=t;return e};
+ for(let x=Math.ceil(x1/lx)*lx;x<=x2;x+=lx)if(x!==ax)tx(String(x).replace('-','−'),sx(x),sy(ay)+15,'middle',12);
+ for(let y=Math.ceil(y1/ly)*ly;y<=y2;y+=ly)if(y!==ay)tx(String(y).replace('-','−'),sx(ax)-5,sy(y)+4,'end',12);
+ tx(c.xl||'x',W-P+4,sy(ay)-6,'end',15,ac,700);tx(c.yl||'y',sx(ax)+6,P+2,'start',15,ac,700);
+ const f=x=>c.a*Math.sqrt(Math.max(0,c.b*x+c.c))+c.k,x0=-c.c/c.b,xe=c.xe!=null?c.xe:x2+1;
+ const pts=[];const N=180;for(let i=0;i<=N;i++){const x=x0+(Math.min(xe,x2+1)-x0)*(i/N)**2;pts.push([sx(x),sy(f(x))])}
+ const g=mk('g',{'clip-path':'url(#'+id+')'},svg);
+ if(c.dom){mk('rect',{x:sx(x0),y:P,width:W-P-sx(x0),height:H-2*P,fill:'#ffc21a','fill-opacity':.18},g);mk('line',{x1:sx(x0),x2:sx(x0),y1:P,y2:H-P,stroke:'#ff6a1f','stroke-width':3,'stroke-dasharray':'4 5'},g);tx('x ≥ '+String(x0).replace('-','−'),sx(x0)+6,H-P-8,'start',16,'#ff6a1f',700)}
+ if(c.in&&!c.noShade){const up=c.in[0]==='g';const yb=up?P-50:H-P+50;
+  mk('path',{d:'M'+pts.map(p=>p.join(' ')).join('L')+'L'+sx(x2+1)+' '+yb+'L'+sx(x0)+' '+yb+'Z',fill:'#7a3ff0','fill-opacity':.22},g)}
+ const strict=c.in==='lt'||c.in==='gt';
+ const pa={d:'M'+pts.map(p=>p.join(' ')).join('L'),fill:'none',stroke:'#1e74ff','stroke-width':4,'stroke-linecap':'round'};
+ if(strict)pa['stroke-dasharray']='10 8';if(c.xe==null)pa['marker-end']='url(#'+mkid+')';
+ if(!c.noCurve){mk('path',pa,g);
+ mk('circle',{cx:sx(x0),cy:sy(c.k),r:6.5,fill:strict?(dk?'#211e33':'#fff'):'#1e74ff',stroke:'#1e74ff','stroke-width':3},svg);
+ }
+ if(c.xe!=null)mk('circle',{cx:sx(c.xe),cy:sy(f(c.xe)),r:6,fill:'#1e74ff'},svg);
+ (c.pts||[]).forEach(p=>{mk('circle',{cx:sx(p[0]),cy:sy(p[1]),r:7,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg);tx('('+p[0]+', '+String(p[1]).replace('-','−')+')',sx(p[0])+9,sy(p[1])-9,'start',14,'#e8157f',700)});
+ if(c.lab){const L=tx(c.lab,W-P-6,P+18,'end',16,'#1e74ff',700);L.setAttribute('direction','ltr')}
+ return {sx,sy,f,x0,P,W,H,x1,x2,y1,y2,clip:id};
+}
+const renderG=root=>$$('svg.gph[data-g]',root).forEach(s=>{try{graph(s,JSON.parse(s.dataset.g))}catch(e){}});
+renderG(document);
+
+/* ---------- المستكشف ---------- */
+const SYM={none:'=',ge:'≥',gt:'>',le:'≤',lt:'<'};
+$$('.exp').forEach(box=>{const iq=box.dataset.ineq==='1';
+ box.innerHTML='<div class="ctl"><div class="eq"></div>'+(iq?'<label class="sl">رمز المتباينة <select dir="ltr" style="font-family:\'STIX Two Text\',serif;font-size:1.4rem"><option value="lt">&lt;</option><option value="le" selected>≤</option><option value="gt">&gt;</option><option value="ge">≥</option></select></label>':'')+
+ '<label class="sl">a (الشكل والاتجاه) <input type="range" data-v="a" min="-3" max="3" step="0.5" value="1"><b class="m">1</b></label>'+
+ '<label class="sl">h (إزاحة أفقية) <input type="range" data-v="h" min="-5" max="5" step="1" value="0"><b class="m">0</b></label>'+
+ '<label class="sl">k (إزاحة رأسية) <input type="range" data-v="k" min="-5" max="5" step="1" value="0"><b class="m">0</b></label>'+
+ '<div class="facts"><div style="--c:var(--pk)"><b>نقطة البداية</b><span class="m sp"></span></div><div style="--c:var(--tq)"><b>المجال</b><span class="m dm"></span></div><div style="--c:var(--or)"><b>المدى</b><span class="m rg"></span></div><div style="--c:var(--vi)"><b>'+(iq?'الحد والتظليل':'الاتجاه')+'</b><span class="ds"></span></div></div>'+
+ '<button class="btn y rs" style="justify-self:start">إعادة إلى الدالة الأم</button></div><svg class="gph" style="max-width:480px"></svg>';
+ const svg=$('svg',box),sel=$('select',box);
+ const draw=()=>{const v={};$$('input[type=range]',box).forEach(r=>{let x=+r.value;if(r.dataset.v==='a'&&x===0){x=0.5;r.value=0.5}v[r.dataset.v]=x;r.nextElementSibling.textContent=String(x).replace('-','−')});
+  const t=iq?sel.value:null;
+  graph(svg,{a:v.a,b:1,c:-v.h,k:v.k,xr:[-8,8],yr:[-8,8],in:t});
+  const n=x=>String(x).replace('-','−');
+  const inner=v.h===0?'x':v.h>0?'x − '+v.h:'x + '+(-v.h);const aa=v.a===1?'':v.a===-1?'−':n(v.a);const kk=v.k===0?'':v.k>0?' + '+v.k:' − '+(-v.k);
+  $('.eq',box).innerHTML='<span class="m">'+(iq?'y '+esc(SYM[t])+' ':'f(x) = ')+aa+'<i class="r">'+inner+'</i>'+kk+'</span>';
+  texAll($('.eq',box));
+  $('.sp',box).textContent='('+n(v.h)+', '+n(v.k)+')';$('.dm',box).textContent='x ≥ '+n(v.h);$('.rg',box).textContent=(v.a>0?'y ≥ ':'y ≤ ')+n(v.k);
+  $('.ds',box).textContent=iq?((t==='lt'||t==='gt')?'متقطّع، ':'متصل، ')+(t[0]==='g'?'نظلّل فوق':'نظلّل تحت'):(v.a>0?'يتجه للأعلى':'يتجه للأسفل (a سالب)');};
+ box.addEventListener('input',draw);$('.rs',box).onclick=()=>{$$('input[type=range]',box).forEach(r=>r.value=r.dataset.v==='a'?1:0);draw()};draw();});
+
+/* ---------- بناء الجدول والنقاط (مثال 2) ---------- */
+$$('.bld').forEach(b=>{const c=JSON.parse(b.dataset.g),rows=JSON.parse(b.dataset.rows);
+ b.innerHTML='<div><table class="t"><tr><th>x</th><th>y</th></tr>'+rows.map(r=>'<tr class="hide"><td>'+String(r[0]).replace('-','−')+'</td><td>'+String(r[1]).replace('-','−')+'</td></tr>').join('')+'</table><button class="btn g" style="margin-top:.5rem">أضيفي نقطة</button></div><svg class="gph"></svg>';
+ const svg=$('svg',b),btn=$('button',b),trs=$$('tr.hide',b);let n=0;
+ const draw=()=>{const g=graph(svg,Object.assign({},c,{lab:n>rows.length?c.lab:''}));if(n<=rows.length){$$('path',svg).forEach(p=>{if(p.getAttribute('stroke')==='#1e74ff')p.remove()});$$('circle',svg).forEach(x=>x.remove())}
+  rows.slice(0,Math.min(n,rows.length)).forEach(r=>mk('circle',{cx:g.sx(r[0]),cy:g.sy(r[1]),r:6.5,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg))};
+ btn.onclick=()=>{if(n>rows.length){n=0;trs.forEach(t=>t.classList.add('hide'));btn.textContent='أضيفي نقطة';draw();return}n++;if(trs[n-1])trs[n-1].classList.remove('hide');if(n===rows.length)btn.textContent='صِلي النقاط بمنحنى';if(n>rows.length)btn.textContent='إعادة';draw()};draw();});
+
+/* ---------- جدول القوى والجذور + أجزاء الجذر ---------- */
+{const rows=$$('#ptab tr.hide'),b=$('#prow');let n=0;
+ b.onclick=()=>{if(n>=rows.length){rows.forEach(r=>r.classList.add('hide'));n=0;b.textContent='اكشفي الصف التالي';return}rows[n++].classList.remove('hide');if(n>=rows.length)b.textContent='إعادة'};
+ const EXP={s:'<b style="color:var(--pk)">رمز الجذر</b> <span dir="ltr">(radical sign)</span>: الإشارة √ التي تدل على عملية إيجاد الجذر.',n:'<b style="color:var(--tq)">الدليل</b> <span dir="ltr">(index)</span>: العدد الصغير n، يحدد نوع الجذر (تربيعي 2، تكعيبي 3، رابع 4…). إذا لم يُكتب فهو 2.',a:'<b style="color:var(--or)">ما تحت الجذر</b> <span dir="ltr">(radicand)</span>: العدد أو العبارة المكتوبة تحت رمز الجذر، وهنا 81.'};
+ $$('[data-part]').forEach(x=>x.onclick=()=>{const p=x.dataset.part;$$('[data-part]').forEach(y=>y.classList.toggle('on',y===x));$$('#rad [data-p]').forEach(e=>e.classList.toggle('lit',e.dataset.p===p));$('#pexp').innerHTML=EXP[p];$('#pexp').classList.remove('note')});}
+
+/* ---------- مستكشف الجذر النوني الحقيقي ---------- */
+{const NS_=[2,3,4,5,6],AS=[-125,-64,-32,-27,-16,-8,-1,0,1,8,16,27,32,64,81,125,625];let n=3,a=8;
+ $('#nsN').insertAdjacentHTML('beforeend',NS_.map(k=>'<button data-nn="'+k+'" style="--c:var(--tq)">'+k+'</button>').join(''));
+ $('#nsA').insertAdjacentHTML('beforeend',AS.map(k=>'<button data-na="'+k+'" style="--c:'+(k<0?'var(--gr)':k>0?'var(--rd)':'var(--vi)')+'">'+String(k).replace('-','−')+'</button>').join(''));
+ const fmt=v=>{const r=Math.round(v);return Math.abs(v-r)<1e-9?String(r).replace('-','−'):'≈ '+v.toFixed(2).replace('-','−')};
+ const draw=()=>{$$('#nsN button').forEach(b=>b.classList.toggle('on',+b.dataset.nn===n));$$('#nsA button').forEach(b=>b.classList.toggle('on',+b.dataset.na===a));
+  const ev=n%2===0;const c=a===0?'z':a>0?(ev?'pe':'po'):(ev?'ne':'no');$$('#ntab td[data-c]').forEach(td=>td.classList.toggle('lit',td.dataset.c===c));
+  let roots=[];const r=Math.pow(Math.abs(a),1/n);
+  if(a===0)roots=[0];else if(a>0)roots=ev?[r,-r]:[r];else roots=ev?[]:[-r];
+  const ex='<i class="r" data-n="'+n+'">'+String(a).replace('-','−')+'</i>';
+  let res;if(!roots.length)res='<span class="m">'+ex+'</span> ليس له جذور حقيقية';
+  else if(roots.length===2)res='<span class="m">±'+ex+' = ±'+fmt(r).replace('≈ ','')+'</span>'+(fmt(r).startsWith('≈')?' تقريبًا':'')+'<div class="note">الجذر الرئيس: <span class="m">'+ex+' = '+fmt(r).replace('≈ ','')+'</span></div>';
+  else res='<span class="m">'+ex+' = '+fmt(roots[0]).replace('≈ ','')+'</span>'+(fmt(roots[0]).startsWith('≈')?' تقريبًا':'');
+  $('#nres').innerHTML=res;texAll($('#nres'));
+  const why={pe:'الدليل <b>زوجي</b> والعدد <b>موجب</b>: جذران حقيقيان متعاكسان.',po:'الدليل <b>فردي</b> والعدد <b>موجب</b>: جذر حقيقي موجب وحيد.',ne:'الدليل <b>زوجي</b> والعدد <b>سالب</b>: لا يوجد عدد حقيقي إذا رُفع لقوة زوجية أعطى عددًا سالبًا.',no:'الدليل <b>فردي</b> والعدد <b>سالب</b>: جذر حقيقي سالب وحيد.',z:'العدد صفر: جذر حقيقي واحد هو الصفر.'};
+  $('#nwhy').innerHTML=why[c];
+  const sv=$('#nline');const M=Math.max(6,Math.ceil(Math.max(...roots.map(Math.abs),1)));const X=v=>40+(v+M)/(2*M)*440;
+  let h='<line x1="20" y1="60" x2="500" y2="60" stroke="currentColor" stroke-width="3" marker-start="url(#na)" marker-end="url(#na)"/><defs><marker id="na" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+  const st=M>12?5:M>6?2:1;for(let v=-M;v<=M;v+=st){h+='<line x1="'+X(v)+'" y1="53" x2="'+X(v)+'" y2="67" stroke="currentColor" stroke-width="2"/><text x="'+X(v)+'" y="88" text-anchor="middle" font-size="14" fill="currentColor" font-family="STIX Two Text,serif">'+String(v).replace('-','−')+'</text>'}
+  roots.forEach(v=>{h+='<circle cx="'+X(v)+'" cy="60" r="10" fill="#e8157f" stroke="#fff" stroke-width="3"/><text x="'+X(v)+'" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#e8157f" font-family="STIX Two Text,serif">'+fmt(v).replace('≈ ','≈')+'</text>'});
+  if(!roots.length)h+='<text x="260" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#ef2d4a">لا توجد نقاط: ∅</text>';
+  sv.style.color='var(--ink)';sv.innerHTML=h};
+ $('#nsN').onclick=e=>{const b=e.target.closest('[data-nn]');if(b){n=+b.dataset.nn;draw()}};
+ $('#nsA').onclick=e=>{const b=e.target.closest('[data-na]');if(b){a=+b.dataset.na;draw()}};
+ draw();}
+
+/* ---------- مثال 3: الدراجات والحوادث ---------- */
+{const sv=$('#e3g'),r=$('#e3r'),W=440,H=300,P=42,BX=3000,CY=30;
+ const sx=b=>P+b/BX*(W-P-14),sy=c=>H-P-c/CY*(H-P-14);
+ const d=()=>{const b=+r.value,c=Math.pow(b*b,1/5);$('#e3b').textContent=b;$('#e3c').textContent=c.toFixed(2);
+  let h='';for(let x=0;x<=BX;x+=500)h+='<line x1="'+sx(x)+'" y1="'+sy(0)+'" x2="'+sx(x)+'" y2="'+sy(CY)+'" stroke="var(--grid)"/><text x="'+sx(x)+'" y="'+(sy(0)+18)+'" text-anchor="middle" font-size="12" fill="currentColor">'+x+'</text>';
+  for(let y=0;y<=CY;y+=5)h+='<line x1="'+sx(0)+'" y1="'+sy(y)+'" x2="'+sx(BX)+'" y2="'+sy(y)+'" stroke="var(--grid)"/><text x="'+(sx(0)-6)+'" y="'+(sy(y)+4)+'" text-anchor="end" font-size="12" fill="currentColor">'+y+'</text>';
+  h+='<line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(BX)+'" y2="'+sy(0)+'" stroke="currentColor" stroke-width="2"/><line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(0)+'" y2="'+sy(CY)+'" stroke="currentColor" stroke-width="2"/>';
+  let p='';for(let i=0;i<=150;i++){const x=BX*(i/150)**2;p+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(Math.pow(x*x,.2)).toFixed(1)}
+  h+='<path d="'+p+'" fill="none" stroke="#1e74ff" stroke-width="4"/>';
+  h+='<line x1="'+sx(b)+'" y1="'+sy(0)+'" x2="'+sx(b)+'" y2="'+sy(c)+'" stroke="#ff6a1f" stroke-width="2" stroke-dasharray="5 5"/><line x1="'+sx(0)+'" y1="'+sy(c)+'" x2="'+sx(b)+'" y2="'+sy(c)+'" stroke="#ff6a1f" stroke-width="2" stroke-dasharray="5 5"/><circle cx="'+sx(b)+'" cy="'+sy(c)+'" r="8" fill="#e8157f" stroke="#fff" stroke-width="2"/>';
+  h+='<text x="'+(W-14)+'" y="'+(sy(0)-8)+'" text-anchor="end" font-size="15" font-weight="700" fill="currentColor">b</text><text x="'+(sx(0)+8)+'" y="'+(sy(CY)+14)+'" font-size="15" font-weight="700" fill="currentColor">c</text>';
+  sv.style.color='var(--ink)';sv.innerHTML=h};r.oninput=d;d();}
+
+
+/* ---------- الترابط الرأسي ---------- */
+{const L=[['4-1','العمليات على الدوال','جمع الدوال وطرحها وضربها وقسمتها، وتركيب دالتين.','var(--tq)'],['4-2','العلاقات والدوال العكسية','إيجاد الدالة العكسية والتحقق منها بالتركيب.','var(--gr)'],['4-3','دوال ومتباينات الجذر التربيعي','تمثيل دوال الجذر التربيعي وتحليلها، وتمثيل متبايناتها بيانيًا.','var(--gr)'],['4-4','الجذر النوني','تبسيط العبارات الجذرية، واستعمال الحاسبة لتقريب قيم الجذور. (درس اليوم)','var(--or)'],['4-5','العمليات على العبارات الجذرية','تبسيط العبارات الجذرية وجمعها وضربها وإنطاق المقام.','var(--vi)'],['4-6','الأسس النسبية','كتابة العبارات بالأسس النسبية وتبسيطها.','var(--vi)'],['4-7','حل المعادلات والمتباينات الجذرية','حل معادلات ومتباينات تحتوي على جذور.','var(--vi)']];
+ const vl=$('#vlist');vl.innerHTML=L.map((l,i)=>'<button class="vbtn'+(i===3?' now':'')+'" style="--c:'+l[3]+'">'+l[0]+'</button>').join('');
+ $$('.vbtn',vl).forEach((b,i)=>b.onclick=()=>{$$('.vbtn',vl).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const l=L[i];const k=$('#vcard');k.style.borderColor=l[3];
+  k.innerHTML='<span class="chip" style="background:'+l[3]+'">'+(i<3?'درس سابق':i===3?'درسنا اليوم':'درس لاحق')+'</span><h3 style="margin-top:.4rem">الدرس '+l[0]+': '+l[1]+'</h3><p><b>الفكرة الأساسية:</b> '+l[2]+'</p>'+(i===2?'<p class="note">نحتاج منه: مجال دالة الجذر التربيعي، وتبسيط الجذور التربيعية.</p>':i===4?'<p class="note">يعتمد على تبسيط الجذور النونية الذي نتعلمه اليوم.</p>':i===5?'<p class="note">سنكتب الجذر النوني في صورة أس نسبي.</p>':'')});}
+
+/* ---------- الفيديو ---------- */
+if(document.getElementById('vurl')){const u=$('#vurl'),o=$('#vopen');const upd=()=>{const ok=/^https:\/\//.test(S.video||'');o.style.display=ok?'inline-flex':'none';if(ok)o.href=S.video};u.value=S.video||'';upd();
+ $('#vsave').onclick=()=>{S.video=u.value.trim();save();upd()};
+ $('#vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$('#vplay');v.src=URL.createObjectURL(f);v.hidden=false}}
+
+/* ---------- الاستقبال المباشر للحلول (بدون حسابات) ---------- */
+const SITE='https://mawhiba8-6vak.vercel.app/jathr-4-4/';
+const prm=new URLSearchParams(location.search),ANS=!!(prm.get('a')||prm.get('j'));
+const NT='https://ntfy.sh/',topic=s=>'jx44v1-Kp4Tz8Nd2-'+s,ctrl=s=>'jx44c-Kp4Tz8Nd2-'+s;
+const JOINED=new Map();let OPEN=null;
+const joinUrl=()=>SITE+'?j='+S.sess+'&g='+S.groups.length;
+const ALN='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+const rnd=(n,al)=>{al=al||'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const x of crypto.getRandomValues(new Uint32Array(n)))s+=al[x%al.length];return s};
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+const ACTS={};$$('.act').forEach(a=>{ACTS[a.dataset.id]=a.closest('.slide').dataset.t});
+if(!S.sess)S.sess=rnd(6);S.marks=S.marks||{};S.closed=S.closed||{};S.zt=S.zt||0;if(!ANS)save();
+const actUrl=id=>{let u=SITE+'?a='+id+'&s='+S.sess+'&g='+S.groups.length;if(id==='d2')u+='&n='+[0,1,2,3].map(i=>encodeURIComponent((S.nums[i]||String(i+1)).slice(0,4))).join(',');return u};
+let SUBS=[],ES=null,ESS='',GAL=null;const RAW=new Map();
+function setNet(ok){const n=$('#net');if(n){n.textContent=ok?'● متصل: الحلول تصل مباشرة':'● غير متصل';n.style.color=ok?'var(--gr)':'var(--rd)'}}
+function connect(){if(ANS)return;if(ES&&ESS===S.sess)return;if(ES)ES.close();ESS=S.sess;RAW.clear();SUBS=[];JOINED.clear();
+ if(!window.EventSource){setNet(false);return}
+ try{ES=new EventSource(NT+topic(S.sess)+'/sse?since=all')}catch(e){setNet(false);return}
+ ES.onopen=()=>setNet(true);ES.onerror=()=>setNet(false);
+ ES.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
+  if(o.event!=='message'||RAW.has(o.id)||typeof o.message!=='string'||!o.message.startsWith('J44:'))return;
+  let m;try{m=JSON.parse(b64d(o.message.slice(4)))}catch(x){return}
+  if(m&&m.s===S.sess&&m.k==='join'&&typeof m.d==='string'){JOINED.set(m.d,{n:String(m.n||'').slice(0,40),g:Number.isInteger(m.g)?m.g:-1});drawJoin();return}
+  if(!m||m.s!==S.sess||!ACTS[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{4,24}$/.test(m.d))return;
+  const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.startsWith('https://ntfy.sh/')?o.attachment.url:null;
+  RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:Number.isInteger(m.g)?m.g:-1,no:String(m.no||'').slice(0,4),txt:String(m.txt||'').slice(0,600),url,t:(+o.time||0)*1000});
+  clearTimeout(connect.h);connect.h=setTimeout(rebuild,150)}}
+function rebuild(){const first=new Map();[...RAW.values()].sort((a,b)=>a.t-b.t).forEach(m=>{const ca=S.closed[m.a];if(ca&&m.t>ca+3000)return;const k=m.a+'|'+m.d;if(!first.has(k))first.set(k,m)});
+ const before=SUBS.length;SUBS=[...first.values()];const last=SUBS.length>before?SUBS.slice().sort((a,b)=>b.t-a.t)[0]:null;if(last&&$('#lbg').hidden){const b=$('#lbBtn');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}renderLB(last&&last.g>=0?last.g:undefined);drawAct();if(GAL)openGal(GAL)}
+const pts=x=>x.t<S.zt?0:1+(S.marks[x.a+'|'+x.d]?1:0);
+const autoG=i=>SUBS.filter(x=>x.g===i).reduce((s,x)=>s+pts(x),0);
+function students(list){const m={};(list||SUBS).forEach(x=>{const o=m[x.d]=m[x.d]||{n:x.n,g:x.g,p:0,c:0};o.n=x.n;if(x.g>=0)o.g=x.g;o.p+=pts(x);o.c++});return Object.values(m).sort((a,b)=>b.p-a.p)}
+const gName=i=>S.groups[i]?S.groups[i].n:'';
+
+/* ---------- لوحة التعزيز ---------- */
+const tot=(g,i)=>g.p+autoG(i);
+const ranked=()=>S.groups.map((g,i)=>({...g,i,t:tot(g,i)})).sort((a,b)=>b.t-a.t);
+function addPts(i,d){const g=S.groups[i];if(!g)return;g.p=Math.max(-autoG(i),g.p+d);save();renderLB(i)}
+function liveList(ids){const subs=SUBS.filter(x=>ids.includes(x.a)).sort((a,b)=>a.t-b.t);
+ return '<div class="live"><h4>حلول هذا النشاط <b>'+subs.length+'</b></h4>'+(subs.length?subs.map(x=>'<div class="lv1'+(S.marks[x.a+'|'+x.d]?' ok':'')+'"><span class="nm">'+esc(x.n)+'</span><small>'+esc(gName(x.g))+'</small><b>+'+pts(x)+'</b></div>').join(''):'<small class="note">تظهر أسماء الطالبات هنا فور إرسال الحل.</small>')+'</div>'}
+function renderLB(bump){
+ [$('#lbg')].forEach(lb=>{const ids=$$('.slide.on .act').map(a=>a.dataset.id);
+  lb.innerHTML='<h3>لوحة التعزيز <button class="btn y" data-go="board" style="min-height:34px;padding:0 .5rem;font-size:.7rem">إدارة</button></h3>'+(S.groups.length?ranked().map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="2">+2</button><button data-pt="'+g.i+'" data-d="3">+3</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join(''):'<p class="note">أضيفي مجموعات من «إدارة».</p>')+(ids.length?liveList(ids):'')});
+ const pd=$('#podium');const R=ranked();const mx=Math.max(1,...R.map(g=>g.t));
+ pd.innerHTML='<h3>ترتيب المجموعات</h3>'+R.map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r===0&&g.t>0?'★':r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bar"><i style="width:'+(Math.max(0,g.t)/mx*100)+'%"></i></div><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="5">+5</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join('');
+ const st=students(),sm=Math.max(1,...st.map(x=>x.p));
+ $('#stl').innerHTML=st.length?st.map((x,r)=>'<div class="srow"><span class="rk">'+(r+1)+'</span><b class="nm">'+esc(x.n)+'</b><small>'+esc(gName(x.g))+'</small><span class="sbar"><i style="width:'+(x.p/sm*100)+'%"></i></span><b>'+x.p+'</b></div>').join(''):'<p class="note">تظهر الطالبات هنا عند إرسال أول حل. كل حل = نقطة، والحل الذي تعتمدينه صحيحًا = نقطة إضافية، وتُضاف أيضًا لمجموعتها.</p>';
+ const mg=$('#mgl');if(!mg.contains(document.activeElement))mg.innerHTML=S.groups.map((g,i)=>'<div class="gr"><input type="color" value="'+esc(g.c)+'" data-gc="'+i+'" aria-label="لون"><input type="text" value="'+esc(g.n)+'" data-gn="'+i+'" aria-label="اسم المجموعة"><input type="number" value="'+tot(g,i)+'" data-gp="'+i+'" aria-label="النقاط"><button class="x" data-gx="'+i+'" aria-label="حذف">×</button></div>').join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)addPts(+b.dataset.pt,+b.dataset.d);const x=e.target.closest('[data-gx]');if(x){S.groups.splice(+x.dataset.gx,1);save();$('#mgl').innerHTML='';renderLB();redrawQR()}});
+$('#mgl').addEventListener('change',e=>{const t=e.target;if(t.dataset.gn!=null)S.groups[+t.dataset.gn].n=t.value.trim()||'مجموعة';if(t.dataset.gc!=null)S.groups[+t.dataset.gc].c=t.value;if(t.dataset.gp!=null){const i=+t.dataset.gp;S.groups[i].p=(parseInt(t.value)||0)-autoG(i)}save();t.blur();renderLB()});
+$('#addg').onclick=()=>{S.groups.push({n:'مجموعة '+(S.groups.length+1),c:COLS[S.groups.length%COLS.length],p:0});save();$('#mgl').innerHTML='';renderLB();redrawQR()};
+function ask(msg,yes){$('#dlgin').innerHTML='<p class="big">'+msg+'</p><div style="display:flex;gap:.6rem;justify-content:center"><button class="btn r2" id="dy">نعم</button><button class="btn y" id="dn">إلغاء</button></div>';$('#dlg').classList.add('on');$('#dy').onclick=()=>{closeDlg();yes()};$('#dn').onclick=closeDlg;$('#dn').focus()}
+function closeDlg(){$('#dlg').classList.remove('on');GAL=null}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+$('#zero').onclick=()=>ask('تصفير لوحة الصدارة؟ تبدأ نقاط المجموعات والطالبات من الصفر، وتبقى الباركودات كما هي.',()=>{S.groups.forEach(g=>g.p=0);S.zt=Date.now();save();$('#mgl').innerHTML='';renderLB()});
+$('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة الصدارة، وتتغير كل الباركودات، وتُمسح حلول الدرس السابق من شاشتك.',()=>{S.groups.forEach(g=>g.p=0);S.sess=rnd(6);S.marks={};S.closed={};S.zt=0;OPEN=null;save();$('#mgl').innerHTML='';connect();rebuild();redrawQR()});
+
+/* ---------- باركود كل نشاط ---------- */
+const LIVE=/vercel\.app$|^localhost$/.test(location.hostname);
+if(!LIVE&&!ANS){const bn=document.createElement('a');bn.href=SITE;bn.target='_blank';bn.rel='noopener';bn.className='golive';bn.textContent='الباركودات وإرسال الطالبات تعمل من رابط الدرس فقط: اضغطي هنا لفتح الدرس ←';document.body.insertBefore(bn,document.body.firstChild)}
+$$('.act').forEach(a=>{const id=a.dataset.id,q=document.createElement('div');q.className='qrb';
+ q.innerHTML='<div class="opn"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn v rop" style="margin-bottom:.3rem;font-size:.8rem">إرسال النشاط للطالبات مجددًا</button><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button>';
+ a.appendChild(q);
+ if(!LIVE){q.innerHTML='<b style="color:var(--pk)">الباركود يظهر في رابط الدرس</b><a class="btn p" href="'+SITE+'#'+a.closest('.slide').id+'" target="_blank" rel="noopener" style="display:block;margin-top:.5rem;text-decoration:none">افتحي هذا النشاط في رابط الدرس</a>';return}
+ $('.rop',q).onclick=()=>pubOpen(id);
+ $('.gal',q).onclick=()=>openGal(id);
+ $('.cls',q).onclick=()=>{if(S.closed[id])delete S.closed[id];else S.closed[id]=Date.now();save();rebuild()}});
+$$('.qrb .timer,#tbt').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span class="tv"></span><button>▶</button><button>↺</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
+ b1.onclick=()=>{if(id){clearInterval(id);id=null;return}id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;t.classList.add('done')}},1000)};b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;t.classList.remove('done');fmt()}});
+function drawQR(el,u,size){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L});return}catch(e){}}el.innerHTML='<div class="empty">'+esc(u)+'</div>'}
+function redrawQR(){$$('.jqr').forEach(b=>b.dataset.u='');drawJoin()}
+function renderQRs(root){if(!root||!LIVE)return;drawAct()}
+async function pubOpen(id){if(!LIVE)return;OPEN=id;drawAct();const body=JSON.stringify({s:S.sess,a:id,n:[0,1,2,3].map(i=>(S.nums[i]||String(i+1)).slice(0,4)),t:Date.now()});
+ for(let tr=0;tr<3;tr++){try{const r=await fetch(NT+ctrl(S.sess),{method:'POST',body});if(r.ok)return}catch(e){}await new Promise(z=>setTimeout(z,1500))}}
+function drawJoin(){if(!LIVE)return;const u=joinUrl();$$('.jqr').forEach(b=>{if(b.dataset.u!==u){drawQR(b,u,+b.dataset.sz||220);b.dataset.u=u}});const n=JOINED.size;$$('.jcnt').forEach(c=>c.innerHTML='انضمّت <b>'+n+'</b> طالبة');const jb=$('#jbtn');if(jb)jb.lastChild.textContent=' '+n}
+function joinDlg(){$('#dlgin').innerHTML='<h2>امسحي الرمز للدخول إلى الدرس</h2><div class="bigqr jqr" data-sz="520"></div><p class="jcnt big"></p><p class="note" dir="ltr" style="word-break:break-all">'+esc(joinUrl())+'</p><button class="btn y" id="dc">إغلاق</button>';$('#dlg').classList.add('on');drawJoin();$('#dc').onclick=closeDlg}
+if(LIVE&&!ANS){const jb=document.createElement('button');jb.id='jbtn';jb.className='navb';jb.style.cssText='background:var(--pk);color:#fff;padding:0 .7rem;font-size:.9rem';jb.innerHTML='📱 باركود الطالبات<span></span>';jb.onclick=joinDlg;$('#top').insertBefore(jb,$('#net'));
+ $$('.jhome').forEach(h=>{h.innerHTML='<div class="jcard"><div class="jqr" data-sz="230" title="تكبير"></div><div><h3>باركود الدخول للطالبات</h3><p>تمسحه الطالبة مرة واحدة في بداية الحصة، تكتب اسمها وتختار مجموعتها، ثم تنتظر. كل نشاط تصلين إليه يظهر على جوالها تلقائيًا.</p><p class="jcnt big"></p></div></div>';$('.jqr',h).onclick=joinDlg})}
+function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];const o=$('.opn',q);if(o)o.innerHTML=OPEN===id?'<b style="color:var(--gr)">● النشاط ظاهر الآن على جوالات الطالبات</b>':'<b style="color:var(--mute)">جارٍ فتح النشاط للطالبات…</b>';
+ $('#acN').textContent='('+n+')';$('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
+function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
+ $('#dlgin').innerHTML='<h2>حلول: '+esc(ACTS[id])+' <span class="chip">'+subs.length+'</span></h2><div class="galg">'+(subs.length?subs.map(x=>{const k=x.a+'|'+x.d,ok=!!S.marks[k];
+  return '<div class="gc'+(ok?' ok':'')+'"><div class="gh"><b>'+esc(x.n)+'</b><small>'+esc(gName(x.g))+(x.no?' · رقم '+esc(x.no):'')+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><img src="'+esc(x.url)+'" alt="حل '+esc(x.n)+'"></a>':'')+(x.txt?'<p>'+esc(x.txt)+'</p>':'')+'<button class="btn '+(ok?'y':'g')+'" data-mk="'+esc(k)+'">'+(ok?'إلغاء الاعتماد':'✔ اعتمديه صحيحًا (+1)')+'</button></div>'}).join(''):'<p class="note">لم تصل حلول بعد. تتحدث هذه النافذة تلقائيًا.</p>')+'</div><button class="btn y" id="dc" style="margin-top:.8rem">إغلاق</button>';
+ $('#dlg').classList.add('on','wide');$('#dc').onclick=()=>{closeDlg();$('#dlg').classList.remove('wide')};
+ $$('[data-mk]',$('#dlgin')).forEach(b=>b.onclick=()=>{const k=b.dataset.mk;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();rebuild()})}
+
+$('#lbBtn').onclick=()=>{const d=$('#lbg'),o=d.hidden;d.hidden=!o;$('#lbBtn').setAttribute('aria-expanded',String(o));$('#lbBtn').classList.remove('flash');renderLB()};
+$('#acBtn').onclick=()=>{const o=document.body.classList.toggle('qo');$('#acBtn').setAttribute('aria-expanded',String(o))};
+/* ---------- صفحة الطالبة: باركود واحد للدخول ثم انتظار المعلمة ---------- */
+async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+ for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+ for(const qq of [0.72,0.6,0.5]){const d=c.toDataURL('image/jpeg',qq);if(d.length<850000)return d}sc*=0.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
+async function post(sess,meta,img){let blob;if(img){const bin=atob(img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'})}
+ const url=NT+topic(sess)+'?message='+encodeURIComponent('J44:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
+ for(let tr=0;tr<5;tr++){const r=await fetch(url,{method:'POST',body:blob});if(r.ok)return true;if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*2000));continue}throw new Error('http')}throw new Error('busy')}
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function studentApp(){
+ const s=(prm.get('j')||prm.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),ng=Math.min(12,Math.max(0,parseInt(prm.get('g'))||0));
+ document.body.classList.add('stu');const box=document.createElement('main');box.id='stu';document.body.appendChild(box);
+ if(s.length<4){box.innerHTML='<div class="box"><h2>الرابط غير صحيح</h2><p>اطلبي من المعلمة مسح الباركود مرة أخرى.</p></div>';return}
+ let dev=lsg('j44_dev');if(!dev){dev=rnd(16,ALN);lss('j44_dev',dev)}
+ let me=null;try{me=JSON.parse(lsg('j44_me_'+s))}catch(e){}
+ let cur=null,lastT=0,ces=null;
+ const head=t=>'<div class="sthd"><small>الجذر النوني · إعداد المعلمة: هند العديني</small><h1>'+t+'</h1></div>';
+ function joinForm(){box.innerHTML=head('أهلًا بكِ في درس اليوم')+'<div class="box stform"><label for="sn1"><b>اسمك</b></label><input id="sn1" maxlength="40" placeholder="اكتبي اسمك" value="'+esc(lsg('j44_name')||'')+'">'+
+  (ng?'<label for="sg1"><b>مجموعتك</b></label><select id="sg1"><option value="">اختاري مجموعتك</option>'+Array.from({length:ng},(_,i)=>'<option value="'+i+'">مجموعة '+(i+1)+'</option>').join('')+'</select>':'')+
+  '<button class="btn p" id="jgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">دخول</button><div id="smsg" class="big"></div></div>';
+  $('#jgo').onclick=async()=>{const n=$('#sn1').value.trim();if(!n){$('#smsg').textContent='اكتبي اسمك أولًا.';return}let g=-1;if(ng){const v=$('#sg1').value;if(v===''){$('#smsg').textContent='اختاري مجموعتك.';return}g=+v}
+   me={n,g};lss('j44_me_'+s,JSON.stringify(me));lss('j44_name',n);$('#jgo').disabled=true;$('#smsg').textContent='جارٍ الدخول…';
+   try{await post(s,{s,k:'join',d:dev,n,g})}catch(e){}wait()}}
+ function wait(msg){cur=null;box.innerHTML=head('مرحبًا يا '+esc(me.n))+'<div class="box waitc"><div class="pulse"></div><h2>'+(msg||'انتظري فتح المعلمة للنشاط')+'</h2><p class="note">سيظهر النشاط هنا تلقائيًا، اتركي الصفحة مفتوحة.</p><button class="btn y" id="chg" style="margin-top:.6rem">تغيير الاسم</button></div>';
+  $('#chg').onclick=()=>{lss('j44_me_'+s,'');me=null;joinForm()};listen()}
+ function listen(){if(ces)return;try{ces=new EventSource(NT+ctrl(s)+'/sse?since=all')}catch(e){return}
+  ces.onmessage=e=>{let o,m;try{o=JSON.parse(e.data);if(o.event!=='message')return;m=JSON.parse(o.message)}catch(x){return}
+   if(!m||m.s!==s||!(m.t>lastT))return;lastT=m.t;clearTimeout(listen.h);listen.h=setTimeout(()=>{if(!me)return;if(!m.a||!ACTS[m.a]){wait();return}if(m.a!==cur)openAct(m.a,m)},120)}}
+ function openAct(id,m){cur=id;const act=document.querySelector('.act[data-id="'+id+'"]');
+  const sl=act.closest('.slide').cloneNode(true);sl.className='stuslide';sl.removeAttribute('id');
+  $$('aside.lb,.rev,.ans,.qrb,.mcq,.strat,.note,[data-rand],.timer,.ansg,.vid,style',sl).forEach(x=>x.remove());$$('[id]',sl).forEach(x=>x.removeAttribute('id'));
+  const nums=Array.isArray(m.n)?m.n.map(x=>String(x).slice(0,4)):[];
+  $$('input.sn',sl).forEach((inp,i)=>{const b=document.createElement('b');b.textContent=nums[i]||inp.value;inp.replaceWith(b)});
+  const isD2=id==='d2',doneK='j44_done_'+s+'_'+id;
+  box.innerHTML=head(esc(ACTS[id]));box.appendChild(sl);
+  const f=document.createElement('div');f.className='box stform';
+  f.innerHTML='<div><b>باسم:</b> '+esc(me.n)+(me.g>=0?' · مجموعة '+(me.g+1):'')+'</div>'+
+   (isD2?'<label for="so1"><b>رقمك</b></label><select id="so1"><option value="">اختاري رقمك</option>'+[0,1,2,3].map(i=>{const v=nums[i]||String(i+1);return '<option value="'+esc(v)+'">الطالبات رقم '+esc(v)+'</option>'}).join('')+'</select>':'')+
+   '<label for="st1"><b>اكتبي حلك</b> <small>(اختياري إذا أرفقتِ صورة)</small></label><textarea id="st1" rows="3"></textarea>'+
+   '<label class="btn y phl">📷 صوّري حلك من الورقة<input type="file" id="sp1" accept="image/*" capture="environment" hidden></label><div id="spv"></div>'+
+   '<button class="btn p" id="sgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">إرسال الحل</button><div id="smsg" class="big" style="margin-top:.6rem"></div>';
+  box.appendChild(f);window.scrollTo(0,0);
+  const msg=t=>{$('#smsg').innerHTML=t};let photo=null;
+  const lock=t=>{$('#sgo').disabled=true;$$('#stu .stform input,#stu .stform textarea,#stu .stform select').forEach(x=>x.disabled=true);msg(t)};
+  if(lsg(doneK)==='1')lock('✅ أرسلتِ حلك لهذا النشاط. انتظري النشاط التالي.');
+  $('#sp1').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(fl);$('#spv').innerHTML='<img src="'+photo+'" alt="صورة الحل" style="max-width:100%;max-height:300px;border-radius:14px;margin-top:.5rem">';msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
+  $('#sgo').onclick=async()=>{let no='';if(isD2){no=$('#so1').value;if(!no){msg('اختاري رقمك.');return}}
+   const txt=$('#st1').value.trim();if(!txt&&!photo){msg('اكتبي حلك أو أرفقي صورة له.');return}
+   $('#sgo').disabled=true;msg('جارٍ الإرسال…');
+   try{await post(s,{s,a:id,d:dev,n:me.n,g:me.g,no,txt},photo);lss(doneK,'1');lock('✅ وصل حلك إلى المعلمة، شكرًا يا '+esc(me.n)+'! انتظري النشاط التالي.')}
+   catch(e){$('#sgo').disabled=false;msg('تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة.')}}}
+ if(me&&me.n)wait();else joinForm();
+}
+
+/* ---------- أرقام الطالبات ---------- */
+$$('.sn').forEach(i=>{if(S.nums[i.dataset.sn])i.value=S.nums[i.dataset.sn];i.addEventListener('change',()=>{S.nums[i.dataset.sn]=i.value.trim();save()})});
+/* ---------- البدء ---------- */
+/* ---------- كسر الجمود ---------- */
+if(document.getElementById('ist')){const Q=[['<span class="m"><i class="r" data-n="3">−8</i> = −2</span>',1,'لأن <span class="m">(−2)<sup>3</sup> = −8</span>، والدليل فردي فيوجد جذر سالب وحيد.'],
+ ['<span class="m"><i class="r" data-n="4">16</i> = ±2</span>',0,'الرمز <span class="m"><i class="r" data-n="4">16</i></span> يعني الجذر الرئيس فقط: <span class="m">2</span>. أما الجذران فنكتبهما <span class="m">±<i class="r" data-n="4">16</i> = ±2</span>.'],
+ ['<span class="m"><i class="r">−9</i> = −3</span>',0,'الدليل زوجي وما تحت الجذر سالب، فليس هناك جذور حقيقية.'],
+ ['<span class="m"><i class="r" data-n="5">32</i> = 2</span>',1,'لأن <span class="m">2<sup>5</sup> = 32</span>.'],
+ ['<span class="m"><i class="r">x<sup>2</sup></i> = x</span> لكل قيم <span class="m">x</span>',0,'الصحيح <span class="m"><i class="r">x<sup>2</sup></i> = <i class="ab">x</i></span>، فمثلًا <span class="m"><i class="r">(−5)<sup>2</sup></i> = 5</span>.'],
+ ['<span class="m"><i class="r" data-n="3">x<sup>6</sup></i> = x<sup>2</sup></span>',1,'نقسم الأس 6 على الدليل 3، والدليل فردي فلا نحتاج القيمة المطلقة.']];
+ let k=0;const st=$('#ist'),qn=$('#iqn'),rs=$('#ires');
+ const paint=()=>{const q=Q[k];qn.textContent='العبارة '+(k+1)+' من '+Q.length;st.innerHTML=q[0];texAll(st);renderG(st);rs.hidden=true;rs.className='res'};
+ $('#ishow').onclick=()=>{const q=Q[k];rs.className='res '+(q[1]?'t':'f');rs.innerHTML=(q[1]?'✔ صحيحة: قفي':'✘ خاطئة: اجلسي')+'<div style="font-size:1rem;font-weight:700;margin-top:.3rem">'+q[2]+'</div>';texAll(rs);rs.hidden=false};
+ $('#inext').onclick=()=>{k=(k+1)%Q.length;paint()};$('#iprev').onclick=()=>{k=(k-1+Q.length)%Q.length;paint()};paint();}
+texAll(document);
+if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
+}
+</script>
+</body>
+</html>
