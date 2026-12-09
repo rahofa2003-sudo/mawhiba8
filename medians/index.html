@@ -122,6 +122,21 @@ textarea.inp{min-height:110px}
 .join{max-width:720px;margin:0 auto;padding:16px}
 .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:16px;z-index:60;display:none;font-size:20px}
 .toast.on{display:block}
+.pics figure{cursor:pointer;position:relative;transition:transform .2s}.pics figure:hover{transform:translateY(-3px)}
+.pics figure.on svg{animation:sway 1.6s ease-in-out infinite;transform-origin:50% 85%}
+.pics figure .bal{position:absolute;top:8px;inset-inline-start:8px;background:var(--grn);color:#fff;border-radius:999px;padding:0 10px;font-size:16px;display:none}
+.pics figure.on .bal{display:block}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+@container (max-width:700px){.lab{grid-template-columns:minmax(0,1fr)}}
+.labstage{position:relative;height:380px;background:linear-gradient(#eef8ff,#fff);border-radius:22px;border:3px solid var(--line);overflow:hidden;perspective:700px;touch-action:none}
+.plate{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.plate svg,.labstage>svg{position:absolute;inset:0;width:100%;height:100%}
+.labmsg{font-size:26px;font-weight:900;min-height:2.6em}
+.ice-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ice-tabs button{background:#f1edff;color:var(--ink)}.ice-tabs button.on{background:var(--vio);color:#fff}
+.gchips{display:flex;gap:8px;flex-wrap:wrap}.gchips button{color:#fff;opacity:.55}.gchips button.on{opacity:1;outline:4px solid var(--ink)}
+.stmt{font-size:34px;font-weight:900;text-align:center;padding:26px;border-radius:24px;background:#fff8d6;border:4px solid #ffe27a;min-height:150px;display:grid;place-items:center}
 .vid{border:4px dashed var(--sky);border-radius:22px;padding:16px;background:#ecfbff}
 .vid video{width:100%;border-radius:14px;max-height:420px;background:#000}
 
@@ -290,7 +305,7 @@ const vocab=[['القطعة المتوسطة','قطعة مستقيمة طرفا�
 const flips=(list)=>`<div class="grid2">${list.map(([a,b,c])=>`<div class="flip" tabindex="0"><div class="in"><div class="f" style="background:${c}">${a}</div><div class="bk">${b}</div></div></div>`).join('')}</div><p class="small">اضغطي على البطاقة لتظهر التعريف.</p>`;
 const LESSONS=[['4-1','المنصفات في المثلث','الأعمدة المنصفة تلتقي في مركز الدائرة الخارجية، ومنصفات الزوايا تلتقي في مركز الدائرة الداخلية.'],['4-2','القطع المتوسطة والارتفاعات في المثلث','القطع المتوسطة تلتقي في مركز المثلث (نقطة الاتزان) والارتفاعات تلتقي في ملتقى الارتفاعات.'],['4-3','المتباينات في المثلث','الزاوية الأكبر تقابل الضلع الأطول، والضلع الأطول يقابل الزاوية الأكبر.'],['4-4','البرهان غير المباشر','نفترض أن المطلوب خطأ ثم نصل إلى تناقض، فيكون المطلوب صحيحًا.'],['4-5','متباينة المثلث','مجموع طولي أي ضلعين في المثلث أكبر من طول الضلع الثالث.'],['4-6','المتباينات في مثلثين','نظرية المفصلة: الزاوية المحصورة الأكبر تقابل الضلع الثالث الأطول.']];
 const LCOL=['#6c3cff','#ff2e88','#0091ff','#00b386','#ff7a00','#e6b800'];
-const pic=(svg,cap)=>`<figure><svg viewBox="0 0 200 150">${svg}</svg><figcaption>${cap}</figcaption></figure>`;
+const pic=(svg,cap)=>`<figure tabindex="0" role="button"><span class="bal">⚖️ متّزن</span><svg viewBox="0 0 200 150">${svg}</svg><figcaption>${cap}</figcaption></figure>`;
 const memFrames=(items)=>`<div class="film">${items.map((x,i)=>`<div class="frame"><span class="chip" style="background:${COLORS[i]}">لقطة ${i+1}</span>${x}</div>`).join('')}</div>`;
 const lvl=(c,bg,title,body)=>`<div class="lvl" style="background:${bg}"><h3><span class="dot" style="background:${c}"></span>${title}</h3>${body}</div>`;
 const video=(k)=>`<div class="vid" data-vid="${k}"><h3>🎬 مكان الفيديو</h3><div class="vout"></div><div class="row" style="margin-top:8px"><input class="inp vurl" placeholder="الصقي رابط الفيديو هنا (يوتيوب أو غيره)" style="flex:1 1 300px"><button class="btn vsave">حفظ الرابط</button><label class="btn w" style="display:inline-flex;align-items:center">📁 فيديو من جهازك<input type="file" accept="video/*" class="vfile" hidden></label></div></div>`;
@@ -339,7 +354,7 @@ add({id:'s1-hook',s:S1,k:'hook',t:'نشاط تشويقي: سرّ الاتزان'
 <div class="band b-org">✨ نشاط تشويقي — مدخل الدرس</div>
 <div class="ayah">﴿ وَأَلْقَىٰ فِي الْأَرْضِ رَوَاسِيَ أَن تَمِيدَ بِكُمْ وَأَنْهَارًا وَسُبُلًا لَّعَلَّكُمْ تَهْتَدُونَ ﴾ <span class="small">[النحل: 15]</span></div>
 <p class="big">تلميذاتي الحبيبات: ما تفسير هذه الآية الكريمة؟</p>${ans('<div class="box g">جعل الله الجبال الرواسي تثبّت الأرض حتى لا تضطرب وتميل بنا ⇐ <b>الاتزان والثبات</b>.</div>')}
-<h3 style="margin-top:16px">ما الشيء المشترك الذي تلاحظينه في الصور؟</h3>
+<h3 style="margin-top:16px">ما الشيء المشترك الذي تلاحظينه في الصور؟ <span class="small">(اضغطي على كل صورة)</span></h3>
 <div class="pics">
 ${pic('<rect x="20" y="95" width="160" height="10" rx="5" fill="#9aa"/><path d="M100 105 l-18 30 h36z" fill="#556"/><circle cx="35" cy="80" r="16" fill="#0091ff"/><circle cx="165" cy="80" r="16" fill="#ffd000"/><polygon points="35,80 165,80 100,105" fill="none" stroke="#ff2e88" stroke-width="4"/>','كرتان في حالة اتزان')}
 ${pic('<ellipse cx="100" cy="125" rx="40" ry="14" fill="#887"/><ellipse cx="100" cy="98" rx="55" ry="16" fill="#a99"/><ellipse cx="100" cy="70" rx="35" ry="13" fill="#bbb"/><ellipse cx="100" cy="46" rx="22" ry="10" fill="#ccc"/><polygon points="45,98 155,98 100,130" fill="none" stroke="#ff2e88" stroke-width="4"/>','حجارة متوازنة')}
@@ -348,7 +363,13 @@ ${pic('<line x1="40" y1="140" x2="40" y2="30" stroke="#e6b800" stroke-width="8"/
 ${pic('<ellipse cx="100" cy="40" rx="80" ry="12" fill="#9fd3ff" stroke="#0091ff" stroke-width="3"/><rect x="94" y="45" width="12" height="80" fill="#667"/><ellipse cx="100" cy="128" rx="35" ry="8" fill="#667"/>','طاولة بساق واحدة')}
 </div>
 ${ans('<div class="box p big">كلها في <b>حالة اتزان</b>! ولكل مثلث نقطة اتزان سنكتشفها اليوم: <b>مركز المثلث</b>.</div>')}
-<div style="margin-top:16px">${video('v1')}</div>`});
+<div class="band b-blue" style="margin-top:18px">🧪 مختبر الاتزان — ضعي رأس القلم تحت المثلث حتى يتّزن!</div>
+<div class="lab"><div class="labstage" id="bal"></div>
+<div><div class="labmsg" id="balmsg">اضغطي على أي نقطة في المثلث لتضعي رأس القلم تحتها 👆</div>
+<div class="row" style="margin:8px 0"><span class="chip" style="background:var(--vio)">المحاولات: <b id="baltries">0</b></span></div>
+<div class="row"><button class="btn o" id="balnew">🔺 مثلث جديد</button><button class="btn g" id="balshow">💡 أين نقطة الاتزان؟</button></div>
+<p class="small">جرّبي يدويًا: قصّي مثلثًا من الكرتون وحاولي موازنته على رأس قلم، ثم ارسمي قطعه المتوسطة… ماذا تلاحظين؟</p></div></div>
+<div style="margin-top:16px">${video('v1')}</div>`,init:()=>balanceLab()});
 
 add({id:'s1-link',s:S1,k:'hook',t:'الربط بالحياة والوطن والمواد الأخرى',h:`
 <div class="band b-grn">🔗 الربط</div>
@@ -391,6 +412,18 @@ ${strat('فكّر – زاوج – شارك','دقيقة تفكير فردي ⬅
 <div class="box b" style="margin-top:10px"><b>1B)</b> ${M('<i>QC</i>')} ${ans(M('<i>QC</i> = '+F(2,3)+'<i>FC</i> = '+F(2,3)+'(15) = 10'))}</div>
 <div style="margin-top:10px">${timer(300)}</div></div><div>${FIG.ch1}</div></div>`});
 
+add({id:'s1-ice',s:S1,k:'hook',t:'كسر الجمود: اصطادي المركز',h:`
+<div class="band b-pink">🎉 كسر الجمود — دقيقتان من الحماس!</div>
+<div class="ice-tabs"><button class="on" data-it="g1">🎯 اصطادي المركز</button><button data-it="g2">🧍 قفي أو اجلسي</button></div>
+<div data-ip="g1"><div class="lab"><div class="labstage" id="ice" style="cursor:crosshair"></div>
+<div><p style="margin-top:0">تختار كل مجموعة ممثلة تضغط على المكان الذي تتوقع أنه <b>مركز المثلث</b> بالنظر فقط… ثم نكشف!</p>
+<div class="gchips" id="icegs"></div>
+<div class="labmsg" id="icemsg" style="margin-top:10px">🎯 اختاري المجموعة ثم اضغطي داخل المثلث</div>
+<div class="row"><button class="btn v" id="icenew">🔄 جولة جديدة</button></div>
+<p class="small">النقاط: داخل الدائرة الصغيرة 10 ، القريبة 5 ، غير ذلك 1 — تُضاف للوحة الصدارة.</p></div></div></div>
+<div data-ip="g2" hidden><p style="margin-top:0">🧍 <b>قفي</b> إذا كانت العبارة صحيحة، و🪑 <b>اجلسي</b> إذا كانت خاطئة!</p>
+<div class="stmt" id="st"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><span class="chip" style="background:var(--ink)" id="stn"></span><button class="btn y" id="strv">اكشفي ✨</button><button class="btn v" id="stnx">العبارة التالية ⬅</button></div></div>`,init:()=>iceBreaker()});
 add({id:'s1-ex2',s:S1,k:'ex',t:'مثال 2: نظرية مركز المثلث مع معادلة',h:`
 <div class="band b-grn">مثال 2 — استعمال نظرية مركز المثلث</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">في ${M('Δ<i>JKL</i>')} إذا كان ${M('<i>PT</i> = 2')} فأوجدي ${M('<i>KP</i>')}</p>
@@ -565,6 +598,57 @@ function sumFig(k){
   const x0=Math.min(0,X[0]-r-4),y0=Math.min(0,X[1]-r-4),x1=Math.max(250,X[0]+r+4),y1=Math.max(170,X[1]+r+4);s=s.replace('viewBox="0 0 250 170"',`viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}"`)}
  return s+`<circle cx="${X[0].toFixed(1)}" cy="${X[1].toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/></svg>`}
 /* ===================== التفاعل الهندسي ===================== */
+function balanceLab(){
+ const st=$('#bal');if(!st)return;let tries=0,T=null,S=null;
+ const W=()=>st.clientWidth,H=()=>st.clientHeight;
+ function rnd(){const w=W(),h=H();for(let k=0;k<40;k++){const P=[[w*(.15+Math.random()*.25),h*(.6+Math.random()*.3)],[w*(.35+Math.random()*.3),h*(.08+Math.random()*.2)],[w*(.6+Math.random()*.3),h*(.55+Math.random()*.35)]];
+  const A=Math.abs((P[1][0]-P[0][0])*(P[2][1]-P[0][1])-(P[2][0]-P[0][0])*(P[1][1]-P[0][1]))/2;if(A>w*h*.14)return P}return[[w*.2,h*.85],[w*.45,h*.12],[w*.85,h*.8]]}
+ const G=()=>[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3];
+ function draw(show){const g=G();let sv=`<svg viewBox="0 0 ${W()} ${H()}">`;
+  sv+=`<polygon points="${T.map(p=>p.join(',')).join(' ')}" fill="#ffd36b" stroke="#ff7a00" stroke-width="5" stroke-linejoin="round"/>`;
+  if(show){T.forEach((p,i)=>{const a=T[(i+1)%3],b=T[(i+2)%3];sv+=`<line x1="${p[0]}" y1="${p[1]}" x2="${(a[0]+b[0])/2}" y2="${(a[1]+b[1])/2}" stroke="#ff2e88" stroke-width="4" stroke-dasharray="10 7"/>`});sv+=`<circle cx="${g[0]}" cy="${g[1]}" r="12" fill="#00b386" stroke="#fff" stroke-width="3"/>`}
+  if(S)sv+=`<circle cx="${S[0]}" cy="${S[1]}" r="9" fill="#1b1740"/><circle cx="${S[0]}" cy="${S[1]}" r="20" fill="none" stroke="#1b1740" stroke-width="2" stroke-dasharray="4 4"/>`;
+  sv+='</svg>';st.innerHTML=`<div class="plate" id="plate">${sv}</div>`+(S?`<svg viewBox="0 0 ${W()} ${H()}" style="pointer-events:none"><polygon points="${S[0]-9},${S[1]+14} ${S[0]+9},${S[1]+14} ${S[0]},${S[1]+2}" fill="#333"/><rect x="${S[0]-9}" y="${S[1]+14}" width="18" height="${H()}" fill="#ffcc33" stroke="#b8860b"/></svg>`:'')}
+ function tilt(){const g=G(),dx=g[0]-S[0],dy=g[1]-S[1],d=Math.hypot(dx,dy),pl=$('#plate'),m=$('#balmsg');
+  pl.style.transformOrigin=`${S[0]}px ${S[1]}px`;
+  const ok=d<18;
+  requestAnimationFrame(()=>{pl.style.transform=ok?'none':d>=90?`rotate3d(${-dy/d},${dx/d},0,70deg) translateY(${H()*.7}px) rotate(${dx>0?25:-25}deg)`:`rotate3d(${-dy/d},${dx/d},0,${Math.min(50,16+d*.4)}deg) translateY(${Math.min(50,d*.35)}px)`});
+  if(ok){m.innerHTML='🎉 <span style="color:var(--grn)">متّزن تمامًا!</span> وجدتِ نقطة الاتزان';draw(true);pl&&0}
+  else{const near=['A','B','C'][T.map(p=>Math.hypot(p[0]-g[0]-dx*0,p[1]-g[1])).indexOf(Math.min(...T.map(p=>Math.hypot(p[0]-g[0],p[1]-g[1]))))];
+   m.innerHTML=d<45?'😮 قريبة جدًا! حرّكي القلم قليلًا…':d<90?'↔️ يميل المثلث… جرّبي نقطة أخرى':'💥 سقط المثلث! ابتعدتِ عن نقطة الاتزان'}}
+ st.onpointerdown=e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)*W()/r.width,y=(e.clientY-r.top)*H()/r.height;
+  if(!inTri([x,y],T)){$('#balmsg').textContent='ضعي القلم داخل المثلث 🙂';return}
+  S=[x,y];tries++;$('#baltries').textContent=tries;draw(false);const pl=$('#plate');pl.style.transition='none';pl.style.transform='none';void pl.offsetWidth;pl.style.transition='';tilt()};
+ $('#balnew').onclick=()=>{T=rnd();S=null;tries=0;$('#baltries').textContent=0;$('#balmsg').textContent='اضغطي على أي نقطة في المثلث لتضعي رأس القلم تحتها 👆';draw(false)};
+ $('#balshow').onclick=()=>{S=G();draw(true);$('#balmsg').innerHTML='💡 نقطة الاتزان هي نقطة تلاقي <b style="color:var(--pink)">القطع المتوسطة</b> = <b style="color:var(--grn)">مركز المثلث</b>'};
+ const root=st.closest('.slide');root.querySelectorAll('.pics figure').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ T=rnd();draw(false);
+}
+function inTri(p,T){const s=(a,b,c)=>(a[0]-c[0])*(b[1]-c[1])-(b[0]-c[0])*(a[1]-c[1]);const d1=s(p,T[0],T[1]),d2=s(p,T[1],T[2]),d3=s(p,T[2],T[0]);return !((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))}
+function iceBreaker(){
+ const root=$('#slide');root.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-it]').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('[data-ip]').forEach(p=>p.hidden=p.dataset.ip!==b.dataset.it)});
+ // اصطادي المركز
+ const st=$('#ice');let T=null,done=false,gsel=board.groups[0]?board.groups[0].id:null;
+ const W=()=>st.clientWidth,H=()=>st.clientHeight;
+ function chips(){const c=$('#icegs');c.innerHTML=board.groups.length?board.groups.map(g=>`<button data-g="${esc(g.id)}" class="${g.id===gsel?'on':''}" style="background:${esc(g.color)}">${esc(g.name)}</button>`).join(''):'<span class="small">أضيفي المجموعات من 🏆 أو ⚙️ لتُحسب النقاط</span>';
+  c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gsel=b.dataset.g;chips()})}
+ function newT(){const w=W(),h=H();for(let k=0;k<40;k++){T=[[w*(.08+Math.random()*.3),h*(.55+Math.random()*.38)],[w*(.25+Math.random()*.5),h*(.06+Math.random()*.2)],[w*(.62+Math.random()*.32),h*(.45+Math.random()*.45)]];if(Math.abs((T[1][0]-T[0][0])*(T[2][1]-T[0][1])-(T[2][0]-T[0][0])*(T[1][1]-T[0][1]))/2>w*h*.16)break}done=false;
+  st.innerHTML=`<svg viewBox="0 0 ${w} ${h}"><polygon points="${T.map(p=>p.join(',')).join(' ')}" fill="#e9f6ff" stroke="#0091ff" stroke-width="5" stroke-linejoin="round"/></svg>`;$('#icemsg').textContent='🎯 اختاري المجموعة ثم اضغطي داخل المثلث'}
+ st.onpointerdown=e=>{if(done)return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)*W()/r.width,y=(e.clientY-r.top)*H()/r.height;
+  const g=[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3],d=Math.hypot(x-g[0],y-g[1]),R1=W()*.035,R2=W()*.09;done=true;
+  const pts=d<=R1?10:d<=R2?5:1;let sv=st.querySelector('svg').innerHTML;
+  T.forEach((p,i)=>{const a=T[(i+1)%3],b=T[(i+2)%3];sv+=`<line x1="${p[0]}" y1="${p[1]}" x2="${(a[0]+b[0])/2}" y2="${(a[1]+b[1])/2}" stroke="#ff2e88" stroke-width="4" stroke-dasharray="10 7"/>`});
+  sv+=`<circle cx="${g[0]}" cy="${g[1]}" r="${R2}" fill="rgba(255,208,0,.25)"/><circle cx="${g[0]}" cy="${g[1]}" r="${R1}" fill="rgba(0,179,134,.35)"/><circle cx="${g[0]}" cy="${g[1]}" r="9" fill="#00b386"/><line x1="${x}" y1="${y}" x2="${g[0]}" y2="${g[1]}" stroke="#1b1740" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">📍</text>`;
+  st.querySelector('svg').innerHTML=sv;
+  const gg=board.groups.find(z=>z.id===gsel);if(gg){board.manual[gg.id]=(+board.manual[gg.id]||0)+pts;saveBoard();renderPanel()}
+  $('#icemsg').innerHTML=(pts===10?'🎯 إصابة مباشرة!':pts===5?'👏 قريبة جدًا!':'🙂 محاولة جميلة!')+` <b style="color:var(--pink)">+${pts}</b>`+(gg?' لـ '+esc(gg.name):'')};
+ $('#icenew').onclick=newT;chips();newT();
+ // قفي أو اجلسي
+ const L=[['لكل مثلث ثلاث قطع متوسطة',1],['مركز المثلث قد يقع خارج المثلث',0],['يبعد مركز المثلث عن الرأس ثلثي طول القطعة المتوسطة',1],['القطعة المتوسطة عمودية دائمًا على الضلع المقابل',0],['مركز المثلث هو نقطة اتزانه',1],['إذا كان طول القطعة المتوسطة 12 فإن المسافة من المركز إلى المنتصف 4',1]];
+ let k=0;const show=()=>{$('#st').textContent=L[k][0];$('#st').style.background='#fff8d6';$('#stn').textContent=(k+1)+' / '+L.length};
+ $('#strv').onclick=()=>{const ok=L[k][1];$('#st').innerHTML=esc(L[k][0])+`<div style="font-size:40px;color:${ok?'var(--grn)':'var(--red)'}">${ok?'✔ صحيحة — قفي 🧍':'✖ خاطئة — اجلسي 🪑'}</div>`;$('#st').style.background=ok?'#d8fbe9':'#ffe1e1'};
+ $('#stnx').onclick=()=>{k=(k+1)%L.length;show()};show();
+}
 function triLab(id,mode){
  const svg=document.getElementById(id);let V=mode==='ortho'?[[130,360],[260,70],[500,360]]:[[80,380],[250,60],[540,370]];let stage=mode==='centroid'?4:0,drag=-1;
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],len=a=>Math.hypot(a[0],a[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
