@@ -524,7 +524,7 @@ table.t tr.hide{visibility:hidden}
   <div class="irules">
    <h3 style="margin-top:0">طريقة اللعب</h3>
    <div class="bd"><div style="background:var(--gr)">العبارة صحيحة ← قفي 🧍‍♀️</div><div style="background:var(--rd)">العبارة خاطئة ← اجلسي 🪑</div></div>
-   <ol style="margin:.4rem 0;padding-inline-start:1.3rem"><li>تظهر عبارة عن الجذر التربيعي.</li><li>لديكِ <b>5 ثوانٍ</b> للتفكير، ثم تقف أو تجلس الجميع في اللحظة نفسها.</li><li>تكشف المعلمة الإجابة، وتشرح إحدى الطالبات السبب.</li><li>المجموعة التي يصيب أكثر أفرادها تكسب نقطة.</li></ol>
+   <ol style="margin:.4rem 0;padding-inline-start:1.3rem"><li>تظهر عبارة عن مجال دالة أو مداها، من قاعدتها أو من تمثيلها البياني.</li><li>لديكِ <b>5 ثوانٍ</b> للتفكير، ثم تقف أو تجلس الجميع في اللحظة نفسها.</li><li>تكشف المعلمة الإجابة، وتشرح إحدى الطالبات السبب.</li><li>المجموعة التي يصيب أكثر أفرادها تكسب نقطة.</li></ol>
    <div class="timer" data-sec="5"></div>
   </div>
  </div>
@@ -1170,17 +1170,15 @@ function studentApp(){
 $$('.sn').forEach(i=>{if(S.nums[i.dataset.sn])i.value=S.nums[i.dataset.sn];i.addEventListener('change',()=>{S.nums[i.dataset.sn]=i.value.trim();save()})});
 /* ---------- البدء ---------- */
 /* ---------- كسر الجمود ---------- */
-if(document.getElementById('ist')){const Q=[['<span class="m"><i class="r">25</i> = 5</span>',1,'الجذر الرئيس للعدد 25 هو 5.'],
- ['<span class="m"><i class="r">−9</i></span> عدد حقيقي',0,'لا يوجد عدد حقيقي مربعه سالب.'],
- ['<span class="m"><i class="r">16</i> = ±4</span>',0,'رمز الجذر يعني الجذر الرئيس الموجب فقط: 4.'],
- ['<span class="m"><i class="r">9 + 16</i> = <i class="r">9</i> + <i class="r">16</i></span>',0,'الطرف الأيسر = 5، والأيمن = 7.'],
- ['مجال <span class="m">f(x) = <i class="r">x</i></span> هو <span class="m">x ≥ 0</span>',1,'ما تحت الجذر يجب ألا يكون سالبًا.'],
- ['<span class="m"><i class="r">0</i> = 0</span>',1,'لأن 0 × 0 = 0.'],
- ['مدى <span class="m">f(x) = −<i class="r">x</i></span> هو <span class="m">f(x) ≥ 0</span>',0,'الإشارة السالبة تقلب المنحنى، فالمدى f(x) ≤ 0.'],
- ['إذا ضاعفنا <span class="m">x</span> أربع مرات يتضاعف <span class="m"><i class="r">x</i></span> مرتين',1,'لأن √(4x) = 2√x.']];
+const GR1='<svg class="gph" style="max-width:230px;display:block;margin:.5rem auto 0" data-g=\'{"a":1,"b":1,"c":4,"k":1,"xr":[-6,6],"yr":[-2,6]}\'></svg>',GR2='<svg class="gph" style="max-width:230px;display:block;margin:.5rem auto 0" data-g=\'{"a":-1,"b":1,"c":-2,"k":3,"xr":[-2,10],"yr":[-3,5]}\'></svg>';
+if(document.getElementById('ist')){const Q=[['مجال <span class="m">f(x) = <i class="r">x − 3</i></span> هو <span class="m">x ≥ 3</span>',1,'نحل '+'<span class="m">x − 3 ≥ 0</span>'+' فنحصل على '+'<span class="m">x ≥ 3</span>'+'.'],
+ ['مدى <span class="m">f(x) = −2<i class="r">x − 1</i></span> هو <span class="m">f(x) ≥ 0</span>',0,'المعامل '+'<span class="m">−2</span>'+' سالب فيتجه المنحنى للأسفل، والمدى '+'<span class="m">f(x) ≤ 0</span>'+'.'],
+ ['مجال الدالة الممثلة <span class="m">x ≥ −4</span> ومداها <span class="m">y ≥ 1</span>'+GR1,1,'نقطة البداية '+'<span class="m">(−4, 1)</span>'+' والمنحنى يتجه يمينًا وللأعلى.'],
+ ['مدى الدالة الممثلة هو <span class="m">y ≥ 3</span>'+GR2,0,'المنحنى يبدأ من '+'<span class="m">(2, 3)</span>'+' ويتجه للأسفل، فالمدى '+'<span class="m">y ≤ 3</span>'+'.'],
+ ['مجال <span class="m">f(x) = <i class="r">x + 5</i></span> هو <span class="m">x ≥ 5</span>',0,'نحل '+'<span class="m">x + 5 ≥ 0</span>'+' فنحصل على '+'<span class="m">x ≥ −5</span>'+'.']];
  let k=0;const st=$('#ist'),qn=$('#iqn'),rs=$('#ires');
- const paint=()=>{const q=Q[k];qn.textContent='العبارة '+(k+1)+' من '+Q.length;st.innerHTML=q[0];texAll(st);rs.hidden=true;rs.className='res'};
- $('#ishow').onclick=()=>{const q=Q[k];rs.className='res '+(q[1]?'t':'f');rs.innerHTML=(q[1]?'✔ صحيحة: قفي':'✘ خاطئة: اجلسي')+'<div style="font-size:1rem;font-weight:700;margin-top:.3rem">'+q[2]+'</div>';rs.hidden=false};
+ const paint=()=>{const q=Q[k];qn.textContent='العبارة '+(k+1)+' من '+Q.length;st.innerHTML=q[0];texAll(st);renderG(st);rs.hidden=true;rs.className='res'};
+ $('#ishow').onclick=()=>{const q=Q[k];rs.className='res '+(q[1]?'t':'f');rs.innerHTML=(q[1]?'✔ صحيحة: قفي':'✘ خاطئة: اجلسي')+'<div style="font-size:1rem;font-weight:700;margin-top:.3rem">'+q[2]+'</div>';texAll(rs);rs.hidden=false};
  $('#inext').onclick=()=>{k=(k+1)%Q.length;paint()};$('#iprev').onclick=()=>{k=(k-1+Q.length)%Q.length;paint()};paint();}
 texAll(document);
 if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
