@@ -137,6 +137,11 @@ textarea.inp{min-height:110px}
 .ice-tabs button{background:#f1edff;color:var(--ink)}.ice-tabs button.on{background:var(--vio);color:#fff}
 .gchips{display:flex;gap:8px;flex-wrap:wrap}.gchips button{color:#fff;opacity:.55}.gchips button.on{opacity:1;outline:4px solid var(--ink)}
 .stmt{font-size:34px;font-weight:900;text-align:center;padding:26px;border-radius:24px;background:#fff8d6;border:4px solid #ffe27a;min-height:150px;display:grid;place-items:center}
+.vidgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@container (max-width:700px){.vidgrid{grid-template-columns:minmax(0,1fr)}}
+.vframe{position:relative;padding-top:177.7%;border-radius:20px;overflow:hidden;background:#000;max-height:70vh}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vq{margin:12px 0 0;padding-inline-start:28px;font-size:24px}.vq li{margin-bottom:10px;background:#f4f1ff;border-radius:14px;padding:8px 12px}
 .vid{border:4px dashed var(--sky);border-radius:22px;padding:16px;background:#ecfbff}
 .vid video{width:100%;border-radius:14px;max-height:420px;background:#000}
 
@@ -260,6 +265,7 @@ function wireMcq(root){root.querySelectorAll('.mcq').forEach(m=>{const t=TQ[m.da
 /* ===================== الأنشطة (للباركود وصفحة الطالبة) ===================== */
 const ACTS={
  mem1:'شريط الذكريات: مراجعة المنصفات في المثلث',
+ vid1:'أشاهد وأدوّن: الفرق بين القطعة المتوسطة والارتفاع',
  c1:'تحقق من فهمك 1: في ΔABC إذا كان FC = 15 فأوجدي FQ و QC',
  c2:'تحقق من فهمك 2: في ΔJKL إذا كان RP = 3.5 , JP = 9 فأوجدي PL و PS',
  d1:'التعليم المتمايز (الحصة 1): اختاري مستواكِ وحلّي',
@@ -369,7 +375,22 @@ ${ans('<div class="box p big">كلها في <b>حالة اتزان</b>! ولكل
 <div class="row" style="margin:8px 0"><span class="chip" style="background:var(--vio)">المحاولات: <b id="baltries">0</b></span></div>
 <div class="row"><button class="btn o" id="balnew">🔺 مثلث جديد</button><button class="btn g" id="balshow">💡 أين نقطة الاتزان؟</button></div>
 <p class="small">جرّبي يدويًا: قصّي مثلثًا من الكرتون وحاولي موازنته على رأس قلم، ثم ارسمي قطعه المتوسطة… ماذا تلاحظين؟</p></div></div>
-<div style="margin-top:16px">${video('v1')}</div>`,init:()=>balanceLab()});
+`,init:()=>balanceLab()});
+
+add({id:'s1-vid',s:S1,k:'hook',t:'أشاهد وأدوّن: الفرق بين القطعة المتوسطة والارتفاع',act:'vid1',h:`
+<div class="band b-sky">🎬 استراتيجية أشاهد وأدوّن</div>
+<div class="vidgrid">
+<div class="vbox"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/wTxM6DQk2i4?rel=0" title="الفرق بين القطعة المتوسطة والارتفاع في المثلث" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<a class="btn w" style="display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:8px" href="https://youtube.com/shorts/wTxM6DQk2i4" target="_blank" rel="noopener">▶ افتحي الفيديو في يوتيوب</a></div>
+<div>
+<div class="strat"><b style="color:var(--pink)">📝 أشاهد وأدوّن:</b><div style="font-size:21px">① اقرئي الأسئلة قبل المشاهدة ② دوّني إجاباتكِ أثناء المشاهدة ③ قارني ملاحظاتكِ مع زميلتكِ ④ أرسلي إجاباتكِ بالباركود</div></div>
+<ol class="vq">
+<li>إلى أين تصل <b style="color:var(--pink)">القطعة المتوسطة</b> في المثلث؟ ${ans('<b>إلى منتصف الضلع المقابل للرأس</b>، فتقسمه إلى جزأين متطابقين.')}</li>
+<li>ما الزاوية التي يصنعها <b style="color:var(--grn)">الارتفاع</b> مع الضلع المقابل؟ ${ans('<b>زاوية قائمة (90°)</b>؛ الارتفاع عمودي على المستقيم الذي يحوي الضلع المقابل.')}</li>
+<li>هل تقسم القطعة المتوسطة الضلع المقابل دائمًا إلى نصفين؟ وهل يفعل الارتفاع ذلك؟ ${ans('القطعة المتوسطة <b>نعم دائمًا</b>، أما الارتفاع <b>فليس بالضرورة</b>.')}</li>
+<li>أكملي: وجه الاختلاف بينهما هو أن القطعة المتوسطة تهتم بـ …… والارتفاع يهتم بـ …… ${ans('القطعة المتوسطة تهتم بـ <b>المنتصف</b>، والارتفاع يهتم بـ <b>التعامد</b>.')}</li>
+<li>🤔 متى تكون القطعة المتوسطة نفسها ارتفاعًا؟ ${ans('عندما تُرسم من رأس المثلث المتطابق الضلعين إلى القاعدة، وفي المثلث المتطابق الأضلاع من أي رأس.')}</li>
+</ol></div></div>`});
 
 add({id:'s1-link',s:S1,k:'hook',t:'الربط بالحياة والوطن والمواد الأخرى',h:`
 <div class="band b-grn">🔗 الربط</div>
