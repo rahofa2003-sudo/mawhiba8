@@ -692,7 +692,8 @@ table.t tr.hide{visibility:hidden}
 </section>
 
 <style>
-#tlog{display:grid;gap:.3rem;max-height:12rem;overflow:auto;margin-top:.5rem}
+#tlog{display:grid;gap:.3rem;max-height:12rem;overflow:auto;margin-top:.5rem;font-size:1.1rem}
+.tkey{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem;font-size:.85rem}.tkey i{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;vertical-align:middle}
 #tlog div{background:var(--card);border-radius:10px;padding:.2rem .6rem;border-inline-start:6px solid var(--c)}
 .tester svg{cursor:crosshair}
 </style>
@@ -708,9 +709,10 @@ table.t tr.hide{visibility:hidden}
    <div class="st"><b>الخطوة 4:</b> المتباينة «<span class="m">y</span> أقل من»، فنظلّل المنطقة <b>تحت</b> الحد وضمن المجال.</div>
    <div class="st" style="--c:var(--pk)"><b>الخطوة 5 · تحقّق:</b> نختار نقطة في المنطقة المظللة، مثل <span class="m">(7, −5)</span>:<br><span class="m">−5 &lt; <i class="r">7 − 4</i> − 6 = <i class="r">3</i> − 6 ≈ −4.27</span> ✓</div>
    <button class="btn g nx">الخطوة التالية</button>
-   <div class="box" style="margin-top:.8rem;border-color:var(--yl)"><b>جرّبي بنفسك:</b> بعد اكتمال الرسم، اضغطي على أي نقطة في الشبكة لنختبر هل تحقق المتباينة.<div id="tlog"></div></div>
   </div>
-  <div class="tester" data-g='{"a":1,"b":1,"c":-4,"k":-6,"xr":[-1,11],"yr":[-10,2],"in":"lt"}'></div>
+  <div><div class="tester" data-g='{"a":1,"b":1,"c":-4,"k":-6,"xr":[-1,11],"yr":[-10,2],"in":"lt"}'></div>
+   <div class="tkey"><span><i style="background:#1f9d55"></i> نقطة في منطقة الحل</span><span><i style="background:#e85d04"></i> نقطة ليست في منطقة الحل</span></div>
+   <div class="box" style="margin:.6rem auto 0;max-width:580px;border-color:var(--yl)"><b>التحقق الحسابي · جرّبي بنفسك:</b> بعد اكتمال الرسم، اضغطي على أي نقطة في الشبكة لنختبر هل تحقق المتباينة.<div id="tlog"></div></div></div>
  </div>
 </section>
 
@@ -1011,17 +1013,18 @@ $$('.bld').forEach(b=>{const c=JSON.parse(b.dataset.g),rows=JSON.parse(b.dataset
  const loop=now=>{if(cur==='s5'&&!still){const a=24*Math.cos(2*Math.PI*((now-t0)/1000)/T);arm.setAttribute('transform','rotate('+a+' 200 26)')}requestAnimationFrame(loop)};requestAnimationFrame(loop);}
 
 /* ---------- اختبار النقاط (مثال 4) ---------- */
-$$('.tester').forEach(b=>{const c=JSON.parse(b.dataset.g);b.innerHTML='<svg class="gph" style="max-width:520px"></svg>';const svg=$('svg',b);const tested=[];const sl=b.closest('.slide');let stg=0;
+$$('.tester').forEach(b=>{const c=JSON.parse(b.dataset.g);b.innerHTML='<svg class="gph" style="max-width:430px;display:block;margin:auto"></svg>';const svg=$('svg',b);const tested=[];const sl=b.closest('.slide');let stg=0;
  const pts=[[4,-6],[5,-5],[8,-4]];
- const draw=()=>{const cfg=Object.assign({},c,{noCurve:stg<2,noShade:stg<4,dom:stg===3,pts:stg>=5?[[7,-5]]:[]});const g=graph(svg,cfg);
+ const draw=()=>{const cfg=Object.assign({},c,{noCurve:stg<2,noShade:stg<4,dom:stg===3,pts:[]});const g=graph(svg,cfg);
+  if(stg>=5){mk('circle',{cx:g.sx(7),cy:g.sy(-5),r:8,fill:'#1f9d55',stroke:'#fff','stroke-width':2},svg);const tt=mk('text',{x:g.sx(7)+10,y:g.sy(-5)-10,'font-size':15,fill:'#1f9d55','font-weight':700,direction:'ltr'},svg);tt.textContent='(7, −5)'}
   if(stg>=1&&stg<4)pts.forEach(p=>mk('circle',{cx:g.sx(p[0]),cy:g.sy(p[1]),r:7,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg));
   if(stg>=2&&stg<4){const t=mk('text',{x:g.sx(10),y:g.sy(-2.2),'text-anchor':'end','font-size':17,fill:'#1e74ff','font-weight':700,'font-family':'STIX Two Text,serif',direction:'ltr'},svg);t.textContent='y = √(x − 4) − 6'}
-  tested.forEach(p=>mk('circle',{cx:g.sx(p.x),cy:g.sy(p.y),r:8,fill:p.ok?'#16b06b':'#ef2d4a',stroke:'#fff','stroke-width':2},svg));return g};let g=draw();
+  tested.forEach(p=>mk('circle',{cx:g.sx(p.x),cy:g.sy(p.y),r:8,fill:p.ok?'#1f9d55':'#e85d04',stroke:'#fff','stroke-width':2},svg));return g};let g=draw();
  $('.nx',sl).addEventListener('click',()=>setTimeout(()=>{stg=$$('.st.on',sl).length;g=draw()},0));
  svg.addEventListener('click',e=>{if(stg<4)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
   const x=Math.round(c.xr[0]+(q.x-g.P)/(g.W-2*g.P)*(c.xr[1]-c.xr[0])),y=Math.round(c.yr[0]+(g.H-g.P-q.y)/(g.H-2*g.P)*(c.yr[1]-c.yr[0]));
   const inD=c.b*x+c.c>=0;const fv=inD?g.f(x):NaN;const ok=inD&&y<fv;tested.push({x,y,ok});g=draw();
-  const row=document.createElement('div');row.style.setProperty('--c',ok?'var(--gr)':'var(--rd)');
+  const row=document.createElement('div');row.style.setProperty('--c',ok?'#1f9d55':'#e85d04');
   const n=v=>String(v).replace('-','−');const m=document.createElement('span');m.className='m';
   m.textContent='('+n(x)+', '+n(y)+')'+(inD?':  '+n(y)+' < '+n(fv.toFixed(2)):'');row.append(m,document.createTextNode(inD?(ok?'  ✓ تحقق المتباينة':'  ✗ لا تحقق المتباينة'):'  خارج المجال ✗'));
   $('#tlog').prepend(row)});});
