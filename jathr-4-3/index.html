@@ -26,6 +26,18 @@ h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
 .r::before{content:"√";position:absolute;left:-.62em;top:-.12em;font-size:1.05em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="compactHdr">
+.chk,.ass{margin-bottom:.45rem;padding:.3rem .9rem;flex-wrap:nowrap}
+.chk h2,.ass h2{white-space:nowrap}
+.hd-in{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;flex-wrap:wrap}
+.hd-in .strat{background:#fff;color:#333;border-width:2px;padding:.15rem .7rem;font-size:.95rem}
+.hd-in .note{color:#fff;font-size:.9rem;margin:0;opacity:.95}
+.hd-in .chip{margin:0}
+.hd-in [data-rand]{margin:0!important;min-height:36px;padding:.15rem .8rem}
+.hd-in .note{font-size:.85rem;flex:1 1 18rem}
+.slide:has(.hd-in){padding-top:10px}
+.slide .act p.big:first-child,.slide .act .c2a p.big{margin-top:.2rem}
+</style>
 </head>
 <body>
 
@@ -1183,6 +1195,16 @@ if(document.getElementById('ist')){const Q=[['مجال <span class="m">f(x) = <i
 texAll(document);
 if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
 }
+</script>
+<script>
+(function(){document.querySelectorAll('.slide').forEach(function(sl){
+ var h=sl.querySelector('.chk,.ass');if(!h)return;
+ var box=document.createElement('div');box.className='hd-in';
+ h.querySelectorAll(':scope>.chip').forEach(function(c){box.appendChild(c)});
+ var n=h.nextElementSibling;
+ while(n&&(n.classList.contains('strat')||(n.tagName==='P'&&n.classList.contains('note'))||n.hasAttribute('data-rand'))){var nx=n.nextElementSibling;box.appendChild(n);n=nx;}
+ if(box.children.length)h.appendChild(box);
+});})();
 </script>
 </body>
 </html>
