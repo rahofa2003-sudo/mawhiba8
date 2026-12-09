@@ -27,6 +27,18 @@ h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
 .r[data-n]::after{content:attr(data-n);position:absolute;left:-.75em;top:-.45em;font-size:.55em}.ab{font-style:normal}.ab::before,.ab::after{content:"|"}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="compactHdr">
+.chk,.ass{margin-bottom:.45rem;padding:.3rem .9rem;flex-wrap:nowrap}
+.chk h2,.ass h2{white-space:nowrap}
+.hd-in{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;flex-wrap:wrap}
+.hd-in .strat{background:#fff;color:#333;border-width:2px;padding:.15rem .7rem;font-size:.95rem}
+.hd-in .note{color:#fff;font-size:.9rem;margin:0;opacity:.95}
+.hd-in .chip{margin:0}
+.hd-in [data-rand]{margin:0!important;min-height:36px;padding:.15rem .8rem}
+.hd-in .note{font-size:.85rem;flex:1 1 18rem}
+.slide:has(.hd-in){padding-top:10px}
+.slide .act p.big:first-child,.slide .act .c2a p.big{margin-top:.2rem}
+</style>
 </head>
 <body>
 
@@ -276,6 +288,21 @@ table.t tr.hide{visibility:hidden}
 </style>
 <style>.lv .sn{width:3.2rem;font:inherit;font-size:1.2rem;text-align:center;border:3px solid var(--c);border-radius:12px;background:var(--bg);color:var(--c);padding:0}</style>
 <!-- ================= الصفحة الرئيسية ================= -->
+<style>
+.slide{padding-top:clamp(8px,1vw,16px)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-bottom:.6rem}
+.intro .chk,.intro .ass{margin:0;padding:.15rem .8rem;border-radius:14px}
+.intro .chk h2,.intro .ass h2{font-size:1.3rem}
+.intro .strat{padding:.15rem .7rem}
+.intro .note{margin:0}
+.intro .btn{min-height:40px;padding:.2rem .8rem}
+.intro .timer .tv{font-size:1.15rem}.intro .timer button{min-height:34px}
+.intro .ins{font-size:1.3rem;margin-inline-start:auto}
+.lbl2{font-weight:900;color:var(--c);font-family:sans-serif}
+.herom{display:grid;place-items:center;color:#fff;font-size:5.2rem}.herom .katex .sqrt>.root{color:#ffc21a}
+#radk{display:grid;place-items:center;font-size:5.5rem;min-height:12rem;direction:ltr}
+.fsb{background:var(--tq);color:#fff;font-size:1.3rem}
+</style>
 <section class="slide on" id="home" data-t="الصفحة الرئيسية">
  <div class="hero">
   <div>
@@ -284,12 +311,7 @@ table.t tr.hide{visibility:hidden}
    <div style="font-size:1.1rem">nth Root</div>
    <div style="margin-top:.6rem;font-weight:700">إعداد المعلمة: هند العديني</div>
   </div>
-  <svg viewBox="0 0 320 200" aria-hidden="true">
-   <g stroke="#ffffff40" stroke-width="1"><path d="M20 20V180M60 20V180M100 20V180M140 20V180M180 20V180M220 20V180M260 20V180M300 20V180M20 20H300M20 60H300M20 100H300M20 140H300M20 180H300"/></g>
-   <path d="M60 118 L82 106 L112 168 L150 34 H292" fill="none" stroke="#ffc21a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-   <text x="70" y="88" font-family="STIX Two Text,serif" font-style="italic" font-size="44" fill="#fff" font-weight="700">n</text>
-   <text x="170" y="138" font-family="STIX Two Text,serif" font-style="italic" font-size="78" fill="#fff" font-weight="700">a</text>
-  </svg>
+  <div class="herom" aria-hidden="true"><span class="m"><i class="r" data-n="n">a</i></span></div>
  </div>
  <div class="jhome"></div>
  <div class="tools">
@@ -411,9 +433,11 @@ table.t tr.hide{visibility:hidden}
   </div>
   <div class="rbc" style="--c:var(--vi)">
    <div class="rbh">ثانيًا: الربط بالدين</div>
-   <div class="ayah">﴿وَكُلُّ شَيْءٍ عِندَهُ بِمِقْدَارٍ﴾<small>سورة الرعد، الآية 8</small></div>
-   <p><b>الربط:</b> كل شيء في خلق الله بقدر محسوب. وفي الرياضيات أيضًا: لكل جذر دليل يحدد نوعه، ولكل عدد جذوره المحددة بدقة.</p>
-   <p>نتعلم من ذلك الدقة والإتقان في الحساب وفي أعمالنا.</p>
+   <div class="ayah">﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنبُلَةٍ مِّائَةُ حَبَّةٍ﴾<small>سورة البقرة، الآية 261</small></div>
+   <p><b>الربط:</b> فضل الله واسع، يضاعف أجر الصدقة أضعافًا كثيرة. والمضاعفة بضرب العدد في نفسه مرارًا هي <b>القوى</b>، والعملية العكسية لها هي <b>الجذر النوني</b>.</p>
+   <p>عدد ضُرب في نفسه 3 مرات فكان الناتج <span class="m">343</span>، فما العدد؟</p>
+   <button class="btn v rev">الإجابة</button>
+   <div class="ans" hidden><span class="m"><i class="r" data-n="3">343</i> = 7</span>، لأن <span class="m">7 · 7 · 7 = 343</span>، والعدد 7 هو عدد السنابل في الآية.</div>
   </div>
   <div class="rbc" style="--c:var(--gr)">
    <div class="rbh">ثالثًا: الربط بالوطن ورؤية 2030</div>
@@ -438,8 +462,7 @@ table.t tr.hide{visibility:hidden}
 .pbtn button{border:4px solid var(--c);background:var(--card);border-radius:16px;padding:.35rem .9rem;font-weight:900;cursor:pointer;min-height:44px;color:var(--ink)}
 .pbtn button.on{background:var(--c);color:#fff}
 #rad svg{width:100%;max-height:230px;direction:ltr}
-#rad text{fill:var(--ink)}#rad path{stroke:var(--ink);fill:none}
-#rad path.lit{stroke:#e8157f}#rad text.lit{fill:#e8157f}
+
 #pexp{min-height:3rem;margin-top:.6rem;font-size:1.15rem}
 </style>
 <section class="slide" id="s7" data-p="1" data-t="تبسيط الجذور: الجذر النوني وأجزاؤه" data-c="var(--tq)">
@@ -459,11 +482,7 @@ table.t tr.hide{visibility:hidden}
    <div class="pbtn"><button style="--c:var(--pk)" data-part="s">رمز الجذر</button><button style="--c:var(--tq)" data-part="n">الدليل</button><button style="--c:var(--or)" data-part="a">ما تحت الجذر</button></div>
    <div id="pexp" class="note"></div>
   </div>
-  <div id="rad"><svg viewBox="0 0 320 170" aria-label="أجزاء الجذر: الدليل n، رمز الجذر، ما تحت الجذر 81">
-   <path data-p="s" class="hl" d="M40 105 L58 96 L82 150 L112 30 H300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-   <text data-p="n" class="hl" x="48" y="82" font-family="STIX Two Text,serif" font-style="italic" font-size="40" font-weight="700">n</text>
-   <text data-p="a" class="hl" x="130" y="142" font-family="STIX Two Text,serif" font-size="98" font-weight="700">81</text>
-  </svg></div>
+  <div id="rad"><div id="radk"></div></div>
  </div>
 </section>
 
@@ -580,12 +599,8 @@ table.t tr.hide{visibility:hidden}
 
 <section class="slide" id="s12" data-p="1" data-t="تحقق من فهمك 1" data-c="var(--pk)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 1</h2></div>
-  <div class="strat">الاستراتيجية: الرؤوس المرقّمة</div>
-  <p class="note">كل عضو في المجموعة يأخذ رقمًا، تحلّ المجموعة معًا، ثم تختار المعلمة رقمًا عشوائيًا لتشرح صاحبته الحل.</p>
-  <button class="btn y" data-rand="4" style="margin:.3rem 0">اختيار رقم عشوائي: <b class="rn">؟</b></button>
+  <div class="intro"><div class="chk"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 1</h2></div><span class="strat">الاستراتيجية: الرؤوس المرقّمة</span><span class="note">تحلّ المجموعة معًا، ثم تشرح صاحبة الرقم المختار.</span><button class="btn y" data-rand="4">رقم عشوائي: <b class="rn">؟</b></button><b class="ins">بسّطي كلًّا مما يأتي:</b></div>
   <div class="act" data-id="c1"><div>
-   <p class="big">بسّطي كلًّا مما يأتي:</p>
    <div class="prob"><div style="font-size:1.6rem"><span class="lbl">1A</span><span class="m"><i class="r" data-n="3">8x<sup>6</sup></i></span></div><div style="font-size:1.6rem"><span class="lbl">1B</span><span class="m">−<i class="r">(y + 7)<sup>16</sup></i></span></div></div>
    <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
    <div class="ans" hidden>
@@ -625,11 +640,8 @@ table.t tr.hide{visibility:hidden}
 
 <section class="slide" id="s15" data-p="1" data-t="تحقق من فهمك 2" data-c="var(--pk)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 2</h2></div>
-  <div class="strat">الاستراتيجية: أعواد المثلجات (اختيار عشوائي للطالبة)</div>
-  <p class="note">تحلّ الجميع، ثم تُسحب عصا باسم طالبة لتعرض حلها وتشرح متى تحتاج القيمة المطلقة.</p>
+  <div class="intro"><div class="chk"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 2</h2></div><span class="strat">الاستراتيجية: أعواد المثلجات</span><span class="note">تُسحب عصا باسم طالبة لتعرض حلها.</span><b class="ins">بسّطي كلًّا مما يأتي:</b></div>
   <div class="act" data-id="c2"><div>
-   <p class="big">بسّطي كلًّا مما يأتي:</p>
    <div class="prob"><div style="font-size:1.6rem"><span class="lbl">2A</span><span class="m"><i class="r">36y<sup>6</sup></i></span></div><div style="font-size:1.6rem"><span class="lbl">2B</span><span class="m"><i class="r" data-n="4">16(x − 3)<sup>12</sup></i></span></div></div>
    <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
    <div class="ans" hidden>
@@ -671,7 +683,7 @@ table.t tr.hide{visibility:hidden}
    <div class="pane on"><p class="big" style="margin:.2rem 0">قدّري عدد الحوادث الشهرية على طريق ما، إذا عُلم أن 1000 دراجة تمرّ خلاله كل شهر.</p><div class="steps">
     <div class="st"><b>نعوّض</b> <span class="m">b = 1000</span>: <span class="m">c = <i class="r" data-n="5">1000<sup>2</sup></i></span></div>
     <div class="st"><span class="m">c = <i class="r" data-n="5">1000000</i></span></div>
-    <div class="st"><b>بالحاسبة:</b> <span class="calc">5 ˣ√ 1000000 = 15.85</span></div>
+    <div class="st"><b>بالحاسبة:</b> <span class="calc"><span class="m"><i class="r" data-n="5">1000000</i> = 15.85</span></span></div>
     <div class="st" style="--c:var(--pk)"><span class="m">c ≈ 15.85 ≈ 16</span> حادثًا تقريبًا كل شهر.</div>
     <button class="btn g nx">الخطوة التالية</button></div></div>
    <div class="pane"><p class="big" style="margin:.2rem 0">إذا كان عدد الحوادث المسجلة على طريق ما في أحد الأشهر 21 حادثًا، فقدّري عدد الدراجات التي مرّت في الطريق خلال ذلك الشهر.</p><div class="steps">
@@ -693,10 +705,7 @@ table.t tr.hide{visibility:hidden}
 
 <section class="slide" id="s17" data-p="1" data-t="تحقق من فهمك 3" data-c="var(--pk)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 3</h2></div>
-  <div class="strat">الاستراتيجية: فكّري، اكتبي، ناقشي زميلتك، شاركي الجميع</div>
-  <p class="note">الزمن 7 دقائق: فكّري وحدك، اكتبي حلك، ناقشيه مع زميلتك، ثم شاركي الجميع. صوّري الحل وأرسليه عبر الرمز.</p>
-  <div><span class="timer" data-sec="420"></span></div>
+  <div class="intro"><div class="chk"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#e8157f" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 3</h2></div><span class="strat">فكّري، اكتبي، ناقشي زميلتك، شاركي الجميع</span><span class="timer" data-sec="420"></span><b class="ins">حلّي المسألتين:</b></div>
   <div class="act" data-id="c3"><div>
    <div class="prob" style="grid-template-columns:1fr">
     <div><span class="lbl">3A</span><b style="color:var(--tq)">قياس:</b> يمكن إيجاد مساحة سطح كرة إذا عُلم حجمها، باستعمال الدالة <span class="m">S = <i class="r" data-n="3">36πV<sup>2</sup></i></span>، حيث <span class="m">V</span> تمثل حجم الكرة. أوجدي مساحة سطح كرة حجمها <span class="m">200 in<sup>3</sup></span>.</div>
@@ -713,41 +722,34 @@ table.t tr.hide{visibility:hidden}
  </div></div>
 </section>
 
-<section class="slide" id="s18" data-p="1" data-t="التعليم المتمايز: مستويات متدرجة" data-c="var(--vi)">
+<section class="slide" id="s18" data-p="1" data-t="التعليم المتمايز: مستويات متدرجة من تأكد" data-c="var(--vi)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="hd"><span class="tag" style="background:var(--vi)">التعليم المتمايز</span><h2>اختاري مستواكِ وابدئي!</h2></div>
-  <div class="strat">الاستراتيجية: المهام المتدرجة (تدرّج مستويات التفكير)</div>
-  <p class="note">كل مستوى يحقق نقاطًا أكثر: الأساسي 1، المتوسط 2، المتقدم 3.</p>
+  <div class="intro"><span class="tag" style="background:var(--vi)">التعليم المتمايز</span><span class="strat">المهام المتدرجة · من تمارين «تأكد»</span><span class="note">الأساسي 1 نقطة، المتوسط 2، المتقدم 3.</span><b class="ins">اختاري مستواكِ وبسّطي:</b></div>
   <div class="act" data-id="d1"><div class="dif">
-   <div class="lv" style="--c:var(--gr)"><h3>المستوى الأساسي</h3><div class="lvl">تذكّر وتطبيق مباشر</div><div class="pq">أوجدي قيمة كلٍّ مما يأتي: <span class="m"><i class="r" data-n="4">81</i></span> ، <span class="m"><i class="r" data-n="3">−27x<sup>3</sup></i></span></div><button class="btn g rev">الحل</button><div class="ans" hidden><span class="m"><i class="r" data-n="4">81</i> = <i class="r" data-n="4">3<sup>4</sup></i> = 3</span><br><span class="m"><i class="r" data-n="3">−27x<sup>3</sup></i> = <i class="r" data-n="3">(−3x)<sup>3</sup></i> = −3x</span></div></div>
-   <div class="lv" style="--c:var(--or)"><h3>المستوى المتوسط</h3><div class="lvl">تطبيق بخطوات</div><div class="pq">بسّطي: <span class="m"><i class="r">121x<sup>4</sup>y<sup>6</sup></i></span></div><button class="btn o rev">الحل</button><div class="ans" hidden><span class="m"><i class="r">(11x<sup>2</sup>y<sup>3</sup>)<sup>2</sup></i> = 11x<sup>2</sup><i class="ab">y<sup>3</sup></i></span><br>(الأس 2 زوجي فلا نحتاج القيمة المطلقة لـ <span class="m">x<sup>2</sup></span>، والأس 3 فردي فنحتاجها لـ <span class="m">y<sup>3</sup></span>)</div></div>
-   <div class="lv" style="--c:var(--pk)"><h3>المستوى المتقدم</h3><div class="lvl">تحليل وتبرير</div><div class="pq">بسّطي <span class="m"><i class="r" data-n="6">729x<sup>12</sup>y<sup>18</sup></i></span>، ثم فسّري: لماذا نضع القيمة المطلقة على أحد المتغيرين فقط؟</div><button class="btn p rev">الحل</button><div class="ans" hidden><span class="m">729 = 3<sup>6</sup></span>، <span class="m"><i class="r" data-n="6">(3x<sup>2</sup>y<sup>3</sup>)<sup>6</sup></i> = 3x<sup>2</sup><i class="ab">y<sup>3</sup></i></span><br>لأن <span class="m">x<sup>2</sup></span> لا يكون سالبًا أبدًا، أما <span class="m">y<sup>3</sup></span> فقد يكون سالبًا، والدليل 6 زوجي فيجب أن يكون الناتج غير سالب.</div></div>
+   <div class="lv" style="--c:var(--gr)"><h3>المستوى الأساسي</h3><div class="lvl">تأكد 5 و 1</div><div class="pq"><span class="lbl2">5)</span> <span class="m"><i class="r" data-n="3">−125</i></span><br><span class="lbl2">1)</span> <span class="m">±<i class="r">100y<sup>8</sup></i></span></div><button class="btn g rev">الحل</button><div class="ans" hidden><b>5)</b> <span class="m"><i class="r" data-n="3">(−5)<sup>3</sup></i> = −5</span><br><b>1)</b> <span class="m">±<i class="r">(10y<sup>4</sup>)<sup>2</sup></i> = ±10y<sup>4</sup></span></div></div>
+   <div class="lv" style="--c:var(--or)"><h3>المستوى المتوسط</h3><div class="lvl">تأكد 2 و 3</div><div class="pq"><span class="lbl2">2)</span> <span class="m">−<i class="r">49u<sup>8</sup>v<sup>12</sup></i></span><br><span class="lbl2">3)</span> <span class="m"><i class="r">(y − 6)<sup>8</sup></i></span></div><button class="btn o rev">الحل</button><div class="ans" hidden><b>2)</b> <span class="m">−<i class="r">(7u<sup>4</sup>v<sup>6</sup>)<sup>2</sup></i> = −7u<sup>4</sup>v<sup>6</sup></span><br><b>3)</b> <span class="m"><i class="r">[(y − 6)<sup>4</sup>]<sup>2</sup></i> = (y − 6)<sup>4</sup></span> (الأس 4 زوجي فلا نحتاج القيمة المطلقة)</div></div>
+   <div class="lv" style="--c:var(--pk)"><h3>المستوى المتقدم</h3><div class="lvl">تأكد 4 و 6</div><div class="pq"><span class="lbl2">4)</span> <span class="m"><i class="r" data-n="4">16g<sup>16</sup>h<sup>24</sup></i></span><br><span class="lbl2">6)</span> <span class="m"><i class="r" data-n="6">64(2y + 1)<sup>18</sup></i></span><br>ثم فسّري: لماذا احتجتِ القيمة المطلقة في أحدهما فقط؟</div><button class="btn p rev">الحل</button><div class="ans" hidden><b>4)</b> <span class="m"><i class="r" data-n="4">(2g<sup>4</sup>h<sup>6</sup>)<sup>4</sup></i> = 2g<sup>4</sup>h<sup>6</sup></span><br><b>6)</b> <span class="m"><i class="r" data-n="6">[2(2y + 1)<sup>3</sup>]<sup>6</sup></i> = 2<i class="ab">(2y + 1)<sup>3</sup></i></span><br>في 6 أسّ الناتج 3 فردي والدليل 6 زوجي، فقد يكون الناتج سالبًا لولا القيمة المطلقة. أما في 4 فالأسس زوجية.</div></div>
   </div></div>
  </div></div>
 </section>
 
 <section class="slide" id="s19" data-p="1" data-t="التقويم الفردي: تأكد" data-c="var(--rd)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="ass"><h2>التقويم الفردي · تأكد</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي</span></div>
-  <div class="strat">الاستراتيجية: بطاقة الخروج (تحلّ كل طالبة منفردة)</div>
-  <div style="margin:.4rem 0"><span class="timer" data-sec="600"></span></div>
+  <div class="intro"><div class="ass"><h2>التقويم الفردي</h2></div><span class="strat">بطاقة الخروج · فردي</span><span class="timer" data-sec="600"></span><b class="ins">بسّطي كلًّا مما يأتي:</b></div>
   <div class="act" data-id="t1"><div>
-   <p><b>بسّطي كلًّا مما يأتي:</b></p>
-   <div class="tk"><div><span class="lbl">1</span><span class="m">±<i class="r">100y<sup>8</sup></i></span></div><div><span class="lbl">2</span><span class="m">−<i class="r">49u<sup>8</sup>v<sup>12</sup></i></span></div><div><span class="lbl">3</span><span class="m"><i class="r">(y − 6)<sup>8</sup></i></span></div><div><span class="lbl">4</span><span class="m"><i class="r" data-n="4">16g<sup>16</sup>h<sup>24</sup></i></span></div><div><span class="lbl">5</span><span class="m"><i class="r" data-n="3">−125</i></span></div><div><span class="lbl">6</span><span class="m"><i class="r" data-n="6">64(2y + 1)<sup>18</sup></i></span></div></div>
-   <p><b>بسّطي كلًّا مما يأتي:</b></p>
    <div class="tk"><div><span class="lbl">31</span><span class="m"><i class="r">196c<sup>6</sup>d<sup>4</sup></i></span></div><div><span class="lbl">32</span><span class="m"><i class="r" data-n="3">−27a<sup>15</sup>b<sup>9</sup></i></span></div><div><span class="lbl">33</span><span class="m"><i class="r" data-n="3">64(x + y)<sup>6</sup></i></span></div></div>
    <button class="btn r2 rev" style="margin-top:.8rem">إظهار الحلول</button>
    <div class="ans" hidden>
-    <b>1)</b> <span class="m">±10y<sup>4</sup></span> · <b>2)</b> <span class="m">−7u<sup>4</sup>v<sup>6</sup></span> · <b>3)</b> <span class="m">(y − 6)<sup>4</sup></span><br>
-    <b>4)</b> <span class="m">2g<sup>4</sup>h<sup>6</sup></span> · <b>5)</b> <span class="m">−5</span> · <b>6)</b> <span class="m">2<i class="ab">(2y + 1)<sup>3</sup></i></span><br>
-    <b>31)</b> <span class="m">14<i class="ab">c<sup>3</sup></i>d<sup>2</sup></span> · <b>32)</b> <span class="m">−3a<sup>5</sup>b<sup>3</sup></span> · <b>33)</b> <span class="m">4(x + y)<sup>2</sup></span></div>
+    <b>31)</b> <span class="m"><i class="r">(14c<sup>3</sup>d<sup>2</sup>)<sup>2</sup></i> = 14<i class="ab">c<sup>3</sup></i>d<sup>2</sup></span><br>
+    <b>32)</b> <span class="m"><i class="r" data-n="3">(−3a<sup>5</sup>b<sup>3</sup>)<sup>3</sup></i> = −3a<sup>5</sup>b<sup>3</sup></span><br>
+    <b>33)</b> <span class="m"><i class="r" data-n="3">[4(x + y)<sup>2</sup>]<sup>3</sup></i> = 4(x + y)<sup>2</sup></span></div>
   </div></div>
  </div></div>
 </section>
 
 <section class="slide" id="s20" data-p="1" data-t="التقويم الختامي" data-c="var(--rd)">
  <div class="withlb"><aside class="lb"></aside><div>
-  <div class="ass"><h2>التقويم الختامي</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي · استراتيجية التصويت 👍👎</span></div>
+  <div class="intro"><div class="ass"><h2>التقويم الختامي</h2></div><span class="strat">فردي · استراتيجية التصويت 👍👎</span></div>
   <div class="cols">
    <div class="box" style="border-color:var(--vi)"><span class="tag" style="background:var(--vi)">مهارات التفكير العليا</span>
     <p class="big" style="margin-top:.6rem"><b>تبرير:</b> هل العبارة <span class="m"><i class="r" data-n="n">x<sup>n</sup></i> = x</span> صحيحة <b>دائمًا</b> أم <b>أحيانًا</b> أم <b>غير صحيحة أبدًا</b>؟ برّري إجابتك بمثال.</p>
@@ -983,7 +985,13 @@ $$('.bld').forEach(b=>{const c=JSON.parse(b.dataset.g),rows=JSON.parse(b.dataset
 {const rows=$$('#ptab tr.hide'),b=$('#prow');let n=0;
  b.onclick=()=>{if(n>=rows.length){rows.forEach(r=>r.classList.add('hide'));n=0;b.textContent='اكشفي الصف التالي';return}rows[n++].classList.remove('hide');if(n>=rows.length)b.textContent='إعادة'};
  const EXP={s:'<b style="color:var(--pk)">رمز الجذر</b> <span dir="ltr">(radical sign)</span>: الإشارة √ التي تدل على عملية إيجاد الجذر.',n:'<b style="color:var(--tq)">الدليل</b> <span dir="ltr">(index)</span>: العدد الصغير n، يحدد نوع الجذر (تربيعي 2، تكعيبي 3، رابع 4…). إذا لم يُكتب فهو 2.',a:'<b style="color:var(--or)">ما تحت الجذر</b> <span dir="ltr">(radicand)</span>: العدد أو العبارة المكتوبة تحت رمز الجذر، وهنا 81.'};
- $$('[data-part]').forEach(x=>x.onclick=()=>{const p=x.dataset.part;$$('[data-part]').forEach(y=>y.classList.toggle('on',y===x));$$('#rad [data-p]').forEach(e=>e.classList.toggle('lit',e.dataset.p===p));$('#pexp').innerHTML=EXP[p];$('#pexp').classList.remove('note')});}
+ const hex=()=>{const m=getComputedStyle(document.body).color.match(/\d+/g)||[29,26,44];return '#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('')};
+ const rad=p=>{const k=hex(),P='#e8157f',c=(q,x)=>'\\color{'+(p===q?P:k)+'}{'+x+'}';const tex='\\color{'+(p==='s'?P:k)+'}{\\sqrt['+c('n','n')+']{'+c('a','81')+'}}';if(window.katex)$('#radk').innerHTML=katex.renderToString(tex,{throwOnError:false})};rad('');
+ $$('[data-part]').forEach(x=>x.onclick=()=>{const p=x.dataset.part;$$('[data-part]').forEach(y=>y.classList.toggle('on',y===x));rad(p);$('#pexp').innerHTML=EXP[p];$('#pexp').classList.remove('note')});}
+/* ---------- ملء الشاشة ---------- */
+{const fb=document.createElement('button');fb.className='navb fsb';fb.id='fsBtn';const lab=()=>{fb.textContent=document.fullscreenElement?'🗗':'⛶';fb.title=fb.ariaLabel=document.fullscreenElement?'خروج من ملء الشاشة':'ملء الشاشة'};lab();
+ fb.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){}};
+ document.addEventListener('fullscreenchange',lab);$('#top').insertBefore(fb,$('#lbBtn'));}
 
 /* ---------- مستكشف الجذر النوني الحقيقي ---------- */
 {const NS_=[2,3,4,5,6],AS=[-125,-64,-32,-27,-16,-8,-1,0,1,8,16,27,32,64,81,125,625];let n=3,a=8;
@@ -1194,6 +1202,16 @@ if(document.getElementById('ist')){const Q=[['<span class="m"><i class="r" data-
 texAll(document);
 if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
 }
+</script>
+<script>
+(function(){document.querySelectorAll('.slide').forEach(function(sl){
+ var h=sl.querySelector('.chk,.ass');if(!h)return;
+ var box=document.createElement('div');box.className='hd-in';
+ h.querySelectorAll(':scope>.chip').forEach(function(c){box.appendChild(c)});
+ var n=h.nextElementSibling;
+ while(n&&(n.classList.contains('strat')||(n.tagName==='P'&&n.classList.contains('note'))||n.hasAttribute('data-rand'))){var nx=n.nextElementSibling;box.appendChild(n);n=nx;}
+ if(box.children.length)h.appendChild(box);
+});})();
 </script>
 </body>
 </html>
