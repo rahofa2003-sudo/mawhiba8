@@ -163,6 +163,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .done{text-align:center;background:#eaf7ef;border:2px solid var(--ok);border-radius:18px;padding:26px 18px}
 .done .ckm{width:70px;height:70px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
 .err{color:var(--cor);font-weight:700}
+.ex{font-size:.62em;line-height:0;vertical-align:super;font-weight:800;margin:0 .06em;direction:ltr;unicode-bidi:isolate}.pw{display:inline-block;direction:ltr;unicode-bidi:isolate}.pw .ex{margin:0 .08em 0 0}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -2679,7 +2680,26 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const md = s => s.replace(/\[\[(.+?)\]\]/g, '<span class="m">$1</span>');
 const fx = (n, d = 2) => { const v = Math.round(n * 10 ** d) / 10 ** d; return String(v); };
 const html = (el, s) => { el.innerHTML = s; arTree(el); };
+const EXD = { '²': '٢', '³': '٣' };
+function exTree(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest('script,style,.raw,textarea') && /[²³]/.test(n.nodeValue) ? 1 : 2 });
+  const hits = []; let n; while ((n = w.nextNode())) hits.push(n);
+  for (const t of hits) {
+    const par = t.parentElement, svg = par instanceof SVGElement; let ltr = false; try { ltr = !svg && getComputedStyle(par).direction === 'ltr'; } catch (e) {}
+    const f = document.createDocumentFragment(); let rest = t.nodeValue, m;
+    const re = /(\([^()]*\)|[0-9٠-٩.٫]+|[\u0600-\u06FFA-Za-zπ]+)?([²³])/;
+    while ((m = re.exec(rest))) {
+      if (m.index) f.append(rest.slice(0, m.index));
+      const base = m[1] || '', d = EXD[m[2]];
+      if (svg) { if (base) f.append(base); const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); ts.setAttribute('baseline-shift', 'super'); ts.setAttribute('font-size', '70%'); ts.textContent = d; f.append(ts); }
+      else { const sp = document.createElement('sup'); sp.className = 'ex'; sp.textContent = d; if (base && ltr) { const w2 = document.createElement('span'); w2.className = 'pw'; w2.append(sp, base); f.append(w2); } else { if (base) f.append(base); f.append(sp); } }
+      rest = rest.slice(m.index + m[0].length);
+    }
+    if (rest) f.append(rest); t.replaceWith(f);
+  }
+}
 function arTree(root) {
+  exTree(root);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('script,style,.raw') ? 2 : 1 });
   let n; const pis = [];
   while ((n = w.nextNode())) { if (/[0-9]/.test(n.nodeValue)) n.nodeValue = ar(n.nodeValue); if (n.nodeValue.includes('π') && !(n.parentElement instanceof SVGElement) && !n.parentElement.classList.contains('pi')) pis.push(n); }
