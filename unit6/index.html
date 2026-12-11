@@ -3252,7 +3252,7 @@ function deck() {
 
   /* ---- activities: QR + live list on every activity slide ---- */
   const panelHtml = A => `<div class="panel" data-act="${A.id}">
-      <div class="card qrbox"><b style="font-size:19px">امسحي الرمز وأرسلي حلّك</b><div class="qr" data-aq="${A.id}"></div><div class="lnk raw" data-al="${A.id}"></div></div>
+      <div class="card qrbox"><button class="btn cor" data-open style="font-size:20px;padding:10px 18px;width:100%">📤 افتحي النشاط للطالبات</button><div class="note" data-ostat style="margin-top:6px;font-size:15px">تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول</div></div>
       <div class="bars" hidden></div>
       <div class="live"><span data-cnt>٠</span> <span class="note" data-st></span></div>
       <div class="subs"></div>
@@ -3424,7 +3424,10 @@ function deck() {
     $('[data-sol]', P).addEventListener('click', () => { sl.classList.toggle('sol'); $('[data-sol]', P).textContent = sl.classList.contains('sol') ? 'إخفاء الحل النموذجي' : 'الحل النموذجي'; });
   });
   function paintQR() {
-    for (const A of ACTS) { $(`[data-aq="${A.id}"]`).innerHTML = qrSvg(aLink(A)); $(`[data-al="${A.id}"]`).textContent = aLink(A).replace(/^https?:\/\//, ''); }
+    const OPN = window.__u6open || (window.__u6open = {}); try { Object.assign(OPN, JSON.parse(sessionStorage.getItem('u6.open.' + session) || '{}')); } catch (e) {}
+    const paintOpen = () => { for (const A of ACTS) { const p = $(`.panel[data-act="${A.id}"]`); if (!p) continue; const bt = p.querySelector('[data-open]'), st = p.querySelector('[data-ostat]'); const on = !!OPN[A.id]; bt.textContent = on ? '✅ النشاط مفتوح عند الطالبات — اضغطي للإغلاق' : '📤 افتحي النشاط للطالبات'; bt.classList.toggle('alt', on); st.textContent = on ? 'تستطيع الطالبات الآن إرسال حلولهن' : 'تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول'; } };
+    if (!window.__u6ol) window.__u6ol = document.addEventListener('click', e => { const bt = e.target.closest('[data-open]'); if (!bt) return; const id = bt.closest('.panel').dataset.act; OPN[id] = !OPN[id]; try { sessionStorage.setItem('u6.open.' + session, JSON.stringify(OPN)); } catch (x) {} paintOpen(); });
+    paintOpen();
   }
   paintQR();
 
@@ -3445,7 +3448,7 @@ function deck() {
   $('#conn').hidden = false; $('#toLb').hidden = false;
   JoinKit.teacher({ topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
     mount: b => { b.classList.add('ib'); b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap'; $('#bar').insertBefore(b, $('#toLb')); },
-    cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A ? A.id : ''; },
+    cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A && window.__u6open && window.__u6open[A.id] ? A.id : ''; },
     closed: () => Object.keys(closed).filter(k => closed[k]) });
   paintAll(); start();
   window.__u6 = { get subs() { return subs; }, set subs(v) { subs = v; paintAll(); }, closed, paintAll };
