@@ -167,6 +167,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .row>.col:has(.steps){flex:1.9!important;min-width:0}.row>.fig{flex:1!important}.quiz .row>.col{order:1}.quiz .row>.panel{order:2}.quiz .row>.fig{order:3}.quiz.sol .steps li{font-size:23px;padding-top:7px;padding-bottom:7px;line-height:1.45}.quiz.sol .steps ol{gap:6px}
 [data-k=ex4b] .steps li{font-size:20.5px;padding-top:5px;padding-bottom:5px;line-height:1.4}[data-k=ex4b] .steps ol{gap:5px}
 #cirOv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s;pointer-events:none}#cirOv.on{opacity:1}
+.cs1 svg{width:100%;max-width:215px;height:auto;max-height:215px}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -280,7 +281,7 @@ body.stu{overflow:auto;background:var(--bg)}
   <p class="q">٤. (طريقة ثانية) الأجزاء الزرقاء في الدائرة الوسطى = <b>مساحة الدائرة − مساحة المربع</b> المرسوم داخلها. أوجد مساحة الأجزاء الزرقاء كلها.</p>
   <div class="row">
     <div class="col"><div class="steps" data-steps="ex4b"></div></div>
-    <div class="fig"><div style="position:relative;width:min(100%,400px)"><img src="design.png" alt="التصميم" style="width:100%;display:block">
+    <div class="fig" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div data-fig="CirSq" class="cs1"></div><div style="position:relative;width:min(100%,300px)"><img src="design.png" alt="التصميم" style="width:100%;display:block">
       <svg id="cirOv" viewBox="0 0 259 250" aria-hidden="true"><circle cx="120" cy="108" r="46" fill="rgba(255,208,0,.28)" stroke="#e8590c" stroke-width="3"/>
       <g fill="rgba(255,122,0,.3)" stroke="#e8590c" stroke-width="3"><path d="M74,62 A46,46 0 0 1 166,62 Z"/><path d="M166,62 A46,46 0 0 1 166,154 Z"/><path d="M166,154 A46,46 0 0 1 74,154 Z"/><path d="M74,154 A46,46 0 0 1 74,62 Z"/></g>
       <g font-family="Tajawal,sans-serif" font-weight="800" font-size="20" fill="#7a2e00" text-anchor="middle"><text x="120" y="115">١ دائرة</text><text x="120" y="48">½</text><text x="188" y="114">½</text><text x="120" y="182">½</text><text x="52" y="114">½</text></g></svg></div></div>
