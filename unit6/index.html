@@ -120,7 +120,7 @@ h2{margin:0;font-size:34px;line-height:1.15}
 .opt .L{width:34px;height:34px;border-radius:50%;background:#1d4f66;color:#fff;display:grid;place-items:center;font:800 18px/1 Tajawal,sans-serif;flex:none;direction:ltr}
 .opt.right{border-color:var(--ok);background:#eaf7ef}.opt.right .L{background:var(--ok)}
 .opt.sel{border-color:var(--teal);background:var(--teal2)}
-.panel{width:390px;flex:none;display:flex;flex-direction:column;gap:12px}
+.panel{width:210px;flex:none;display:flex;flex-direction:column;gap:8px}.panel .qrbox{padding:6px;border-radius:12px}.panel [data-ostat]{display:none}.panel .btn,.panel [data-open]{font-size:15px!important;padding:6px 10px!important;min-height:0}.panel .live{font-size:16px}.panel .sub,.panel .subs{font-size:14px}
 .panel .qr{width:250px;align-self:center}
 .live{font-size:22px;font-weight:800;text-align:center}
 .bars{display:flex;flex-direction:column;gap:6px}
@@ -3425,7 +3425,7 @@ function deck() {
   });
   function paintQR() {
     const OPN = window.__u6open || (window.__u6open = {}); try { Object.assign(OPN, JSON.parse(sessionStorage.getItem('u6.open.' + session) || '{}')); } catch (e) {}
-    const paintOpen = () => { for (const A of ACTS) { const p = $(`.panel[data-act="${A.id}"]`); if (!p) continue; const bt = p.querySelector('[data-open]'), st = p.querySelector('[data-ostat]'); const on = !!OPN[A.id]; bt.textContent = on ? '✅ النشاط مفتوح عند الطالبات — اضغطي للإغلاق' : '📤 افتحي النشاط للطالبات'; bt.classList.toggle('alt', on); st.textContent = on ? 'تستطيع الطالبات الآن إرسال حلولهن' : 'تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول'; } };
+    const paintOpen = () => { for (const A of ACTS) { const p = $(`.panel[data-act="${A.id}"]`); if (!p) continue; const bt = p.querySelector('[data-open]'), st = p.querySelector('[data-ostat]'); const on = !!OPN[A.id]; bt.textContent = on ? '✅ مفتوح عند الطالبات — إغلاق' : '📤 افتحي النشاط للطالبات'; bt.classList.toggle('alt', on); st.textContent = on ? 'تستطيع الطالبات الآن إرسال حلولهن' : 'تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول'; } };
     if (!window.__u6ol) window.__u6ol = document.addEventListener('click', e => { const bt = e.target.closest('[data-open]'); if (!bt) return; const id = bt.closest('.panel').dataset.act; OPN[id] = !OPN[id]; try { sessionStorage.setItem('u6.open.' + session, JSON.stringify(OPN)); } catch (x) {} paintOpen(); });
     paintOpen();
   }
