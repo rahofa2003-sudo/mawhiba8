@@ -61,18 +61,19 @@
         joined.set(m.d, String(m.n || '').slice(0, 40)); paint();
       };
     }
+    var pst = null;
     function state() { return JSON.stringify({ s: sess(), a: cfg.cur() || '', cl: cfg.closed() || [] }); }
     async function publish(stt) {
       var m = JSON.parse(stt);
-      try { var r = await fetch(NTFY + cfg.topic(m.s) + '-c?message=' + encodeURIComponent('C:' + b64e(stt)), { method: 'POST' }); if (r.ok) last = stt; else lastFail = Date.now(); }
-      catch (e) { lastFail = Date.now(); }
+      try { var r = await fetch(NTFY + cfg.topic(m.s) + '-c?message=' + encodeURIComponent('C:' + b64e(stt)), { method: 'POST' }); if (r.ok) { last = stt; pst = { ok: true, t: Date.now(), a: m.a }; } else { lastFail = Date.now(); pst = { ok: false, code: r.status, t: Date.now() }; } }
+      catch (e) { lastFail = Date.now(); pst = { ok: false, code: 0, t: Date.now() }; }
     }
     function tick() {
       listen(); var s = state();
       if (s !== last && !busy && Date.now() - lastFail > 6000) { busy = true; publish(s).then(function () { busy = false; }, function () { busy = false; }); }
     }
     setInterval(tick, 700); tick();
-    return { count: function () { return joined.size; }, open: function () { btn.click(); } };
+    return { count: function () { return joined.size; }, open: function () { btn.click(); }, status: function () { return pst; } };
   }
 
   /* ------------- student ------------- */
