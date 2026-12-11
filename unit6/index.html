@@ -86,7 +86,7 @@ h2{margin:0;font-size:34px;line-height:1.15}
 /* steps */
 .steps{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}
 .steps ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;overflow:auto;flex:1}
-.steps li{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 14px 9px 14px;font-size:19px;line-height:1.55;position:relative;padding-inline-start:52px}
+.steps li{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px 10px 14px;font-size:25px;line-height:1.55;position:relative;padding-inline-start:52px}
 .steps li.show{display:block;animation:fi .3s ease}
 .steps li.cur{border-color:var(--teal);box-shadow:0 4px 0 var(--teal2)}
 .steps li::before{content:attr(data-n);position:absolute;inset-inline-start:12px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-weight:800;font-size:16px}
@@ -3252,7 +3252,7 @@ function deck() {
 
   /* ---- activities: QR + live list on every activity slide ---- */
   const panelHtml = A => `<div class="panel" data-act="${A.id}">
-      <div class="card qrbox"><button class="btn cor" data-open style="font-size:20px;padding:10px 18px;width:100%">📤 افتحي النشاط للطالبات</button><div class="note" data-ostat style="margin-top:6px;font-size:15px">تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول</div></div>
+      
       <div class="bars" hidden></div>
       <div class="live"><span data-cnt>٠</span> <span class="note" data-st></span></div>
       <div class="subs"></div>
@@ -3269,7 +3269,7 @@ function deck() {
         <div class="solv"><div class="steps" data-qsteps="${qi}"></div></div>
         ${Q.fig === 'Tank' ? `<div class="sl solonly"><span>أنزل المتوازي</span><input type="range" class="tankR" min="0" max="100" value="0"><output></output></div>` : ''}
       </div>
-      <div class="fig" style="flex:1">${FIG[Q.fig]()}</div>
+      <div class="fig" style="flex:1.7">${FIG[Q.fig]()}</div>
       ${panelHtml(A)}
     </div>`;
     arTree(sl);
@@ -3357,7 +3357,7 @@ function deck() {
       sl.classList.toggle('closed', isC);
       $('[data-cnt]', P).textContent = ar(list.length) + (list.length === 1 ? ' حل وصل' : ' حلول وصلت');
       $('[data-st]', P).textContent = isC ? '· الاستقبال مغلق' : '';
-      $('.qrbox', P).hidden = isC;
+      { const qb = $('.qrbox', P); if (qb) qb.hidden = isC; }
       $('[data-close]', P).textContent = isC ? 'إعادة فتح الاستقبال' : 'إنهاء الاستقبال وعرض الحلول';
       const rows = [...list].sort((a, b) => pts.get(b.d) - pts.get(a.d) || a.t - b.t);
       html($('.subs', P), rows.map((x, i) => `<div class="sr"><span class="rk">${i + 1}</span><span class="nm">${esc(x.n)}</span><b>${pts.get(x.d)}</b></div>`).join('') || '<div class="note" style="text-align:center">بانتظار أول حل…</div>');
@@ -3424,11 +3424,6 @@ function deck() {
     $('[data-sol]', P).addEventListener('click', () => { sl.classList.toggle('sol'); $('[data-sol]', P).textContent = sl.classList.contains('sol') ? 'إخفاء الحل النموذجي' : 'الحل النموذجي'; });
   });
   function paintQR() {
-    const OPN = window.__u6open || (window.__u6open = {}); try { Object.assign(OPN, JSON.parse(sessionStorage.getItem('u6.open.' + session) || '{}')); } catch (e) {}
-    const paintOpen = () => { for (const A of ACTS) { const p = $(`.panel[data-act="${A.id}"]`); if (!p) continue; const bt = p.querySelector('[data-open]'), st = p.querySelector('[data-ostat]'); const on = !!OPN[A.id]; bt.textContent = on ? '✅ مفتوح عند الطالبات — إغلاق' : '📤 افتحي النشاط للطالبات'; bt.classList.toggle('alt', on); st.textContent = on ? 'تستطيع الطالبات الآن إرسال حلولهن' : 'تظهر المسألة عند الطالبات اللاتي دخلن بالباركود الأول'; } };
-    if (!window.__u6ol) window.__u6ol = document.addEventListener('click', e => { const bt = e.target.closest('[data-open]'); if (!bt) return; const id = bt.closest('.panel').dataset.act; OPN[id] = !OPN[id]; try { sessionStorage.setItem('u6.open.' + session, JSON.stringify(OPN)); } catch (x) {} paintOpen(); });
-    paintOpen();
-    if (!window.__u6st) window.__u6st = setInterval(() => { const jk = window.__jk, st = jk && jk.status && jk.status(); $$('.panel [data-ostat]').forEach(el => { const id = el.closest('.panel').dataset.act; if (!OPN[id]) return; const sl = slideOf[id]; if (!sl || !sl.classList.contains('on')) return; if (!st) el.textContent = 'جارٍ إرسال النشاط للطالبات…'; else if (st.ok && st.a === id) el.textContent = '✔ وصل النشاط للطالبات ' + new Date(st.t).toLocaleTimeString('ar-SA'); else if (!st.ok) el.textContent = '⚠ تعذّر الإرسال (' + (st.code || 'لا اتصال') + ') — سأعيد المحاولة'; else el.textContent = 'جارٍ إرسال النشاط…'; }); }, 1000);
   }
   paintQR();
 
@@ -3449,11 +3444,22 @@ function deck() {
   $('#conn').hidden = false; $('#toLb').hidden = false;
   window.__jk = JoinKit.teacher({ topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
     mount: b => { b.classList.add('ib'); b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap'; $('#bar').insertBefore(b, $('#toLb')); },
-    cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A && window.__u6open && window.__u6open[A.id] ? A.id : ''; },
+    cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A ? A.id : ''; },
     closed: () => Object.keys(closed).filter(k => closed[k]) });
   paintAll(); start();
   window.__u6 = { get subs() { return subs; }, set subs(v) { subs = v; paintAll(); }, closed, paintAll };
 
+  /* ---- small per-activity QR icon in the top bar ---- */
+  const aqb = document.createElement('button'); aqb.id = 'aqb'; aqb.className = 'ib'; aqb.hidden = true; aqb.textContent = '📱 رمز النشاط'; aqb.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap';
+  $('#bar').insertBefore(aqb, $('#toLb'));
+  const aqo = document.createElement('div'); aqo.id = 'aqo'; aqo.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center';
+  aqo.innerHTML = '<div style="background:#fff;border-radius:22px;padding:22px 26px;text-align:center;width:min(380px,92vw);direction:rtl"><b style="font-size:22px">امسحي الرمز وأرسلي حلّك</b><div id="aqq" style="width:300px;max-width:100%;margin:12px auto"></div><div id="aql" dir="ltr" style="font-size:13px;color:#5b6b73;word-break:break-all"></div><button class="btn cor" id="aqx" style="margin-top:12px">إغلاق</button></div>';
+  document.body.appendChild(aqo);
+  const curAct = () => { const sl = $('.slide.on'); return ACTS.find(a => slideOf[a.id] === sl); };
+  function updAq() { aqb.hidden = !curAct(); if (aqb.hidden) aqo.style.display = 'none'; }
+  aqb.onclick = () => { const A = curAct(); if (!A) return; $('#aqq').innerHTML = qrSvg(aLink(A)); $('#aql').textContent = aLink(A).replace(/^https?:\/\//, ''); aqo.style.display = 'flex'; };
+  $('#aqx').onclick = () => { aqo.style.display = 'none'; };
+  aqo.addEventListener('click', e => { if (e.target === aqo) aqo.style.display = 'none'; });
   /* ---- navigation ---- */
   const slides = $$('.slide');
   let cur = 0;
@@ -3462,6 +3468,7 @@ function deck() {
     slides.forEach((s, j) => s.classList.toggle('on', j === cur));
     $('#cnt').textContent = ar(`${cur + 1} / ${slides.length}`);
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === slides.length - 1;
+    try { updAq(); } catch (e) {}
     try { if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {}
   };
   window.__goSlide = go;
