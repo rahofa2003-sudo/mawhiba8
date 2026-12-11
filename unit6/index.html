@@ -165,6 +165,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .err{color:var(--cor);font-weight:700}
 .ex{font-size:.62em;line-height:0;vertical-align:super;font-weight:800;margin:0 .06em;direction:ltr;unicode-bidi:isolate}.pw{display:inline-block;direction:ltr;unicode-bidi:isolate}.pw .ex{margin:0 .08em 0 0}
 .row>.col:has(.steps){flex:1.9!important;min-width:0}.row>.fig{flex:1!important}.quiz .row>.col{order:1}.quiz .row>.panel{order:2}.quiz .row>.fig{order:3}.quiz.sol .steps li{font-size:23px;padding-top:7px;padding-bottom:7px;line-height:1.45}.quiz.sol .steps ol{gap:6px}
+[data-k=ex4b] .steps li{font-size:20.5px;padding-top:5px;padding-bottom:5px;line-height:1.4}[data-k=ex4b] .steps ol{gap:5px}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -269,6 +270,16 @@ body.stu{overflow:auto;background:var(--bg)}
   <div class="row">
     <div class="col"><div class="steps" data-steps="ex4"></div></div>
     <div class="fig" style="grid-template-columns:1fr 150px;gap:14px"><div data-fig="Design"></div><div><div data-fig="PieceA"></div><div class="card" style="text-align:center;margin-top:10px"><div class="note">عدد الأجزاء</div><div class="big" id="segCnt">0</div></div></div></div>
+  </div>
+</section>
+
+<!-- 9b ex4 second method -->
+<section class="slide" data-k="ex4b">
+  <div class="hd"><div class="a"><b>النشاط الأول</b><span>مساحات أشكال تتضمّن دوائر</span></div><div class="e">Areas of shapes involving circles</div></div>
+  <p class="q">٤. (طريقة ثانية) الأجزاء الزرقاء في الدائرة الوسطى = <b>مساحة الدائرة − مساحة المربع</b> المرسوم داخلها. أوجد مساحة الأجزاء الزرقاء كلها.</p>
+  <div class="row">
+    <div class="col"><div class="steps" data-steps="ex4b"></div></div>
+    <div class="fig" data-fig="CirSq"></div>
   </div>
 </section>
 
@@ -2688,7 +2699,7 @@ function exTree(root) {
   for (const t of hits) {
     const par = t.parentElement, svg = par instanceof SVGElement; let ltr = false; try { ltr = !svg && getComputedStyle(par).direction === 'ltr'; } catch (e) {}
     const f = document.createDocumentFragment(); let rest = t.nodeValue, m;
-    const re = /(\([^()]*\)|[0-9٠-٩.٫]+|[\u0600-\u06FFA-Za-zπ]+)?([²³])/;
+    const re = /(\([^()]*\)|[0-9٠-٩.٫]+|[\u0600-\u06FFA-Za-zط]+)?([²³])/;
     while ((m = re.exec(rest))) {
       if (m.index) f.append(rest.slice(0, m.index));
       const base = m[1] || '', d = EXD[m[2]];
@@ -2702,9 +2713,8 @@ function exTree(root) {
 function arTree(root) {
   exTree(root);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('script,style,.raw') ? 2 : 1 });
-  let n; const pis = [];
-  while ((n = w.nextNode())) { if (/[0-9]/.test(n.nodeValue)) n.nodeValue = ar(n.nodeValue); if (n.nodeValue.includes('π') && !(n.parentElement instanceof SVGElement) && !n.parentElement.classList.contains('pi')) pis.push(n); }
-  for (const t of pis) { const f = document.createDocumentFragment(); t.nodeValue.split('π').forEach((part, i) => { if (i) { const e = document.createElement('i'); e.className = 'pi'; e.textContent = 'π'; f.append(e); } if (part) f.append(part); }); t.replaceWith(f); }
+  let n;
+  while ((n = w.nextNode())) { if (/[0-9]/.test(n.nodeValue)) n.nodeValue = ar(n.nodeValue); if (n.nodeValue.includes('π')) n.nodeValue = n.nodeValue.replace(/π/g, 'ط'); }
 }
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -2832,6 +2842,14 @@ FIG.Design = () => {
   return `<svg viewBox="-96 -96 192 222" width="420">${arrow}<style>.seg{cursor:pointer}.seg.c path{fill:#1b6e8f}.seg:focus{outline:none}.seg:focus-visible path{stroke:#12313f;stroke-width:2.5}</style>${segs}${lines}
   <line x1="-88" y1="104" x2="88" y2="104" stroke="#12313f" stroke-width="1.4" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="0" y="122" font-size="13" ${TXT} fill="#12313f" text-anchor="middle">40 سم</text></svg>`;
 };
+FIG.CirSq = () => `<svg viewBox="-110 -105 220 235" width="360"><circle r="90" fill="#fff" stroke="#9aa" stroke-width="1.6"/>
+  ${[[90,0,0,-90],[0,-90,-90,0],[-90,0,0,90],[0,90,90,0]].map(q => `<path d="M${q[0]},${q[1]} A90,90 0 0 0 ${q[2]},${q[3]} Z" fill="#6cc8f2" stroke="#1b6e8f" stroke-width="1.2"/>`).join('')}
+  <path d="M90,0 L0,-90 L-90,0 L0,90Z" fill="none" stroke="#12313f" stroke-width="2"/>
+  <line x1="-90" y1="0" x2="90" y2="0" stroke="#d6336c" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="0" y1="0" x2="0" y2="-90" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="0" y="-8" font-size="15" ${TXT} fill="#d6336c" text-anchor="middle">٢٠ سم</text>
+  <text x="6" y="-42" font-size="14" ${TXT} fill="#2b8a3e">نق = ١٠</text>
+  <text x="0" y="118" font-size="14" ${TXT} fill="#12313f" text-anchor="middle">قطر المربع = قطر الدائرة = ٢٠ سم</text></svg>`;
 FIG.PieceA = () => `<svg viewBox="-16 -10 150 150" width="150">
   <path d="M0,120 L0,0 A120,120 0 0 1 120,120Z" fill="#fff" stroke="#9aa"/><path d="M0,0 A120,120 0 0 1 120,120Z" fill="#6fcbef" stroke="#4aa8cf" stroke-width="2"/><line x1="0" y1="0" x2="120" y2="120" stroke="#777"/>
   <path d="M0,108 h12 v12" fill="none" stroke="#333"/><text x="72" y="52" font-size="18" ${TXT} fill="#12313f">أ</text>
@@ -2911,10 +2929,10 @@ FIG.Solids = () => `<svg viewBox="0 0 420 300" width="460">
 
 /* ================= questions ================= */
 const QS = [
-  { id: 'q1', fig: 'Q1', text: 'في الشكل، طول ضلع المربع ١٢ سم، وأنصاف الدوائر متطابقة. ما مساحة المنطقة المظلّلة؟', opts: ['96 − π', '96 − 12π', '96 − 16π', '96 − 20π', '96 − 24π'], ans: 1,
-    steps: [{ t: 'مساحة المربع = [[12 × 12 = 144]] سم²' }, { t: 'قطر كل نصف دائرة = [[12 ÷ 3 = 4]] إذن [[نق = 2]]. ارتفاع المثلث = [[12 − 2 − 2 = 8]]', hl: ['tri'] }, { t: 'مساحة المثلث = [[½ × 12 × 8 = 48]] سم²', hl: ['tri'] }, { t: 'أنصاف الدوائر الستة = [[6 × ½ × π × 2² = 12π]]', hl: ['semi'] }, { t: 'المظلّل = [[144 − 48 − 12π = 96 − 12π]] سم² ← الإجابة B', fin: 1 }] },
-  { id: 'q2', fig: 'Circles8', text: 'يبيّن الشكل ثماني دوائر متطابقة تقع مراكزها على أضلاع مربع طول ضلعه ٢٠ سم. ما مساحة الجزء المظلّل (الأحمر)؟', opts: ['400 − 25π', '400 − 50π', '400 − 75π', '400 − 100π', '400 − 200π'], ans: 2,
-    steps: [{ t: 'على كل ضلع ثلاث دوائر متماسّة: [[2 × نق × 2 = 20]] ← [[نق = 5]] سم' }, { t: 'دوائر الأركان الأربع: يقع ربع كل منها داخل المربع ← [[4 × ¼ = 1]] دائرة', hl: ['cq'] }, { t: 'دوائر منتصف الأضلاع الأربع: يقع نصف كل منها داخل المربع ← [[4 × ½ = 2]] دائرة', hl: ['ch'] }, { t: 'داخل المربع ما يعادل ٣ دوائر: [[3 × π × 5² = 75π]]', hl: ['cq', 'ch'] }, { t: 'المظلّل = [[20² − 75π = 400 − 75π ≈ 164.4]] سم² ← الإجابة C', fin: 1 }] },
+  { id: 'q1', fig: 'Q1', text: 'في الشكل، طول ضلع المربع ١٢ سم، وأنصاف الدوائر متطابقة. ما مساحة المنطقة المظلّلة؟', opts: ['96 − ط', '96 − 12ط', '96 − 16ط', '96 − 20ط', '96 − 24ط'], ans: 1,
+    steps: [{ t: 'مساحة المربع = [[12 × 12 = 144]] سم²' }, { t: 'قطر كل نصف دائرة = [[12 ÷ 3 = 4]] إذن [[نق = 2]]. ارتفاع المثلث = [[12 − 2 − 2 = 8]]', hl: ['tri'] }, { t: 'مساحة المثلث = [[½ × 12 × 8 = 48]] سم²', hl: ['tri'] }, { t: 'أنصاف الدوائر الستة = [[6 × ½ × ط × 2² = 12ط]]', hl: ['semi'] }, { t: 'المظلّل = [[144 − 48 − 12ط = 96 − 12ط]] سم² ← الإجابة B', fin: 1 }] },
+  { id: 'q2', fig: 'Circles8', text: 'يبيّن الشكل ثماني دوائر متطابقة تقع مراكزها على أضلاع مربع طول ضلعه ٢٠ سم. ما مساحة الجزء المظلّل (الأحمر)؟', opts: ['400 − 25ط', '400 − 50ط', '400 − 75ط', '400 − 100ط', '400 − 200ط'], ans: 2,
+    steps: [{ t: 'على كل ضلع ثلاث دوائر متماسّة: [[2 × نق × 2 = 20]] ← [[نق = 5]] سم' }, { t: 'دوائر الأركان الأربع: يقع ربع كل منها داخل المربع ← [[4 × ¼ = 1]] دائرة', hl: ['cq'] }, { t: 'دوائر منتصف الأضلاع الأربع: يقع نصف كل منها داخل المربع ← [[4 × ½ = 2]] دائرة', hl: ['ch'] }, { t: 'داخل المربع ما يعادل ٣ دوائر: [[3 × ط × 5² = 75ط]]', hl: ['cq', 'ch'] }, { t: 'المظلّل = [[20² − 75ط = 400 − 75ط ≈ 164.4]] سم² ← الإجابة C', fin: 1 }] },
   { id: 'q3', fig: 'Q3', text: 'أ ب ج د مربع طول ضلعه ٢٠ سم. إذا علمت أن نسبة مساحة المنطقة المظلّلة إلى مساحة المربع كاملاً تساوي ⅝، أوجد طول القطعة المستقيمة د هـ بالسنتيمترات.', opts: ['15', '20', '21', '25', '28'], ans: 3,
     steps: [{ t: 'مساحة المربع = [[20 × 20 = 400]] سم²' }, { t: 'المظلّل = [[⅝ × 400 = 250]] ← غير المظلّل (المثلث أ هـ د) = [[400 − 250 = 150]]', hl: ['unsh'] }, { t: 'مساحة المثلث = [[½ × أد × أهـ]] ← [[½ × 20 × أهـ = 150]] ← [[أهـ = 15]] سم', hl: ['unsh', 'ae'] }, { t: 'فيثاغورس: [[دهـ² = 20² + 15² = 625]]', hl: ['de', 'ae'] }, { t: '[[دهـ = √625 = 25]] سم ← الإجابة D', hl: ['de'], fin: 1 }] },
   { id: 'q4', fig: 'Cube8', text: 'مكعب طول ضلعه ٨ سم، قُسّم إلى أربع قطع متطابقة. ما مجموع مساحة أسطح القطع الأربع جميعها بالسنتيمترات المربعة؟', opts: ['96', '192', '368', '512', '768'], ans: 4,
@@ -2926,37 +2944,44 @@ const LET = 'ABCDE';
 
 /* ================= exercise steps ================= */
 const STEPS = {
-  ex1: [{ t: 'نصف الدائرة الكبيرة: القطر ٣٠ ← [[نق = 15]]، مساحتها [[½ × π × 15² = 112.5π]]', hl: ['big'] },
-    { t: 'أنصاف الدوائر الصغيرة: قطر كل منها [[30 ÷ 3 = 10]] ← [[نق = 5]]، مساحة كل منها [[½ × π × 5² = 12.5π]]', hl: ['r5', 'sm', 'hole'] },
-    { t: 'نضيف النصفين العلويين ونطرح النصف المقطوع من الوسط: [[112.5π + 12.5π + 12.5π − 12.5π]]', hl: ['sm', 'hole'] },
-    { t: 'مساحة الشكل = [[125π ≈ 392.7]] سم²', fin: 1 }],
+  ex1: [{ t: 'نصف الدائرة الكبيرة: القطر ٣٠ ← [[نق = 15]]، مساحتها [[½ × ط × 15² = 112.5ط]]', hl: ['big'] },
+    { t: 'أنصاف الدوائر الصغيرة: قطر كل منها [[30 ÷ 3 = 10]] ← [[نق = 5]]، مساحة كل منها [[½ × ط × 5² = 12.5ط]]', hl: ['r5', 'sm', 'hole'] },
+    { t: 'نضيف النصفين العلويين ونطرح النصف المقطوع من الوسط: [[112.5ط + 12.5ط + 12.5ط − 12.5ط]]', hl: ['sm', 'hole'] },
+    { t: 'مساحة الشكل = [[125ط ≈ 392.7]] سم²', fin: 1 }],
   ex2a: [{ t: 'الأجزاء: ٣ مربعات طول ضلع كل منها ٢٠ سم، و٣ قطاعات دائرية نصف قطرها ٢٠ سم (ضلع المربع).', hl: ['sq', 'sec'] },
     { t: 'زوايا المربعات حول النقطة المشتركة: [[3 × 90° = 270°]] ← يتبقى للقطاعات [[360° − 270° = 90°]] أي [[30°]] لكل قطاع', hl: ['ang'] },
     { t: 'مساحة المربعات = [[3 × 20² = 1200]] سم²', hl: ['sq'] },
-    { t: 'القطاعات الثلاثة معاً = ربع دائرة: [[¼ × π × 20² = 100π]]', hl: ['sec'] },
-    { t: 'المساحة الكلية = [[1200 + 100π ≈ 1514.2]] سم²', fin: 1 }],
+    { t: 'القطاعات الثلاثة معاً = ربع دائرة: [[¼ × ط × 20² = 100ط]]', hl: ['sec'] },
+    { t: 'المساحة الكلية = [[1200 + 100ط ≈ 1514.2]] سم²', fin: 1 }],
   ex2b: [{ t: 'الأجزاء: ٦ مربعات ضلعها ١٠ سم، و٦ قطاعات نصف قطرها ١٠ سم، تحيط بسداسي منتظم.', hl: ['sq', 'sec'] },
     { t: 'زاوية السداسي المنتظم الداخلية [[120°]]، فزاوية القطاع = [[360° − 90° − 90° − 120° = 60°]]', hl: ['ang'] },
     { t: 'مساحة المربعات = [[6 × 10² = 600]] سم²', hl: ['sq'] },
-    { t: 'القطاعات الستة: [[6 × 60° = 360°]] أي دائرة كاملة: [[π × 10² = 100π]] (اضغط: اجمع القطاعات)', hl: ['sec'], asm: 1 },
-    { t: 'المساحة الكلية = [[600 + 100π ≈ 914.2]] سم²', fin: 1 }],
-  ex4: [{ t: 'الجزء (أ) = ربع دائرة − مثلث قائم: [[¼ × π × 10² − ½ × 10 × 10]]' },
-    { t: 'مساحة الجزء (أ) = [[25π − 50 ≈ 28.54]] سم²' },
+    { t: 'القطاعات الستة: [[6 × 60° = 360°]] أي دائرة كاملة: [[ط × 10² = 100ط]] (اضغط: اجمع القطاعات)', hl: ['sec'], asm: 1 },
+    { t: 'المساحة الكلية = [[600 + 100ط ≈ 914.2]] سم²', fin: 1 }],
+  ex4: [{ t: 'الجزء (أ) = ربع دائرة − مثلث قائم: [[¼ × ط × 10² − ½ × 10 × 10]]' },
+    { t: 'مساحة الجزء (أ) = [[25ط − 50 ≈ 28.54]] سم²' },
     { t: 'عدد الأجزاء الزرقاء في التصميم = ١٢ (٤ في الدائرة الوسطى + جزآن في كل دائرة خارجية)', count: 1 },
-    { t: 'المساحة الزرقاء = [[12 × (25π − 50) = 300π − 600 ≈ 342.5]] سم²', fin: 1 }],
+    { t: 'المساحة الزرقاء = [[12 × (25ط − 50) = 300ط − 600 ≈ 342.5]] سم²', fin: 1 }],
+  ex4b: [{ t: 'الأجزاء الزرقاء الأربعة في الدائرة الوسطى = [[مساحة الدائرة − مساحة المربع]]' },
+    { t: 'مساحة الدائرة = [[ط × 10² = 3.14 × 100 = 314]] سم²' },
+    { t: 'المربع قطراه ٢٠ ← مساحته (مساحة المعين) = [[½ × القطر × القطر = ½ × 20 × 20 = 200]] سم²' },
+    { t: 'مساحة الأجزاء الأربعة = [[314 − 200 = 114]] سم²' },
+    { t: 'طريقة ثانية لمساحة المربع: طول ضلعه = [[√(10² + 10²) = √200]] ← مساحته [[(√200)² = 200]] سم²' },
+    { t: 'في كل دائرة خارجية جزآن أزرقان = نصف ما في الوسطى = [[114 ÷ 2 = 57]] سم²، والدوائر الأربع: [[4 × 57 = 228]] سم²' },
+    { t: 'المساحة الزرقاء كلها = [[114 + 228 = 342]] سم²', fin: 1 }],
   cube: [{ t: 'مساحة سطح المكعب = [[6 × 10² = 600]] سم²', n: 1 },
     { t: 'كل قطعٍ (شقٍّ) يكشف وجهين جديدين مساحة كل منهما [[10 × 10 = 100]] ← يزيد المساحة [[200]] سم²', n: 2 },
     { t: 'أ) خمس قطع تحتاج ٤ قطوع: [[600 + 4 × 200 = 1400]] سم²', n: 5 },
     { t: 'ب) مِثلا المساحة = [[1200]] ← الزيادة [[600 = 3 × 200]] أي ٣ قطوع', n: 4 },
     { t: 'عدد القطع = [[3 + 1 = 4]] قطع', n: 4, fin: 1 }],
-  qcyl: [{ t: 'سطح ربع الأسطوانة: وجهان على شكل ربع دائرة: [[2 × ¼πر² = ½πر²]]', hl: ['qc'] },
+  qcyl: [{ t: 'سطح ربع الأسطوانة: وجهان على شكل ربع دائرة: [[2 × ¼طر² = ½طر²]]', hl: ['qc'] },
     { t: 'وجهان مستطيلان (مربعان) ر × ر: [[2ر²]]', hl: ['rc'] },
-    { t: 'السطح المنحني = ربع المساحة الجانبية: [[¼ × 2πر × ر = ½πر²]]', hl: ['cv'] },
-    { t: 'مساحة السطح = [[πر² + 2ر²]]', fin: 1 }],
-  stair: [{ t: 'الأسطوانة (نصف قطرها ر وارتفاعها ع): [[2πر² + 2πرع]]' },
+    { t: 'السطح المنحني = ربع المساحة الجانبية: [[¼ × 2طر × ر = ½طر²]]', hl: ['cv'] },
+    { t: 'مساحة السطح = [[طر² + 2ر²]]', fin: 1 }],
+  stair: [{ t: 'الأسطوانة (نصف قطرها ر وارتفاعها ع): [[2طر² + 2طرع]]' },
     { t: 'كل ربع له وجهان مستطيلان (ر × ع)؛ القطع تكشف [[8]] وجوه مستطيلة جديدة مساحتها [[8رع]]' },
     { t: 'في الشكل الجديد تلتصق ٣ أزواج من هذه الوجوه، فتختفي [[6رع]]', hl: ['glue'] },
-    { t: 'يبقى وجهان مستطيلان ظاهران فقط: الشكل الجديد = [[2πر² + 2πرع + 2رع]]', hl: ['exp'] },
+    { t: 'يبقى وجهان مستطيلان ظاهران فقط: الشكل الجديد = [[2طر² + 2طرع + 2رع]]', hl: ['exp'] },
     { t: 'الفرق = [[2رع]]، وإذا كان الارتفاع ع = ر فالفرق [[2ر²]]', fin: 1 }]
 };
 
@@ -3091,7 +3116,7 @@ function answerPage(aid, sess, target, joined) {
       : (A.kind === 'mcq' ? `<div class="opts">${QS[A.qi].opts.map((o, i) => `<button class="opt${i === pick ? ' sel' : ''}" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></button>`).join('')}</div>`
         : `<label class="btn alt" style="text-align:center;display:block">${photo ? 'تغيير الصورة' : 'صوّري حلّك أو اختاري صورة'}<input type="file" id="ph" accept="image/*" hidden></label>
            ${photo ? `<img src="${photo}" alt="صورة الحل" style="width:100%;border-radius:12px;border:2px solid var(--line)">` : ''}
-           <div style="text-align:center;font-weight:800;margin:2px 0">أو</div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700">✍️ اكتبي حلّك هنا<textarea class="inp" id="tx" maxlength="600" rows="4" style="font:inherit;min-height:96px;resize:vertical" placeholder="اكتبي خطوات الحل والإجابة النهائية، مثال: ١٢٥π سم²">${esc(txt)}</textarea></label><div style="font-size:13px;opacity:.75">اختاري صورة أو كتابة، أو الاثنتين معًا.</div>`)
+           <div style="text-align:center;font-weight:800;margin:2px 0">أو</div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700">✍️ اكتبي حلّك هنا<textarea class="inp" id="tx" maxlength="600" rows="4" style="font:inherit;min-height:96px;resize:vertical" placeholder="اكتبي خطوات الحل والإجابة النهائية، مثال: ١٢٥ط سم²">${esc(txt)}</textarea></label><div style="font-size:13px;opacity:.75">اختاري صورة أو كتابة، أو الاثنتين معًا.</div>`)
         + `<button class="btn" id="send" style="font-size:20px;min-height:54px">إرسال الحل</button><div id="msg" class="err" role="status">${msgHtml || ''}</div>`}`;
     arTree(box);
     $$('.hl,.asm', box).forEach(g => g.remove());
@@ -3159,12 +3184,12 @@ function deck() {
     if (cmpM === 'add') {
       const x0 = 40, y0 = 40 + r * s;
       svg = `<svg viewBox="0 0 ${W + 80 + r * s} ${H + r * s * 0 + 80}" width="560"><rect x="${x0}" y="${40}" width="${W}" height="${H}" fill="#9fdcf5" stroke="#1f5e80" stroke-width="2.5"/><path d="M${x0 + W},40 A${r * s},${r * s} 0 0 1 ${x0 + W},${40 + H}Z" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><text x="${x0 + W / 2}" y="${40 + H / 2 + 8}" text-anchor="middle" font-size="22" ${TXT} fill="#12313f">مستطيل</text><text x="${x0 + W + r * s * .45}" y="${40 + H / 2 + 7}" text-anchor="middle" font-size="18" ${TXT} fill="#12313f">½ دائرة</text><text x="${x0 + W / 2}" y="${40 + H + 30}" text-anchor="middle" font-size="18" ${TXT} fill="#12313f">${a}</text><text x="${x0 - 14}" y="${40 + H / 2}" text-anchor="middle" font-size="18" ${TXT} fill="#12313f">${b}</text></svg>`;
-      txt = `مساحة الشكل كاملاً = <b>مجموع</b> مساحات الأشكال البسيطة المكوّنة له<br><span class="m">${a} × ${b} + ½ × π × ${fx(r)}²</span>`;
+      txt = `مساحة الشكل كاملاً = <b>مجموع</b> مساحات الأشكال البسيطة المكوّنة له<br><span class="m">${a} × ${b} + ½ × ط × ${fx(r)}²</span>`;
       res = `<span class="m">${fx(a * b)} + ${fx(PI * r * r / 2)} = ${fx(a * b + PI * r * r / 2)}</span>`;
     } else {
       const R = Math.min(a, b) / 2 * .8;
       svg = `<svg viewBox="0 0 ${W + 80} ${H + 80}" width="560">${arrow}<rect x="40" y="40" width="${W}" height="${H}" fill="url(#hatch)" stroke="#e4553b" stroke-width="2.5"/><circle cx="${40 + W / 2}" cy="${40 + H / 2}" r="${R * s}" fill="#fff" stroke="#1f5e80" stroke-width="2.5"/><text x="${40 + W / 2}" y="${40 + H / 2 + 7}" text-anchor="middle" font-size="18" ${TXT} fill="#1f5e80">مفرّغ نق ${fx(R, 1)}</text><text x="${40 + W / 2}" y="${40 + H + 30}" text-anchor="middle" font-size="18" ${TXT} fill="#12313f">${a}</text><text x="26" y="${40 + H / 2}" text-anchor="middle" font-size="18" ${TXT} fill="#12313f">${b}</text></svg>`;
-      txt = `مساحة الجزء المظلّل = <b>مساحة الشكل الكلي − مساحة الشكل المفرّغ</b><br><span class="m">${a} × ${b} − π × ${fx(R, 1)}²</span>`;
+      txt = `مساحة الجزء المظلّل = <b>مساحة الشكل الكلي − مساحة الشكل المفرّغ</b><br><span class="m">${a} × ${b} − ط × ${fx(R, 1)}²</span>`;
       res = `<span class="m">${fx(a * b)} − ${fx(PI * R * R)} = ${fx(a * b - PI * R * R)}</span>`;
     }
     html($('#cmpFig'), svg); html($('#cmpTxt'), txt); html($('#cmpRes'), res);
@@ -3179,7 +3204,7 @@ function deck() {
     { n: 'متوازي الأضلاع', f: 'م = ق × ع', v: 'ق: القاعدة، ع: الارتفاع', p: [['ق', 3, 12, 8], ['ع', 2, 9, 5]], a: v => v[0] * v[1], ex: v => `${v[0]} × ${v[1]}`, d: v => { const q = v[0] * 22, h = v[1] * 22, o = 60; return `<path d="M${20 + o},20 h${q} l${-o},${h} h${-q}z" fill="#d7d7d7" stroke="#555" stroke-width="3"/><line x1="${20 + o}" y1="20" x2="${20 + o}" y2="${20 + h}" stroke="#e4553b" stroke-dasharray="6 4" stroke-width="2.5"/>`; } },
     { n: 'المثلث', f: 'م = ½ × ق × ع', v: 'ق: القاعدة، ع: الارتفاع', p: [['ق', 2, 14, 10], ['ع', 2, 10, 6]], a: v => v[0] * v[1] / 2, ex: v => `½ × ${v[0]} × ${v[1]}`, d: v => { const q = v[0] * 22, h = v[1] * 22; return `<path d="M20,${20 + h} h${q} L${20 + q * .35},20z" fill="#cdeccf" stroke="#1f8a4c" stroke-width="3"/><line x1="${20 + q * .35}" y1="20" x2="${20 + q * .35}" y2="${20 + h}" stroke="#e4553b" stroke-dasharray="6 4" stroke-width="2.5"/>`; } },
     { n: 'شبه المنحرف', f: 'م = ½ × (ق₁ + ق₂) × ع', v: 'ق₁، ق₂: القاعدتان المتوازيتان، ع: الارتفاع', p: [['ق₁', 2, 10, 5], ['ق₂', 4, 14, 11], ['ع', 2, 9, 5]], a: v => (v[0] + v[1]) / 2 * v[2], ex: v => `½ × (${v[0]} + ${v[1]}) × ${v[2]}`, d: v => { const a = v[0] * 22, b = v[1] * 22, h = v[2] * 22, o = (b - a) / 2; return `<path d="M${20 + o},20 h${a} L${20 + b},${20 + h} H20z" fill="#e3d6f2" stroke="#8a5bb8" stroke-width="3"/>`; } },
-    { n: 'الدائرة', f: 'م = π × نق²', v: 'نق: نصف القطر، π ≈ 3.14', p: [['نق', 1, 7, 4]], a: v => PI * v[0] ** 2, ex: v => `π × ${v[0]}²`, d: v => { const r = v[0] * 22; return `<circle cx="${20 + r}" cy="${20 + r}" r="${r}" fill="#e3f3fb" stroke="#1b6e8f" stroke-width="3"/><line x1="${20 + r}" y1="${20 + r}" x2="${20 + 2 * r}" y2="${20 + r}" stroke="#e4553b" stroke-width="3"/>`; } }
+    { n: 'الدائرة', f: 'م = ط × نق²', v: 'نق: نصف القطر، ط ≈ 3.14', p: [['نق', 1, 7, 4]], a: v => PI * v[0] ** 2, ex: v => `ط × ${v[0]}²`, d: v => { const r = v[0] * 22; return `<circle cx="${20 + r}" cy="${20 + r}" r="${r}" fill="#e3f3fb" stroke="#1b6e8f" stroke-width="3"/><line x1="${20 + r}" y1="${20 + r}" x2="${20 + 2 * r}" y2="${20 + r}" stroke="#e4553b" stroke-width="3"/>`; } }
   ];
   let frI = 0;
   $('#frmTabs').innerHTML = FR.map((f, i) => `<button class="tab${i ? '' : ' on'}" data-i="${i}">${f.n}</button>`).join('');
@@ -3204,7 +3229,7 @@ function deck() {
   function saSet() {
     $('#saSl').innerHTML = saP[saM].map(p => `<div class="sl"><span>${p[0]}</span><input type="range" min="${p[1]}" max="${p[2]}" value="${p[3]}"><output></output></div>`).join('');
     $$('#saSl input').forEach(i => i.addEventListener('input', sa));
-    html($('#saF'), saM === 'cyl' ? 'المساحة الجانبية: [[ج = مح × ع = 2π نق ع]]<br>المساحة الكلية: [[ك = ج + 2π نق²]]'.replace(/\[\[(.+?)\]\]/g, '<span class="m">$1</span>') : 'المساحة الجانبية: [[ج = مح × ع]]<br>المساحة الكلية: [[ك = ج + 2م]]'.replace(/\[\[(.+?)\]\]/g, '<span class="m">$1</span>'));
+    html($('#saF'), saM === 'cyl' ? 'المساحة الجانبية: [[ج = مح × ع = 2ط نق ع]]<br>المساحة الكلية: [[ك = ج + 2ط نق²]]'.replace(/\[\[(.+?)\]\]/g, '<span class="m">$1</span>') : 'المساحة الجانبية: [[ج = مح × ع]]<br>المساحة الكلية: [[ك = ج + 2م]]'.replace(/\[\[(.+?)\]\]/g, '<span class="m">$1</span>'));
     sa();
   }
   function sa() {
@@ -3217,7 +3242,7 @@ function deck() {
         svg = `<svg viewBox="0 0 400 ${H + R * .6 + 80}" width="460"><path d="M${cx - R},${top} V${top + H} A${R},${R * .3} 0 0 0 ${cx + R},${top + H} V${top}" fill="#9fdcf5" stroke="#1f5e80" stroke-width="2.5"/><ellipse cx="${cx}" cy="${top}" rx="${R}" ry="${R * .3}" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><line x1="${cx}" y1="${top}" x2="${cx + R}" y2="${top}" stroke="#e4553b" stroke-width="2.5"/><text x="${cx + R / 2}" y="${top - 6}" text-anchor="middle" font-size="16" ${TXT} fill="#e4553b">نق ${r}</text><text x="${cx + R + 18}" y="${top + H / 2}" font-size="16" ${TXT} fill="#12313f">ع ${h}</text></svg>`;
       } else {
         const s = Math.min(480 / C, 330 / (h + 4 * r)), W = C * s, H = h * s, R = r * s, x0 = 20, y0 = 10 + 2 * R;
-        svg = `<svg viewBox="0 0 ${W + 40} ${H + 4 * R + 30}" width="560"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#9fdcf5" stroke="#1f5e80" stroke-width="2.5"/><circle cx="${x0 + W / 2}" cy="${y0 - R}" r="${R}" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><circle cx="${x0 + W / 2}" cy="${y0 + H + R}" r="${R}" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><text x="${x0 + W / 2}" y="${y0 + H / 2 + 6}" text-anchor="middle" font-size="16" ${TXT} fill="#12313f">${fx(C, 1)} = 2π × ${r}</text><text x="${x0 + W + 4}" y="${y0 + H / 2}" font-size="15" ${TXT} fill="#12313f">${h}</text></svg>`;
+        svg = `<svg viewBox="0 0 ${W + 40} ${H + 4 * R + 30}" width="560"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#9fdcf5" stroke="#1f5e80" stroke-width="2.5"/><circle cx="${x0 + W / 2}" cy="${y0 - R}" r="${R}" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><circle cx="${x0 + W / 2}" cy="${y0 + H + R}" r="${R}" fill="#ffe58a" stroke="#8a7a30" stroke-width="2.5"/><text x="${x0 + W / 2}" y="${y0 + H / 2 + 6}" text-anchor="middle" font-size="16" ${TXT} fill="#12313f">${fx(C, 1)} = 2ط × ${r}</text><text x="${x0 + W + 4}" y="${y0 + H / 2}" font-size="15" ${TXT} fill="#12313f">${h}</text></svg>`;
       }
       const L = C * h, B = PI * r * r;
       res = `<span class="m">ك = ${fx(L)} + 2 × ${fx(B)} = ${fx(L + 2 * B)}</span>`;
@@ -3250,14 +3275,14 @@ function deck() {
   $('#cubeN').addEventListener('input', cube); cube();
 
   /* ---- quarter cylinder ---- */
-  function qc() { const r = +$('#qcR').value; $('#qcRo').textContent = ar(r); html($('#qcRes'), `<span class="m">π × ${r}² + 2 × ${r}² = ${fx(PI * r * r + 2 * r * r)}</span> سم²`); }
+  function qc() { const r = +$('#qcR').value; $('#qcRo').textContent = ar(r); html($('#qcRes'), `<span class="m">ط × ${r}² + 2 × ${r}² = ${fx(PI * r * r + 2 * r * r)}</span> سم²`); }
   $('#qcR').addEventListener('input', qc); qc();
 
   /* ---- volume ---- */
   let volM = 'box';
   const VP = { box: { p: [['ل', 2, 10, 6], ['ض', 2, 8, 4], ['ع', 2, 10, 5]], f: 'ح = (ل × ض) × ع', v: v => v[0] * v[1] * v[2], ex: v => `(${v[0]} × ${v[1]}) × ${v[2]}` },
     tri: { p: [['ق', 2, 10, 6], ['ع∆', 2, 8, 4], ['ع', 2, 10, 7]], f: 'ح = (½ × ق × ع∆) × ع', v: v => v[0] * v[1] / 2 * v[2], ex: v => `(½ × ${v[0]} × ${v[1]}) × ${v[2]}` },
-    cyl: { p: [['نق', 1, 6, 3], ['ع', 2, 12, 7]], f: 'ح = (π × نق²) × ع', v: v => PI * v[0] ** 2 * v[1], ex: v => `(π × ${v[0]}²) × ${v[1]}` } };
+    cyl: { p: [['نق', 1, 6, 3], ['ع', 2, 12, 7]], f: 'ح = (ط × نق²) × ع', v: v => PI * v[0] ** 2 * v[1], ex: v => `(ط × ${v[0]}²) × ${v[1]}` } };
   function volSet() { const V = VP[volM]; $('#volSl').innerHTML = V.p.map(p => `<div class="sl"><span>${p[0]}</span><input type="range" min="${p[1]}" max="${p[2]}" value="${p[3]}"><output></output></div>`).join(''); $$('#volSl input').forEach(i => i.addEventListener('input', vol)); html($('#volF'), `<span class="m">${V.f}</span>`); vol(); }
   function vol() {
     const V = VP[volM], v = $$('#volSl input').map(i => +i.value); $$('#volSl output').forEach((o, j) => o.textContent = ar(v[j]));
