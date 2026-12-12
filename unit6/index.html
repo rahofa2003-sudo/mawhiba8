@@ -132,7 +132,7 @@ h2{margin:0;font-size:34px;line-height:1.15}
 .quiz:not(.sol) .solv{display:none}
 .quiz .solv{flex:1;min-height:0;display:flex}
 /* leaderboard */
-.lb{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}
+.lb{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto}
 .lbr{display:grid;grid-template-columns:52px 1fr 120px 110px;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:6px 14px;border:2px solid var(--line);font-size:22px;animation:fi .3s}
 .lbr .rk{width:42px;height:42px;border-radius:50%;background:#e9eef0;display:grid;place-items:center;font-weight:800}
 .lbr.g1{background:#fff4c2;border-color:#f2c200}.lbr.g1 .rk{background:#f2c200}
@@ -168,6 +168,7 @@ body.stu{overflow:auto;background:var(--bg)}
 [data-k=ex4b] .steps li{font-size:20.5px;padding-top:5px;padding-bottom:5px;line-height:1.4}[data-k=ex4b] .steps ol{gap:5px}
 #cirOv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s;pointer-events:none}#cirOv.on{opacity:1}
 .cs1 svg{width:100%;max-width:215px;height:auto;max-height:215px}
+.lbr .bn{display:flex;gap:4px;margin-inline-start:8px}.lbr .bn button{border:0;border-radius:8px;background:#e7f2f7;color:#12313f;font:700 15px inherit;padding:2px 8px;cursor:pointer}.lbr .bn button:hover{background:#ffd43b}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -383,7 +384,7 @@ body.stu{overflow:auto;background:var(--bg)}
 
 <div id="dlg"><div class="box"><h3 id="dlgT"></h3><div id="dlgB" style="font-size:18px"></div><div class="btns"><button class="btn cor" id="dlgOk"></button><button class="btn alt" id="dlgNo">إلغاء</button></div></div></div>
 <div id="toast"></div>
-<div id="lbox" role="dialog" aria-modal="true"><div class="lbx"><div class="lbh"><b id="lbN"></b><span id="lbT" class="note"></span><span class="sp" style="flex:1"></span><button class="btn alt" id="lbP">السابقة</button><button class="btn alt" id="lbNx">التالية</button><button class="btn" id="lbOk"></button><button class="btn alt" id="lbX">إغلاق</button></div><img id="lbImg" alt="حل الطالبة"></div></div>
+<div id="lbox" role="dialog" aria-modal="true"><div class="lbx"><div class="lbh"><b id="lbN"></b><span id="lbT" class="note"></span><span class="sp" style="flex:1"></span><button class="btn alt" id="lbP">السابقة</button><button class="btn alt" id="lbNx">التالية</button><button class="btn alt" id="lbOk1">نقطة (+١)</button><button class="btn" id="lbOk"></button><button class="btn alt" id="lbX">إغلاق</button></div><img id="lbImg" alt="حل الطالبة"></div></div>
 <div id="rot">لعرض أوضح: أديري الجوال أفقياً</div>
 
 <script>//---------------------------------------------------------------------
@@ -3349,8 +3350,8 @@ function deck() {
 
   /* ---- server state ---- */
   let subs = [], closed = {}, online = null, mode = null, es = null;
-  const raw = new Map(); let closeAt = {}, marks = {};
-  const loadLocal = () => { closeAt = store.get('u6.close.' + session, {}); marks = store.get('u6.marks.' + session, {}); };
+  const raw = new Map(); let closeAt = {}, marks = {}, bonus = {};
+  const loadLocal = () => { closeAt = store.get('u6.close.' + session, {}); marks = store.get('u6.marks.' + session, {}); bonus = store.get('u6.bonus.' + session, {}); };
   function rebuild() {
     const first = new Map();
     for (const m of [...raw.values()].sort((a, b) => a.t - b.t)) {
@@ -3398,7 +3399,8 @@ function deck() {
       const pts = points(A, list); per[A.id] = { list, pts };
       for (const x of list) { names.set(x.d, x.n); const r = tot.get(x.d) || { d: x.d, score: 0, n: 0, right: 0 }; r.score += pts.get(x.d); r.n++; if (pts.get(x.d) >= 2) r.right++; tot.set(x.d, r); }
     }
-    const board = [...tot.values()].map(r => ({ ...r, name: names.get(r.d) || 'طالبة' })).sort((a, b) => b.score - a.score);
+    try { ((window.__jk && window.__jk.roster()) || []).forEach(j => { if (!tot.has(j.d)) { tot.set(j.d, { d: j.d, score: 0, n: 0, right: 0 }); names.set(j.d, j.n); } else if (j.n) names.set(j.d, j.n); }); } catch (e) {}
+    const board = [...tot.values()].map(r => ({ ...r, score: r.score + (bonus[r.d] || 0), name: names.get(r.d) || 'طالبة' })).sort((a, b) => b.score - a.score);
     return { per, board };
   }
   function paintAll() {
@@ -3423,8 +3425,8 @@ function deck() {
       $('[data-sess]', sl).textContent = 'رمز الجلسة: ' + session;
       $('[data-sum]', sl).textContent = ar(`عدد المشاركات: ${board.length}`);
       const lb = $('.lb', sl);
-      if (!board.length) { lb.innerHTML = '<div class="empty">لا توجد حلول بعد<br>امسحن رمز النشاط على شريحته للمشاركة</div>'; return; }
-      lb.innerHTML = board.slice(0, 10).map((r, i) => `<div class="lbr ${i < 3 ? 'g' + (i + 1) : ''}"><span class="rk">${ar(i + 1)}</span><span class="nm">${esc(r.name)}</span><span class="sc">${ar(r.score)}</span><span class="ck">${ar(r.n)} نشاط</span></div>`).join('');
+      if (!board.length) { lb.innerHTML = '<div class="empty">لم تدخل أي طالبة بعد<br>اعرضي باركود الدخول من الزر العلوي</div>'; return; }
+      lb.innerHTML = board.map((r, i) => `<div class="lbr ${i < 3 ? 'g' + (i + 1) : ''}"><span class="rk">${ar(i + 1)}</span><span class="nm">${esc(r.name)}</span><span class="sc">${ar(r.score)}</span><span class="ck">${ar(r.n)} نشاط</span><span class="bn"><button data-bn="${r.d}" data-v="1">+١</button><button data-bn="${r.d}" data-v="2">+٢</button><button data-bn="${r.d}" data-v="-1">−١</button></span></div>`).join('');
     });
   }
   function paintGallery(A, sl, list) {
@@ -3448,7 +3450,7 @@ function deck() {
     const list = scores().per[A.id].list; if (!list.length) return;
     lbA = A; lbI = (i + list.length) % list.length; const x = list[lbI];
     $('#lbN').textContent = x.n; $('#lbT').textContent = x.txt || ''; arTree($('#lbT'));
-    $('#lbOk').textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١)'; $('#lbOk').classList.toggle('cor', !!x.ok);
+    $('#lbOk').textContent = 'نقطتان (+٢)'; $('#lbOk').classList.toggle('cor', !!x.ok); $('#lbOk1').classList.toggle('cor', !x.ok);
     $('#lbImg').removeAttribute('src'); $('#lbImg').style.display = x.img === false ? 'none' : ''; $('#lbT').style.cssText = x.img === false ? 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f' : ''; $('#lbox').classList.add('on');
     const src = await getImg(A.id, x.d); if (!src) { $('#lbImg').style.display = 'none'; $('#lbT').style.cssText = 'font-size:24px;line-height:1.7;white-space:pre-wrap;color:#12313f'; }
     if (lbA === A && scores().per[A.id].list[lbI]?.d === x.d && src) $('#lbImg').src = src;
@@ -3456,13 +3458,16 @@ function deck() {
   $('#lbX').onclick = () => { $('#lbox').classList.remove('on'); lbA = null; };
   $('#lbP').onclick = () => lbA && openLb(lbA, lbI - 1);
   $('#lbNx').onclick = () => lbA && openLb(lbA, lbI + 1);
-  $('#lbOk').onclick = async () => {
+  $('#lbOk1').onclick = () => setGrade(false);
+  $('#lbOk').onclick = () => setGrade(true);
+  async function setGrade(v) {
     if (!lbA) return; const x = scores().per[lbA.id].list[lbI]; if (!x) return;
-    x.ok = !x.ok; paintAll(); openLb(lbA, lbI);
+    x.ok = v; paintAll(); openLb(lbA, lbI);
     if (mode === 'ntfy') { const k = lbA.id + '|' + x.d; if (x.ok) marks[k] = true; else delete marks[k]; store.set('u6.marks.' + session, marks); rebuild(); return; }
     try { await api({ op: 'mark', s: session, tok, a: lbA.id, d: x.d, ok: x.ok }); } catch (e) { toast('تعذّر الحفظ، حاولي مرة أخرى'); }
     refresh();
-  };
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; bonus[b.dataset.bn] = (bonus[b.dataset.bn] || 0) + (+b.dataset.v); store.set('u6.bonus.' + session, bonus); paintAll(); });
   /* panel buttons */
   $$('.panel').forEach(P => {
     const A = actById(P.dataset.act), sl = slideOf[A.id];
@@ -3493,7 +3498,7 @@ function deck() {
     });
   });
   $('#conn').hidden = false; $('#toLb').hidden = false;
-  window.__jk = JoinKit.teacher({ topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
+  window.__jk = JoinKit.teacher({ onChange: () => { try { paintAll(); } catch (e) {} }, topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
     mount: b => { b.classList.add('ib'); b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap'; $('#bar').insertBefore(b, $('#toLb')); },
     cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A ? A.id : ''; },
     closed: () => Object.keys(closed).filter(k => closed[k]) });

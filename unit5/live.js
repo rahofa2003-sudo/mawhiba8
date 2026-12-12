@@ -62,7 +62,7 @@
   }
   var points = function (A, sub) {
     if (A.kind === 'mcq') { var r = 0; (sub.c || []).forEach(function (v, i) { if (A.qs[i] && v === A.qs[i].a) r++; }); return 1 + r; }
-    return 1 + (sub.ok ? 1 : 0);
+    return sub.pt === 2 ? 2 : 1;
   };
 
   var CSS = '' +
@@ -208,7 +208,7 @@
     var lbBtn = document.createElement('button'); lbBtn.className = 'lv-lbbtn'; lbBtn.textContent = '🏆 لوحة الصدارة'; document.body.appendChild(lbBtn);
     var ov = document.createElement('div'); ov.className = 'lv-ov'; ov.innerHTML = '<div class="lv-box"><div data-l></div><div data-r></div></div>'; document.body.appendChild(ov);
     var lbo = document.createElement('div'); lbo.className = 'lv-lb'; lbo.innerHTML = '<div></div>'; document.body.appendChild(lbo);
-    var imo = document.createElement('div'); imo.className = 'lv-img'; imo.innerHTML = '<div style="font-size:22px;font-weight:800" data-n></div><div data-t></div><img alt=""><div style="display:flex;gap:10px"><button class="lv-b" data-p>السابقة</button><button class="lv-b" data-ok></button><button class="lv-b" data-nx>التالية</button><button class="lv-b alt" data-x style="color:#fff;border-color:#fff">إغلاق</button></div>'; document.body.appendChild(imo);
+    var imo = document.createElement('div'); imo.className = 'lv-img'; imo.innerHTML = '<div style="font-size:22px;font-weight:800" data-n></div><div data-t></div><img alt=""><div style="display:flex;gap:10px"><button class="lv-b" data-p>السابقة</button><button class="lv-b" data-g1>نقطة (+١)</button><button class="lv-b" data-g2>نقطتان (+٢)</button><button class="lv-b" data-nx>التالية</button><button class="lv-b alt" data-x style="color:#fff;border-color:#fff">إغلاق</button></div>'; document.body.appendChild(imo);
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) ov.classList.remove('on'); });
     lbo.addEventListener('mousedown', function (e) { if (e.target === lbo) lbo.classList.remove('on'); });
 
@@ -216,6 +216,7 @@
     function scores() {
       var tot = new Map();
       ACTS.forEach(function (A) { listOf(A).forEach(function (x) { var r = tot.get(x.d) || { d: x.d, name: x.n, score: 0, n: 0 }; r.name = x.n; r.score += points(A, x); r.n++; tot.set(x.d, r); }); });
+      try { ((window.__jk && window.__jk.roster()) || []).forEach(function (j) { var r = tot.get(j.d); if (r) { if (j.n) r.name = j.n; } else tot.set(j.d, { d: j.d, name: j.n, score: 0, n: 0 }); }); } catch (e) {}
       var board = []; tot.forEach(function (r) { r.score += (bonus[r.d] || 0); board.push(r); });
       return board.sort(function (a, b) { return b.score - a.score; });
     }
@@ -223,7 +224,7 @@
       var first = new Map();
       Array.from(raw.values()).sort(function (a, b) { return a.t - b.t; }).forEach(function (m) {
         var ca = closeAt[m.a]; if (ca && m.t > ca + 3000) return;
-        var k = m.a + '|' + m.d; if (!first.has(k)) { m.ok = !!marks[k]; first.set(k, m); }
+        var k = m.a + '|' + m.d; if (!first.has(k)) { m.ok = !!marks[k]; m.pt = marks[k] === 1 ? 1 : (marks[k] ? 2 : 0); first.set(k, m); }
       });
       subs = Array.from(first.values()); paint();
     }
@@ -288,17 +289,19 @@
     function openImg(A, i) {
       var list = listOf(A); if (!list.length) return; imA = A; imI = (i + list.length) % list.length; var x = list[imI];
       $('[data-n]', imo).textContent = x.n; $('[data-t]', imo).textContent = x.txt || ''; var im_ = $('img', imo); im_.style.display = x.url ? '' : 'none'; im_.src = x.url || ''; $('[data-t]', imo).style.cssText = x.url ? '' : 'font-size:26px;line-height:1.7;max-width:min(90vw,800px);background:#fff;color:#12313f;border-radius:12px;padding:16px 20px;white-space:pre-wrap;text-align:right';
-      var ok = $('[data-ok]', imo); ok.textContent = x.ok ? 'إلغاء التصحيح' : 'صحيح ✓ (+١٠٠)'; imo.classList.add('on');
+      $('[data-g1]', imo).style.outline = x.pt === 2 ? '' : '4px solid #ffd000'; $('[data-g2]', imo).style.outline = x.pt === 2 ? '4px solid #ffd000' : ''; imo.classList.add('on');
     }
     $('[data-x]', imo).onclick = function () { imo.classList.remove('on'); };
     $('[data-p]', imo).onclick = function () { openImg(imA, imI - 1); };
     $('[data-nx]', imo).onclick = function () { openImg(imA, imI + 1); };
-    $('[data-ok]', imo).onclick = function () { var x = listOf(imA)[imI]; if (!x) return; var k = imA.id + '|' + x.d; if (marks[k]) delete marks[k]; else marks[k] = true; store.set('u5.marks.' + session, marks); rebuild(); openImg(imA, imI); };
+    function grade(v) { var x = listOf(imA)[imI]; if (!x) return; var k = imA.id + '|' + x.d; marks[k] = v; store.set('u5.marks.' + session, marks); rebuild(); openImg(imA, imI); }
+    $('[data-g1]', imo).onclick = function () { grade(1); };
+    $('[data-g2]', imo).onclick = function () { grade(2); };
 
     function fillLb() {
       var board = scores(), box = $('div', lbo);
       var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0;flex:1">🏆 لوحة الصدارة</h2><button class="lv-b alt" data-copy>نسخ</button><button class="lv-b alt" data-new>جلسة جديدة</button><button class="lv-b" data-x>إغلاق</button></div><div class="lv-st">رمز الجلسة: ' + session + ' · المشاركات: ' + board.length + '</div>';
-      h += board.map(function (r, i) { return '<div class="lv-row"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><b>' + r.score + '</b><button class="lv-b sm" data-bn="' + r.d + '" data-v="1">+١</button><button class="lv-b sm alt" data-bn="' + r.d + '" data-v="-1">−١</button></div>'; }).join('') || '<p>لا توجد نتائج بعد.</p>';
+      h += board.map(function (r, i) { return '<div class="lv-row"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><b>' + r.score + '</b><button class="lv-b sm" data-bn="' + r.d + '" data-v="1">+١</button><button class="lv-b sm" data-bn="' + r.d + '" data-v="2">+٢</button><button class="lv-b sm alt" data-bn="' + r.d + '" data-v="-1">−١</button></div>'; }).join('') || '<p>لا توجد نتائج بعد.</p>';
       box.innerHTML = h;
       $('[data-x]', box).onclick = function () { lbo.classList.remove('on'); };
       $$('[data-bn]', box).forEach(function (b) { b.onclick = function () { bonus[b.dataset.bn] = (bonus[b.dataset.bn] || 0) + (+b.dataset.v); store.set('u5.bonus.' + session, bonus); paint(); }; });
@@ -322,7 +325,7 @@
     $$('.slide').forEach(function (s) { obs.observe(s, { attributes: true, attributeFilter: ['class'] }); });
     setInterval(function () { if (ov.classList.contains('on') && cur) fillOv(cur); }, 3000);
     connect(); paint();
-    JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, label: '📱 باركود', mount: function (b) { var t = setInterval(function () { var bar = document.querySelector('.tl-bar'); if (bar) { clearInterval(t); bar.appendChild(b); } }, 300); },
+    window.__jk = JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, onChange: function () { try { paint(); } catch (e) {} }, label: '📱 باركود', mount: function (b) { var t = setInterval(function () { var bar = document.querySelector('.tl-bar'); if (bar) { clearInterval(t); bar.appendChild(b); } }, 300); },
       cur: function () { var A = curAct(); return A ? A.id : ''; }, closed: function () { return Object.keys(closeAt).filter(function (k) { return closeAt[k]; }); } });
     window.__u5 = { acts: ACTS, get subs() { return subs; }, session: function () { return session; } };
   }

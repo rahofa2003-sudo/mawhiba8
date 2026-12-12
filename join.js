@@ -48,6 +48,7 @@
       var n = joined.size; btn.querySelector('i').textContent = ar(n);
       ov.querySelector('[data-n]').textContent = n ? ar(n) : ''; ov.querySelector('[data-t]').textContent = n === 0 ? 'لم تدخل أي طالبة بعد' : n === 1 ? 'طالبة دخلت' : 'طالبات دخلن';
       ov.querySelector('[data-c]').textContent = online ? 'متصل · الدخول يظهر مباشرة' : 'جارٍ الاتصال…';
+      try { if (cfg.onChange) cfg.onChange(); } catch (e) {}
     }
     function listen() {
       var s = sess(); if (es && esSess === s) return; if (es) es.close(); joined.clear(); esSess = s; shownLink = ''; paint();
@@ -73,7 +74,7 @@
       if (s !== last && !busy && Date.now() - lastFail > 6000) { busy = true; publish(s).then(function () { busy = false; }, function () { busy = false; }); }
     }
     setInterval(tick, 700); tick();
-    return { count: function () { return joined.size; }, open: function () { btn.click(); }, status: function () { return pst; } };
+    return { roster: function () { var a = []; joined.forEach(function (n, d) { a.push({ d: d, n: n || 'طالبة' }); }); return a; }, count: function () { return joined.size; }, open: function () { btn.click(); }, status: function () { return pst; } };
   }
 
   /* ------------- student ------------- */
