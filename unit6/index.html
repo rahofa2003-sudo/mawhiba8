@@ -170,6 +170,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .cs1 svg{width:100%;max-width:215px;height:auto;max-height:215px}
 .lbr .bn{display:flex;gap:4px;margin-inline-start:8px}.lbr .bn button{border:0;border-radius:8px;background:#e7f2f7;color:#12313f;font:700 15px inherit;padding:2px 8px;cursor:pointer}.lbr .bn button:hover{background:#ffd43b}
 .memstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4c2;border:2px dashed #e0a800;border-radius:14px;padding:8px 14px;margin:6px 0 4px;font-size:18px;color:#12313f}.memstrip b{background:#ffd000;border-radius:10px;padding:2px 10px}.memstrip i{color:#c98a00;font-style:normal}
+.ftw{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.ft{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;animation:ftp .35s both}.ft.o{background:#1b6e8f}.ft.c{background:#e4553b}@keyframes ftp{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -3324,7 +3325,9 @@ function deck() {
   function cube() {
     const n = +$('#cubeN').value; $('#cubeNo').textContent = ar(n);
     html($('#cubeFig'), slabs(n, 10, '10 سم'));
-    html($('#cubeRes'), `<span class="m">${n - 1} × 200 + 600 = ${600 + 200 * (n - 1)}</span> سم²`);
+    const nf = 6 + 2 * (n - 1);
+    const tiles = Array.from({ length: nf }, (_, i) => `<span class="ft ${i < 6 ? 'o' : 'c'}" style="animation-delay:${Math.max(0, i - 6) * .05}s">${ar(i + 1)}</span>`).join('');
+    html($('#cubeRes'), `<div class="ftw">${tiles}</div><div style="margin-top:6px"><span style="color:#1b6e8f;font-weight:700">٦ أوجه أصلية</span> + <span style="color:#e4553b;font-weight:700">${ar(2 * (n - 1))} وجه من ${ar(n - 1)} ${n - 1 === 1 ? 'قطع' : 'قطوع'}</span></div><div><span class="m">6 + 2 × ${n - 1} = ${nf}</span> وجهاً ← <span class="m">${nf} × 100 = ${nf * 100}</span> سم²</div>`);
   }
   $('#cubeN').addEventListener('input', cube); cube();
 
