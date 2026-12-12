@@ -169,6 +169,7 @@ body.stu{overflow:auto;background:var(--bg)}
 #cirOv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s;pointer-events:none}#cirOv.on{opacity:1}
 .cs1 svg{width:100%;max-width:215px;height:auto;max-height:215px}
 .lbr .bn{display:flex;gap:4px;margin-inline-start:8px}.lbr .bn button{border:0;border-radius:8px;background:#e7f2f7;color:#12313f;font:700 15px inherit;padding:2px 8px;cursor:pointer}.lbr .bn button:hover{background:#ffd43b}
+.memstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4c2;border:2px dashed #e0a800;border-radius:14px;padding:8px 14px;margin:6px 0 4px;font-size:18px;color:#12313f}.memstrip b{background:#ffd000;border-radius:10px;padding:2px 10px}.memstrip i{color:#c98a00;font-style:normal}
 </style>
 <script src="../join.js"></script>
 </head>
@@ -250,7 +251,7 @@ body.stu{overflow:auto;background:var(--bg)}
 <section class="slide" data-k="ex2a">
   <div class="hd"><div class="a"><b>النشاط الأول</b><span>مساحات أشكال تتضمّن دوائر</span></div><div class="e">Areas of shapes involving circles</div></div>
   <p class="q">٢. أ) يتكوّن الشكل من ثلاثة مربعات متطابقة وثلاثة قطاعات دائرية متطابقة. صف كل جزء وحدّد قياساته، ثم احسب مساحة الشكل الكلية.</p>
-  <div class="row"><div class="col" style="flex:1.45!important"><div class="steps" data-steps="ex2a"></div><div class="btns"><button class="btn alt" id="asm3Btn">اجمع القطاعات الثلاثة</button></div></div><div class="fig" data-fig="Sq3" style="flex:2!important"></div></div>
+  <div class="row"><div class="col" style="flex:1.45!important"><div class="steps" data-steps="ex2a"></div><div class="btns"><button class="btn alt" id="asm3Btn">اجمع القطاعات الثلاثة</button></div></div><div class="fig" data-fig="Sq3"></div></div>
 </section>
 
 <!-- 6 ex2b -->
@@ -307,6 +308,11 @@ body.stu{overflow:auto;background:var(--bg)}
     <div class="fig" data-fig="Solids"></div>
   </div>
 </section>
+
+<!-- memory strip review -->
+<section class="slide quiz" data-q="5"></section>
+
+<section class="slide quiz" data-q="6"></section>
 
 <!-- 13 surface area concept -->
 <section class="slide" data-k="sa">
@@ -2766,12 +2772,12 @@ FIG.Sq3 = () => {
   const sec = (a, b) => `<path d="M${pt(P(0, 0))} L${pt(P(R * u(a)[0], R * u(a)[1]))} A${R * k},${R * k} 0 0 0 ${pt(P(R * u(b)[0], R * u(b)[1]))}Z"/>`;
   const sqs = [180, 300, 60].map(sq).join(''), secs = [[270, 300], [30, 60], [150, 180]].map(s => sec(...s)).join('');
   const lab = (a, t) => { const p = P(9 * u(a)[0], 9 * u(a)[1]); return `<text x="${p[0]}" y="${p[1] + 6}" text-anchor="middle" font-size="15" ${TXT} fill="#e4553b">${t}</text>`; };
-  return `<svg viewBox="-140 -140 440 280" width="760">${arrow}
+  return `<svg viewBox="-140 -215 280 355" width="520">${arrow}
   <g fill="#ffe58a" stroke="#333" stroke-width="2">${sqs}${secs}</g>
   <g class="hl" data-hl="sq" fill="#1b6e8f" fill-opacity=".35" stroke="#1b6e8f" stroke-width="3">${sqs}</g>
   <g class="hl" data-hl="sec" fill="#e4553b" fill-opacity=".4" stroke="#e4553b" stroke-width="3">${secs}</g>
   <g class="hl" data-hl="ang">${lab(285, '30°')}${lab(45, '30°')}${lab(165, '30°')}${lab(225, '90°').replace('#e4553b', '#1b6e8f')}${lab(345, '90°').replace('#e4553b', '#1b6e8f')}${lab(105, '90°').replace('#e4553b', '#1b6e8f')}</g>
-  ${(() => { const Q = mk(205, 100, 4.1), cols = ['#e4553b', '#f08a4b', '#d6a400'], th = [[0, 30], [30, 60], [60, 90]]; let g = ''; th.forEach(([a0, a1], i) => { g += `<path class="asm3" style="transition-delay:${i * .25}s" d="M${pt(Q(0, 0))} L${pt(Q(20 * u(a0)[0], 20 * u(a0)[1]))} A${20 * 4.1},${20 * 4.1} 0 0 0 ${pt(Q(20 * u(a1)[0], 20 * u(a1)[1]))}Z" fill="${cols[i]}" fill-opacity=".8" stroke="#fff" stroke-width="2"/>`; }); return `<g id="asmG3"><style>.asm3{opacity:0;transform:translate(-120px,40px) scale(.5);transition:opacity .5s,transform .6s}.asmOn3 .asm3{opacity:1;transform:none}.asm3t{opacity:0;transition:opacity .5s 1s}.asmOn3 .asm3t{opacity:1}</style>${g}<text class="asm3t" x="215" y="0" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">3 × 30° = 90°</text><text class="asm3t" x="215" y="125" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">ربع دائرة نق = 20</text></g>`; })()}
+  ${(() => { const Q = mk(20, -142, 3.1), cols = ['#e4553b', '#f08a4b', '#d6a400'], th = [[0, 30], [30, 60], [60, 90]]; let g = ''; th.forEach(([a0, a1], i) => { g += `<path class="asm3" style="transition-delay:${i * .25}s" d="M${pt(Q(0, 0))} L${pt(Q(20 * u(a0)[0], 20 * u(a0)[1]))} A${20 * 3.1},${20 * 3.1} 0 0 0 ${pt(Q(20 * u(a1)[0], 20 * u(a1)[1]))}Z" fill="${cols[i]}" fill-opacity=".8" stroke="#fff" stroke-width="2"/>`; }); return `<g id="asmG3"><style>.asm3{opacity:0;transform:translate(0,90px) scale(.5);transition:opacity .5s,transform .6s}.asmOn3 .asm3{opacity:1;transform:none}.asm3t{opacity:0;transition:opacity .5s 1s}.asmOn3 .asm3t{opacity:1}</style>${g}<text class="asm3t" x="-70" y="-195" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">3 × 30° = 90°</text><text class="asm3t" x="-70" y="-168" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">ربع دائرة نق = 20</text></g>`; })()}
   <line x1="${P(-23, 0)[0]}" y1="${P(-23, 0)[1]}" x2="${P(-23, -20)[0]}" y2="${P(-23, -20)[1]}" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
   <text x="${P(-25, -10)[0]}" y="${P(-25, -10)[1]}" font-size="15" ${TXT} fill="#12313f" text-anchor="middle" transform="rotate(-90 ${P(-25, -10)[0]} ${P(-25, -10)[1]})">20 سم</text>
   </svg>`;
@@ -2795,12 +2801,19 @@ FIG.Hex = () => {
   <g fill="#ffe58a" stroke="#333" stroke-width="2">${sqs}${secs}</g>
   <g class="hl" data-hl="sq" fill="#1b6e8f" fill-opacity=".35" stroke="#1b6e8f" stroke-width="3">${sqs}</g>
   <g class="hl" data-hl="sec" fill="#e4553b" fill-opacity=".45" stroke="#e4553b" stroke-width="3">${secs}</g>
-  ${(() => { const out = { a120: '', a90: '', a60: '' }, r = 5.4; for (let i = 0; i < 6; i++) { const th = 60 * i, V = [10 * u(th)[0], 10 * u(th)[1]], w = (a0, a1, c, tx, g) => { const p0 = [V[0] + r * u(th + a0)[0], V[1] + r * u(th + a0)[1]], p1 = [V[0] + r * u(th + a1)[0], V[1] + r * u(th + a1)[1]], m = u(th + (a0 + a1) / 2), L = P(V[0] + r * .6 * m[0], V[1] + r * .6 * m[1]); out[g] += `<path d="M${pt(P(...V))} L${pt(P(...p0))} A${r * k},${r * k} 0 0 0 ${pt(P(...p1))}Z" fill="${c}" fill-opacity=".55" stroke="#fff" stroke-width="1.5"/><text x="${L[0]}" y="${L[1] + 5}" font-size="13" ${TXT} fill="#12313f" text-anchor="middle" font-weight="700">${tx}</text>`; }; w(120, 240, '#9fd1e6', '120°', 'a120'); w(30, 120, '#1b6e8f', '90°', 'a90'); w(240, 330, '#1b6e8f', '90°', 'a90'); w(330, 390, '#e4553b', '60°', 'a60'); } return `<g class="hl" data-hl="a120">${out.a120}</g><g class="hl" data-hl="a90">${out.a90}</g><g class="hl" data-hl="a60">${out.a60}</g>`; })()}
+  ${(() => { const out = { a120: '', a90: '', a60: '' }, r = 8.5, i = 1, th = 60 * i, V = [10 * u(th)[0], 10 * u(th)[1]], w = (a0, a1, c, tx, g) => { const p0 = [V[0] + r * u(th + a0)[0], V[1] + r * u(th + a0)[1]], p1 = [V[0] + r * u(th + a1)[0], V[1] + r * u(th + a1)[1]], m = u(th + (a0 + a1) / 2), L = P(V[0] + r * .62 * m[0], V[1] + r * .62 * m[1]); out[g] += `<path d="M${pt(P(...V))} L${pt(P(...p0))} A${r * k},${r * k} 0 0 0 ${pt(P(...p1))}Z" fill="${c}" fill-opacity=".5" stroke="#fff" stroke-width="1.5"/><text x="${L[0]}" y="${L[1] + 6}" font-size="18" ${TXT} fill="#12313f" text-anchor="middle" font-weight="700">${tx}</text>`; }; w(120, 240, '#9fd1e6', '120°', 'a120'); w(30, 120, '#1b6e8f', '90°', 'a90'); w(240, 330, '#1b6e8f', '90°', 'a90'); w(330, 390, '#e4553b', '60°', 'a60'); const C = P(...V); out.a60 += `<ellipse cx="${C[0]}" cy="${C[1]}" rx="${r * k + 6}" ry="${r * k + 6}" fill="none" stroke="#d6249f" stroke-width="3" stroke-dasharray="7 5"/>`; return `<g class="hl" data-hl="a120">${out.a120}</g><g class="hl" data-hl="a90">${out.a90}</g><g class="hl" data-hl="a60">${out.a60}</g>`; })()}
   </g>
   <text x="${t[0]}" y="${P(0, 20.4)[1]}" font-size="15" ${TXT} fill="#12313f" text-anchor="middle">10 سم</text>
   <g id="asmG">${asm}<text x="-20" y="-4" font-size="13" ${TXT} fill="#12313f" text-anchor="middle" font-weight="700" class="asm" style="transition-delay:1.1s">6 × 60° = 360°</text><text x="-20" y="16" font-size="12" ${TXT} fill="#12313f" text-anchor="middle" font-weight="700" class="asm" style="transition-delay:1.2s">دائرة كاملة نق = 10</text></g>
   </svg>`;
 };
+FIG.Mem1 = () => `<svg viewBox="0 0 270 270" width="420"><rect x="25" y="25" width="220" height="220" fill="#ffe58a" stroke="#333" stroke-width="2.5"/>
+  <g class="hl" data-hl="q">${[[25, 25, 0], [245, 25, 90], [245, 245, 180], [25, 245, 270]].map(([x, y, r]) => `<path d="M${x},${y} L${x + 110},${y} A110,110 0 0 1 ${x},${y + 110}Z" fill="#e4553b" fill-opacity=".45" stroke="#e4553b" stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+  ${[[25, 25, 0], [245, 25, 90], [245, 245, 180], [25, 245, 270]].map(([x, y, r]) => `<path d="M${x},${y} L${x + 110},${y} A110,110 0 0 1 ${x},${y + 110}Z" fill="#fff" stroke="#333" stroke-width="2" transform="rotate(${r} ${x} ${y})"/>`).join('')}
+  <text x="135" y="18" text-anchor="middle" font-size="16" ${TXT} fill="#12313f">10 سم</text><text x="52" y="75" font-size="15" ${TXT} fill="#12313f" text-anchor="middle">نق = 5</text></svg>`;
+FIG.Mem2 = () => `<svg viewBox="0 30 440 190" width="560"><g fill="#ffe58a" stroke="#333" stroke-width="2.5"><rect x="80" y="60" width="280" height="140"/><path d="M80,60 A70,70 0 0 0 80,200Z"/><path d="M360,60 A70,70 0 0 1 360,200Z"/></g>
+  <g class="hl" data-hl="s"><path d="M80,60 A70,70 0 0 0 80,200Z M360,60 A70,70 0 0 1 360,200Z" fill="#e4553b" fill-opacity=".45" stroke="#e4553b" stroke-width="3"/></g>
+  <text x="220" y="48" text-anchor="middle" font-size="17" ${TXT} fill="#12313f">20 سم</text><text x="228" y="135" text-anchor="start" font-size="17" ${TXT} fill="#12313f">10 سم</text><line x1="220" y1="60" x2="220" y2="200" stroke="#12313f" stroke-width="1.5" stroke-dasharray="5 4"/></svg>`;
 FIG.Circles8 = () => {
   const k = 8, P = mk(0, 0, k), C = [[-10, -10], [0, -10], [10, -10], [-10, 0], [10, 0], [-10, 10], [0, 10], [10, 10]];
   const circ = (c, f, extra = '') => `<circle cx="${P(...c)[0]}" cy="${P(...c)[1]}" r="${5 * k}" fill="${f}" ${extra}/>`;
@@ -2946,7 +2959,11 @@ const QS = [
   { id: 'q4', fig: 'Cube8', text: 'مكعب طول ضلعه ٨ سم، قُسّم إلى أربع قطع متطابقة. ما مجموع مساحة أسطح القطع الأربع جميعها بالسنتيمترات المربعة؟', opts: ['96', '192', '368', '512', '768'], ans: 4,
     steps: [{ t: 'مساحة سطح المكعب الأصلي = [[6 × 8² = 384]] سم²' }, { t: 'للحصول على ٤ قطع نحتاج ٣ قطوع، وكل قطع يكشف وجهين جديدين مساحة كل منهما [[8 × 8 = 64]]' }, { t: 'الزيادة = [[3 × 2 × 64 = 384]] سم²' }, { t: 'المجموع = [[384 + 384 = 768]] سم² ← الإجابة E', fin: 1 }] },
   { id: 'q5', fig: 'Tank', text: 'خزّان مكعب الشكل طول حرفه ٥٠ سم، مُلئ نصفه بالماء، ثم وُضع داخله متوازي مستطيلات صلب قاعدته مربعة طول ضلعها ٢٥ سم. كم سنتمتراً يزيد ارتفاع الماء عندما يلامس المتوازي قاعدة الخزّان؟', opts: ['4', '6.25', '7.5', '8⅓', '12.5'], ans: 3,
-    steps: [{ t: 'حجم الماء = [[50 × 50 × 25 = 62500]] سم³' }, { t: 'مساحة القاعدة المتاحة للماء = [[50² − 25² = 2500 − 625 = 1875]] سم²' }, { t: 'الارتفاع الجديد = [[62500 ÷ 1875 = 33⅓]] سم (حرّك المنزلق لترى ذلك)' }, { t: 'الزيادة = [[33⅓ − 25 = 8⅓ ≈ 8.33]] سم ← الإجابة D', fin: 1 }] }
+    steps: [{ t: 'حجم الماء = [[50 × 50 × 25 = 62500]] سم³' }, { t: 'مساحة القاعدة المتاحة للماء = [[50² − 25² = 2500 − 625 = 1875]] سم²' }, { t: 'الارتفاع الجديد = [[62500 ÷ 1875 = 33⅓]] سم (حرّك المنزلق لترى ذلك)' }, { t: 'الزيادة = [[33⅓ − 25 = 8⅓ ≈ 8.33]] سم ← الإجابة D', fin: 1 }] },
+  { id: 'q6', mem: ['مساحة المربع = الضلع × الضلع', 'مساحة الدائرة = ط × نق²', 'أربعة أرباع دوائر = دائرة كاملة'], fig: 'Mem1', text: 'مربع طول ضلعه ١٠ سم، قُطع من كل ركن من أركانه ربع دائرة نصف قطره ٥ سم. ما مساحة الجزء المتبقّي (المظلّل)؟', opts: ['100 − 5ط', '100 − 10ط', '100 − 25ط', '100 − 50ط', '100 − 100ط'], ans: 2,
+    steps: [{ t: 'مساحة المربع = [[10 × 10 = 100]] سم²' }, { t: 'الأرباع الأربعة معاً تشكّل دائرة كاملة: [[4 × ¼ = 1]] دائرة نصف قطرها ٥', hl: ['q'] }, { t: 'مساحة الدائرة = [[ط × 5² = 25ط]]', hl: ['q'] }, { t: 'المظلّل = [[100 − 25ط]] ← الإجابة C', fin: 1 }] },
+  { id: 'q7', mem: ['نصفا دائرة = دائرة كاملة', 'قطر الدائرة = ٢ × نق', 'المساحة الكلية = مستطيل + دائرة'], fig: 'Mem2', text: 'يتكوّن الشكل من مستطيل بُعداه ٢٠ سم و١٠ سم، ونصفَي دائرة متطابقين على ضلعيه القصيرين. ما مساحة الشكل؟', opts: ['200 + 5ط', '200 + 10ط', '200 + 25ط', '200 + 50ط', '200 + 100ط'], ans: 2,
+    steps: [{ t: 'مساحة المستطيل = [[20 × 10 = 200]] سم²' }, { t: 'قطر نصف الدائرة = ١٠ ← [[نق = 5]]. النصفان معاً = دائرة كاملة', hl: ['s'] }, { t: 'مساحة الدائرة = [[ط × 5² = 25ط]]', hl: ['s'] }, { t: 'المساحة الكلية = [[200 + 25ط]] ← الإجابة C', fin: 1 }] }
 ];
 const LET = 'ABCDE';
 
@@ -2962,12 +2979,13 @@ const STEPS = {
     { t: 'القطاعات الثلاثة معاً: [[3 × 30° = 90°]] أي ربع دائرة، مساحتها [[¼ × ط × 20² = 100ط]]', hl: ['sec'], asm: 1 },
     { t: 'المساحة الكلية = [[1200 + 100ط = 1200 + 314 = 1514]] سم²', fin: 1 }],
   ex2b: [{ t: 'الأجزاء: ٦ مربعات ضلعها ١٠ سم، و٦ قطاعات نصف قطرها ١٠ سم، تحيط بسداسي منتظم.', hl: ['sq', 'sec'] },
-    { t: 'زاوية السداسي المنتظم الداخلية = [[(6 − 2) × 180° ÷ 6 = 120°]]', hl: ['a120'] },
-    { t: 'كل مربع زاويته [[90°]] (مربعان عند كل رأس)', hl: ['a120', 'a90'] },
-    { t: 'الزوايا حول الرأس مجموعها 360° ← زاوية القطاع = [[360° − 90° − 90° − 120° = 60°]]', hl: ['a120', 'a90', 'a60'] },
-    { t: 'مساحة المربعات = [[6 × 10² = 600]] سم²', hl: ['sq'] },
-    { t: 'القطاعات الستة: [[6 × 60° = 360°]] أي دائرة كاملة: [[ط × 10² = 100ط]] (اضغط: اجمع القطاعات)', hl: ['sec'], asm: 1 },
-    { t: 'المساحة الكلية = [[600 + 100ط = 600 + 314 = 914]] سم²', fin: 1 }],
+    { t: 'زاوية السداسي المنتظم = [[(6 − 2) × 180° ÷ 6 = 120°]]', hl: ['a120'] },
+    { t: 'زاوية المربع [[90°]] (مربعان عند الرأس)', hl: ['a120', 'a90'] },
+    { t: 'زاوية القطاع = [[360° − (90° + 90° + 120°) = 60°]]', hl: ['a120', 'a90', 'a60'] },
+    { t: 'القطاعات الستة: [[6 × 60° = 360°]] ← القطاعات تشكّل دائرة (اضغط: اجمع القطاعات)', hl: ['sec'], asm: 1 },
+    { t: 'المساحة = [[6 × مساحة المربع + مساحة الدائرة]]', hl: ['sq', 'sec'] },
+    { t: '= [[6 × (10)² + ط × (10)²]]' },
+    { t: '= [[600 + 314 = 914]] سم²', fin: 1 }],
   ex4: [{ t: 'الجزء (أ) = ربع دائرة − مثلث قائم: [[¼ × ط × 10² − ½ × 10 × 10]]' },
     { t: 'مساحة الجزء (أ) = [[25ط − 50 = 78.5 − 50 = 28.5]] سم²' },
     { t: 'عدد الأجزاء الزرقاء في التصميم = ١٢ (٤ في الدائرة الوسطى + جزآن في كل دائرة خارجية)', count: 1 },
@@ -3059,6 +3077,8 @@ const ACTS = [
   { id: 'q1', kind: 'mcq', qi: 0 },
   { id: 'e4', k: 'ex4', kind: 'photo', figs: ['Design', 'PieceA'] },
   { id: 'q3', kind: 'mcq', qi: 2 },
+  { id: 'q6', kind: 'mcq', qi: 5 },
+  { id: 'q7', kind: 'mcq', qi: 6 },
   { id: 'e5', k: 'cube', kind: 'photo', figs: ['Cube10'] },
   { id: 'q4', kind: 'mcq', qi: 3 },
   { id: 'e6', k: 'qcyl', kind: 'photo', figs: ['QCyl'] },
@@ -3068,7 +3088,7 @@ const ACTS = [
 const actById = id => ACTS.find(a => a.id === id);
 const actQ = A => A.kind === 'mcq' ? QS[A.qi].text : (() => { const q = $(`[data-k="${A.k}"] .q`).cloneNode(true); $$('.note', q).forEach(n => n.remove()); return q.textContent.trim(); })();
 const actFig = A => A.kind === 'mcq' ? FIG[QS[A.qi].fig]() : A.figs.map(f => `<div>${FIG[f]()}</div>`).join('');
-const actLabel = A => A.kind === 'mcq' ? `تقويم فردي · السؤال ${A.qi + 1}` : 'نشاط: أرسلي صورة حلّك أو اكتبيه';
+const actLabel = A => A.kind === 'mcq' ? (QS[A.qi].mem ? `شريط الذكريات · مراجعة ${A.qi - 4}` : `تقويم فردي · السؤال ${A.qi + 1}`) : 'نشاط: أرسلي صورة حلّك أو اكتبيه';
 function points(A, list) {
   /* list: submissions of this activity sorted by time → Map d → pts */
   const m = new Map(); let rank = 0;
@@ -3320,7 +3340,7 @@ function deck() {
   $$('.quiz').forEach(sl => {
     const qi = +sl.dataset.q, Q = QS[qi], A = ACTS.find(a => a.kind === 'mcq' && a.qi === qi);
     sl.dataset.k = Q.id; slideOf[A.id] = sl;
-    sl.innerHTML = `<div class="kicker"><span class="pill">تقويم فردي · السؤال ${qi + 1}</span><span class="note">اختاري إجابة واحدة من جوالك</span></div>
+    sl.innerHTML = `<div class="kicker"><span class="pill">${Q.mem ? 'شريط الذكريات · مراجعة الحصة الأولى ' + ar(qi - 4) : 'تقويم فردي · السؤال ' + ar(qi + 1)}</span><span class="note">اختاري إجابة واحدة من جوالك</span></div>${Q.mem ? `<div class="memstrip"><b>🎞️ شريط الذكريات</b>${Q.mem.map((m, i) => `<span>${ar(i + 1)}. ${m}</span>`).join('<i>◂</i>')}</div>` : ''}
     <div class="row">
       <div class="col" style="flex:1.2"><p class="q" style="font-size:21px">${Q.text}</p>
         <div class="opts">${Q.opts.map((o, i) => `<div class="opt" data-i="${i}"><span class="L">${LET[i]}</span><span class="m">${o}</span></div>`).join('')}</div>
