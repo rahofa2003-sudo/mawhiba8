@@ -172,7 +172,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .memstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4c2;border:2px dashed #e0a800;border-radius:14px;padding:8px 14px;margin:6px 0 4px;font-size:18px;color:#12313f}.memstrip b{background:#ffd000;border-radius:10px;padding:2px 10px}.memstrip i{color:#c98a00;font-style:normal}
 .ftw{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.ft{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;animation:ftp .35s both}.ft.o{background:#1b6e8f}.ft.c{background:#e4553b}@keyframes ftp{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 </style>
-<script src="../join.js"></script>
+<script src="../join.js"></script><script src="../podium.js"></script>
 </head>
 <body>
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#12313f"/></marker><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff3c4"/><circle cx="4" cy="4" r="1.4" fill="#8a7a30"/></pattern><pattern id="dash" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff3c4"/><path d="M1,5h6" stroke="#6d6230" stroke-width="1.6"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fde3dd"/><path d="M0,0v8" stroke="#e4553b" stroke-width="3"/></pattern></defs></svg>
@@ -3559,8 +3559,9 @@ function deck() {
 
   /* ---- leaderboard slides ---- */
   $$('.lbs').forEach(sl => {
-    sl.innerHTML = `<div class="kicker" style="display:flex;align-items:center;gap:14px"><h2 style="font-size:40px">لوحة الصدارة</h2><span class="sp" style="flex:1"></span><span class="tag" data-sess></span><button class="btn alt" data-copy>نسخ النتائج</button><button class="btn cor" data-reset>جلسة جديدة (تصفير)</button></div>
+    sl.innerHTML = `<div class="kicker" style="display:flex;align-items:center;gap:14px"><h2 style="font-size:40px">لوحة الصدارة</h2><span class="sp" style="flex:1"></span><span class="tag" data-sess></span><button class="btn cor" data-end>🏁 إنهاء الحصة</button><button class="btn alt" data-copy>نسخ النتائج</button><button class="btn cor" data-reset>جلسة جديدة (تصفير)</button></div>
     <div class="note" data-sum style="font-size:20px"></div><div class="lb"></div>`;
+    $('[data-end]', sl).addEventListener('click', () => Podium.show(scores().board.map(r => ({ name: r.name, score: r.score }))));
     $('[data-reset]', sl).addEventListener('click', async () => {
       if (!await ask('بدء جلسة جديدة؟', 'ستُصفَّر لوحة الصدارة وتتغيّر رموز QR لكل الأنشطة. حلول الجلسة الحالية لن تظهر بعد الآن.', 'نعم، ابدأ جلسة جديدة')) return;
       newSession(); subs = []; closed = {}; imgCache.clear(); $$('.gal').forEach(g => delete g.dataset.sig); $$('.slide.sol').forEach(s => s.classList.remove('sol'));

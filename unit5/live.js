@@ -300,10 +300,11 @@
 
     function fillLb() {
       var board = scores(), box = $('div', lbo);
-      var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0;flex:1">🏆 لوحة الصدارة</h2><button class="lv-b alt" data-copy>نسخ</button><button class="lv-b alt" data-new>جلسة جديدة</button><button class="lv-b" data-x>إغلاق</button></div><div class="lv-st">رمز الجلسة: ' + session + ' · المشاركات: ' + board.length + '</div>';
+      var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0;flex:1">🏆 لوحة الصدارة</h2><button class="lv-b" data-end style="background:#e4553b;color:#fff">🏁 إنهاء الحصة</button><button class="lv-b alt" data-copy>نسخ</button><button class="lv-b alt" data-new>جلسة جديدة</button><button class="lv-b" data-x>إغلاق</button></div><div class="lv-st">رمز الجلسة: ' + session + ' · المشاركات: ' + board.length + '</div>';
       h += board.map(function (r, i) { return '<div class="lv-row"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><b>' + r.score + '</b><button class="lv-b sm" data-bn="' + r.d + '" data-v="1">+١</button><button class="lv-b sm" data-bn="' + r.d + '" data-v="2">+٢</button><button class="lv-b sm alt" data-bn="' + r.d + '" data-v="-1">−١</button></div>'; }).join('') || '<p>لا توجد نتائج بعد.</p>';
       box.innerHTML = h;
       $('[data-x]', box).onclick = function () { lbo.classList.remove('on'); };
+      $('[data-end]', box).onclick = function () { if (window.Podium) Podium.show(board.map(function (r) { return { name: r.name, score: r.score }; })); };
       $$('[data-bn]', box).forEach(function (b) { b.onclick = function () { bonus[b.dataset.bn] = (bonus[b.dataset.bn] || 0) + (+b.dataset.v); store.set('u5.bonus.' + session, bonus); paint(); }; });
       $('[data-copy]', box).onclick = function () { var t = board.map(function (r, i) { return [i + 1, r.name, r.score].join('\t'); }).join('\n'); try { navigator.clipboard.writeText(t); } catch (e) {} };
       $('[data-new]', box).onclick = function () {
