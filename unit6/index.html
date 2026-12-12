@@ -258,7 +258,7 @@ body.stu{overflow:auto;background:var(--bg)}
 <section class="slide" data-k="ex2b">
   <div class="hd"><div class="a"><b>النشاط الأول</b><span>مساحات أشكال تتضمّن دوائر</span></div><div class="e">Areas of shapes involving circles</div></div>
   <p class="q">٢. ب) يتألّف الشكل من ستة مربعات وستة قطاعات دائرية متطابقة، وطول ضلع المربع ١٠ سم. احسب مساحة هذا الشكل.</p>
-  <div class="row"><div class="col" style="flex:1.45!important"><div class="steps" data-steps="ex2b"></div><div class="btns"><button class="btn alt" id="asmBtn">اجمع القطاعات الستة</button></div></div><div class="fig" data-fig="Hex" style="flex:1.7!important"></div></div>
+  <div class="row"><div class="col"><div class="steps" data-steps="ex2b"></div><div class="btns"><button class="btn alt" id="asmBtn">اجمع القطاعات الستة</button></div></div><div class="fig" data-fig="Hex"></div></div>
 </section>
 
 <!-- 7 quiz q2 eight circles -->
@@ -3203,6 +3203,27 @@ function deck() {
   $('#asm3Btn').addEventListener('click', () => { asm3 = !asm3; $('#asmG3').parentElement.classList.toggle('asmOn3', asm3); $('#asm3Btn').textContent = asm3 ? 'أعد القطاعات' : 'اجمع القطاعات الثلاثة'; });
   $('#asmBtn').addEventListener('click', () => { asmForced = !asmForced; $('#asmG').parentElement.classList.toggle('asmOn', asmForced); $('#asmBtn').textContent = asmForced ? 'أعد القطاعات' : 'اجمع القطاعات الستة'; });
 
+
+  /* keep the whole solution visible: shrink step text until nothing scrolls */
+  (function () {
+    let last = '';
+    function fitOl(ol) {
+      const lis = [...ol.children].filter(l => l.classList.contains('show'));
+      lis.forEach(l => { l.style.fontSize = ''; l.style.lineHeight = ''; l.style.paddingTop = ''; l.style.paddingBottom = ''; });
+      let fs = parseFloat(getComputedStyle(lis[0] || ol).fontSize) || 25;
+      while (ol.scrollHeight > ol.clientHeight + 1 && fs > 11) {
+        fs -= 1; const pd = Math.max(2, Math.round(fs / 4));
+        lis.forEach(l => { l.style.fontSize = fs + 'px'; l.style.lineHeight = '1.35'; l.style.paddingTop = pd + 'px'; l.style.paddingBottom = pd + 'px'; });
+      }
+    }
+    setInterval(() => {
+      const sl = document.querySelector('.slide.on'); if (!sl) return;
+      const ols = [...sl.querySelectorAll('.steps ol')]; if (!ols.length) return;
+      const sig = (sl.dataset.k || '') + '|' + ols.map(o => [...o.children].filter(l => l.classList.contains('show')).length + ':' + o.clientHeight + ':' + o.clientWidth).join(',') + '|' + sl.className;
+      if (sig === last) return; last = sig;
+      ols.forEach(fitOl); last = (sl.dataset.k || '') + '|' + ols.map(o => [...o.children].filter(l => l.classList.contains('show')).length + ':' + o.clientHeight + ':' + o.clientWidth).join(',') + '|' + sl.className;
+    }, 250);
+  })();
   /* design segments counting */
   function countSegs() { const c = $$('.seg.c'); c.forEach((g, i) => $('text', g).textContent = ar(i + 1)); $$('.seg:not(.c) text').forEach(t => t.textContent = ''); $('#segCnt').textContent = ar(c.length); }
   $$('.seg').forEach(g => { const f = () => { g.classList.toggle('c'); countSegs(); }; g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
