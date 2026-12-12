@@ -337,7 +337,7 @@ body.stu{overflow:auto;background:var(--bg)}
   <p class="q">١. مكعب طول حرفه ١٠ سم. أ) قُسّم إلى خمس قطع متطابقة: كيف زادت مساحة السطح؟ وما المساحة الكلية للقطع الخمس؟ ب) إذا كانت المساحة الكلية للقطع مِثلَي المساحة الأصلية، فكم عدد القطع؟</p>
   <div class="row">
     <div class="col"><div class="steps" data-steps="cube"></div></div>
-    <div class="col" style="flex:1.05">
+    <div class="col" style="flex:1.7!important">
       <div class="fig" id="cubeFig"></div>
       <div class="sl"><span>عدد القطع</span><input type="range" id="cubeN" min="1" max="8" value="1"><output id="cubeNo"></output></div>
       <div class="card" id="cubeRes" style="text-align:center;font-size:22px"></div>
@@ -3322,13 +3322,36 @@ function deck() {
 
   /* ---- cube slices ---- */
   function setCube(n) { $('#cubeN').value = n; cube(); }
+  let cubeSel = -1;
+  function cubeSvg(n, sel) {
+    const W = 150, D = 80, g = n > 1 ? 12 : 0, t = (D - g * (n - 1)) / n, dx = .72, dy = .72, x0 = 40, y0 = 110 + D * dy;
+    let st = '';
+    for (let i = n - 1; i >= 0; i--) {
+      const off = i * (t + g), ox = x0 + off * dx, oy = y0 - off * dy, isSel = i === sel, lift = isSel ? -34 : 0, cut = i > 0;
+      st += `<g data-i="${i}" style="cursor:pointer;transition:transform .3s" transform="translate(0 ${lift})" stroke="${isSel ? '#d6a400' : '#1f5e80'}" stroke-width="${isSel ? 3 : 1.5}" stroke-linejoin="round"><path d="M${ox},${oy} L${ox + W},${oy} L${ox + W + t * dx},${oy - t * dy} L${ox + t * dx},${oy - t * dy}Z" fill="#9fdcf5"/><path d="M${ox + W},${oy} L${ox + W + t * dx},${oy - t * dy} L${ox + W + t * dx},${oy + W - t * dy} L${ox + W},${oy + W}Z" fill="#4fb6e0"/><rect x="${ox}" y="${oy}" width="${W}" height="${W}" fill="${cut ? '#f6a37c' : '#6fcbef'}"/></g>`;
+    }
+    let net = '';
+    if (sel >= 0) {
+      const first = sel === 0, last = sel === n - 1, nc = (first ? 0 : 1) + (last ? 0 : 1), X = 350;
+      const faceA = first ? ['#6fcbef', 'وجه أصلي'] : ['#f6a37c', 'وجه جديد'], faceB = last ? ['#6fcbef', 'وجه أصلي'] : ['#f6a37c', 'وجه جديد'];
+      net = `<g stroke="#1f5e80" stroke-width="1.5"><text x="${X + 70}" y="28" font-size="16" ${TXT} fill="#12313f" text-anchor="middle" font-weight="700">أوجه القطعة ${ar(sel + 1)}</text>
+      <rect x="${X}" y="40" width="140" height="82" fill="${faceA[0]}"/><text x="${X + 70}" y="88" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">١ · ${faceA[1]}</text>
+      <rect x="${X}" y="132" width="140" height="82" fill="${faceB[0]}"/><text x="${X + 70}" y="178" font-size="16" ${TXT} fill="#12313f" text-anchor="middle">٢ · ${faceB[1]}</text>
+      ${[0, 1, 2, 3].map(k => `<rect x="${X + k * 36}" y="224" width="32" height="22" fill="#4fb6e0"/><text x="${X + k * 36 + 16}" y="240" font-size="13" ${TXT} fill="#12313f" text-anchor="middle">${ar(k + 3)}</text>`).join('')}
+      <text x="${X + 70}" y="266" font-size="14" ${TXT} fill="#12313f" text-anchor="middle">٤ أوجه جانبية أصلية</text></g>
+      <text x="${X + 70}" y="292" font-size="17" ${TXT} fill="#e4553b" text-anchor="middle" font-weight="700">${nc === 0 ? 'لا أوجه جديدة (قطعة وحيدة)' : ar(nc) + (nc === 1 ? ' وجه جديد من القطع' : ' وجهان جديدان من القطع')}</text>`;
+    } else net = `<text x="420" y="150" font-size="17" ${TXT} fill="#12313f" text-anchor="middle">اضغطي على أي قطعة</text><text x="420" y="178" font-size="17" ${TXT} fill="#12313f" text-anchor="middle">لترى أوجهها</text>`;
+    return `<svg viewBox="0 -10 540 345" width="640">${arrow}${st}<line x1="${x0 - 16}" y1="${y0}" x2="${x0 - 16}" y2="${y0 + W}" stroke="#12313f" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="${x0 - 24}" y="${y0 + W / 2}" font-size="15" ${TXT} fill="#12313f" text-anchor="middle" transform="rotate(-90 ${x0 - 24} ${y0 + W / 2})">10 سم</text>${net}</svg>`;
+  }
   function cube() {
     const n = +$('#cubeN').value; $('#cubeNo').textContent = ar(n);
-    html($('#cubeFig'), slabs(n, 10, '10 سم'));
+    if (cubeSel >= n) cubeSel = -1;
+    html($('#cubeFig'), cubeSvg(n, cubeSel));
     const nf = 6 + 2 * (n - 1);
-    const tiles = Array.from({ length: nf }, (_, i) => `<span class="ft ${i < 6 ? 'o' : 'c'}" style="animation-delay:${Math.max(0, i - 6) * .05}s">${ar(i + 1)}</span>`).join('');
-    html($('#cubeRes'), `<div class="ftw">${tiles}</div><div style="margin-top:6px"><span style="color:#1b6e8f;font-weight:700">٦ أوجه أصلية</span> + <span style="color:#e4553b;font-weight:700">${ar(2 * (n - 1))} وجه من ${ar(n - 1)} ${n - 1 === 1 ? 'قطع' : 'قطوع'}</span></div><div><span class="m">6 + 2 × ${n - 1} = ${nf}</span> وجهاً ← <span class="m">${nf} × 100 = ${nf * 100}</span> سم²</div>`);
+    html($('#cubeRes'), `<div class="ftw" style="margin-bottom:6px">${Array.from({ length: n }, (_, i) => `<button class="ft ${i === cubeSel ? 'c' : 'o'}" data-pick="${i}" style="border:0;cursor:pointer;width:auto;padding:0 10px;height:34px;font-size:16px">قطعة ${ar(i + 1)}</button>`).join('')}</div><div>الأوجه الجديدة: <span class="m">2 × ${n - 1} = ${2 * (n - 1)}</span> + ٦ أصلية</div><div><span class="m">6 + 2 × ${n - 1} = ${nf}</span> وجهاً ← <span class="m">${nf} × 100 = ${nf * 100}</span> سم²</div>`);
   }
+  $('#cubeRes').addEventListener('click', e => { const g = e.target.closest('[data-pick]'); if (!g) return; const i = +g.dataset.pick; cubeSel = cubeSel === i ? -1 : i; cube(); });
+  $('#cubeFig').addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (!g) return; const i = +g.dataset.i; cubeSel = cubeSel === i ? -1 : i; cube(); });
   $('#cubeN').addEventListener('input', cube); cube();
 
   /* ---- quarter cylinder ---- */
