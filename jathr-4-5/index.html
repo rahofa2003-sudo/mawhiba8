@@ -418,6 +418,13 @@ h1,h2,h3{font-weight:700}
 .lane .kf{font-size:2rem}
 .lane .ans{font-size:1.25rem}
 .ill{direction:ltr;width:100%;display:block;background:light-dark(#f4f8fb,#1d2a47);aspect-ratio:300/170}
+.guess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1rem 0}
+@media(max-width:800px){.guess{grid-template-columns:1fr}}
+.gq{background:var(--card);border:4px solid var(--c);border-radius:14px;padding:1.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.gk{font-size:2.6rem;min-height:5rem;display:grid;place-items:center}
+.gq .ans{width:100%;font-size:1.4rem}.gq .ans.gw{border-color:var(--rd);background:light-dark(#fff0ef,#3d121b)}
+.punch{background:var(--navy);color:#fff;border-radius:12px;padding:.9rem 1.2rem;text-align:center;font-size:1.35rem;border-bottom:6px solid var(--yl);display:flex;flex-direction:column;gap:.3rem}
+.punch span{color:var(--yl);font-weight:700}
 </style>
 
 <!-- ================= الصفحة الرئيسية ================= -->
@@ -454,7 +461,7 @@ h1,h2,h3{font-weight:700}
   <span class="chip" style="font-size:1.1rem">الحصة الأولى</span>
   <h1>العمليات على العبارات الجذرية</h1>
   <div class="big">التبسيط بخاصية الضرب · التبسيط بخاصية القسمة وإنطاق المقام · ضرب العبارات الجذرية</div>
-  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">سباق بدون آلة حاسبة</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">كسر الجمود</span><span style="--c:var(--rd)">التقويم</span></div>
+  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">خمّني بسرعة</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">كسر الجمود</span><span style="--c:var(--rd)">التقويم</span></div>
   <p class="note" style="margin-top:1.5rem">إعداد المعلمة: هند العديني</p>
   <div class="jhome" style="margin-top:1rem;text-align:start"></div>
  </div></div>
@@ -493,23 +500,19 @@ h1,h2,h3{font-weight:700}
  </div>
 </section>
 
-<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: سباق بدون آلة حاسبة" data-c="var(--pk)">
- <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · لماذا؟</span><h2>سباق بدون آلة حاسبة! 🏁</h2></div>
- <div class="race">
-  <div class="rstep"><b>1</b><div>المستطيل الذهبي الذي يحبه المهندسون: عرضه <span class="k">1</span> وطوله <span class="k">\dfrac{2}{\sqrt5-1}</span>. كم طوله تقريبًا؟ <b>لنتسابق!</b> علمًا بأن <span class="k">\sqrt5\approx2.236</span>، ولا يُسمح بالآلة الحاسبة.</div></div>
-  <div class="lanes">
-   <div class="lane" style="--c:var(--tq)"><h3>الفريق (أ) يحسب</h3><div class="kf"><span class="k">\dfrac{2}{\sqrt5-1}</span></div>
-    <button class="btn rev">كيف حسبه؟</button>
-    <div class="ans" hidden><span class="k">\dfrac{2}{2.236-1}=\dfrac{2}{1.236}</span><br>قسمة على عدد عشري… صعبة وطويلة! 😓<br><span class="k">\approx1.618</span></div></div>
-   <div class="lane" style="--c:var(--pk)"><h3>الفريق (ب) يحسب</h3><div class="kf"><span class="k">\dfrac{\sqrt5+1}{2}</span></div>
-    <button class="btn p rev">كيف حسبه؟</button>
-    <div class="ans" hidden><span class="k">\dfrac{2.236+1}{2}=\dfrac{3.236}{2}</span><br>قسمة على 2… سهلة وسريعة! 😃<br><span class="k">=1.618</span></div></div>
-  </div>
-  <div class="rstep"><b>2</b><div>ابدئي المؤقت، ومن ينتهي أولًا؟ <span class="timer" data-sec="60"></span></div></div>
-  <div class="rstep" style="--c:var(--yl)"><b>3</b><div><b>المفاجأة:</b> الفريقان حصلا على الناتج نفسه <span class="k">1.618</span>! فكيف تحوّلت العبارة الأولى (الجذر في المقام) إلى الثانية (لا جذر في المقام)؟
-   <button class="btn y rev" style="margin-inline-start:.5rem">اكشفي السر</button>
-   <div class="ans" hidden>هذا هو <b>إنطاق المقام</b>: نتخلص من الجذر في المقام لتسهل الحسابات، وهو ما سنتعلمه اليوم مع جمع العبارات الجذرية وطرحها وضربها وقسمتها.</div></div></div>
+<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: خمّني بسرعة!" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · دقيقتان</span><h2>خمّني بسرعة! ⚡</h2></div>
+ <p class="big" style="text-align:center;margin-top:0">ارفعي يدك ✋ إذا كانت المعادلة صحيحة… بدون حساب طويل!</p>
+ <div class="guess">
+  <div class="gq" style="--c:var(--tq)"><div class="gk"><span class="k">\sqrt4\times\sqrt9\overset{?}{=}\sqrt{36}</span></div>
+   <button class="btn rev">اكشفي</button>
+   <div class="ans gr" hidden><span class="k">\sqrt4\times\sqrt9=2\times3=6</span><br><span class="k">\sqrt{36}=6</span><br><b>✔ صحيحة! الضرب ينجح 👏</b></div></div>
+  <div class="gq" style="--c:var(--pk)"><div class="gk"><span class="k">\sqrt9+\sqrt{16}\overset{?}{=}\sqrt{25}</span></div>
+   <button class="btn p rev">اكشفي</button>
+   <div class="ans gw" hidden><span class="k">\sqrt9+\sqrt{16}=3+4=7</span><br><span class="k">\sqrt{25}=5\neq7</span><br><b>✘ خاطئة! الجمع لا ينجح بهذه الطريقة 😮</b></div></div>
  </div>
+ <div class="punch"><b>🤔 لماذا ينجح الضرب ولا ينجح الجمع؟ ومتى نستطيع أن نجمع الجذور؟</b><span>هذا ما سنكتشفه اليوم!</span></div>
+
  <div class="strat" style="margin-top:1rem">الاستراتيجية: أشاهد وأدوّن</div>
  <div class="vq">
   <div class="vid"><h3 style="color:var(--pk)">فيديو: النسبة الذهبية في الخلق</h3>
@@ -910,7 +913,7 @@ h1,h2,h3{font-weight:700}
  <div class="cols">
   <div>
    <div class="box" style="border-color:var(--tq)">ثنائيتا الحد <span class="k">a\sqrt b+c\sqrt d</span> و <span class="k">a\sqrt b-c\sqrt d</span> كلٌّ منهما <b class="hl">مرافق</b> للأخرى. وحاصل ضرب عددين مترافقين هو عدد نسبي دائمًا.</div>
-   <div class="q" style="margin-top:.8rem"><b>هندسة:</b> ارجعي إلى سباق «بدون آلة حاسبة» في بداية الدرس، واستعملي المرافق لإنطاق المقام وتبسيط <span class="k">\dfrac{2}{\sqrt5-1}</span></div>
+   <div class="q" style="margin-top:.8rem"><b>هندسة:</b> المستطيل الذهبي: النسبة بين طوله وعرضه هي العبارة الآتية. استعملي المرافق لإنطاق المقام وتبسيطها، واستعملي المرافق لإنطاق المقام وتبسيط <span class="k">\dfrac{2}{\sqrt5-1}</span></div>
    <div class="steps">
     <div class="st">مرافق <span class="k">\sqrt5-1</span> هو <span class="k">\sqrt5+1</span>: <span class="k">\dfrac{2}{\sqrt5-1}\cdot\dfrac{\sqrt5+1}{\sqrt5+1}</span></div>
     <div class="st">المقام فرق بين مربعين: <span class="k">(\sqrt5-1)(\sqrt5+1)=(\sqrt5)^2-1^2=5-1=4</span></div>
