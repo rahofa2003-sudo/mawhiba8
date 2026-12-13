@@ -49,6 +49,10 @@ h3{font:900 30px/1.3 Tajawal;margin:8px 0}
 .ov{text-decoration:overline}
 .steps .st{display:none;padding:8px 14px;margin:6px 0;border-radius:14px;background:#f4f1ff;font-size:28px}
 .steps .st.on{display:flex;gap:16px;align-items:center;flex-wrap:wrap;animation:pop .35s}
+.fig .hl{opacity:0;transition:opacity .45s}.fig .hl.on{opacity:1}.fig path.hl.on{animation:hlp 1.4s ease-in-out 2}@keyframes hlp{50%{opacity:.45}}
+.steps .st.cur{outline:4px solid var(--pink);background:#fff0f7}.steps .st.on{cursor:pointer}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}.steps .st.on{animation:drop .5s ease-out}
+.hlbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:18px;font-weight:800}.hlbar span{border-radius:999px;padding:2px 12px;color:#fff}
 .steps .st .why{color:var(--blue);font-size:21px;font-weight:800}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -95,7 +99,7 @@ h3{font:900 30px/1.3 Tajawal;margin:8px 0}
 .lvl{border-radius:22px;padding:16px;color:var(--ink)}
 .lvl h3{display:flex;gap:10px;align-items:center}
 .dot{width:26px;height:26px;border-radius:50%;display:inline-block;flex:none}
-.reveal{display:none}.reveal.on{display:block;animation:pop .35s}
+.reveal{display:none}.reveal.on{display:block;animation:drop .5s ease-out}.rv.cur{outline:4px solid var(--pink)}
 .modal{position:fixed;inset:0;background:rgba(20,16,50,.6);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
 .modal.on{display:flex}
 .modal .mbox{background:#fff;border-radius:26px;padding:22px;width:min(1100px,100%);max-height:none}
@@ -228,28 +232,36 @@ const sv=(vb,body,mw)=>`<svg class="fig" viewBox="${vb}" role="img" aria-label="
 const tri=(P,fill,stroke)=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${fill||'#e9f6ff'}" stroke="${stroke||'#0091ff'}" stroke-width="4" stroke-linejoin="round"/>`;
 const deg=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:800 21px Cairo;font-style:normal;fill:${c||'#ff2e88'};direction:ltr">${t}°</text>`;
 const len=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:800 21px Cairo;font-style:normal;fill:#ff7a00;direction:ltr">${t}</text>`;
+const _u=(v,p)=>{const d=[p[0]-v[0],p[1]-v[1]],l=Math.hypot(d[0],d[1])||1;return[d[0]/l,d[1]/l]};
+const wedge=(k,v,a,b,c,r)=>{r=r||46;const ua=_u(v,a),ub=_u(v,b),cr=ua[0]*ub[1]-ua[1]*ub[0];const A=[v[0]+ua[0]*r,v[1]+ua[1]*r],B=[v[0]+ub[0]*r,v[1]+ub[1]*r];
+ return `<path class="hl" data-k="${k}" d="M${v[0]},${v[1]} L${A[0].toFixed(1)},${A[1].toFixed(1)} A${r},${r} 0 0 ${cr>0?1:0} ${B[0].toFixed(1)},${B[1].toFixed(1)} Z" fill="${c}" fill-opacity=".55" stroke="${c}" stroke-width="3"/>`};
+const hside=(k,a,b,c)=>`<line class="hl" data-k="${k}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="12" stroke-linecap="round" stroke-opacity=".8"/>`;
+const htri=(k,P,c)=>`<polygon class="hl" data-k="${k}" points="${P.map(p=>p.join(',')).join(' ')}" fill="${c||'#ffd000'}" fill-opacity=".28" stroke="${c||'#ffb300'}" stroke-width="3" stroke-dasharray="8 5"/>`;
+const htxt=(k,x,y,t,c)=>`<text class="hl" data-k="${k}" x="${x}" y="${y}" text-anchor="middle" style="font:900 24px Cairo;font-style:normal;fill:${c||'#ff2e88'};direction:ltr">${t}</text>`;
+const CE='#ff2e88',CR='#00b386',CG='#00b386',CO='#ff7a00',CP='#ff2e88';
+const hlLegend=(items)=>`<div class="hlbar">${items.map(([c,t])=>`<span style="background:${c}">${t}</span>`).join('')}</div>`;
 const FIG={
  // مثال 1 — J K L M
- ex1:sv('0 0 420 410',`${ln(60,50,300,50)}${ln(300,50,385,50,{ar:1})}${ln(60,50,330,330)}${ln(300,50,330,330)}${ln(330,330,336,392,{ar:1})}${ln(300,50,181,176)}
+ ex1:sv('0 0 420 410',`${htri('tKML',[[300,50],[181,176],[330,330]])}${htri('tJKL',[[60,50],[300,50],[330,330]],'#7cc4ff')}${wedge('a7',[330,330],[336,392],[60,50],CE,40)}${wedge('a8',[300,50],[385,50],[330,330],CE,40)}${wedge('a3',[181,176],[60,50],[300,50],CE,36)}${wedge('a1',[60,50],[300,50],[330,330],CR,50)}${wedge('a2',[300,50],[60,50],[181,176],CR,44)}${wedge('a4',[300,50],[181,176],[330,330],CO,58)}${wedge('a5',[181,176],[300,50],[330,330],CR,40)}${wedge('a6',[330,330],[300,50],[60,50],CR,50)}${ln(60,50,300,50)}${ln(300,50,385,50,{ar:1})}${ln(60,50,330,330)}${ln(300,50,330,330)}${ln(330,330,336,392,{ar:1})}${ln(300,50,181,176)}
  ${vx(46,42,'J')}${vx(306,36,'K')}${vx(160,196,'M')}${vx(354,336,'L')}
  ${nm(90,80,'1')}${nm(266,76,'2')}${nm(298,104,'4')}${nm(322,80,'8')}${nm(178,152,'3')}${nm(204,206,'5')}${nm(314,300,'6')}${nm(318,384,'7')}`),
  // تحقق 1 — P Q R S
- ch1:sv('0 0 420 330',`${ln(60,300,400,300)}${ln(60,300,12,300,{ar:1})}${ln(60,300,260,70)}${ln(400,300,260,70)}${ln(260,70,222,8,{ar:1})}${ln(260,70,250,250)}${ln(250,250,400,300)}
+ ch1:sv('0 0 420 330',`${htri('tPQR',[[60,300],[260,70],[400,300]])}${wedge('c1',[60,300],[12,300],[260,70],CE,40)}${wedge('c8',[60,300],[260,70],[400,300],CO,50)}${wedge('c2',[260,70],[222,8],[60,300],CE,36)}${wedge('c3',[260,70],[60,300],[250,250],CR,56)}${wedge('c4',[260,70],[250,250],[400,300],CR,56)}${wedge('c5',[400,300],[250,250],[260,70],CR,60)}${wedge('c6',[400,300],[60,300],[250,250],CR,70)}${ln(60,300,400,300)}${ln(60,300,12,300,{ar:1})}${ln(60,300,260,70)}${ln(400,300,260,70)}${ln(260,70,222,8,{ar:1})}${ln(260,70,250,250)}${ln(250,250,400,300)}
  ${vx(60,328,'P')}${vx(286,66,'Q')}${vx(412,326,'R')}${vx(228,266,'S')}
  ${nm(42,286,'1')}${nm(94,290,'8')}${nm(230,78,'2')}${nm(244,116,'3')}${nm(272,116,'4')}${nm(272,236,'7')}${nm(346,294,'6')}${nm(370,272,'5')}`),
  // تأكد 1، 2
- ta1:sv('0 0 400 320',`${ln(150,40,40,300)}${ln(150,40,300,300)}${ln(40,300,300,300)}${ln(300,300,392,300,{ar:1})}${ln(40,300,232,182)}${ln(232,182,372,96,{ar:1})}
+ ta1:sv('0 0 400 320',`${htri('tT',[[150,40],[40,300],[232,182]])}${htri('tB',[[40,300],[232,182],[300,300]],'#7cc4ff')}${wedge('d4',[232,182],[150,40],[372,96],CE,34)}${wedge('d1',[150,40],[40,300],[232,182],CR,50)}${wedge('d2',[40,300],[150,40],[232,182],CR,60)}${wedge('d7',[40,300],[232,182],[300,300],CO,64)}${wedge('d3',[232,182],[150,40],[40,300],CE,30)}${wedge('d5',[232,182],[372,96],[300,300],CE,34)}${wedge('d9',[300,300],[392,300],[232,182],CE,34)}${ln(150,40,40,300)}${ln(150,40,300,300)}${ln(40,300,300,300)}${ln(300,300,392,300,{ar:1})}${ln(40,300,232,182)}${ln(232,182,372,96,{ar:1})}
  ${nm(150,86,'1')}${nm(74,270,'2')}${nm(88,294,'7')}${nm(232,160,'4')}${nm(206,190,'3')}${nm(258,194,'5')}${nm(228,218,'6')}${nm(276,292,'8')}${nm(320,292,'9')}`),
  // تدرب 18 – 23
- dia:sv('0 0 400 380',`${ln(60,200,340,200)}${ln(60,200,10,200,{ar:1})}${ln(340,200,392,200,{ar:1})}${ln(60,200,200,90)}${ln(340,200,200,90)}${ln(200,90,158,57,{ar:1})}${ln(60,200,200,320)}${ln(340,200,200,320)}${ln(200,200,200,320)}${ln(200,320,200,372,{ar:1})}
+ dia:sv('0 0 400 380',`${htri('tTLR',[[200,90],[60,200],[340,200]])}${htri('tLMB',[[60,200],[200,200],[200,320]],'#7cc4ff')}${htri('tLBR',[[60,200],[200,320],[340,200]],'#b388ff')}${wedge('e1',[200,90],[158,57],[60,200],CE,30)}${wedge('e2',[60,200],[10,200],[200,90],CE,34)}${wedge('e3',[60,200],[10,200],[200,320],CE,34)}${wedge('e7',[340,200],[392,200],[200,90],CE,34)}${wedge('e8',[340,200],[392,200],[200,320],CE,34)}${wedge('e4',[200,90],[60,200],[340,200],CR,30)}${wedge('e5',[60,200],[200,90],[340,200],CR,40)}${wedge('e6',[340,200],[200,90],[60,200],CR,40)}${wedge('e9',[340,200],[60,200],[200,320],CR,40)}${wedge('e10',[60,200],[340,200],[200,320],CR,40)}${wedge('e11',[200,320],[200,200],[60,200],CR,40)}${wedge('e12',[200,200],[60,200],[200,320],CR,30)}${wedge('e14',[200,320],[200,200],[340,200],CR,40)}${ln(60,200,340,200)}${ln(60,200,10,200,{ar:1})}${ln(340,200,392,200,{ar:1})}${ln(60,200,200,90)}${ln(340,200,200,90)}${ln(200,90,158,57,{ar:1})}${ln(60,200,200,320)}${ln(340,200,200,320)}${ln(200,200,200,320)}${ln(200,320,200,372,{ar:1})}
  ${nm(172,92,'1')}${nm(200,126,'4')}${nm(36,190,'2')}${nm(86,192,'5')}${nm(88,226,'10')}${nm(38,228,'3')}${nm(182,224,'12')}${nm(220,224,'13')}${nm(182,302,'11')}${nm(220,302,'14')}${nm(312,192,'6')}${nm(364,190,'7')}${nm(312,226,'9')}${nm(364,228,'8')}`),
  // مثال 2
- ex2:sv('0 0 440 290',`${tri([[60,40],[380,110],[130,250]])}${vx(44,34,'P')}${vx(402,118,'Q')}${vx(122,278,'R')}${len(226,62,'8.8')}${len(72,150,'7.5')}${len(270,200,'9.1')}`),
- ch2:sv('0 0 440 290',`${tri([[170,50],[400,110],[40,260]])}${vx(170,36,'A')}${vx(420,118,'B')}${vx(24,282,'C')}${len(296,66,'4.8')}${len(82,148,'3.7')}${len(232,204,'7')}`),
- ex3:sv('0 0 420 280',`${tri([[200,40],[40,240],[370,220]])}${vx(200,28,'F')}${vx(26,262,'G')}${vx(392,236,'H')}${deg(92,226,'45')}${deg(320,212,'56')}`),
- ch3:sv('0 0 420 310',`${tri([[60,40],[120,280],[380,180]])}<polyline points="114,256 136,250 142,274" fill="none" stroke="#1b1740" stroke-width="3"/>${vx(44,36,'W')}${vx(112,306,'Y')}${vx(400,190,'X')}${deg(92,92,'51')}${deg(322,186,'39')}`),
- ta5:sv('0 0 400 310',`${tri([[60,60],[330,100],[200,280]])}${vx(44,56,'A')}${vx(352,104,'B')}${vx(200,306,'C')}${len(196,64,'2.8')}${len(110,186,'3.1')}${len(290,200,'1.7')}`),
- ta6:sv('0 0 420 310',`${tri([[60,50],[380,110],[170,280]])}${vx(44,46,'J')}${vx(402,118,'K')}${vx(164,306,'L')}${deg(110,90,'46')}${deg(178,240,'87')}`),
+ ex2:sv('0 0 440 290',`${tri([[60,40],[380,110],[130,250]])}${hside('sPR',[60,40],[130,250],CG)}${hside('sPQ',[60,40],[380,110],CO)}${hside('sQR',[380,110],[130,250],CP)}${wedge('aQ',[380,110],[60,40],[130,250],CG,50)}${wedge('aR',[130,250],[60,40],[380,110],CO,44)}${wedge('aP',[60,40],[380,110],[130,250],CP,44)}${vx(44,34,'P')}${vx(402,118,'Q')}${vx(122,278,'R')}${len(226,62,'8.8')}${len(72,150,'7.5')}${len(270,200,'9.1')}`),
+ ch2:sv('0 0 440 290',`${tri([[170,50],[400,110],[40,260]])}${hside('sAC',[170,50],[40,260],CG)}${hside('sAB',[170,50],[400,110],CO)}${hside('sBC',[400,110],[40,260],CP)}${wedge('aB',[400,110],[170,50],[40,260],CG,50)}${wedge('aC',[40,260],[170,50],[400,110],CO,46)}${wedge('aA',[170,50],[400,110],[40,260],CP,40)}${vx(170,36,'A')}${vx(420,118,'B')}${vx(24,282,'C')}${len(296,66,'4.8')}${len(82,148,'3.7')}${len(232,204,'7')}`),
+ ex3:sv('0 0 420 280',`${tri([[200,40],[40,240],[370,220]])}${wedge('aF',[200,40],[40,240],[370,220],CP,46)}${wedge('aG',[40,240],[200,40],[370,220],CG,46)}${wedge('aH',[370,220],[200,40],[40,240],CO,46)}${hside('sGH',[40,240],[370,220],CP)}${hside('sFH',[200,40],[370,220],CG)}${hside('sFG',[200,40],[40,240],CO)}${htxt('tF',200,108,'79°')}${vx(200,28,'F')}${vx(26,262,'G')}${vx(392,236,'H')}${deg(92,226,'45')}${deg(320,212,'56')}`),
+ ch3:sv('0 0 420 310',`${tri([[60,40],[120,280],[380,180]])}${hside('sWY',[60,40],[120,280],CG)}${hside('sXY',[120,280],[380,180],CO)}${hside('sWX',[60,40],[380,180],CP)}${wedge('aX',[380,180],[60,40],[120,280],CG,60)}${wedge('aW',[60,40],[380,180],[120,280],CO,44)}${wedge('aY',[120,280],[60,40],[380,180],CP,40)}<polyline points="114,256 136,250 142,274" fill="none" stroke="#1b1740" stroke-width="3"/>${vx(44,36,'W')}${vx(112,306,'Y')}${vx(400,190,'X')}${deg(92,92,'51')}${deg(322,186,'39')}`),
+ ta5:sv('0 0 400 310',`${tri([[60,60],[330,100],[200,280]])}${hside('sBC',[330,100],[200,280],CG)}${hside('sAB',[60,60],[330,100],CO)}${hside('sAC',[60,60],[200,280],CP)}${wedge('aA',[60,60],[330,100],[200,280],CG,46)}${wedge('aC',[200,280],[60,60],[330,100],CO,46)}${wedge('aB',[330,100],[60,60],[200,280],CP,46)}${vx(44,56,'A')}${vx(352,104,'B')}${vx(200,306,'C')}${len(196,64,'2.8')}${len(110,186,'3.1')}${len(290,200,'1.7')}`),
+ ta6:sv('0 0 420 310',`${tri([[60,50],[380,110],[170,280]])}${hside('sKL',[380,110],[170,280],CG)}${hside('sJL',[60,50],[170,280],CO)}${hside('sJK',[60,50],[380,110],CP)}${wedge('aJ',[60,50],[380,110],[170,280],CG,46)}${wedge('aK',[380,110],[60,50],[170,280],CO,56)}${wedge('aL',[170,280],[60,50],[380,110],CP,40)}${htxt('tK',318,118,'47°','#ff7a00')}${vx(44,46,'J')}${vx(402,118,'K')}${vx(164,306,'L')}${deg(110,90,'46')}${deg(178,240,'87')}`),
  // نظرية ضلع – زاوية
  sa:sv('0 0 420 270',`${tri([[240,40],[40,230],[380,230]])}${vx(240,28,'Y')}${vx(26,252,'X')}${vx(396,252,'Z')}${len(122,126,'9')}${len(330,126,'7')}<path d="M70,230 A30,30 0 0 0 62,209" fill="none" stroke="#00b386" stroke-width="4"/><path d="M340,230 A40,40 0 0 1 357,198" fill="none" stroke="#ff2e88" stroke-width="5"/>`,520),
  as:sv('0 0 440 270',`${tri([[40,60],[110,230],[400,230]])}${vx(30,50,'J')}${vx(104,258,'K')}${vx(418,252,'L')}${deg(136,214,'110')}${deg(346,220,'45')}`,520),
@@ -260,11 +272,11 @@ const FIG={
  // مثال 4: التصميم الداخلي
  room:sv('0 0 420 300',`<rect x="160" y="40" width="44" height="40" fill="#e1d5ff" stroke="#c9a96e" stroke-width="5"/><rect x="214" y="40" width="44" height="40" fill="#d9f5e8" stroke="#c9a96e" stroke-width="5"/><rect x="160" y="90" width="44" height="40" fill="#ffe1ee" stroke="#c9a96e" stroke-width="5"/><rect x="214" y="90" width="44" height="40" fill="#fff1c9" stroke="#c9a96e" stroke-width="5"/>
  <rect x="110" y="170" width="200" height="70" rx="16" fill="#e53935"/><rect x="96" y="190" width="30" height="60" rx="8" fill="#c62828"/><rect x="294" y="190" width="30" height="60" rx="8" fill="#c62828"/><rect x="40" y="200" width="60" height="70" fill="#d6a85a"/><rect x="320" y="200" width="60" height="70" fill="#d6a85a"/><path d="M58,150 h24 l10,40 h-44z M338,150 h24 l10,40 h-44z" fill="#2e7d32"/>
- ${tri([[209,40],[70,150],[350,150]],'none','#0091ff')}${vx(209,32,'A')}${vx(52,150,'B')}${vx(368,150,'C')}`),
+ ${tri([[209,40],[70,150],[350,150]],'none','#0091ff')}${hside('sAC',[209,40],[350,150],CG)}${hside('sBC',[70,150],[350,150],CP)}${wedge('aB',[70,150],[209,40],[350,150],CG,44)}${wedge('aA',[209,40],[70,150],[350,150],CP,36)}${vx(209,32,'A')}${vx(52,150,'B')}${vx(368,150,'C')}`),
  // سباحو الإنقاذ
- swim:sv('0 0 420 300',`<rect x="0" y="0" width="420" height="230" fill="#bfe7f5"/><rect x="0" y="230" width="420" height="70" fill="#f6e1a8"/>${tri([[210,40],[70,250],[350,250]],'none','#c2185b')}<text x="210" y="34" text-anchor="middle" font-size="30">🏊‍♂️</text><text x="70" y="270" text-anchor="middle" font-size="30">🧍</text><text x="350" y="270" text-anchor="middle" font-size="30">🧍</text>${deg(210,90,'60','#1b1740')}${deg(304,240,'59','#1b1740')}
+ swim:sv('0 0 420 300',`<rect x="0" y="0" width="420" height="230" fill="#bfe7f5"/><rect x="0" y="230" width="420" height="70" fill="#f6e1a8"/>${tri([[210,40],[70,250],[350,250]],'none','#c2185b')}${hside('sC1',[210,40],[70,250],CG)}${wedge('aT1',[70,250],[210,40],[350,250],CO,44)}${wedge('aT2',[350,250],[210,40],[70,250],CG,44)}${htxt('t61',118,238,'61°','#ff7a00')}<text x="210" y="34" text-anchor="middle" font-size="30">🏊‍♂️</text><text x="70" y="270" text-anchor="middle" font-size="30">🧍</text><text x="350" y="270" text-anchor="middle" font-size="30">🧍</text>${deg(210,90,'60','#1b1740')}${deg(304,240,'59','#1b1740')}
  <text x="210" y="20" text-anchor="middle" style="font:800 16px Tajawal;font-style:normal">المدرِّب</text><text x="70" y="296" text-anchor="middle" style="font:800 16px Tajawal;font-style:normal">المتدرب الأول</text><text x="350" y="296" text-anchor="middle" style="font:800 16px Tajawal;font-style:normal">المتدرب الثاني</text>`),
- rt:sv('0 0 400 260',`${tri([[50,220],[50,40],[350,220]])}<polyline points="50,196 74,196 74,220" fill="none" stroke="#1b1740" stroke-width="3"/>${ln(50,40,350,220,{c:'#ff2e88',w:7})}<text x="230" y="112" style="font:800 20px Tajawal;font-style:normal;fill:#ff2e88">الوتر</text>`,460)
+ rt:sv('0 0 400 260',`${tri([[50,220],[50,40],[350,220]])}<polyline points="50,196 74,196 74,220" fill="none" stroke="#1b1740" stroke-width="3"/>${wedge('rA',[50,220],[50,40],[350,220],CP,40)}${wedge('rB',[50,40],[50,220],[350,220],CG,50)}${wedge('rC',[350,220],[50,40],[50,220],CG,60)}${hside('rH',[50,40],[350,220],CP)}<text x="230" y="112" style="font:800 20px Tajawal;font-style:normal;fill:#ff2e88">الوتر</text>${htxt('rT',120,200,'90°')}`,460)
 };
 
 /* ===================== أسئلة المعالجة وتدريب الاختبار ===================== */
@@ -323,8 +335,8 @@ const S1='حصة واحدة',S2='-';
 const T={intro:'#6c3cff',hook:'#ff7a00',teach:'#0091ff',ex:'#00b386',rem:'#ff2e88',chk:'#e6b800',eval:'#ff3b3b'};
 const strat=(name,how)=>`<div class="strat"><b style="color:var(--pink)">🎯 استراتيجية التحقق: ${name}</b><div style="font-size:21px">${how}</div></div>`;
 const timer=(sec)=>`<div class="row"><span class="timer" data-sec="${sec}">${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span><button class="btn g tgo">▶ ابدئي</button><button class="btn w trs">↺</button></div>`;
-const steps=(arr)=>`<div class="steps">${arr.map(([a,w])=>`<div class="st"><span>${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn v nxt">الخطوة التالية ⬅</button><button class="btn w all">اعرضي الحل كاملًا</button></div>`;
-const ans=(html,lbl='اكشفي الإجابة')=>`<button class="btn y rv">${lbl}</button><div class="reveal">${html}</div>`;
+const steps=(arr)=>`<div class="steps">${arr.map(([a,w,k])=>`<div class="st" data-hl="${k||''}"><span>${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn v nxt">الخطوة التالية ⬅</button><button class="btn w all">اعرضي الحل كاملًا</button><button class="btn k rst">↺ من البداية</button></div>`;
+const ans=(html,lbl='اكشفي الإجابة',k='')=>`<button class="btn y rv"${k?` data-hl="${k}"`:''}>${lbl}${k?' 👁️':''}</button><div class="reveal">${html}</div>`;
 const vocab=[['المتباينة','علاقة بين كميتين غير متساويتين.<br>'+M('<i>a</i> &gt; <i>b</i>')+' إذا وفقط إذا وُجد عدد موجب '+M('<i>c</i>')+' بحيث:<div style="font-size:30px;margin-top:6px">'+M('<i>a</i> = <i>b</i> + <i>c</i>')+'</div>','var(--pink)'],['الزاوية الخارجية','الزاوية المحصورة بين أحد أضلاع المثلث وامتداد ضلع آخر له.','var(--blue)'],['الزاويتان الداخليتان البعيدتان','زاويتا المثلث غير المجاورتين للزاوية الخارجية.','var(--grn)'],['الضلع المقابل لزاوية','الضلع الذي لا يمر برأس تلك الزاوية في المثلث.','var(--org)']];
 const flips=(list)=>`<div class="grid2">${list.map(([a,b,c])=>`<div class="flip" tabindex="0"><div class="in"><div class="f" style="background:${c}">${a}</div><div class="bk"><div>${b}</div></div></div></div>`).join('')}</div><p class="small">اضغطي على البطاقة لتظهر التعريف.</p>`;
 const LESSONS=[['4-1','المنصفات في المثلث','الأعمدة المنصفة تلتقي في مركز الدائرة الخارجية، ومنصفات الزوايا تلتقي في مركز الدائرة الداخلية.'],['4-2','القطع المتوسطة والارتفاعات في المثلث','القطع المتوسطة تلتقي في مركز المثلث (نقطة الاتزان) والارتفاعات تلتقي في ملتقى الارتفاعات.'],['4-3','المتباينات في المثلث','الزاوية الأكبر تقابل الضلع الأطول، والضلع الأطول يقابل الزاوية الأكبر.'],['4-4','البرهان غير المباشر','نفترض أن المطلوب خطأ ثم نصل إلى تناقض، فيكون المطلوب صحيحًا.'],['4-5','متباينة المثلث','مجموع طولي أي ضلعين في المثلث أكبر من طول الضلع الثالث.'],['4-6','المتباينات في مثلثين','نظرية المفصلة: الزاوية المحصورة الأكبر تقابل الضلع الثالث الأطول.']];
@@ -433,13 +445,13 @@ add({id:'r2',s:S1,k:'rem',t:'سؤال معالجة: الزاوية الخارج�
 
 add({id:'ex1',s:S1,k:'ex',t:'مثال 1: استعمال نظرية متباينة الزاوية الخارجية',h:`
 <div class="band b-grn">مثال 1 (صفحة 100) — استعمال نظرية متباينة الزاوية الخارجية</div>
-<p style="font-size:24px;margin-top:0">استعملي نظرية متباينة الزاوية الخارجية لكتابة جميع الزوايا المرقّمة التي تحقق الشرط المعطى:</p>
+<p style="font-size:24px;margin-top:0">استعملي نظرية متباينة الزاوية الخارجية لكتابة جميع الزوايا المرقّمة التي تحقق الشرط المعطى: <span class="small">(اضغطي «الخطوة التالية» وراقبي الرسم 👀)</span></p>
 <div class="grid2" style="align-items:start"><div>
 <div class="box b"><b class="big" style="font-size:26px">a) قياساتها أقل من ${M('<i>m</i>∠7')}</b>
-${steps([[M('∠7')+' زاوية خارجية لـ '+M('Δ<i>KML</i>')+' ، والبعيدتان: '+M('∠4 , ∠5'),'تحديد المثلث'],[M('<i>m</i>∠7 &gt; <i>m</i>∠4 , <i>m</i>∠7 &gt; <i>m</i>∠5'),'متباينة الزاوية الخارجية'],[M('∠7')+' زاوية خارجية لـ '+M('Δ<i>JKL</i>')+' ، والبعيدتان: '+M('∠1 , ∠<i>JKL</i>'),'مثلث آخر'],[M('<i>m</i>∠7 &gt; <i>m</i>∠1 , <i>m</i>∠7 &gt; <i>m</i>∠<i>JKL</i>'),'متباينة الزاوية الخارجية'],[M('<i>m</i>∠<i>JKL</i> = <i>m</i>∠2 + <i>m</i>∠4 ⇐ <i>m</i>∠7 &gt; <i>m</i>∠2'),'التعويض وتعريف المتباينة'],['<b style="color:var(--pink)">الزوايا: '+M('∠1 , ∠2 , ∠4 , ∠5')+'</b>','']])}</div>
+${steps([[M('∠7')+' زاوية خارجية لـ '+M('Δ<i>KML</i>')+' ، والبعيدتان عنها: '+M('∠4 , ∠5'),'تحديد المثلث','tKML a7 a4 a5'],[M('<i>m</i>∠7 &gt; <i>m</i>∠4 , <i>m</i>∠7 &gt; <i>m</i>∠5'),'متباينة الزاوية الخارجية','a7 a4 a5'],[M('∠7')+' زاوية خارجية لـ '+M('Δ<i>JKL</i>')+' ، والبعيدتان عنها: '+M('∠1 , ∠<i>JKL</i>'),'مثلث آخر','tJKL a7 a1 a2 a4'],[M('<i>m</i>∠7 &gt; <i>m</i>∠1 , <i>m</i>∠7 &gt; <i>m</i>∠<i>JKL</i>'),'متباينة الزاوية الخارجية','a7 a1 a2 a4'],[M('<i>m</i>∠<i>JKL</i> = <i>m</i>∠2 + <i>m</i>∠4 ⇐ <i>m</i>∠7 &gt; <i>m</i>∠2'),'التعويض وتعريف المتباينة','a7 a2'],['<b style="color:var(--pink)">الزوايا: '+M('∠1 , ∠2 , ∠4 , ∠5')+'</b>','','a7 a1 a2 a4 a5']])}</div>
 <div class="box g" style="margin-top:12px"><b class="big" style="font-size:26px">b) قياساتها أكبر من ${M('<i>m</i>∠6')}</b>
-${steps([[M('∠3')+' زاوية خارجية لـ '+M('Δ<i>KLM</i>')+' ⇐ '+M('<i>m</i>∠3 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية'],[M('∠8')+' زاوية خارجية لـ '+M('Δ<i>JKL</i>')+' ⇐ '+M('<i>m</i>∠8 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية'],['<b style="color:var(--pink)">الزوايا: '+M('∠3 , ∠8')+'</b>','']])}</div>
-</div><div>${FIG.ex1}</div></div>`});
+${steps([[M('∠3')+' زاوية خارجية لـ '+M('Δ<i>KLM</i>')+' ⇐ '+M('<i>m</i>∠3 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية','tKML a3 a6'],[M('∠8')+' زاوية خارجية لـ '+M('Δ<i>JKL</i>')+' ⇐ '+M('<i>m</i>∠8 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية','tJKL a8 a6'],['<b style="color:var(--pink)">الزوايا: '+M('∠3 , ∠8')+'</b>','','a3 a8 a6']])}</div>
+</div><div>${FIG.ex1}${hlLegend([[CE,'الزاوية الخارجية'],[CR,'الزاويتان البعيدتان'],[CO,'∠4'],['#e6b800','المثلث المستعمل']])}</div></div>`});
 
 add({id:'r3',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 1',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 1</div>${mcq(3)}`});
 
@@ -447,16 +459,16 @@ add({id:'c1',s:S1,k:'chk',t:'تحقق من فهمك 1',act:'c1',h:`
 <div class="band b-yel">✅ تحقق من فهمك 1 (صفحة 100)</div>
 ${strat('تعاقب الأدوار','تتناوب طالبات المجموعة على ذكر زاوية واحدة في كل دور مع السبب، حتى تكتمل الإجابة، ثم ترسل المجموعة الحل بالباركود.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:26px">استعملي نظرية متباينة الزاوية الخارجية لكتابة جميع الزوايا المرقّمة التي تحقق الشرط المعطى:</p>
-<div class="box b"><b>1A)</b> قياساتها أقل من ${M('<i>m</i>∠1')} ${ans('<span class="chip" style="background:var(--grn)">∠1 زاوية خارجية لـ ΔPQR</span><br>'+M('∠3 , ∠4 , ∠5 , ∠6'))}</div>
-<div class="box b" style="margin-top:10px"><b>1B)</b> قياساتها أكبر من ${M('<i>m</i>∠8')} ${ans('<span class="chip" style="background:var(--grn)">∠8 زاوية داخلية في ΔPQR</span><br>'+M('∠2')+' (الزاوية الخارجية عند Q)')}</div>
+<div class="box b"><b>1A)</b> قياساتها أقل من ${M('<i>m</i>∠1')} ${ans('<span class="chip" style="background:var(--pink)">∠1 زاوية خارجية لـ ΔPQR</span> والبعيدتان: '+M('∠<i>Q</i> = ∠3 + ∠4')+' ، '+M('∠<i>R</i> = ∠5 + ∠6')+'<br><b>'+M('∠3 , ∠4 , ∠5 , ∠6')+'</b>','اكشفي الإجابة','tPQR c1 c3 c4 c5 c6')}</div>
+<div class="box b" style="margin-top:10px"><b>1B)</b> قياساتها أكبر من ${M('<i>m</i>∠8')} ${ans('<span class="chip" style="background:var(--org)">∠8 زاوية داخلية في ΔPQR</span><br>'+M('∠2')+' زاوية خارجية عند Q و '+M('∠8')+' بعيدة عنها ⇐ <b>'+M('∠2')+'</b>','اكشفي الإجابة','tPQR c8 c2')}</div>
 <div style="margin-top:10px">${timer(240)}</div></div><div>${FIG.ch1}</div></div>`});
 
 add({id:'ta1',s:S1,k:'eval',t:'تأكد 1، 2: السبورات البيضاء',act:'a1',h:`
 <div class="band b-red">📝 تأكد (صفحة 103) — استراتيجية السبورات البيضاء</div>
 ${strat('السبورات البيضاء','تكتب كل طالبة إجابتها على سبورتها الصغيرة، وترفعها عند إشارة المعلمة، ثم تصوّرها وترسلها بالباركود.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:26px">استعملي نظرية متباينة الزاوية الخارجية لكتابة جميع الزوايا المرقّمة التي تحقق الشرط المعطى:</p>
-<div class="box b"><b>1)</b> قياساتها أقل من ${M('<i>m</i>∠4')} ${ans(M('∠1 , ∠2'))}</div>
-<div class="box b" style="margin-top:10px"><b>2)</b> قياساتها أكبر من ${M('<i>m</i>∠7')} ${ans(M('∠3 , ∠5 , ∠9'))}</div>
+<div class="box b"><b>1)</b> قياساتها أقل من ${M('<i>m</i>∠4')} ${ans(M('∠4')+' خارجية للمثلث العلوي، والبعيدتان: <b>'+M('∠1 , ∠2')+'</b>','اكشفي الإجابة','tT d4 d1 d2')}</div>
+<div class="box b" style="margin-top:10px"><b>2)</b> قياساتها أكبر من ${M('<i>m</i>∠7')} ${ans(M('∠7')+' داخلية في المثلث السفلي، والزوايا الخارجية البعيدة عنها: <b>'+M('∠3 , ∠5 , ∠9')+'</b>','اكشفي الإجابة','tB d7 d3 d5 d9')}</div>
 <div style="margin-top:10px">${timer(180)}</div></div><div>${FIG.ta1}</div></div>`});
 
 add({id:'story',s:S1,k:'hook',t:'سرد القصص: أقرب محطة وقود',h:`
@@ -485,14 +497,14 @@ add({id:'r4',s:S1,k:'rem',t:'سؤال معالجة: ضلع – زاوية',h:`<d
 add({id:'ex2',s:S1,k:'ex',t:'مثال 2: ترتيب زوايا المثلث وفقًا لقياساتها',h:`
 <div class="band b-grn">مثال 2 (صفحة 101) — ترتيب زوايا المثلث وفقًا لقياساتها</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي زوايا ${M('Δ<i>PQR</i>')} مرتّبةً من الأصغر إلى الأكبر.</p>
-${steps([['الأضلاع من الأقصر إلى الأطول: '+O('PR')+' ، '+O('PQ')+' ، '+O('QR'),M('7.5 &lt; 8.8 &lt; 9.1')],['الزوايا المقابلة لها على الترتيب: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>'),'كل ضلع يقابل الزاوية التي لا يمر برأسها'],['<b style="color:var(--pink)">الزوايا من الأصغر إلى الأكبر: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>')+'</b>','متباينة ضلع – زاوية']])}</div><div>${FIG.ex2}</div></div>`});
+${steps([['أقصر ضلع: '+O('PR')+' '+M('(7.5)'),'نبدأ بالأقصر','sPR'],['ثم '+O('PQ')+' '+M('(8.8)')+' ، وأطولها '+O('QR')+' '+M('(9.1)'),M('7.5 &lt; 8.8 &lt; 9.1'),'sPR sPQ sQR'],[O('PR')+' يقابل '+M('∠<i>Q</i>'),'الزاوية التي لا يمر الضلع برأسها','sPR aQ'],[O('PQ')+' يقابل '+M('∠<i>R</i>'),'','sPQ aR'],[O('QR')+' يقابل '+M('∠<i>P</i>'),'','sQR aP'],['<b style="color:var(--pink)">الزوايا من الأصغر إلى الأكبر: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>')+'</b>','متباينة ضلع – زاوية','sPR sPQ sQR aQ aR aP']])}</div><div>${FIG.ex2}${hlLegend([[CG,'الأقصر ⇐ الأصغر'],[CO,'الأوسط'],[CP,'الأطول ⇐ الأكبر']])}</div></div>`});
 
 add({id:'c2',s:S1,k:'chk',t:'تحقق من فهمك 2',act:'c2',h:`
 <div class="band b-yel">✅ تحقق من فهمك 2 (صفحة 101)</div>
 ${strat('تعاقب الأدوار','الطالبة الأولى ترتّب الأضلاع، والثانية تحدد الزاوية المقابلة لكل ضلع، والثالثة تكتب الترتيب النهائي، والرابعة تتحقق وترسل.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:28px">اكتبي زوايا ${M('Δ<i>ABC</i>')} مرتّبةً من الأصغر إلى الأكبر.</p>
-<div class="box b">الأضلاع من الأقصر إلى الأطول ${ans(O('AC')+' ، '+O('AB')+' ، '+O('BC'))}</div>
-<div class="box b" style="margin-top:10px">الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>B</i> , ∠<i>C</i> , ∠<i>A</i>'))}</div>
+<div class="box b">الأضلاع من الأقصر إلى الأطول ${ans(O('AC')+' ، '+O('AB')+' ، '+O('BC')+' &nbsp; '+M('(3.7 &lt; 4.8 &lt; 7)'),'اكشفي الإجابة','sAC sAB sBC')}</div>
+<div class="box b" style="margin-top:10px">الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>B</i> , ∠<i>C</i> , ∠<i>A</i>')+'<div class="small">كل زاوية بلون الضلع المقابل لها</div>','اكشفي الإجابة','sAC sAB sBC aB aC aA')}</div>
 <div style="margin-top:10px">${timer(180)}</div></div><div>${FIG.ch2}</div></div>`});
 
 add({id:'ice',s:S1,k:'hook',t:'كسر الجمود: رتّبي الأضلاع بسرعة!',h:`
@@ -511,7 +523,7 @@ add({id:'ice',s:S1,k:'hook',t:'كسر الجمود: رتّبي الأضلاع ب
 add({id:'ex3',s:S1,k:'ex',t:'مثال 3: ترتيب أضلاع المثلث وفقًا لأطوالها',h:`
 <div class="band b-grn">مثال 3 (صفحة 102) — ترتيب أضلاع المثلث وفقًا لأطوالها</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي أضلاع ${M('Δ<i>FGH</i>')} مرتّبةً من الأقصر إلى الأطول.</p>
-${steps([[M('<i>m</i>∠<i>F</i> = 180° − (45° + 56°)'),'مجموع قياسات زوايا المثلث'],[M('<i>m</i>∠<i>F</i> = 79°'),'بالتبسيط'],['الزوايا من الأصغر إلى الأكبر: '+M('∠<i>G</i> , ∠<i>H</i> , ∠<i>F</i>'),M('45° &lt; 56° &lt; 79°')],['الأضلاع المقابلة لها على الترتيب: '+O('FH')+' ، '+O('FG')+' ، '+O('GH'),'متباينة زاوية – ضلع'],['<b style="color:var(--pink)">الأضلاع من الأقصر إلى الأطول: '+O('FH')+' ، '+O('FG')+' ، '+O('GH')+'</b>','']])}</div><div>${FIG.ex3}</div></div>`});
+${steps([[M('<i>m</i>∠<i>F</i> = 180° − (45° + 56°)'),'مجموع قياسات زوايا المثلث','aF'],[M('<i>m</i>∠<i>F</i> = 79°'),'بالتبسيط','aF tF'],['الزوايا من الأصغر إلى الأكبر: '+M('∠<i>G</i> , ∠<i>H</i> , ∠<i>F</i>'),M('45° &lt; 56° &lt; 79°'),'tF aG aH aF'],[M('∠<i>G</i>')+' يقابله '+O('FH'),'متباينة زاوية – ضلع','tF aG sFH'],[M('∠<i>H</i>')+' يقابله '+O('FG'),'','tF aH sFG'],[M('∠<i>F</i>')+' يقابله '+O('GH'),'','tF aF sGH'],['<b style="color:var(--pink)">الأضلاع من الأقصر إلى الأطول: '+O('FH')+' ، '+O('FG')+' ، '+O('GH')+'</b>','','tF aG aH aF sFH sFG sGH']])}</div><div>${FIG.ex3}${hlLegend([[CG,'الأصغر ⇐ الأقصر'],[CO,'الأوسط'],[CP,'الأكبر ⇐ الأطول']])}</div></div>`});
 
 add({id:'r5',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq(5)}`});
 
@@ -519,15 +531,15 @@ add({id:'c3',s:S1,k:'chk',t:'تحقق من فهمك 3',act:'c3',h:`
 <div class="band b-yel">✅ تحقق من فهمك 3 (صفحة 102)</div>
 ${strat('تعاقب الأدوار','كل طالبة تُنجز خطوة: إيجاد الزاوية المجهولة ← ترتيب الزوايا ← ترتيب الأضلاع ← التحقق والإرسال.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:28px">اكتبي زوايا ${M('Δ<i>WXY</i>')} وأضلاعه مرتّبةً من الأصغر إلى الأكبر.</p>
-<div class="box b">نوجد ${M('<i>m</i>∠<i>X</i>')} ${ans(M('<i>m</i>∠<i>X</i> = 90° − 51° = 39°'))}</div>
-<div class="box b" style="margin-top:10px">الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>X</i> , ∠<i>W</i> , ∠<i>Y</i>'))}</div>
-<div class="box b" style="margin-top:10px">الأضلاع من الأقصر إلى الأطول ${ans(O('WY')+' ، '+O('XY')+' ، '+O('WX'))}</div>
+<div class="box b">نوجد ${M('<i>m</i>∠<i>X</i>')} ${ans(M('<i>m</i>∠<i>X</i> = 90° − 51° = 39°'),'اكشفي الإجابة','aY aW aX')}</div>
+<div class="box b" style="margin-top:10px">الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>X</i> , ∠<i>W</i> , ∠<i>Y</i>'),'اكشفي الإجابة','aX aW aY')}</div>
+<div class="box b" style="margin-top:10px">الأضلاع من الأقصر إلى الأطول ${ans(O('WY')+' ، '+O('XY')+' ، '+O('WX'),'اكشفي الإجابة','aX aW aY sWY sXY sWX')}</div>
 <div style="margin-top:10px">${timer(240)}</div></div><div>${FIG.ch3}</div></div>`});
 
 add({id:'ex4',s:S1,k:'ex',t:'مثال 4 من واقع الحياة: تصميم داخلي',h:`
 <div class="band b-grn">مثال 4 (صفحة 102) — العلاقات بين الزوايا والأضلاع</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:26px"><b style="color:var(--blue)">تصميم داخلي:</b> يستعمل مصمّم فكرة التثليث لترتيب غرفة الاستقبال. فإذا أراد أن يكون ${M('<i>m</i>∠<i>B</i>')} أقل من ${M('<i>m</i>∠<i>A</i>')} ، فأي مسافة يجب أن تكون أطول: المسافة بين المصباحين أم المسافة بين النقطتين ${M('<i>A</i> , <i>C</i>')}؟ فسّري إجابتك.</p>
-${steps([[M('<i>m</i>∠<i>B</i> &lt; <i>m</i>∠<i>A</i>'),'المعطى'],[O('AC')+' يقابل '+M('∠<i>B</i>')+' ، و '+O('BC')+' يقابل '+M('∠<i>A</i>'),'تحديد الأضلاع المقابلة'],[M('<i>AC</i> &lt; <i>BC</i>'),'متباينة زاوية – ضلع'],['<b style="color:var(--pink)">المسافة '+M('<i>BC</i>')+' بين المصباحين أطول من المسافة بين '+M('<i>A</i> , <i>C</i>')+'</b>','']])}</div><div>${FIG.room}</div></div>`});
+${steps([[M('<i>m</i>∠<i>B</i> &lt; <i>m</i>∠<i>A</i>'),'المعطى','aB aA'],[O('AC')+' يقابل '+M('∠<i>B</i>'),'الضلع الذي لا يمر بالرأس B','aB sAC'],[O('BC')+' يقابل '+M('∠<i>A</i>'),'الضلع الذي لا يمر بالرأس A','aA sBC'],[M('<i>AC</i> &lt; <i>BC</i>'),'متباينة زاوية – ضلع','aB aA sAC sBC'],['<b style="color:var(--pink)">المسافة '+M('<i>BC</i>')+' بين المصباحين أطول من المسافة بين '+M('<i>A</i> , <i>C</i>')+'</b>','','sBC aA']])}</div><div>${FIG.room}${hlLegend([[CG,'الزاوية الأصغر وضلعها المقابل'],[CP,'الزاوية الأكبر وضلعها المقابل']])}</div></div>`});
 
 add({id:'r6',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 4',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 4</div>${mcq(6)}`});
 
@@ -536,7 +548,7 @@ add({id:'c4',s:S1,k:'chk',t:'تحقق من فهمك 4: التصويت',act:'c4',
 ${strat('التصويت','تصوّت كل طالبة برفع يدها: المتدرّب الأول أم الثاني؟ ثم تبرّر المجموعات وترسل الحل بالباركود.')}
 <div class="grid2" style="align-items:start;margin-top:12px"><div><p class="big" style="font-size:25px"><b style="color:var(--blue)">سبّاحو الإنقاذ:</b> في أثناء التدريب يمثّل المدرّب دور شخصٍ في خطر ليتمكّن المتدرّبان من تطبيق مهارات الإنقاذ. إذا كان المدرّب والمتدرّبان في المواقع المبيّنة في الشكل، فأيّ المتدرّبين أقرب إلى المدرّب؟</p>
 <div class="row"><button class="btn o" data-vote="1">🙋‍♀️ المتدرب الأول <b id="v1">0</b></button><button class="btn v" data-vote="2">🙋‍♀️ المتدرب الثاني <b id="v2">0</b></button></div>
-<div style="margin-top:10px">${ans('<div class="box g">'+M('180° − (60° + 59°) = 61°')+' عند المتدرب الأول.<br>المسافة بين المدرّب والمتدرب الأول تقابل الزاوية '+M('59°')+' (الأصغر) ⇐ <b>المتدرب الأول هو الأقرب إلى المدرّب</b>.</div>')}</div>
+<div style="margin-top:10px">${ans('<div class="box g">'+M('180° − (60° + 59°) = 61°')+' عند المتدرب الأول.<br>المسافة بين المدرّب والمتدرب الأول تقابل الزاوية '+M('59°')+' (الأصغر) ⇐ <b>المتدرب الأول هو الأقرب إلى المدرّب</b>.</div>','اكشفي الإجابة','aT1 t61 aT2 sC1')}</div>
 <div style="margin-top:10px">${timer(180)}</div></div><div>${FIG.swim}</div></div>`,init:()=>{const v={1:0,2:0};document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{v[b.dataset.vote]++;$('#v'+b.dataset.vote).textContent=v[b.dataset.vote]})}});
 
 add({id:'ta2',s:S1,k:'eval',t:'تأكد 5، 6: السبورات البيضاء',act:'a2',h:`
@@ -544,24 +556,24 @@ add({id:'ta2',s:S1,k:'eval',t:'تأكد 5، 6: السبورات البيضاء',
 <p class="big" style="font-size:26px;margin-top:0">اكتبي زوايا كل مثلث مرتّبةً من الأصغر إلى الأكبر:</p>
 <div class="grid2" style="align-items:start">
 <div class="box b"><b class="big">5)</b>${FIG.ta5}
-الأضلاع من الأقصر إلى الأطول ${ans(O('BC')+' ، '+O('AB')+' ، '+O('AC'))}<br>الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>A</i> , ∠<i>C</i> , ∠<i>B</i>'))}</div>
+الأضلاع من الأقصر إلى الأطول ${ans(O('BC')+' ، '+O('AB')+' ، '+O('AC'),'اكشفي الإجابة','sBC sAB sAC')}<br>الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>A</i> , ∠<i>C</i> , ∠<i>B</i>'),'اكشفي الإجابة','sBC sAB sAC aA aC aB')}</div>
 <div class="box g"><b class="big">6)</b>${FIG.ta6}
-نوجد قياس الزاوية المجهولة ${ans(M('<i>m</i>∠<i>K</i> = 180° − (46° + 87°) = 47°'))}<br>الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>J</i> , ∠<i>K</i> , ∠<i>L</i>'))}<br>الأضلاع من الأقصر إلى الأطول ${ans(O('KL')+' ، '+O('JL')+' ، '+O('JK'))}</div></div>
+نوجد قياس الزاوية المجهولة ${ans(M('<i>m</i>∠<i>K</i> = 180° − (46° + 87°) = 47°'),'اكشفي الإجابة','aK tK')}<br>الزوايا من الأصغر إلى الأكبر ${ans(M('∠<i>J</i> , ∠<i>K</i> , ∠<i>L</i>'),'اكشفي الإجابة','tK aJ aK aL')}<br>الأضلاع من الأقصر إلى الأطول ${ans(O('KL')+' ، '+O('JL')+' ، '+O('JK'),'اكشفي الإجابة','tK aJ aK aL sKL sJL sJK')}</div></div>
 <div style="margin-top:10px">${timer(240)}</div>`});
 
 add({id:'diff',s:S1,k:'chk',t:'التعليم المتمايز: مستويات تفكير متدرجة',act:'d1',h:`
 <div class="band b-vio">🌈 التعليم المتمايز (تدرّب وحل المسائل صفحة 104) — اختاري المستوى المناسب لكِ</div>
 <div class="grid2" style="align-items:start"><div class="grid3" style="grid-template-columns:1fr">
-${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p style="margin:0">حدّدي الزاوية ذات القياس الأكبر:</p><div><b>18)</b> ${M('∠1 , ∠5 , ∠6')}</div><div><b>19)</b> ${M('∠2 , ∠4 , ∠6')}</div>${ans('18) '+M('∠1')+' ، 19) '+M('∠2')+' — لأن كلًّا منهما زاوية خارجية')}`)}
-${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<div><b>20)</b> ${M('∠7 , ∠4 , ∠5')}</div><div><b>21)</b> ${M('∠3 , ∠11 , ∠12')}</div>${ans('20) '+M('∠7')+' ، 21) '+M('∠3')+' — لأن كلًّا منهما زاوية خارجية')}`)}
-${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبرّر',`<div><b>22)</b> ${M('∠3 , ∠9 , ∠14')}</div><div><b>23)</b> ${M('∠8 , ∠10 , ∠11')}</div><p style="margin:4px 0">ثم سمّي المثلث الذي استعملتِه في كل مرة.</p>${ans('22) '+M('∠3')+' ، 23) '+M('∠8')+' — زاويتان خارجيتان؛ مثلًا '+M('∠8')+' خارجية لـ المثلث السفلي الأيمن، و'+M('∠10 , ∠11')+' داخليتان بعيدتان عنها.')}`)}
-</div><div>${FIG.dia}</div></div>`});
+${lvl('#00b386','#e0fbf3','المستوى 1: أتذكّر وأفهم',`<p style="margin:0">حدّدي الزاوية ذات القياس الأكبر:</p><div><b>18)</b> ${M('∠1 , ∠5 , ∠6')} ${ans('<b>'+M('∠1')+'</b> — زاوية خارجية للمثلث العلوي، و∠5 , ∠6 بعيدتان عنها','الحل','tTLR e1 e5 e6')}</div><div><b>19)</b> ${M('∠2 , ∠4 , ∠6')} ${ans('<b>'+M('∠2')+'</b> — زاوية خارجية للمثلث العلوي، و∠4 , ∠6 بعيدتان عنها','الحل','tTLR e2 e4 e6')}</div>`)}
+${lvl('#e6b800','#fff8d6','المستوى 2: أطبّق',`<div><b>20)</b> ${M('∠7 , ∠4 , ∠5')} ${ans('<b>'+M('∠7')+'</b> — زاوية خارجية للمثلث العلوي، و∠4 , ∠5 بعيدتان عنها','الحل','tTLR e7 e4 e5')}</div><div><b>21)</b> ${M('∠3 , ∠11 , ∠12')} ${ans('<b>'+M('∠3')+'</b> — زاوية خارجية للمثلث السفلي الأيسر، و∠11 , ∠12 بعيدتان عنها','الحل','tLMB e3 e11 e12')}</div>`)}
+${lvl('#ff2e88','#ffe8f3','المستوى 3: أحلّل وأبرّر',`<p style="margin:0">حدّدي الأكبر، ثم سمّي المثلث الذي استعملتِه:</p><div><b>22)</b> ${M('∠3 , ∠9 , ∠14')} ${ans('<b>'+M('∠3')+'</b> — زاوية خارجية للمثلث السفلي الكبير، و∠9 و∠14 (جزء من زاويته عند الرأس السفلي) أصغر منها','الحل','tLBR e3 e9 e14')}</div><div><b>23)</b> ${M('∠8 , ∠10 , ∠11')} ${ans('<b>'+M('∠8')+'</b> — زاوية خارجية للمثلث السفلي الكبير، و∠10 و∠11 أصغر منها','الحل','tLBR e8 e10 e11')}</div>`)}
+</div><div>${FIG.dia}${hlLegend([[CE,'الزاوية الخارجية (الأكبر)'],[CR,'الزوايا البعيدة'],['#e6b800','المثلث المستعمل']])}</div></div>`});
 
 add({id:'fin',s:S1,k:'eval',t:'التقويم الختامي',act:'f1',h:`
 <div class="band b-ink">🏁 التقويم الختامي</div>
 <div class="grid2" style="align-items:start"><div class="box v"><span class="chip" style="background:var(--vio)">مهارات التفكير العليا (صفحة 105) — اكتب</span>
 <p style="font-size:26px">وضّحي لماذا يكون الوتر في المثلث القائم الزاوية هو الضلع الأطول دائمًا؟</p>${FIG.rt}
-${ans('<div class="box g">بما أن الوتر في المثلث القائم الزاوية يقابل الزاوية القائمة '+M('(90°)')+' ، وأن كلًّا من الزاويتين الأخريين حادّة دائمًا، فإن الوتر يقابل الزاوية <b>الكبرى</b> في المثلث دائمًا ⇐ وهو الضلع <b>الأطول</b> دائمًا (متباينة زاوية – ضلع).</div>')}</div>
+${ans('<div class="box g">بما أن الوتر في المثلث القائم الزاوية يقابل الزاوية القائمة '+M('(90°)')+' ، وأن كلًّا من الزاويتين الأخريين حادّة دائمًا، فإن الوتر يقابل الزاوية <b>الكبرى</b> في المثلث دائمًا ⇐ وهو الضلع <b>الأطول</b> دائمًا (متباينة زاوية – ضلع).</div>','اكشفي الإجابة','rA rB rC rH rT')}</div>
 <div>${mcq(36,'تدريب على اختبار')}</div></div>`});
 
 add({id:'sum',s:S1,k:'eval',t:'تعلّمنا في هذا الدرس (خريطة مفاهيم)',init:()=>wireMap(),h:`
@@ -683,9 +695,14 @@ function wireTop(){const tp=$('.top');if(tp&&joinBtn)tp.insertBefore(joinBtn,$('
  $('#tbFs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
  const tq=$('#tbQr');if(tq)tq.onclick=()=>showActQr(SL[cur].act);const ts=$('#tbSubs');if(ts)ts.onclick=()=>openSubs(SL[cur].act);const p=$('#prev'),n=$('#next');if(p)p.onclick=()=>go(cur-1);if(n)n.onclick=()=>go(cur+1)}
 function wireCommon(root){
- root.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.toggle('on')});
+ const hl=(st,keys)=>{const sl=st.closest('.slide')||root;sl.querySelectorAll('.st.cur,.rv.cur').forEach(x=>x.classList.remove('cur'));if(keys&&(st.classList.contains('st')||st.classList.contains('rv')))st.classList.add('cur');const K=(keys||'').split(/\s+/).filter(Boolean);sl.querySelectorAll('.fig .hl').forEach(e=>{e.classList.toggle('on',K.includes(e.dataset.k))})};
+ root.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{const on=b.nextElementSibling.classList.toggle('on');if(b.dataset.hl!==undefined)hl(b,on?b.dataset.hl:'')});
  root.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
- root.querySelectorAll('.steps').forEach(st=>{const ctr=st.nextElementSibling;ctr.querySelector('.nxt').onclick=()=>{const n=st.querySelector('.st:not(.on)');if(n)n.classList.add('on')};ctr.querySelector('.all').onclick=()=>st.querySelectorAll('.st').forEach(x=>x.classList.add('on'))});
+  root.querySelectorAll('.steps').forEach(st=>{const ctr=st.nextElementSibling;
+  st.querySelectorAll('.st').forEach(x=>x.onclick=()=>{if(x.classList.contains('on'))hl(x,x.dataset.hl)});
+  ctr.querySelector('.nxt').onclick=()=>{const n=st.querySelector('.st:not(.on)');if(n){n.classList.add('on');hl(n,n.dataset.hl)}};
+  ctr.querySelector('.all').onclick=()=>{st.querySelectorAll('.st').forEach(x=>x.classList.add('on'));const l=[...st.querySelectorAll('.st')].pop();hl(l,l.dataset.hl)};
+  const r=ctr.querySelector('.rst');if(r)r.onclick=()=>{st.querySelectorAll('.st').forEach(x=>x.classList.remove('on','cur'));hl(st,'')}});
  root.querySelectorAll('.lsn').forEach(b=>b.onclick=()=>{const l=LESSONS[+b.dataset.i];const o=root.querySelector('.lsnout');o.style.background=LCOL[+b.dataset.i]+'22';o.innerHTML=`<span class="chip" style="background:${LCOL[+b.dataset.i]}">الدرس ${l[0]}</span><h3>${l[1]}</h3><div>💡 ${l[2]}</div>`});
  root.querySelectorAll('.timer').forEach(t=>{let left=+t.dataset.sec,h=0;const show=()=>{t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');t.style.color=left<=10?'#ff3b3b':''};const row=t.parentElement;
   row.querySelector('.tgo').onclick=e=>{if(h){clearInterval(h);h=0;e.target.textContent='▶ ابدئي';return}e.target.textContent='⏸ إيقاف';h=setInterval(()=>{left--;show();if(left<=0){clearInterval(h);h=0;e.target.textContent='▶ ابدئي';toast('⏰ انتهى الوقت!')}},1000)};
