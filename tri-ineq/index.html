@@ -325,8 +325,8 @@ const strat=(name,how)=>`<div class="strat"><b style="color:var(--pink)">🎯 ا
 const timer=(sec)=>`<div class="row"><span class="timer" data-sec="${sec}">${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span><button class="btn g tgo">▶ ابدئي</button><button class="btn w trs">↺</button></div>`;
 const steps=(arr)=>`<div class="steps">${arr.map(([a,w])=>`<div class="st"><span>${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn v nxt">الخطوة التالية ⬅</button><button class="btn w all">اعرضي الحل كاملًا</button></div>`;
 const ans=(html,lbl='اكشفي الإجابة')=>`<button class="btn y rv">${lbl}</button><div class="reveal">${html}</div>`;
-const vocab=[['المتباينة','علاقة بين كميتين غير متساويتين: '+M('<i>a</i> &gt; <i>b</i>')+' إذا وفقط إذا وُجد عدد موجب '+M('<i>c</i>')+' حيث '+M('<i>a</i> = <i>b</i> + <i>c</i>'),'var(--pink)'],['الزاوية الخارجية','الزاوية المحصورة بين أحد أضلاع المثلث وامتداد ضلع آخر له.','var(--blue)'],['الزاويتان الداخليتان البعيدتان','زاويتا المثلث غير المجاورتين للزاوية الخارجية.','var(--grn)'],['الضلع المقابل لزاوية','الضلع الذي لا يمر برأس تلك الزاوية في المثلث.','var(--org)']];
-const flips=(list)=>`<div class="grid2">${list.map(([a,b,c])=>`<div class="flip" tabindex="0"><div class="in"><div class="f" style="background:${c}">${a}</div><div class="bk">${b}</div></div></div>`).join('')}</div><p class="small">اضغطي على البطاقة لتظهر التعريف.</p>`;
+const vocab=[['المتباينة','علاقة بين كميتين غير متساويتين.<br>'+M('<i>a</i> &gt; <i>b</i>')+' إذا وفقط إذا وُجد عدد موجب '+M('<i>c</i>')+' بحيث:<div style="font-size:30px;margin-top:6px">'+M('<i>a</i> = <i>b</i> + <i>c</i>')+'</div>','var(--pink)'],['الزاوية الخارجية','الزاوية المحصورة بين أحد أضلاع المثلث وامتداد ضلع آخر له.','var(--blue)'],['الزاويتان الداخليتان البعيدتان','زاويتا المثلث غير المجاورتين للزاوية الخارجية.','var(--grn)'],['الضلع المقابل لزاوية','الضلع الذي لا يمر برأس تلك الزاوية في المثلث.','var(--org)']];
+const flips=(list)=>`<div class="grid2">${list.map(([a,b,c])=>`<div class="flip" tabindex="0"><div class="in"><div class="f" style="background:${c}">${a}</div><div class="bk"><div>${b}</div></div></div></div>`).join('')}</div><p class="small">اضغطي على البطاقة لتظهر التعريف.</p>`;
 const LESSONS=[['4-1','المنصفات في المثلث','الأعمدة المنصفة تلتقي في مركز الدائرة الخارجية، ومنصفات الزوايا تلتقي في مركز الدائرة الداخلية.'],['4-2','القطع المتوسطة والارتفاعات في المثلث','القطع المتوسطة تلتقي في مركز المثلث (نقطة الاتزان) والارتفاعات تلتقي في ملتقى الارتفاعات.'],['4-3','المتباينات في المثلث','الزاوية الأكبر تقابل الضلع الأطول، والضلع الأطول يقابل الزاوية الأكبر.'],['4-4','البرهان غير المباشر','نفترض أن المطلوب خطأ ثم نصل إلى تناقض، فيكون المطلوب صحيحًا.'],['4-5','متباينة المثلث','مجموع طولي أي ضلعين في المثلث أكبر من طول الضلع الثالث.'],['4-6','المتباينات في مثلثين','نظرية المفصلة: الزاوية المحصورة الأكبر تقابل الضلع الثالث الأطول.']];
 const LCOL=['#6c3cff','#ff2e88','#0091ff','#00b386','#ff7a00','#e6b800'];
 const pic=(svg,cap)=>`<figure tabindex="0" role="button"><span class="bal">⚖️ متّزن</span><svg viewBox="0 0 200 150">${svg}</svg><figcaption>${cap}</figcaption></figure>`;
@@ -366,7 +366,7 @@ add({id:'vert',s:S1,k:'intro',t:'الترابط الرأسي لدروس الفص
 add({id:'browse',s:S1,k:'intro',t:'القراءة الصامتة لاستنتاج الأهداف',h:`
 <div class="band b-org">📖 استراتيجية القراءة الصامتة — درسنا فيما سبق العلاقات بين قياسات زوايا المثلث</div>
 <div class="row" style="justify-content:space-between"><p style="margin:0">اقرئي صفحات الدرس (100 – 102) قراءة صامتة خلال دقيقتين، ثم اضغطي على كل بطاقة:</p>${timer(120)}</div>
-${flips([['❓ ما المقصود بالمتباينة؟','علاقة تقارن بين كميتين غير متساويتين باستعمال الرموز &lt; أو &gt; أو ≤ أو ≥','var(--pink)'],['⚖️ الفرق بينها وبين المعادلة','المعادلة تعبّر عن <b>تساوي</b> كميتين (=)، والمتباينة تعبّر عن <b>عدم تساويهما</b> (أكبر أو أصغر).','var(--blue)'],['📐 النظريات','متباينة الزاوية الخارجية 4.9 • متباينة ضلع – زاوية 4.10 • متباينة زاوية – ضلع 4.11','var(--grn)'],['✏️ الأمثلة','الزاوية الخارجية • ترتيب الزوايا • ترتيب الأضلاع • العلاقات بين الزوايا والأضلاع','var(--org)']])}
+${flips([['❓ ما المقصود بالمتباينة؟','علاقة تقارن بين كميتين غير متساويتين باستعمال أحد الرموز:<div style="font-size:32px;margin-top:6px">'+M('&lt; &nbsp; &gt; &nbsp; ≤ &nbsp; ≥')+'</div>','var(--pink)'],['⚖️ الفرق بينها وبين المعادلة','المعادلة تعبّر عن <b>تساوي</b> كميتين '+M('(=)')+' ، والمتباينة تعبّر عن <b>عدم تساويهما</b> (أكبر أو أصغر).','var(--blue)'],['📐 النظريات','متباينة الزاوية الخارجية 4.9 • متباينة ضلع – زاوية 4.10 • متباينة زاوية – ضلع 4.11','var(--grn)'],['✏️ الأمثلة','الزاوية الخارجية • ترتيب الزوايا • ترتيب الأضلاع • العلاقات بين الزوايا والأضلاع','var(--org)']])}
 <div style="margin-top:12px">${ans(`<div class="grid2"><div class="box b big">🎯 أتعرّف خصائص المتباينات وأطبّقها على قياسات زوايا المثلث.</div><div class="box g big">🎯 أطبّق خصائص المتباينات على زوايا المثلث وأضلاعه.</div></div>`,'اكشفي الأهداف ✨')}</div>`});
 
 add({id:'goals',s:S1,k:'intro',t:'الأهداف والمفاهيم',h:`
@@ -485,7 +485,7 @@ add({id:'r4',s:S1,k:'rem',t:'سؤال معالجة: ضلع – زاوية',h:`<d
 add({id:'ex2',s:S1,k:'ex',t:'مثال 2: ترتيب زوايا المثلث وفقًا لقياساتها',h:`
 <div class="band b-grn">مثال 2 (صفحة 101) — ترتيب زوايا المثلث وفقًا لقياساتها</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي زوايا ${M('Δ<i>PQR</i>')} مرتّبةً من الأصغر إلى الأكبر.</p>
-${steps([['الأضلاع من الأقصر إلى الأطول: '+O('PR')+' ، '+O('PQ')+' ، '+O('QR'),'7.5 < 8.8 < 9.1'],['الزوايا المقابلة لها على الترتيب: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>'),'كل ضلع يقابل الزاوية التي لا يمر برأسها'],['<b style="color:var(--pink)">الزوايا من الأصغر إلى الأكبر: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>')+'</b>','متباينة ضلع – زاوية']])}</div><div>${FIG.ex2}</div></div>`});
+${steps([['الأضلاع من الأقصر إلى الأطول: '+O('PR')+' ، '+O('PQ')+' ، '+O('QR'),M('7.5 &lt; 8.8 &lt; 9.1')],['الزوايا المقابلة لها على الترتيب: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>'),'كل ضلع يقابل الزاوية التي لا يمر برأسها'],['<b style="color:var(--pink)">الزوايا من الأصغر إلى الأكبر: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>')+'</b>','متباينة ضلع – زاوية']])}</div><div>${FIG.ex2}</div></div>`});
 
 add({id:'c2',s:S1,k:'chk',t:'تحقق من فهمك 2',act:'c2',h:`
 <div class="band b-yel">✅ تحقق من فهمك 2 (صفحة 101)</div>
@@ -511,7 +511,7 @@ add({id:'ice',s:S1,k:'hook',t:'كسر الجمود: رتّبي الأضلاع ب
 add({id:'ex3',s:S1,k:'ex',t:'مثال 3: ترتيب أضلاع المثلث وفقًا لأطوالها',h:`
 <div class="band b-grn">مثال 3 (صفحة 102) — ترتيب أضلاع المثلث وفقًا لأطوالها</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي أضلاع ${M('Δ<i>FGH</i>')} مرتّبةً من الأقصر إلى الأطول.</p>
-${steps([[M('<i>m</i>∠<i>F</i> = 180° − (45° + 56°)'),'مجموع قياسات زوايا المثلث'],[M('<i>m</i>∠<i>F</i> = 79°'),'بالتبسيط'],['الزوايا من الأصغر إلى الأكبر: '+M('∠<i>G</i> , ∠<i>H</i> , ∠<i>F</i>'),'45° < 56° < 79°'],['الأضلاع المقابلة لها على الترتيب: '+O('FH')+' ، '+O('FG')+' ، '+O('GH'),'متباينة زاوية – ضلع'],['<b style="color:var(--pink)">الأضلاع من الأقصر إلى الأطول: '+O('FH')+' ، '+O('FG')+' ، '+O('GH')+'</b>','']])}</div><div>${FIG.ex3}</div></div>`});
+${steps([[M('<i>m</i>∠<i>F</i> = 180° − (45° + 56°)'),'مجموع قياسات زوايا المثلث'],[M('<i>m</i>∠<i>F</i> = 79°'),'بالتبسيط'],['الزوايا من الأصغر إلى الأكبر: '+M('∠<i>G</i> , ∠<i>H</i> , ∠<i>F</i>'),M('45° &lt; 56° &lt; 79°')],['الأضلاع المقابلة لها على الترتيب: '+O('FH')+' ، '+O('FG')+' ، '+O('GH'),'متباينة زاوية – ضلع'],['<b style="color:var(--pink)">الأضلاع من الأقصر إلى الأطول: '+O('FH')+' ، '+O('FG')+' ، '+O('GH')+'</b>','']])}</div><div>${FIG.ex3}</div></div>`});
 
 add({id:'r5',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq(5)}`});
 
@@ -657,11 +657,11 @@ function iceBreaker(){
   st.querySelectorAll('[data-s]').forEach(l=>l.onclick=()=>{if(done)return;const i=+l.dataset.s;if(pick.includes(i))return;pick.push(i);render();if(pick.length===3)check()})}
  function check(){done=true;const right=[0,1,2].sort((x,y)=>ang[x]-ang[y]);const good=right.every((k,i)=>k===pick[i]);
   const gg=board.groups.find(z=>z.id===gsel);if(good&&gg){board.manual[gg.id]=(+board.manual[gg.id]||0)+10;saveBoard();renderPanel()}
-  $('#icemsg').innerHTML=good?`<span style="color:var(--grn)">🎉 ترتيب صحيح! <b>+10</b></span>`+(gg?' لـ '+esc(gg.name):''):`<span style="color:var(--red)">✖ الترتيب غير صحيح — لا نقاط هذه المرة</span><div class="small">الضلع الأقصر يقابل أصغر زاوية (${Math.min(...ang)}°)، والأطول يقابل أكبر زاوية (${Math.max(...ang)}°)</div>`}
+  $('#icemsg').innerHTML=good?`<span style="color:var(--grn)">🎉 ترتيب صحيح! <b>+10</b></span>`+(gg?' لـ '+esc(gg.name):''):`<span style="color:var(--red)">✖ الترتيب غير صحيح — لا نقاط هذه المرة</span><div class="small">الضلع الأقصر يقابل أصغر زاوية ${M(Math.min(...ang)+'°')}، والأطول يقابل أكبر زاوية ${M(Math.max(...ang)+'°')}</div>`}
  $('#icenew').onclick=newT;$('#iceundo').onclick=()=>{if(done)return;pick=[];render()};chips();newT();
- const L=[['الزاوية الخارجية للمثلث أكبر من كل زاوية داخلية بعيدة عنها',1],['أطول ضلع في المثلث يقابل أصغر زاوية',0],['إذا كان a > b و b > c فإن a > c',1],['الوتر هو أطول ضلع في المثلث القائم الزاوية',1],['الزاوية الخارجية تساوي الزاوية الداخلية المجاورة لها',0],['في مثلث زواياه 30° و 60° و 90° أقصر ضلع يقابل الزاوية 30°',1]];
- let k=0;const show=()=>{$('#st').textContent=L[k][0];$('#st').style.background='#fff8d6';$('#stn').textContent=(k+1)+' / '+L.length};
- $('#strv').onclick=()=>{const ok=L[k][1];$('#st').innerHTML=esc(L[k][0])+`<div style="font-size:40px;color:${ok?'var(--grn)':'var(--red)'}">${ok?'✔ صحيحة — قفي 🧍':'✖ خاطئة — اجلسي 🪑'}</div>`;$('#st').style.background=ok?'#d8fbe9':'#ffe1e1'};
+ const L=[['الزاوية الخارجية للمثلث أكبر من كل زاوية داخلية بعيدة عنها',1],['أطول ضلع في المثلث يقابل أصغر زاوية',0],['إذا كان '+M('<i>a</i> &gt; <i>b</i>')+' و '+M('<i>b</i> &gt; <i>c</i>')+' فإن '+M('<i>a</i> &gt; <i>c</i>'),1],['الوتر هو أطول ضلع في المثلث القائم الزاوية',1],['الزاوية الخارجية تساوي الزاوية الداخلية المجاورة لها',0],['في مثلث زواياه '+M('30° , 60° , 90°')+' أقصر ضلع يقابل الزاوية '+M('30°'),1]];
+ let k=0;const show=()=>{$('#st').innerHTML=L[k][0];$('#st').style.background='#fff8d6';$('#stn').textContent=(k+1)+' / '+L.length};
+ $('#strv').onclick=()=>{const ok=L[k][1];$('#st').innerHTML=L[k][0]+`<div style="font-size:40px;color:${ok?'var(--grn)':'var(--red)'}">${ok?'✔ صحيحة — قفي 🧍':'✖ خاطئة — اجلسي 🪑'}</div>`;$('#st').style.background=ok?'#d8fbe9':'#ffe1e1'};
  $('#stnx').onclick=()=>{k=(k+1)%L.length;show()};show();
 }
 
