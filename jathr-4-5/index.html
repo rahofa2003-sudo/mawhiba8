@@ -407,6 +407,17 @@ h1,h2,h3{font-weight:700}
 .oddq.rev .why{display:block}
 .ogs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
 .ogs button{border:0;border-radius:8px;padding:.2rem .7rem;min-height:44px;color:#fff;font-weight:700;cursor:pointer}
+.race{display:grid;gap:.8rem}
+.rstep{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-inline-start:8px solid var(--c,var(--navy));border-radius:10px;padding:.6rem .9rem;font-size:1.15rem}
+.rstep>b{background:var(--navy);color:var(--yl);min-width:2.2rem;height:2.2rem;border-radius:6px;display:grid;place-items:center;font-family:"Readex Pro",sans-serif}
+.rstep>div{flex:1}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(max-width:700px){.lanes{grid-template-columns:1fr}}
+.lane{border:3px solid var(--c);border-radius:12px;padding:.7rem 1rem;background:var(--card);text-align:center}
+.lane h3{color:var(--c);margin:0 0 .3rem}
+.lane .kf{font-size:2rem}
+.lane .ans{font-size:1.25rem}
+.ill{direction:ltr;width:100%;display:block;background:light-dark(#f4f8fb,#1d2a47);aspect-ratio:300/170}
 </style>
 
 <!-- ================= الصفحة الرئيسية ================= -->
@@ -443,7 +454,7 @@ h1,h2,h3{font-weight:700}
   <span class="chip" style="font-size:1.1rem">الحصة الأولى</span>
   <h1>العمليات على العبارات الجذرية</h1>
   <div class="big">التبسيط بخاصية الضرب · التبسيط بخاصية القسمة وإنطاق المقام · ضرب العبارات الجذرية</div>
-  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">التشويق</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">كسر الجمود</span><span style="--c:var(--rd)">التقويم</span></div>
+  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">سباق بدون آلة حاسبة</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">كسر الجمود</span><span style="--c:var(--rd)">التقويم</span></div>
   <p class="note" style="margin-top:1.5rem">إعداد المعلمة: هند العديني</p>
   <div class="jhome" style="margin-top:1rem;text-align:start"></div>
  </div></div>
@@ -482,22 +493,22 @@ h1,h2,h3{font-weight:700}
  </div>
 </section>
 
-<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: المستطيل الذهبي" data-c="var(--pk)">
- <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · لماذا؟</span><h2>ما سرّ المستطيل الذهبي؟</h2></div>
- <div class="hook">
-  <div class="box" style="border-color:var(--yl)">
-   <div id="gold"></div>
-   <div class="ictl"><button class="btn y" id="gcut">أزيلي مربعًا</button><button class="btn" id="greset">إعادة</button></div>
+<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: سباق بدون آلة حاسبة" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · لماذا؟</span><h2>سباق بدون آلة حاسبة! 🏁</h2></div>
+ <div class="race">
+  <div class="rstep"><b>1</b><div>المستطيل الذهبي الذي يحبه المهندسون: عرضه <span class="k">1</span> وطوله <span class="k">\dfrac{2}{\sqrt5-1}</span>. كم طوله تقريبًا؟ <b>لنتسابق!</b> علمًا بأن <span class="k">\sqrt5\approx2.236</span>، ولا يُسمح بالآلة الحاسبة.</div></div>
+  <div class="lanes">
+   <div class="lane" style="--c:var(--tq)"><h3>الفريق (أ) يحسب</h3><div class="kf"><span class="k">\dfrac{2}{\sqrt5-1}</span></div>
+    <button class="btn rev">كيف حسبه؟</button>
+    <div class="ans" hidden><span class="k">\dfrac{2}{2.236-1}=\dfrac{2}{1.236}</span><br>قسمة على عدد عشري… صعبة وطويلة! 😓<br><span class="k">\approx1.618</span></div></div>
+   <div class="lane" style="--c:var(--pk)"><h3>الفريق (ب) يحسب</h3><div class="kf"><span class="k">\dfrac{\sqrt5+1}{2}</span></div>
+    <button class="btn p rev">كيف حسبه؟</button>
+    <div class="ans" hidden><span class="k">\dfrac{2.236+1}{2}=\dfrac{3.236}{2}</span><br>قسمة على 2… سهلة وسريعة! 😃<br><span class="k">=1.618</span></div></div>
   </div>
-  <div>
-   <div class="box" style="border-color:var(--pk);margin-bottom:1rem">
-    <p style="margin-top:0">عرف الفنانون والمهندسون <b>المستطيل الذهبي</b> قديمًا، والنسبة بين طوله وعرضه هي <span class="k">\dfrac{2}{\sqrt5-1}</span>. ومن أهم خصائصه: إذا أُزيل منه مربع طول ضلعه هو عرض المستطيل، فالشكل الباقي <b>مستطيل ذهبي أيضًا</b>.</p>
-    <b>توقّعي:</b> كم تساوي النسبة <span class="k">\dfrac{2}{\sqrt5-1}</span> تقريبًا؟ وهل يمكن كتابتها دون جذر في المقام؟
-    <button class="btn y rev" style="margin-top:.5rem">اكشفي</button>
-    <div class="ans" hidden>تساوي تقريبًا <span class="k">1.618</span>، ويمكن كتابتها على الصورة <span class="k">\dfrac{\sqrt5+1}{2}</span>. سنتعلم في هذا الدرس كيف نتخلص من الجذر في المقام (<b>إنطاق المقام</b>).</div>
-   </div>
-   <div class="ratio"><span>النسبة الحالية (الطول ÷ العرض)</span><b id="gratio">1.618</b></div>
-  </div>
+  <div class="rstep"><b>2</b><div>ابدئي المؤقت، ومن ينتهي أولًا؟ <span class="timer" data-sec="60"></span></div></div>
+  <div class="rstep" style="--c:var(--yl)"><b>3</b><div><b>المفاجأة:</b> الفريقان حصلا على الناتج نفسه <span class="k">1.618</span>! فكيف تحوّلت العبارة الأولى (الجذر في المقام) إلى الثانية (لا جذر في المقام)؟
+   <button class="btn y rev" style="margin-inline-start:.5rem">اكشفي السر</button>
+   <div class="ans" hidden>هذا هو <b>إنطاق المقام</b>: نتخلص من الجذر في المقام لتسهل الحسابات، وهو ما سنتعلمه اليوم مع جمع العبارات الجذرية وطرحها وضربها وقسمتها.</div></div></div>
  </div>
  <div class="strat" style="margin-top:1rem">الاستراتيجية: أشاهد وأدوّن</div>
  <div class="vq">
@@ -529,11 +540,12 @@ h1,h2,h3{font-weight:700}
  <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>أين نجد العبارات الجذرية حولنا؟</h2></div>
  <div class="rb3">
   <div class="rbc" style="--c:var(--tq)">
-   <div class="rbh">أولًا: الربط بالحياة</div>
-   <img src="../jathr-4-3/haram.jpg" alt="صورة جوية للمسجد الحرام">
-   <p>ساحة <b>مربعة</b> مساحتها <span class="k">72</span> مترًا مربعًا. ما طول ضلعها في أبسط صورة؟</p>
+   <div class="rbh">أولًا: الربط بالحياة · ورقة A4</div>
+   <svg class="ill" viewBox="0 0 300 170" aria-label="ورقة A4 مطوية نصفين"><rect x="85" y="22" width="99" height="140" rx="3" fill="#fff" stroke="#14213d" stroke-width="3"/><line x1="85" y1="92" x2="184" y2="92" stroke="#e4572e" stroke-width="3" stroke-dasharray="7 5"/><text x="134" y="63" text-anchor="middle" font-size="18" font-weight="700" fill="#14213d" font-family="Readex Pro,sans-serif">A5</text><text x="134" y="133" text-anchor="middle" font-size="18" font-weight="700" fill="#14213d" font-family="Readex Pro,sans-serif">A5</text><text x="134" y="16" text-anchor="middle" font-size="15" fill="#0f8b8d" font-family="Readex Pro,sans-serif">21 سم</text><text x="192" y="97" font-size="15" fill="#0f8b8d" font-family="Readex Pro,sans-serif">29.7 سم</text></svg>
+   <p>ورقة الطباعة A4 مصممة بحيث <b>طولها = عرضها × <span class="k">\sqrt2</span></b>؛ لذلك إذا طويناها نصفين بقي الشكل بالنسبة نفسها.</p>
+   <p>ورقة عرضها <span class="k">10\sqrt2</span> سم ومصممة بالطريقة نفسها. ما طولها؟</p>
    <button class="btn rev">الإجابة</button>
-   <div class="ans" hidden>طول الضلع <span class="k">=\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2</span> متر.</div>
+   <div class="ans" hidden>الطول <span class="k">=10\sqrt2\cdot\sqrt2=10\cdot2=20</span> سم (ضرب الجذور!)</div>
   </div>
   <div class="rbc" style="--c:var(--vi)">
    <div class="rbh">ثانيًا: الربط بالدين</div>
@@ -542,11 +554,12 @@ h1,h2,h3{font-weight:700}
    <p>نتأمل دقة الخلق، ونتعلم الدقة والإتقان في تبسيط العبارات وكتابتها في أبسط صورة.</p>
   </div>
   <div class="rbc" style="--c:var(--gr)">
-   <div class="rbh">ثالثًا: الربط بالوطن ورؤية 2030</div>
-   <img src="../jathr-4-3/park.jpg" alt="حديقة خضراء ضمن مبادرة السعودية الخضراء">
-   <p><b>مبادرة السعودية الخضراء:</b> حديقتان مربعتان مساحتاهما <span class="k">50</span> و <span class="k">18</span> مترًا مربعًا. ما مجموع طولي ضلعيهما في أبسط صورة؟</p>
+   <div class="rbh">ثالثًا: الربط بالوطن · برج جدة</div>
+   <svg class="ill" viewBox="0 0 300 170" aria-label="برج جدة وخط الأفق"><path d="M0 150Q150 128 300 150V170H0Z" fill="#8ecae6"/><path d="M60 150L72 18L84 150Z" fill="#14213d"/><line x1="72" y1="18" x2="290" y2="136" stroke="#e9b824" stroke-width="3" stroke-dasharray="8 6"/><circle cx="72" cy="18" r="5" fill="#e9b824"/><text x="96" y="70" font-size="15" fill="#14213d" font-family="Readex Pro,sans-serif">h</text><text x="200" y="74" font-size="15" fill="#e4572e" font-family="Readex Pro,sans-serif">d = 3.57√h</text></svg>
+   <p><b>رؤية 2030:</b> يُبنى في جدة برج يُستهدف أن يتجاوز ارتفاعه <span class="k">1000</span> متر. المسافة التي تراها العين حتى الأفق من ارتفاع <span class="k">h</span> متر هي تقريبًا <span class="k">d\approx3.57\sqrt h</span> كيلومتر.</p>
+   <p>بسّطي <span class="k">\sqrt{1000}</span>، ثم احسبي <span class="k">d</span> عند <span class="k">h=1000</span>.</p>
    <button class="btn g rev">الإجابة</button>
-   <div class="ans" hidden><span class="k">\sqrt{50}+\sqrt{18}=5\sqrt2+3\sqrt2=8\sqrt2</span> متر (جذور متشابهة!)</div>
+   <div class="ans" hidden><span class="k">\sqrt{1000}=\sqrt{100\cdot10}=10\sqrt{10}</span><br><span class="k">d\approx35.7\sqrt{10}\approx113</span> كم، أي يمكن رؤية البحر الأحمر لأكثر من 100 كم!</div>
   </div>
  </div>
 </section>
@@ -897,7 +910,7 @@ h1,h2,h3{font-weight:700}
  <div class="cols">
   <div>
    <div class="box" style="border-color:var(--tq)">ثنائيتا الحد <span class="k">a\sqrt b+c\sqrt d</span> و <span class="k">a\sqrt b-c\sqrt d</span> كلٌّ منهما <b class="hl">مرافق</b> للأخرى. وحاصل ضرب عددين مترافقين هو عدد نسبي دائمًا.</div>
-   <div class="q" style="margin-top:.8rem"><b>هندسة:</b> ارجعي إلى المستطيل الذهبي في بداية الدرس، واستعملي المرافق لإنطاق المقام وتبسيط <span class="k">\dfrac{2}{\sqrt5-1}</span></div>
+   <div class="q" style="margin-top:.8rem"><b>هندسة:</b> ارجعي إلى سباق «بدون آلة حاسبة» في بداية الدرس، واستعملي المرافق لإنطاق المقام وتبسيط <span class="k">\dfrac{2}{\sqrt5-1}</span></div>
    <div class="steps">
     <div class="st">مرافق <span class="k">\sqrt5-1</span> هو <span class="k">\sqrt5+1</span>: <span class="k">\dfrac{2}{\sqrt5-1}\cdot\dfrac{\sqrt5+1}{\sqrt5+1}</span></div>
     <div class="st">المقام فرق بين مربعين: <span class="k">(\sqrt5-1)(\sqrt5+1)=(\sqrt5)^2-1^2=5-1=4</span></div>
