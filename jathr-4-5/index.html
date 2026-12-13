@@ -681,9 +681,9 @@ h1,h2,h3{font-weight:700}
   <p class="note">فكّري واكتبي وحدك، ثم ناقشي زميلتك، ثم شاركي المجموعة وأرسلي الحل. الزمن 7 دقائق.</p>
   <div class="act" data-id="c2"><div>
    <p class="big">بسّطي كلًّا مما يأتي: <span class="timer" data-sec="420"></span></p>
-   <div class="prob"><div><span class="lbl">2A</span><span class="k">\dfrac{\sqrt{a^9}}{\sqrt{b^5}}</span></div><div><span class="lbl">2B</span><span class="k">\dfrac{3}{\sqrt[5]{2y}}</span></div></div>
+   <div class="prob"><div><span class="lbl">2A</span><span class="k">\dfrac{\sqrt{a^9}}{\sqrt{b^5}}</span></div><div><span class="lbl">2B</span><span class="k">\sqrt[5]{\dfrac{3}{4y}}</span></div></div>
    <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
-   <div class="ans" hidden><b>2A:</b> <span class="k">\dfrac{a^4\sqrt a}{b^2\sqrt b}\cdot\dfrac{\sqrt b}{\sqrt b}=\dfrac{a^4\sqrt{ab}}{b^3}</span><br><b>2B:</b> <span class="k">\dfrac{3}{\sqrt[5]{2y}}\cdot\dfrac{\sqrt[5]{2^4y^4}}{\sqrt[5]{2^4y^4}}=\dfrac{3\sqrt[5]{16y^4}}{2y}</span></div>
+   <div class="ans" hidden><b>2A:</b> <span class="k">\dfrac{a^4\sqrt a}{b^2\sqrt b}\cdot\dfrac{\sqrt b}{\sqrt b}=\dfrac{a^4\sqrt{ab}}{b^3}</span><br><b>2B:</b> <span class="k">\sqrt[5]{\dfrac{3}{4y}}=\dfrac{\sqrt[5]{3}}{\sqrt[5]{2^2y}}\cdot\dfrac{\sqrt[5]{2^3y^4}}{\sqrt[5]{2^3y^4}}=\dfrac{\sqrt[5]{24y^4}}{\sqrt[5]{2^5y^5}}=\dfrac{\sqrt[5]{24y^4}}{2y}</span></div>
   </div></div>
  </div></div>
 </section>
@@ -1212,7 +1212,7 @@ const K=t=>'<span class="k">'+esc(t)+'</span>';
  ['\\dfrac{2}{\\sqrt3}','\\sqrt3','\\dfrac{2}{\\sqrt3}\\cdot\\dfrac{\\sqrt3}{\\sqrt3}=\\dfrac{2\\sqrt3}{3}','مثال الجدول: المقام √b فنضرب في √b'],
  ['\\dfrac{5}{\\sqrt[3]{2}}','\\sqrt[3]{2^2}','\\dfrac{5}{\\sqrt[3]{2}}\\cdot\\dfrac{\\sqrt[3]{2^2}}{\\sqrt[3]{2^2}}=\\dfrac{5\\sqrt[3]{4}}{2}','مثال الجدول: المقام ⁿ√(bˣ) فنضرب في ⁿ√(bⁿ⁻ˣ)'],
  ['\\dfrac{6}{\\sqrt[6]{x^2}}','\\sqrt[6]{x^4}','\\dfrac{6}{\\sqrt[6]{x^2}}\\cdot\\dfrac{\\sqrt[6]{x^4}}{\\sqrt[6]{x^4}}=\\dfrac{6\\sqrt[6]{x^4}}{x}','مثال 2b: الدليل 6 والأس 2، فنضرب في x أُس (6 − 2)'],
- ['\\dfrac{3}{\\sqrt[5]{2y}}','\\sqrt[5]{2^4y^4}','\\dfrac{3}{\\sqrt[5]{2y}}\\cdot\\dfrac{\\sqrt[5]{16y^4}}{\\sqrt[5]{16y^4}}=\\dfrac{3\\sqrt[5]{16y^4}}{2y}','تحقق 2B: الدليل 5 والأس 1، فنضرب في (2y) أُس (5 − 1)']];
+ ['\\sqrt[5]{\\dfrac{3}{4y}}','\\sqrt[5]{2^3y^4}','\\dfrac{\\sqrt[5]{3}}{\\sqrt[5]{2^2y}}\\cdot\\dfrac{\\sqrt[5]{2^3y^4}}{\\sqrt[5]{2^3y^4}}=\\dfrac{\\sqrt[5]{24y^4}}{2y}','تحقق 2B: المقام 4y = 2²y، والدليل 5، فنضرب في ⁵√(2³y⁴) ليصبح ⁵√(2⁵y⁵) = 2y']];
  box.innerHTML='<div class="rz"><div><p style="margin:0 0 .4rem"><b>اختاري عبارة:</b></p><div class="opts">'+C.map((c,i)=>'<button data-i="'+i+'">'+K(c[0])+'</button>').join('')+'</div></div><div><div class="out"></div><div class="why"></div><div style="text-align:center;margin-top:.4rem"><button class="btn y" id="rzgo">اضربي في المقدار المناسب</button></div></div></div>';
  let i=0,st=0;const out=$('.out',box),why=$('.why',box);
  const paint=()=>{$$('.opts button',box).forEach((b,j)=>b.classList.toggle('on',j===i));const c=C[i];
