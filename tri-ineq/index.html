@@ -63,7 +63,7 @@ h3{font:900 30px/1.3 Tajawal;margin:8px 0}
 .mcq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
 .mcq button{background:#fff;border:3px solid var(--line);font-size:26px;text-align:start;display:flex;gap:12px;align-items:center;padding:10px 16px}
 .mcq button b{background:var(--ink);color:#fff;border-radius:10px;padding:0 10px;font-family:Cairo}
-.mcq button.ok{background:#d8fbe9;border-color:var(--grn)}.mcq button.no{background:#ffe1e1;border-color:var(--red)}
+.mcq button svg{display:block}.mcq button:has(svg){flex-direction:column;align-items:center}.mcq button.ok{background:#d8fbe9;border-color:var(--grn)}.mcq button.no{background:#ffe1e1;border-color:var(--red)}
 .fb{margin-top:12px;font-size:24px;font-weight:800;min-height:1.5em}
 .flip{perspective:900px;cursor:pointer;min-height:180px}
 .flip .in{position:relative;height:100%;min-height:180px;transition:transform .6s;transform-style:preserve-3d}
@@ -289,6 +289,20 @@ const TQ={
  6:{q:'مثلث قائم الزاوية قياسا زاويتيه الحادتين '+M('30° , 60°')+' ، ما أقصر أضلاعه؟',o:['الوتر','الضلع المقابل للزاوية '+M('30°'),'الضلع المقابل للزاوية '+M('60°'),'الأضلاع متطابقة'],a:1,w:'أصغر زاوية '+M('30°')+' يقابلها أقصر ضلع.'},
  36:{src:'تدريب على اختبار 36',q:'إذا كان قياسا زاويتين في مثلث هما '+M('45° , 92°')+' ، فما نوع هذا المثلث؟',o:['منفرج الزاوية ومختلف الأضلاع','حادّ الزوايا ومختلف الأضلاع','منفرج الزاوية ومتطابق الضلعين','حادّ الزوايا ومتطابق الضلعين'],a:0,w:M('180° − (45° + 92°) = 43°')+' ⇐ فيه زاوية '+M('92°')+' (منفرج)، والزوايا الثلاث مختلفة ⇐ أضلاعه مختلفة.'}
 };
+
+const qT=(P,labels,extra,vb)=>`<svg viewBox="${vb||'0 0 250 165'}" style="width:100%;max-width:230px;height:auto"><polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#fff5f5" stroke="#e53935" stroke-width="3"/>${labels.map(([x,y,t,c,it])=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:${it?'italic 700 20px serif':'800 18px Cairo'};fill:${c||'#1b1740'};direction:ltr">${t}</text>`).join('')}${extra||''}</svg>`;
+const q1o=(qr,qs,rs,nm)=>qT([[30,125],[125,25],[220,125]],[[125,18,'Q','',1],[18,148,'R','',1],[234,148,'S','',1],[64,72,qr],[186,72,qs],[125,148,rs],[62,118,'50°','#e53935'],[186,118,'45°','#e53935']],`<text x="125" y="98" text-anchor="middle" style="font:800 17px Tajawal;fill:#6c3cff">${nm}</text>`,'0 0 250 160');
+const q2o=(l,r,b)=>qT([[20,135],[130,22],[240,135]],[[62,74,l],[200,74,r],[130,156,b],[50,128,'55°','#e53935'],[208,128,'45°','#e53935']],'','0 0 260 165');
+const q34=(d)=>sv('0 0 430 210',`${tri([[20,180],[190,25],[400,180]])}${ln(190,25,150,180)}${nm(48,172,'4','#1b1740')}${deg(116,172,d,'#1b1740')}${nm(172,172,'2','#1b1740')}${deg(352,172,'30','#1b1740')}${nm(170,66,'3','#1b1740')}${nm(204,62,'1','#1b1740')}`,430);
+Object.assign(TQ,{
+ h1:{src:'سؤال تحصيلي رقم 1',q:'أربعة طلاب حدّدوا قياسات المثلث '+M('<i>QRS</i>')+' ، أيّ منهم تحديده صحيح؟',o:[q1o(13,10,16,'محمد'),q1o(10,13,16,'أحمد'),q1o(10,16,13,'عمر'),q1o(13,16,10,'علي')],a:1,w:M('<i>m</i>∠<i>Q</i> = 180° − (50° + 45°) = 85°')+' ⇐ الأطول '+O('RS')+' (يقابل 85°) ، والأقصر '+O('QR')+' (يقابل 45°) ⇐ <b>أحمد</b>: '+M('<i>QR</i> = 10 , <i>QS</i> = 13 , <i>RS</i> = 16')},
+ h2:{src:'سؤال تحصيلي رقم 2',q:'أيّ المثلثات التالية صحيح؟',o:[q2o(11,16,13),q2o(11,13,16),q2o(16,13,11),q2o(16,13,12)],a:1,w:'الزاوية الثالثة '+M('180° − (55° + 45°) = 80°')+' ⇐ القاعدة (تقابل 80°) هي الأطول، والضلع الأيسر (يقابل 45°) هو الأقصر ⇐ '+M('11 &lt; 13 &lt; 16')},
+ h3:{src:'سؤال تحصيلي رقم 3',q:'في الشكل المقابل أيّ الزوايا أكبر؟',fig:q34('100'),o:[M('∠1'),M('∠2'),M('∠3'),M('∠4')],a:1,w:M('<i>m</i>∠2 = 180° − 100° = 80°')+' ، '+M('<i>m</i>∠1 = 180° − (80° + 30°) = 70°')+' ، '+M('<i>m</i>∠3 + <i>m</i>∠4 = 80°')+' ⇐ الأكبر '+M('∠2')},
+ h4:{src:'سؤال تحصيلي رقم 4',q:'في الشكل المقابل أيّ الزوايا أكبر؟',fig:q34('125'),o:[M('∠1'),M('∠2'),M('∠3'),M('∠4')],a:0,w:M('<i>m</i>∠2 = 180° − 125° = 55°')+' ، '+M('<i>m</i>∠1 = 180° − (55° + 30°) = 95°')+' ، '+M('<i>m</i>∠3 + <i>m</i>∠4 = 55°')+' ⇐ الأكبر '+M('∠1')},
+ h5:{src:'سؤال تحصيلي رقم 5',q:'في الشكل المقابل أيّ الزوايا أكبر؟',fig:sv('0 0 430 220',`${tri([[20,190],[150,30],[400,190]])}${ln(150,30,160,190)}${nm(132,74,'3','#0091ff')}${nm(176,66,'2','#0091ff')}${nm(140,180,'4','#0091ff')}${nm(352,180,'1','#0091ff')}<path d="M160,160 A30,30 0 0 0 130,190" fill="none" stroke="#ff2e88" stroke-width="3"/>`,430),o:[M('∠1'),M('∠2'),M('∠3'),M('∠4')],a:3,w:M('∠4')+' زاوية خارجية للمثلث الأيمن، فهي أكبر من '+M('∠1')+' و '+M('∠2')+' (البعيدتين عنها)، وهي أكبر الزوايا في الشكل.'},
+ h6:{src:'سؤال تحصيلي رقم 6',q:'في المثلث في الشكل المقابل أيّ الآتي صحيح؟',fig:sv('0 0 360 200',`${tri([[30,175],[180,25],[330,175]],'#fff5f5','#e53935')}${len(92,96,'14')}${len(272,96,'15')}${len(180,198,'13')}<text x="180" y="62" text-anchor="middle" style="font:italic 700 26px serif;fill:#0091ff">y</text><text x="62" y="166" text-anchor="middle" style="font:italic 700 26px serif;fill:#0091ff">z</text><text x="298" y="166" text-anchor="middle" style="font:italic 700 26px serif;fill:#0091ff">x</text>`,400),o:[M('<i>x</i> &gt; <i>y</i>'),M('<i>z</i> &lt; <i>y</i>'),M('<i>x</i> &gt; <i>z</i>'),M('<i>y</i> &gt; <i>x</i>')],a:0,w:M('<i>x</i>')+' تقابل الضلع 14 ، و'+M('<i>y</i>')+' تقابل الضلع 13 ، و'+M('14 &gt; 13')+' ⇐ '+M('<i>x</i> &gt; <i>y</i>')},
+ h7:{src:'سؤال تحصيلي رقم 7',q:'في المثلث في الشكل المقابل أيّ الآتي صحيح؟',fig:sv('0 0 380 260',`${tri([[50,40],[90,230],[340,150]])}<polyline points="86,208 108,204 112,226" fill="none" stroke="#e53935" stroke-width="3"/>${vx(36,36,'W')}${vx(86,256,'Y')}${vx(360,158,'X')}${deg(86,92,'50','#0091ff')}`,400),o:[M('<i>m</i>∠<i>X</i> = 50°'),M('<i>WX</i> &gt; <i>YX</i>'),M('<i>YX</i> &lt; <i>WY</i>'),M('<i>WY</i> &gt; <i>WX</i>')],a:1,w:M('<i>m</i>∠<i>X</i> = 90° − 50° = 40°')+' ؛ '+O('WX')+' يقابل الزاوية القائمة (الأكبر) و'+O('YX')+' يقابل '+M('50°')+' ⇐ '+M('<i>WX</i> &gt; <i>YX</i>')}
+});
 function mcq(n,label){const t=TQ[n];const L='ABCD';
  return `<div class="box ${label?'':'p'}"><div class="row" style="justify-content:space-between"><span class="chip" style="background:var(--pink)">${label||'سؤال معالجة'}${t.src?' — '+t.src:''}</span></div>
  <div class="grid2" style="align-items:center"><div class="big" style="font-size:28px">${t.q}</div>${t.fig?`<div>${t.fig}</div>`:''}</div>
@@ -306,7 +320,7 @@ const ACTS={
  c4:'تحقق من فهمك 4 (التصويت): سبّاحو الإنقاذ',
  a2:'تأكد 5، 6: رتّبي الزوايا والأضلاع',
  d1:'التعليم المتمايز: اختاري مستواكِ وحلّي',
- f1:'التقويم الختامي: اكتب (مهارات عليا) + تدريب على اختبار 36',
+ f1:'التقويم الختامي: اكتب (مهارات عليا) + تحصيلي 4 + تدريب على اختبار 36',
  mem2:'شريط الذكريات للحصة القادمة'
 };
 
@@ -432,7 +446,6 @@ add({id:'def',s:S1,k:'teach',t:'تعريف المتباينة وخصائصها',
 <tr><td><b>الطرح</b></td><td>إذا كان ${M('<i>a</i> &gt; <i>b</i>')} فإن ${M('<i>a</i> − <i>c</i> &gt; <i>b</i> − <i>c</i>')}</td></tr></table>
 <div class="box g" style="margin-top:10px">🧩 سمّي الخاصية: إذا كان ${M('<i>x</i> &gt; 3')} فإن ${M('<i>x</i> + 2 &gt; 5')} ${ans('<b>خاصية الجمع</b>')}</div></div></div>`});
 
-add({id:'r1',s:S1,k:'rem',t:'سؤال معالجة: خصائص المتباينة',h:`<div class="band b-pink">🩺 سؤال معالجة بعد خصائص المتباينة</div>${mcq(1)}`});
 
 add({id:'ext',viz:1,s:S1,k:'teach',t:'عرض بصري تفاعلي: نظرية متباينة الزاوية الخارجية',h:`
 <div class="band b-blue">📐 نظرية 4.9 — متباينة الزاوية الخارجية (عرض تفاعلي)</div>
@@ -441,7 +454,7 @@ add({id:'ext',viz:1,s:S1,k:'teach',t:'عرض بصري تفاعلي: نظرية �
 <div><div id="exlout" class="box b" style="font-size:26px"></div>
 <div class="box g" style="margin-top:12px">🧠 لماذا؟ لأن ${M('<i>m</i>∠1 = <i>m</i>∠<i>A</i> + <i>m</i>∠<i>B</i>')} (نظرية الزاوية الخارجية)، وكلٌّ من الزاويتين موجبة، فبحسب <b>تعريف المتباينة</b>: ${M('<i>m</i>∠1 &gt; <i>m</i>∠<i>A</i>')} و ${M('<i>m</i>∠1 &gt; <i>m</i>∠<i>B</i>')}</div></div></div>`,init:()=>extLab('exl')});
 
-add({id:'r2',s:S1,k:'rem',t:'سؤال معالجة: الزاوية الخارجية',h:`<div class="band b-pink">🩺 سؤال معالجة بعد نظرية متباينة الزاوية الخارجية</div>${mcq(2)}`});
+add({id:'r2',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 3)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد نظرية متباينة الزاوية الخارجية</div>${mcq('h3')}`});
 
 add({id:'ex1',s:S1,k:'ex',t:'مثال 1: استعمال نظرية متباينة الزاوية الخارجية',h:`
 <div class="band b-grn">مثال 1 (صفحة 100) — استعمال نظرية متباينة الزاوية الخارجية</div>
@@ -453,7 +466,7 @@ ${steps([[M('∠7')+' زاوية خارجية لـ '+M('Δ<i>KML</i>')+' ، وا
 ${steps([[M('∠3')+' زاوية خارجية لـ '+M('Δ<i>KLM</i>')+' ⇐ '+M('<i>m</i>∠3 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية','tKML a3 a6'],[M('∠8')+' زاوية خارجية لـ '+M('Δ<i>JKL</i>')+' ⇐ '+M('<i>m</i>∠8 &gt; <i>m</i>∠6'),'متباينة الزاوية الخارجية','tJKL a8 a6'],['<b style="color:var(--pink)">الزوايا: '+M('∠3 , ∠8')+'</b>','','a3 a8 a6']])}</div>
 </div><div>${FIG.ex1}${hlLegend([[CE,'الزاوية الخارجية'],[CR,'الزاويتان البعيدتان'],[CO,'∠4'],['#e6b800','المثلث المستعمل']])}</div></div>`});
 
-add({id:'r3',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 1',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 1</div>${mcq(3)}`});
+add({id:'r3',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 5)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 1</div>${mcq('h5')}`});
 
 add({id:'c1',s:S1,k:'chk',t:'تحقق من فهمك 1',act:'c1',h:`
 <div class="band b-yel">✅ تحقق من فهمك 1 (صفحة 100)</div>
@@ -492,12 +505,14 @@ add({id:'thm',s:S1,k:'teach',t:'نظريتا متباينة ضلع – زاوي�
 <div class="box b"><span class="chip" style="background:var(--blue)">نظرية 4.11</span><h3>متباينة زاوية – ضلع</h3>إذا كانت إحدى زوايا مثلث أكبر من زاوية أخرى، فإن الضلع المقابل للزاوية الكبرى يكون <b>أطول</b> من الضلع المقابل للزاوية الصغرى.${FIG.as}<div class="big" style="text-align:center;font-size:26px">بما أن ${M('<i>m</i>∠<i>K</i> &gt; <i>m</i>∠<i>L</i>')} فإن ${M('<i>JL</i> &gt; <i>JK</i>')}</div></div></div>
 <div class="box p" style="margin-top:12px;font-size:24px">🔁 النظرية 4.11 هي <b>عكس</b> النظرية 4.10 ✦ ونعود الآن إلى قصة محطة الوقود: هل تأكّد اختياركِ؟ ${ans('نعم: الضلع المقابل للزاوية '+M('42°')+' أقصر من المقابل للزاوية '+M('75°')+' ⇐ المحطة الأولى أقرب.')}</div>`});
 
-add({id:'r4',s:S1,k:'rem',t:'سؤال معالجة: ضلع – زاوية',h:`<div class="band b-pink">🩺 سؤال معالجة بعد نظرية متباينة ضلع – زاوية</div>${mcq(4)}`});
+add({id:'r4',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 6)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد نظرية متباينة ضلع – زاوية</div>${mcq('h6')}`});
 
 add({id:'ex2',s:S1,k:'ex',t:'مثال 2: ترتيب زوايا المثلث وفقًا لقياساتها',h:`
 <div class="band b-grn">مثال 2 (صفحة 101) — ترتيب زوايا المثلث وفقًا لقياساتها</div>
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي زوايا ${M('Δ<i>PQR</i>')} مرتّبةً من الأصغر إلى الأكبر.</p>
 ${steps([['أقصر ضلع: '+O('PR')+' '+M('(7.5)'),'نبدأ بالأقصر','sPR'],['ثم '+O('PQ')+' '+M('(8.8)')+' ، وأطولها '+O('QR')+' '+M('(9.1)'),M('7.5 &lt; 8.8 &lt; 9.1'),'sPR sPQ sQR'],[O('PR')+' يقابل '+M('∠<i>Q</i>'),'الزاوية التي لا يمر الضلع برأسها','sPR aQ'],[O('PQ')+' يقابل '+M('∠<i>R</i>'),'','sPQ aR'],[O('QR')+' يقابل '+M('∠<i>P</i>'),'','sQR aP'],['<b style="color:var(--pink)">الزوايا من الأصغر إلى الأكبر: '+M('∠<i>Q</i> , ∠<i>R</i> , ∠<i>P</i>')+'</b>','متباينة ضلع – زاوية','sPR sPQ sQR aQ aR aP']])}</div><div>${FIG.ex2}${hlLegend([[CG,'الأقصر ⇐ الأصغر'],[CO,'الأوسط'],[CP,'الأطول ⇐ الأكبر']])}</div></div>`});
+
+add({id:'r2b',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 2)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 2</div>${mcq('h2')}`});
 
 add({id:'c2',s:S1,k:'chk',t:'تحقق من فهمك 2',act:'c2',h:`
 <div class="band b-yel">✅ تحقق من فهمك 2 (صفحة 101)</div>
@@ -525,7 +540,7 @@ add({id:'ex3',s:S1,k:'ex',t:'مثال 3: ترتيب أضلاع المثلث وف
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:28px">اكتبي أضلاع ${M('Δ<i>FGH</i>')} مرتّبةً من الأقصر إلى الأطول.</p>
 ${steps([[M('<i>m</i>∠<i>F</i> = 180° − (45° + 56°)'),'مجموع قياسات زوايا المثلث','aF'],[M('<i>m</i>∠<i>F</i> = 79°'),'بالتبسيط','aF tF'],['الزوايا من الأصغر إلى الأكبر: '+M('∠<i>G</i> , ∠<i>H</i> , ∠<i>F</i>'),M('45° &lt; 56° &lt; 79°'),'tF aG aH aF'],[M('∠<i>G</i>')+' يقابله '+O('FH'),'متباينة زاوية – ضلع','tF aG sFH'],[M('∠<i>H</i>')+' يقابله '+O('FG'),'','tF aH sFG'],[M('∠<i>F</i>')+' يقابله '+O('GH'),'','tF aF sGH'],['<b style="color:var(--pink)">الأضلاع من الأقصر إلى الأطول: '+O('FH')+' ، '+O('FG')+' ، '+O('GH')+'</b>','','tF aG aH aF sFH sFG sGH']])}</div><div>${FIG.ex3}${hlLegend([[CG,'الأصغر ⇐ الأقصر'],[CO,'الأوسط'],[CP,'الأكبر ⇐ الأطول']])}</div></div>`});
 
-add({id:'r5',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 3',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq(5)}`});
+add({id:'r5',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 1)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 3</div>${mcq('h1')}`});
 
 add({id:'c3',s:S1,k:'chk',t:'تحقق من فهمك 3',act:'c3',h:`
 <div class="band b-yel">✅ تحقق من فهمك 3 (صفحة 102)</div>
@@ -541,7 +556,7 @@ add({id:'ex4',s:S1,k:'ex',t:'مثال 4 من واقع الحياة: تصميم �
 <div class="grid2" style="align-items:start"><div><p class="big" style="font-size:26px"><b style="color:var(--blue)">تصميم داخلي:</b> يستعمل مصمّم فكرة التثليث لترتيب غرفة الاستقبال. فإذا أراد أن يكون ${M('<i>m</i>∠<i>B</i>')} أقل من ${M('<i>m</i>∠<i>A</i>')} ، فأي مسافة يجب أن تكون أطول: المسافة بين المصباحين أم المسافة بين النقطتين ${M('<i>A</i> , <i>C</i>')}؟ فسّري إجابتك.</p>
 ${steps([[M('<i>m</i>∠<i>B</i> &lt; <i>m</i>∠<i>A</i>'),'المعطى','aB aA'],[O('AC')+' يقابل '+M('∠<i>B</i>'),'الضلع الذي لا يمر بالرأس B','aB sAC'],[O('BC')+' يقابل '+M('∠<i>A</i>'),'الضلع الذي لا يمر بالرأس A','aA sBC'],[M('<i>AC</i> &lt; <i>BC</i>'),'متباينة زاوية – ضلع','aB aA sAC sBC'],['<b style="color:var(--pink)">المسافة '+M('<i>BC</i>')+' بين المصباحين أطول من المسافة بين '+M('<i>A</i> , <i>C</i>')+'</b>','','sBC aA']])}</div><div>${FIG.room}${hlLegend([[CG,'الزاوية الأصغر وضلعها المقابل'],[CP,'الزاوية الأكبر وضلعها المقابل']])}</div></div>`});
 
-add({id:'r6',s:S1,k:'rem',t:'سؤال معالجة بعد مثال 4',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 4</div>${mcq(6)}`});
+add({id:'r6',s:S1,k:'rem',t:'سؤال معالجة (تحصيلي 7)',h:`<div class="band b-pink">🩺 سؤال معالجة بعد مثال 4</div>${mcq('h7')}`});
 
 add({id:'c4',s:S1,k:'chk',t:'تحقق من فهمك 4: التصويت',act:'c4',h:`
 <div class="band b-yel">✅ تحقق من فهمك 4 (صفحة 102)</div>
@@ -574,14 +589,14 @@ add({id:'fin',s:S1,k:'eval',t:'التقويم الختامي',act:'f1',h:`
 <div class="grid2" style="align-items:start"><div class="box v"><span class="chip" style="background:var(--vio)">مهارات التفكير العليا (صفحة 105) — اكتب</span>
 <p style="font-size:26px">وضّحي لماذا يكون الوتر في المثلث القائم الزاوية هو الضلع الأطول دائمًا؟</p>${FIG.rt}
 ${ans('<div class="box g">بما أن الوتر في المثلث القائم الزاوية يقابل الزاوية القائمة '+M('(90°)')+' ، وأن كلًّا من الزاويتين الأخريين حادّة دائمًا، فإن الوتر يقابل الزاوية <b>الكبرى</b> في المثلث دائمًا ⇐ وهو الضلع <b>الأطول</b> دائمًا (متباينة زاوية – ضلع).</div>','اكشفي الإجابة','rA rB rC rH rT')}</div>
-<div>${mcq(36,'تدريب على اختبار')}</div></div>`});
+<div>${mcq('h4','التقويم الختامي')}<div style="margin-top:12px">${mcq(36,'تدريب على اختبار')}</div></div></div>`});
 
 add({id:'sum',s:S1,k:'eval',t:'تعلّمنا في هذا الدرس (خريطة مفاهيم)',init:()=>wireMap(),h:`
 <div class="band b-sky">🧩 تعلّمنا في هذا الدرس</div>${cmap()}`});
 
 add({id:'mem2',s:S1,k:'eval',t:'شريط الذكريات لبداية الحصة القادمة',act:'mem2',h:`
 <div class="band b-vio">🎞️ شريط الذكريات — لبداية الحصة القادمة (مراجعة هذا الدرس)</div>
-<div class="grid3">${mcq(2,'لقطة 1')}${mcq(4,'لقطة 2')}${mcq(5,'لقطة 3')}</div>`});
+<div class="grid3">${mcq('h3','لقطة 1')}${mcq('h6','لقطة 2')}${mcq('h7','لقطة 3')}</div>`});
 
 add({id:'end',s:S1,k:'eval',t:'بطاقة الخروج وإغلاق الدرس',h:`
 <div style="text-align:center"><h2 style="color:var(--org)">العلم درجات… وكل يوم نرتقي درجة 🌷</h2><div class="ayah">﴿ وَلِكُلٍّ دَرَجَاتٌ مِّمَّا عَمِلُوا ﴾ <span class="small">[الأنعام: 132]</span></div></div>
