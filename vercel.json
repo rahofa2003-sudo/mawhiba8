@@ -59,6 +59,36 @@
    "source": "/jathr-4-5/:path*",
    "destination": "https://math2-eta.vercel.app/jathr-4-5/:path*",
    "permanent": false
+  },
+  {
+   "source": "/bisectors",
+   "destination": "https://math1-woad.vercel.app/bisectors/",
+   "permanent": false
+  },
+  {
+   "source": "/bisectors/:path*",
+   "destination": "https://math1-woad.vercel.app/bisectors/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/medians",
+   "destination": "https://math1-woad.vercel.app/medians/",
+   "permanent": false
+  },
+  {
+   "source": "/medians/:path*",
+   "destination": "https://math1-woad.vercel.app/medians/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/tri-ineq",
+   "destination": "https://math1-woad.vercel.app/tri-ineq/",
+   "permanent": false
+  },
+  {
+   "source": "/tri-ineq/:path*",
+   "destination": "https://math1-woad.vercel.app/tri-ineq/:path*",
+   "permanent": false
   }
  ]
 }
