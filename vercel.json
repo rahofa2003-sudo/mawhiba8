@@ -1,0 +1,64 @@
+{
+ "redirects": [
+  {
+   "source": "/functions",
+   "destination": "https://math2-eta.vercel.app/functions/",
+   "permanent": false
+  },
+  {
+   "source": "/functions/:path*",
+   "destination": "https://math2-eta.vercel.app/functions/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/inverse",
+   "destination": "https://math2-eta.vercel.app/inverse/",
+   "permanent": false
+  },
+  {
+   "source": "/inverse/:path*",
+   "destination": "https://math2-eta.vercel.app/inverse/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-3",
+   "destination": "https://math2-eta.vercel.app/jathr-4-3/",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-3/:path*",
+   "destination": "https://math2-eta.vercel.app/jathr-4-3/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-3-b",
+   "destination": "https://math2-eta.vercel.app/jathr-4-3-b/",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-3-b/:path*",
+   "destination": "https://math2-eta.vercel.app/jathr-4-3-b/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-4",
+   "destination": "https://math2-eta.vercel.app/jathr-4-4/",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-4/:path*",
+   "destination": "https://math2-eta.vercel.app/jathr-4-4/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-5",
+   "destination": "https://math2-eta.vercel.app/jathr-4-5/",
+   "permanent": false
+  },
+  {
+   "source": "/jathr-4-5/:path*",
+   "destination": "https://math2-eta.vercel.app/jathr-4-5/:path*",
+   "permanent": false
+  }
+ ]
+}
