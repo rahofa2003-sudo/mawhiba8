@@ -66,15 +66,42 @@
     function state() { return JSON.stringify({ s: sess(), a: cfg.cur() || '', cl: cfg.closed() || [] }); }
     async function publish(stt) {
       var m = JSON.parse(stt);
-      try { var r = await fetch(NTFY + cfg.topic(m.s) + '-c?message=' + encodeURIComponent('C:' + b64e(stt)), { method: 'POST' }); if (r.ok) { last = stt; pst = { ok: true, t: Date.now(), a: m.a }; } else { lastFail = Date.now(); pst = { ok: false, code: r.status, t: Date.now() }; } }
+      try { var r = await fetch(NTFY + cfg.topic(m.s) + '-c?message=' + encodeURIComponent('C:' + b64e(stt)), { method: 'POST' }); if (r.ok) { last = stt; lastPub = Date.now(); pst = { ok: true, t: Date.now(), a: m.a }; } else { lastFail = Date.now(); pst = { ok: false, code: r.status, t: Date.now() }; } }
       catch (e) { lastFail = Date.now(); pst = { ok: false, code: 0, t: Date.now() }; }
     }
+    var lastPub = 0;
     function tick() {
       listen(); var s = state();
-      if (s !== last && !busy && Date.now() - lastFail > 6000) { busy = true; publish(s).then(function () { busy = false; }, function () { busy = false; }); }
+      if ((s !== last || Date.now() - lastPub > 40000) && !busy && Date.now() - lastFail > 6000) { busy = true; publish(s).then(function () { busy = false; }, function () { busy = false; }); }
     }
     setInterval(tick, 700); tick();
-    return { roster: function () { var a = []; joined.forEach(function (n, d) { a.push({ d: d, n: n || 'طالبة' }); }); return a; }, count: function () { return joined.size; }, open: function () { btn.click(); }, status: function () { return pst; } };
+    function toast(msg, ok) {
+      var t = document.getElementById('jk-toast'); if (!t) { t = document.createElement('div'); t.id = 'jk-toast'; t.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:400;padding:12px 22px;border-radius:14px;font:700 18px inherit;direction:rtl;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center'; document.body.appendChild(t); }
+      t.style.background = ok ? '#2e7d32' : '#c62828'; t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 4200);
+    }
+    async function publishNow() {
+      var m = null, tries = 0; busy = true;
+      try {
+        while (tries < 3) {
+          tries++; var stt = state(); m = JSON.parse(stt);
+          try { var r = await fetch(NTFY + cfg.topic(m.s) + '-c?message=' + encodeURIComponent('C:' + b64e(stt)), { method: 'POST' }); if (r.ok) { last = stt; lastPub = Date.now(); pst = { ok: true, t: Date.now(), a: m.a }; return pst; } pst = { ok: false, code: r.status, t: Date.now() }; if (r.status === 429) await new Promise(function (z) { setTimeout(z, 3500); }); }
+          catch (e) { pst = { ok: false, code: 0, t: Date.now() }; }
+          await new Promise(function (z) { setTimeout(z, 1200); });
+        }
+      } finally { busy = false; }
+      return pst;
+    }
+    if (cfg.openMount) {
+      var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'jk-btn'; ob.textContent = '📣 افتحي النشاط'; ob.title = 'إظهار النشاط الحالي على جوالات الطالبات';
+      ob.onclick = async function (e) {
+        e.stopPropagation(); ob.disabled = true;
+        if (!cfg.cur()) { toast('انتقلي إلى شريحة نشاط أولاً', false); ob.disabled = false; return; }
+        toast('جارٍ الإرسال إلى الطالبات…', true); var r = await publishNow(); ob.disabled = false;
+        if (r && r.ok) toast('✓ ظهر النشاط للطالبات (' + ar(joined.size) + ' طالبة متصلة بالحصة)', true); else toast('تعذّر الإرسال' + (r && r.code ? ' (رمز ' + ar(r.code) + ')' : '') + ' — تحققي من الإنترنت ثم أعيدي الضغط', false);
+      };
+      cfg.openMount(ob);
+    }
+    return { roster: function () { var a = []; joined.forEach(function (n, d) { a.push({ d: d, n: n || 'طالبة' }); }); return a; }, count: function () { return joined.size; }, open: function () { btn.click(); }, status: function () { return pst; }, publishNow: publishNow };
   }
 
   /* ------------- student ------------- */
@@ -111,7 +138,22 @@
       var nm = cfg.getName(); postJoin(nm); /* idempotent: the teacher de-duplicates by device id */
       connect();
     }
+    var lastRaw = '', pollT = null;
+    async function poll() {
+      try {
+        var r = await fetch(NTFY + cfg.topic(S) + '-c/json?poll=1&since=all'); if (!r.ok) return; var t = await r.text(), best = null;
+        t.split('\n').forEach(function (l) {
+          if (!l) return; var o; try { o = JSON.parse(l); } catch (x) { return; }
+          if (o.event !== 'message' || typeof o.message !== 'string' || o.message.indexOf('C:') !== 0) return;
+          var m; try { m = JSON.parse(b64d(o.message.slice(2))); } catch (x) { return; }
+          if (!m || m.s !== S) return; if (!best || o.time >= best.t) best = { t: o.time, m: m };
+        });
+        if (best) { var raw = JSON.stringify(best.m); if (raw !== lastRaw) { lastRaw = raw; latest = best.m; clearTimeout(ctl); ctl = setTimeout(apply, 350); } }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && wait) { connect(); poll(); } });
     function connect() {
+      if (!pollT) { pollT = setInterval(poll, 4000); poll(); }
       if (es) es.close();
       es = new EventSource(NTFY + cfg.topic(S) + '-c/sse?since=all');
       es.onopen = function () { conn(true); }; es.onerror = function () { conn(false); };
@@ -120,7 +162,7 @@
         if (o.event !== 'message' || typeof o.message !== 'string' || o.message.indexOf('C:') !== 0) return;
         var m; try { m = JSON.parse(b64d(o.message.slice(2))); } catch (x) { return; }
         if (!m || m.s !== S) return;
-        latest = m; clearTimeout(ctl); ctl = setTimeout(apply, 350);
+        lastRaw = JSON.stringify(m); latest = m; clearTimeout(ctl); ctl = setTimeout(apply, 350);
       };
     }
     function conn(on) { var c = box.querySelector('#jkc'); if (c) { c.textContent = on ? '● متصلة' : '○ جارٍ إعادة الاتصال…'; c.className = on ? 'jk-ok' : 'jk-off'; } }

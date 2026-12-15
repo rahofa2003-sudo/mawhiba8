@@ -3573,7 +3573,7 @@ function deck() {
     });
   });
   $('#conn').hidden = false; $('#toLb').hidden = false;
-  window.__jk = JoinKit.teacher({ onChange: () => { try { paintAll(); } catch (e) {} }, topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
+  window.__jk = JoinKit.teacher({ openMount: b => { b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap;background:#e4553b;color:#fff;border:0;border-radius:12px;padding:6px 12px;cursor:pointer'; $('#bar').insertBefore(b, $('#toLb')); }, onChange: () => { try { paintAll(); } catch (e) {} }, topic: topicOf, base: BASE, session: () => session, qr: (el, t) => { el.innerHTML = qrSvg(t); },
     mount: b => { b.classList.add('ib'); b.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap'; $('#bar').insertBefore(b, $('#toLb')); },
     cur: () => { const sl = $('.slide.on'); const A = ACTS.find(a => slideOf[a.id] === sl); return A ? A.id : ''; },
     closed: () => Object.keys(closed).filter(k => closed[k]) });
