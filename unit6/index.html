@@ -172,7 +172,7 @@ body.stu{overflow:auto;background:var(--bg)}
 .memstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4c2;border:2px dashed #e0a800;border-radius:14px;padding:8px 14px;margin:6px 0 4px;font-size:18px;color:#12313f}.memstrip b{background:#ffd000;border-radius:10px;padding:2px 10px}.memstrip i{color:#c98a00;font-style:normal}
 .ftw{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.ft{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;animation:ftp .35s both}.ft.o{background:#1b6e8f}.ft.c{background:#e4553b}@keyframes ftp{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 </style>
-<script src="../join.js"></script><script src="../podium.js"></script>
+<script src="../join.js"></script><script src="../podium.js"></script><script src="../roulette.js"></script>
 </head>
 <body>
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#12313f"/></marker><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff3c4"/><circle cx="4" cy="4" r="1.4" fill="#8a7a30"/></pattern><pattern id="dash" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff3c4"/><path d="M1,5h6" stroke="#6d6230" stroke-width="1.6"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fde3dd"/><path d="M0,0v8" stroke="#e4553b" stroke-width="3"/></pattern></defs></svg>
@@ -3583,6 +3583,9 @@ function deck() {
   /* ---- small per-activity QR icon in the top bar ---- */
   const aqb = document.createElement('button'); aqb.id = 'aqb'; aqb.className = 'ib'; aqb.hidden = true; aqb.textContent = '📱 رمز النشاط'; aqb.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap';
   $('#bar').insertBefore(aqb, $('#toLb'));
+  const rlb = document.createElement('button'); rlb.className = 'ib'; rlb.textContent = '🎡 روليت'; rlb.style.cssText = 'font:inherit;font-weight:700;font-size:14px;white-space:nowrap';
+  $('#bar').insertBefore(rlb, $('#toLb'));
+  rlb.onclick = () => Roulette.open(() => ((window.__jk && window.__jk.roster()) || []).map(j => j.n));
   const aqo = document.createElement('div'); aqo.id = 'aqo'; aqo.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center';
   aqo.innerHTML = '<div style="background:#fff;border-radius:22px;padding:22px 26px;text-align:center;width:min(380px,92vw);direction:rtl"><b style="font-size:22px">امسحي الرمز وأرسلي حلّك</b><div id="aqq" style="width:300px;max-width:100%;margin:12px auto"></div><div id="aql" dir="ltr" style="font-size:13px;color:#5b6b73;word-break:break-all"></div><button class="btn cor" id="aqx" style="margin-top:12px">إغلاق</button></div>';
   document.body.appendChild(aqo);
