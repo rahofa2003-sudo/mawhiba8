@@ -328,6 +328,7 @@
     connect(); paint();
     window.__jk = JoinKit.teacher({ topic: topicOf, base: BASE, session: function () { return session; }, qr: qr, onChange: function () { try { paint(); } catch (e) {} }, label: '📱 باركود', mount: function (b) { var t = setInterval(function () { var bar = document.querySelector('.tl-bar'); if (bar) { clearInterval(t); bar.appendChild(b); } }, 300); },
       cur: function () { var A = curAct(); return A ? A.id : ''; }, closed: function () { return Object.keys(closeAt).filter(function (k) { return closeAt[k]; }); } });
+    var rlT = setInterval(function () { var bar = document.querySelector('.tl-bar'); if (!bar) return; clearInterval(rlT); var rb = document.createElement('button'); rb.textContent = '🎡 روليت'; rb.onclick = function () { Roulette.open(function () { return ((window.__jk && window.__jk.roster()) || []).map(function (j) { return j.n; }); }); }; bar.appendChild(rb); }, 300);
     window.__u5 = { acts: ACTS, get subs() { return subs; }, session: function () { return session; } };
   }
 })();
