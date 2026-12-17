@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}#cnt[hidden]{display:none!important}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>تحصيلي الرياضيات 6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
@@ -139,7 +139,7 @@ summary .q{min-width:0;overflow-wrap:anywhere}
 <main class="wrap" id="app" aria-live="polite"></main>
 <div class="wrap" id="tWrap" hidden>
   <section class="card">
-    <div class="trow"><h2 style="font-size:24px">نتائج الطالبات</h2><span class="sp"></span><button class="btn ghost" id="bRefresh">تحديث</button><button class="btn ghost" id="bCloseT">رجوع للاختبار</button></div>
+    <div class="trow"><h2 style="font-size:24px">نتائج المختبرين</h2><span class="sp"></span><button class="btn ghost" id="bRefresh">تحديث</button><button class="btn ghost" id="bCloseT">رجوع للاختبار</button></div>
     <p class="kicker" id="tTitle" style="margin:4px 0 0"></p>
     <form id="fPass" class="trow" style="margin-top:14px" novalidate><input class="inp" id="iPass" type="password" placeholder="كلمة مرور المعلمة" autocomplete="current-password" style="flex:1 1 200px"><button class="btn" type="submit">دخول</button></form>
     <p style="margin:6px 0 0;color:var(--muted)" id="tState"></p>
@@ -152,12 +152,12 @@ summary .q{min-width:0;overflow-wrap:anywhere}
   </section>
   <section class="card tOnly" hidden>
     <h2 style="font-size:20px">تحليل الأسئلة</h2>
-    <p style="margin:4px 0 0;color:var(--muted);font-size:14px">نسبة الإجابة الصحيحة لكل سؤال، وتوزّع اختيارات الطالبات. الأسئلة التي أجابت عنها أقل من نصف الطالبات بشكل صحيح مميّزة بخط أحمر.</p>
+    <p style="margin:4px 0 0;color:var(--muted);font-size:14px">نسبة الإجابة الصحيحة لكل سؤال، وتوزّع اختيارات المختبرين. الأسئلة التي أجابت عنها أقل من نصف المختبرين بشكل صحيح مميّزة بخط أحمر.</p>
     <div class="qlist" id="qlist"></div>
   </section>
   <section class="card tOnly" hidden>
     <h2 style="font-size:20px">إضافة نتيجة من رمز</h2>
-    <p style="margin:4px 0 8px;color:var(--muted);font-size:14px">إذا لم تُحفظ نتيجة طالبة تلقائيًا، يظهر لها رمز؛ الصقيه هنا.</p>
+    <p style="margin:4px 0 8px;color:var(--muted);font-size:14px">إذا لم تُحفظ نتيجة أحد المختبرين تلقائيًا، يظهر له رمز؛ الصقيه هنا.</p>
     <textarea class="inp codeta" id="impCode" placeholder="الصقي رمز النتيجة"></textarea>
     <div class="trow" style="margin-top:8px"><button class="btn" id="bImp">إضافة</button><span style="color:var(--muted)" id="impMsg"></span></div>
   </section>
@@ -180,13 +180,14 @@ function renderStart(){
     <div class="kicker">${E.kicker}</div>
     <h1>${E.title}</h1>
     <p style="margin:0 0 8px;font-weight:600;color:var(--accent)">إعداد المعلمة: هند العديني</p>
+<p id="cnt" hidden style="display:inline-block;margin:0 0 10px;padding:3px 14px;border-radius:999px;background:var(--accent-soft);font-weight:600;font-size:15px">👥 عدد المختبرين حتى الآن: <b id="cntN"></b></p>
     <p style="margin:0;color:var(--muted)">${E.extra}.</p>
     <div class="chips"><span class="chip">${E.q.length} سؤالاً</span><span class="chip">${E.minutes} دقيقة</span><span class="chip">تغذية راجعة فورية</span></div>
     <ul class="rules">
-      <li>اختر إجابة واحدة لكل سؤال، وستظهر النتيجة والشرح مباشرة بعد اختيارك.</li>
+      <li>إجابة واحدة لكل سؤال، وتظهر النتيجة والشرح مباشرة بعد الاختيار.</li>
       <li>تصل نتيجتك للمعلمة تلقائيًا عند انتهاء الاختبار.</li>
       <li>لا يمكن تغيير الإجابة بعد اختيارها.</li>
-      <li>يبدأ المؤقت عند الضغط على «ابدأ الاختبار»، وينتهي الاختبار تلقائياً مع انتهاء الوقت.</li>
+      <li>يبدأ المؤقت عند الضغط على «بدء الاختبار»، وينتهي الاختبار تلقائياً مع انتهاء الوقت.</li>
     </ul>
     <form id="fStart" novalidate>
       <label class="field" for="iName">الاسم</label>
@@ -194,11 +195,11 @@ function renderStart(){
       <label class="field" for="iCls">الصف / الشعبة <span style="color:var(--muted);font-weight:400">(اختياري)</span></label>
       <input class="inp" id="iCls" maxlength="30" placeholder="مثال: ٣ ثانوي / ١" value="${esc(SC)}">
       <p class="err" id="eStart"></p>
-      <button class="btn" id="go" type="submit">ابدأ الاختبار</button>
+      <button class="btn" id="go" type="submit">بدء الاختبار</button>
     </form></section>`;
   document.getElementById('fStart').onsubmit=e=>{e.preventDefault();
     const nm=document.getElementById('iName').value.trim().replace(/\s+/g,' ');
-    if(nm.length<3){document.getElementById('eStart').textContent='فضلًا اكتبي اسمك (٣ أحرف على الأقل).';document.getElementById('iName').focus();return}
+    if(nm.length<3){document.getElementById('eStart').textContent='الاسم مطلوب (٣ أحرف على الأقل).';document.getElementById('iName').focus();return}
     SN=nm;SC=document.getElementById('iCls').value.trim();start()};
 }
 function start(){
@@ -241,15 +242,15 @@ function renderQ(){
 function finish(timeup){
   clearInterval(st.timer);st.done=true;
   const n=E.q.length,score=st.ans.filter((a,i)=>a===E.q[i].c).length,pct=Math.round(score/n*100);
-  const msg=pct>=85?'أداء ممتاز':pct>=65?'أداء جيد':pct>=45?'أداء مقبول، راجع الأسئلة الخاطئة':'تحتاج إلى مزيد من التدريب';
+  const msg=pct>=85?'أداء ممتاز':pct>=65?'أداء جيد':pct>=45?'أداء مقبول، ومراجعة الأسئلة الخاطئة مفيدة':'يلزم مزيد من التدريب';
   const used=E.minutes*60-Math.max(st.left,0);
   let h=`<section class="card hero"><div class="kicker">${E.kicker}</div><h2>نتيجتك يا ${esc(st.name.split(' ')[0])}</h2>
     ${timeup?'<p class="note" style="margin:6px 0 0">انتهى الوقت، وحُسبت الأسئلة غير المجابة خاطئة.</p>':''}
     <div class="score"><b>${score}</b><span>من ${n} (${pct}%)</span></div>
     <p style="margin:0 0 14px;color:var(--muted)">${msg}. الزمن المستغرق: ${fmt(used)}</p>
     <div id="saveStatus" class="status">جارٍ إرسال النتيجة للمعلمة…</div>
-    <div id="codeBox" hidden style="margin-bottom:14px"><label class="field" for="code">رمز النتيجة — انسخيه وأرسليه للمعلمة</label><textarea class="inp codeta" id="code" readonly></textarea><button class="btn ghost" id="bCopyCode" style="margin-top:8px">نسخ الرمز</button></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">إعادة الاختبار</button><button class="btn ghost" id="newSt">طالبة جديدة</button></div></section>
+    <div id="codeBox" hidden style="margin-bottom:14px"><label class="field" for="code">رمز النتيجة — يُنسخ ويُرسل للمعلمة</label><textarea class="inp codeta" id="code" readonly></textarea><button class="btn ghost" id="bCopyCode" style="margin-top:8px">نسخ الرمز</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">إعادة الاختبار</button><button class="btn ghost" id="newSt">اختبار جديد</button></div></section>
     <h2 style="font-size:20px">مراجعة الأسئلة</h2><div class="rev">`;
   E.q.forEach((q,i)=>{
     const a=st.ans[i],cls=a===null?'na':a===q.c?'ok':'no',sym=a===null?'–':a===q.c?'✓':'✗';
@@ -272,8 +273,8 @@ async function saveResult(score,used){
   const ss=document.getElementById('saveStatus');let saved=false;
   for(let t=0;t<3&&!saved;t++){try{await submit(rec);saved=true}catch{await new Promise(r=>setTimeout(r,900*(t+1)))}}
   if(!ss.isConnected)return;
-  if(saved){ss.className='status good';ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
-  else{ss.className='status warn';ss.textContent='تعذّر إرسال النتيجة (تحققي من الإنترنت). انسخي الرمز التالي وأرسليه لمعلمتك.';
+  if(saved){window.__loadCount&&window.__loadCount();ss.className='status good';ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
+  else{ss.className='status warn';ss.textContent='تعذّر إرسال النتيجة (يُرجى التحقق من الإنترنت). يُرجى نسخ الرمز التالي وإرساله للمعلمة.';
     document.getElementById('code').value=enc(rec);document.getElementById('codeBox').hidden=false;
     document.getElementById('bCopyCode').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('code').value);e.target.textContent='تم النسخ ✓'}catch{document.getElementById('code').select()}}}
 }
@@ -302,7 +303,7 @@ async function load(){
     authed(true);
     rows=(j.results||[]).map(v=>{const a=(Array.isArray(v.answers)?v.answers.map(Number):[]).concat(Array(N).fill(-1)).slice(0,N);
       return{id:String(v.id),name:String(v.name||'—'),cls:String(v.cls||''),answers:a,score:scoreOf(a),dur:Number(v.dur)||0,at:String(v.at||'')}}).sort((x,y)=>y.at.localeCompare(x.at));
-    $('tState').textContent=rows.length?`آخر تحديث: ${new Date().toLocaleTimeString('ar-SA')}`:'لا توجد نتائج بعد. شاركي رابط الصفحة مع الطالبات.';
+    $('tState').textContent=rows.length?`آخر تحديث: ${new Date().toLocaleTimeString('ar-SA')}`:'لا توجد نتائج بعد. شاركي رابط الصفحة مع الطلاب والطالبات.';
     drawT();
   }catch{$('tState').textContent='تعذّر تحميل النتائج، حاولي مرة أخرى.'}
 }
@@ -311,7 +312,7 @@ function drawT(){
   const f=$('tSearch').value.trim();
   const list=f?rows.filter(r=>(r.name+' '+r.cls).includes(f)):rows;
   const n=rows.length,avg=n?rows.reduce((s,r)=>s+r.score,0)/n:0,best=n?Math.max(...rows.map(r=>r.score)):0,pass=rows.filter(r=>r.score/N>=.6).length;
-  $('stats').innerHTML=[[n,'عدد المحاولات'],[n?avg.toFixed(1)+' / '+N:'—','متوسط الدرجات'],[n?best+' / '+N:'—','أعلى درجة'],[n?Math.round(pass/n*100)+'%':'—','حققن ٦٠٪ فأكثر']]
+  $('stats').innerHTML=[[n,'عدد المحاولات'],[n?avg.toFixed(1)+' / '+N:'—','متوسط الدرجات'],[n?best+' / '+N:'—','أعلى درجة'],[n?Math.round(pass/n*100)+'%':'—','حقق ٦٠٪ فأكثر']]
     .map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
   $('tBody').innerHTML=list.length?list.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="n"><b>${r.score}</b> / ${N}</td><td class="n">${Math.round(r.score/N*100)}%</td><td class="n">${mmss(r.dur)}</td><td class="n">${esc(fmtDate(r.at))}</td><td><button class="sm" data-del="${esc(r.id)}">حذف</button></td></tr>`).join('')
     :`<tr><td colspan="8" style="color:var(--muted)">${f?'لا توجد نتائج مطابقة.':'لا توجد نتائج بعد.'}</td></tr>`;
@@ -365,4 +366,5 @@ thead{display:table-header-group!important}
   setTimeout(()=>{window.print();document.title=t;dd.forEach((d,i)=>d.open=was[i])},50);
 })}
 </script>
+<script>window.__loadCount=async()=>{try{const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'count',model:'m6'})});if(!r.ok)return;const j=await r.json();if(typeof j.count==='number'){document.getElementById('cntN').textContent=j.count;document.getElementById('cnt').hidden=false}}catch(e){}};window.__loadCount();</script>
 </body></html>

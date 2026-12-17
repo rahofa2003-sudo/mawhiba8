@@ -100,14 +100,14 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
   <h1>تأسيس حساب — نموذج ٦</h1>
   <p>قدرات عامة · القسم الكمي · التناسب الطردي والعكسي · ٢٠ سؤالًا</p>
   <p style="margin:8px 0 0;font-weight:600;opacity:1">إعداد المعلمة: هند العديني</p>
-  <p class="cnt" id="cnt" hidden>👩‍🎓 عدد المختبرين حتى الآن: <b id="cntN"></b></p>
+  <p class="cnt" id="cnt" hidden>👥 عدد المختبرين حتى الآن: <b id="cntN"></b></p>
 </header>
 
 <main class="wrap">
   <!-- البداية -->
   <section id="vStart" class="sheet">
-    <h2 style="font-size:24px">أهلًا بكِ 👋🏻</h2>
-    <p class="note" style="margin:6px 0 0">اكتبي اسمك ثم ابدئي. ستظهر نتيجتك فور الانتهاء وتصل للمعلمة.</p>
+    <h2 style="font-size:24px">أهلًا وسهلًا 👋🏻</h2>
+    <p class="note" style="margin:6px 0 0">يُكتب الاسم ثم يبدأ الاختبار، وتظهر النتيجة فور الانتهاء وتصل للمعلمة.</p>
     <ul class="topics">
       <li><b>٨</b>التناسب الطردي</li>
       <li><b>٢</b>التحويلات</li>
@@ -121,7 +121,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
       <label for="iCls">الصف / الشعبة <span class="note">(اختياري)</span></label>
       <input id="iCls" maxlength="30" placeholder="مثال: ٣ ثانوي / ١">
       <p class="err" id="eStart"></p>
-      <button class="pri" type="submit" style="width:100%;margin-top:6px">ابدئي الاختبار</button>
+      <button class="pri" type="submit" style="width:100%;margin-top:6px">بدء الاختبار</button>
     </form>
   </section>
 
@@ -154,18 +154,18 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
     </div>
     <div id="saveStatus" class="status hide"></div>
     <div id="codeBox" class="hide">
-      <label for="code">رمز النتيجة — انسخيه وأرسليه للمعلمة</label>
+      <label for="code">رمز النتيجة — يُنسخ ويُرسل للمعلمة</label>
       <textarea id="code" class="code" readonly></textarea>
       <button id="bCopyCode" style="margin-top:8px">نسخ الرمز</button>
     </div>
     <h3 class="sec" style="font-size:20px">مراجعة الإجابات</h3>
     <ol class="rev" id="rev"></ol>
-    <button class="pri" id="bNew" style="width:100%;margin-top:20px">طالبة جديدة</button>
+    <button class="pri" id="bNew" style="width:100%;margin-top:20px">اختبار جديد</button>
   </section>
 
   <!-- لوحة المعلمة -->
   <section id="vTeacher" class="sheet hide">
-    <div class="row"><h2 style="font-size:26px">نتائج الطالبات</h2><span class="sp"></span><button id="bCloseT">رجوع للاختبار</button><button id="bRefresh">تحديث</button></div>
+    <div class="row"><h2 style="font-size:26px">نتائج المختبرين</h2><span class="sp"></span><button id="bCloseT">رجوع للاختبار</button><button id="bRefresh">تحديث</button></div>
     <form id="fPass" class="row" style="margin-top:14px" novalidate><input id="iPass" type="password" inputmode="numeric" placeholder="كلمة مرور المعلمة" autocomplete="current-password" style="flex:1 1 200px"><button class="pri" type="submit">دخول</button></form>
     <p class="note" id="tState" style="margin:6px 0 0"></p>
     <div id="tBody0" class="hide">
@@ -176,7 +176,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
     <h3 class="sec" style="font-size:20px">نسبة الإجابة الصحيحة لكل سؤال</h3>
     <div class="bars" id="bars"></div>
     <h3 class="sec" style="font-size:20px">إضافة نتيجة من رمز</h3>
-    <p class="note" style="margin:4px 0 8px">إذا لم تُحفظ نتيجة طالبة تلقائيًا، ستظهر لها رمزًا؛ الصقيه هنا.</p>
+    <p class="note" style="margin:4px 0 8px">إذا لم تُحفظ نتيجة أحد المختبرين تلقائيًا، يظهر له رمز؛ الصقيه هنا.</p>
     <textarea id="impCode" class="code" placeholder="الصقي رمز النتيجة"></textarea>
     <div class="row" style="margin-top:8px"><button class="pri" id="bImp">إضافة</button><span class="note" id="impMsg"></span></div>
     </div>
@@ -196,8 +196,8 @@ const Q=[
 {t:'التناسب الطردي',w:'شخص يطبع 48 كلمة في 45 دقيقة، فكم كلمة يطبع في ساعة؟',o:['60','72','96','64'],a:3,x:'الساعة 60 دقيقة، طردي: س = {48 × 60|45} = 64 كلمة'},
 {t:'التناسب الطردي',w:'مضخة تضخ 375 جالونًا في 15 دقيقة، كم دقيقة تحتاج لتضخ 600 جالون؟',o:['12','16','24','36'],a:2,x:'طردي: س = {15 × 600|375} = 24 دقيقة'},
 {t:'التناسب الطردي',w:'إذا كانت 4 مولدات تعمل بكفاءة متساوية لتنتج 6000 واط، وتعطّل أحدها، فكم يكون إنتاج الباقية؟',o:['4500','5250','5000','5750'],a:0,x:'الباقي 3 مولدات، طردي: س = {6000 × 3|4} = 4500 واط'},
-{t:'التحويلات',p:'إذا كان 1 ميل = 1.6 كيلومتر، قارني بين:',c:['16 ميلًا','25 كيلومترًا'],a:0,x:'نحوّل الأولى: 16 × 1.6 = 25.6 كيلومترًا، وهي أكبر من 25، إذن القيمة الأولى أكبر'},
-{t:'التحويلات',p:'إذا علمتِ أن 100 ريال = 90 دينارًا، قارني بين:',c:['7 ريالات','10 دنانير'],a:1,x:'نحوّل الأولى: {90 × 7|100} = 6.3 دينار، وهي أقل من 10، إذن القيمة الثانية أكبر'},
+{t:'التحويلات',p:'إذا كان 1 ميل = 1.6 كيلومتر، قارن بين:',c:['16 ميلًا','25 كيلومترًا'],a:0,x:'نحوّل الأولى: 16 × 1.6 = 25.6 كيلومترًا، وهي أكبر من 25، إذن القيمة الأولى أكبر'},
+{t:'التحويلات',p:'إذا عُلم أن 100 ريال = 90 دينارًا، قارن بين:',c:['7 ريالات','10 دنانير'],a:1,x:'نحوّل الأولى: {90 × 7|100} = 6.3 دينار، وهي أقل من 10، إذن القيمة الثانية أكبر'},
 {t:'التناسب العكسي',w:'12 شخصًا يكفيهم الغذاء لمدة 10 أيام، فإذا أُضيف إليهم 3 أشخاص، فما المدة التي يكفيهم فيها الغذاء؟',o:['7 أيام','6 أيام','8 أيام','5 أيام'],a:2,x:'عكسي (مع السهم): كلما زاد الأشخاص قلّت المدة، س = {12 × 10|15} = 8 أيام'},
 {t:'التناسب العكسي',w:'يستطيع 3 عمال إنجاز عمل ما في 12 يومًا، كم يستغرق 9 عمال لإنجاز هذا العمل؟',o:['5 أيام','4 أيام','6 أيام','7 أيام'],a:1,x:'عكسي: س = {3 × 12|9} = 4 أيام'},
 {t:'التناسب العكسي',w:'إذا كان خالد يعمل في اليوم 5 ساعات وينجز العمل في 3 أيام، فكم ساعة يحتاج لينجز العمل في يومين؟',o:['7.5','5','5.5','6'],a:0,x:'عكسي: عند نقص الأيام تزيد الساعات، 2 س = 3 × 5، فإن س = 7.5 ساعة'},
@@ -206,7 +206,7 @@ const Q=[
 {t:'الضرب التبادلي',w:'إذا كان هناك 5 عمال يصنعون 100 قطعة قماش في 5 أيام، فكم عاملًا يصنع 336 قطعة في 7 أيام؟',o:['60','20','12','25'],a:2,x:'العمال والقطع والأيام بينها تناسب، بالضرب التبادلي: س × 100 × 7 = 5 × 336 × 5، أي س = 12'},
 {t:'الضرب التبادلي',w:'إذا زرع مزارع 300 فسيلة في 60 يومًا، فكم يومًا يحتاج 10 عمال لزراعة نفس الفسيلة؟',o:['10','8','6','13'],a:2,x:'ضرب تبادلي: 10 × 300 × س = 1 × 300 × 60، أي س = 6 أيام'},
 {t:'أجزاء النسب',w:'رحلة استكشافية كانت بها نسبة الرجال إلى النساء 7 : 3، وعددهم جميعًا 60، فما عدد الرجال؟',o:['35','42','45','18'],a:1,x:'مجموع الأجزاء 7 + 3 = 10، وقيمة الجزء 60 ÷ 10 = 6، وعدد الرجال 7 × 6 = 42'},
-{t:'أجزاء النسب',w:'شركاء في شركة بنسبة 1 : 2 : 3، فكان الربح 36000 ريال في نهاية العام. أوجدي نصيب أكبر مشارك منهم.',o:['3000','6000','9000','18000'],a:3,x:'مجموع الأجزاء 6، وقيمة الجزء {36000|6} = 6000، ونصيب الأكبر 3 × 6000 = 18000 ريال'},
+{t:'أجزاء النسب',w:'شركاء في شركة بنسبة 1 : 2 : 3، فكان الربح 36000 ريال في نهاية العام. أوجد نصيب أكبر مشارك منهم.',o:['3000','6000','9000','18000'],a:3,x:'مجموع الأجزاء 6، وقيمة الجزء {36000|6} = 6000، ونصيب الأكبر 3 × 6000 = 18000 ريال'},
 {t:'أجزاء النسب',w:'النسبة بين زوايا مثلث 5 : 3 : 4، فإن قياس زواياه على الترتيب:',o:['75 ، 45 ، 60','45 ، 60 ، 70','40 ، 80 ، 60','45 ، 70 ، 30'],a:0,x:'مجموع الأجزاء 12، وقيمة الجزء 180 ÷ 12 = 15، فالزوايا 5 × 15 = 75، و 3 × 15 = 45، و 4 × 15 = 60'}];
 const CMP=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','المعطيات غير كافية'];
 for(const q of Q)if(q.c)q.o=CMP;
@@ -232,7 +232,7 @@ async function submit(rec){
 $('fStart').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('iName').value.trim().replace(/\s+/g,' ');
-  if(name.length<3){$('eStart').textContent='فضلًا اكتبي اسمك (٣ أحرف على الأقل).';$('iName').focus();return}
+  if(name.length<3){$('eStart').textContent='الاسم مطلوب (٣ أحرف على الأقل).';$('iName').focus();return}
   $('eStart').textContent='';
   st={name,cls:$('iCls').value.trim(),ans:Array(N).fill(-1),i:0,t0:Date.now()};
   show('vQuiz');lastView='vQuiz';
@@ -248,7 +248,7 @@ function render(){
   $('qTag').textContent=q.t;
   $('qExpr').className='expr'+(q.w||(q.p&&!q.e)?' word':'');
   $('qExpr').innerHTML=(q.p&&!q.e&&!q.c)?arH(q.p):q.c?(q.p?`<p class="cmpP">${arH(q.p)}</p>`:'')+`<div class="cmp"><div><span>القيمة الأولى</span><b>${arH(q.c[0])}</b></div><div><span>القيمة الثانية</span><b>${arH(q.c[1])}</b></div></div>`:q.w?arH(q.w):arH(q.e)+(q.p?'':' = ؟');
-  $('qTxt').textContent=q.c?'قارني بين القيمتين:':q.w||!q.e?'':(q.p||'ناتج العملية يساوي:');$('qTxt').classList.toggle('hide',!!(q.w||!q.e));
+  $('qTxt').textContent=q.c?'المقارنة بين القيمتين:':q.w||!q.e?'':(q.p||'ناتج العملية يساوي:');$('qTxt').classList.toggle('hide',!!(q.w||!q.e));
   $('opts').innerHTML=q.o.map((v,k)=>`<button type="button" role="radio" aria-checked="${st.ans[st.i]===k}" class="opt ${st.ans[st.i]===k?'sel':''}" data-o="${k}"><span class="b">${L[k]}</span><span class="v">${arH(v)}</span></button>`).join('');
   $('bPrev').disabled=st.i===0;
   $('bNext').textContent=st.i===N-1?'إنهاء وتسليم':'التالي ←';
@@ -260,7 +260,7 @@ $('bPrev').addEventListener('click',()=>{if(st.i>0){st.i--;render()}});
 $('bNext').addEventListener('click',()=>{
   if(st.i<N-1){st.i++;render();return}
   const left=st.ans.filter(v=>v<0).length;
-  $('confirmTxt').textContent=left?`لم تجيبي عن ${left} ${left>10?'سؤالًا':left>2?'أسئلة':'سؤال'}. هل تريدين التسليم؟`:'أجبتِ عن جميع الأسئلة. هل تريدين التسليم؟';
+  $('confirmTxt').textContent=left?`بقي ${left} ${left>10?'سؤالًا':left>2?'أسئلة':'سؤال'} بلا إجابة. تأكيد التسليم؟`:'تمت الإجابة عن جميع الأسئلة. تأكيد التسليم؟';
   $('confirm').classList.remove('hide');
 });
 $('bBack').addEventListener('click',()=>{const k=st.ans.findIndex(v=>v<0);st.i=k<0?0:k;render()});
@@ -284,7 +284,7 @@ async function finish(){
   show('vResult');lastView='vResult';
   $('ring').style.setProperty('--p',pct);
   $('rScore').textContent=sc;
-  $('rTitle').textContent=(pct>=90?'ممتاز يا ':pct>=75?'أحسنتِ يا ':pct>=50?'جيد يا ':'تحتاجين مراجعة يا ')+st.name.split(' ')[0];
+  $('rTitle').textContent=(pct>=90?'ممتاز يا ':pct>=75?'أحسنت يا ':pct>=50?'جيد يا ':'مطلوب مزيد من المراجعة يا ')+st.name.split(' ')[0];
   $('rMeta').textContent=`النسبة ${pct}% · المدة ${mmss(dur)} · غير المُجاب ${st.ans.filter(v=>v<0).length}`;
   $('rev').innerHTML=Q.map((q,i)=>{const a=st.ans[i],ok=a===q.a;
     return `<li class="${ok?'':'no'}"><div class="row"><span class="m">س${i+1} · ${q.t}</span><span class="sp"></span><span class="${ok?'ok':'bad'}">${ok?'✓ صحيحة':a<0?'لم تُجب':'✗ خاطئة'}</span></div>
@@ -295,7 +295,7 @@ async function finish(){
   let saved=false;
   for(let t=0;t<3&&!saved;t++){try{await submit(rec);saved=true}catch{await new Promise(r=>setTimeout(r,900*(t+1)))}}
   if(saved){loadCount();ss.classList.add('good');ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
-  else{ss.classList.add('warn');ss.textContent='تعذّر إرسال النتيجة (تحققي من الإنترنت). انسخي الرمز التالي وأرسليه لمعلمتك.';
+  else{ss.classList.add('warn');ss.textContent='تعذّر إرسال النتيجة (يُرجى التحقق من الإنترنت). يُرجى نسخ الرمز التالي وإرساله للمعلمة.';
     $('code').value=enc(rec);$('codeBox').classList.remove('hide')}
 }
 $('bCopyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').value);$('bCopyCode').textContent='تم النسخ ✓'}catch{$('code').select()}});
@@ -320,7 +320,7 @@ async function load(){
     $('fPass').classList.add('hide');$('tBody0').classList.remove('hide');
     rows=(j.results||[]).map(v=>{const a=(Array.isArray(v.answers)?v.answers.map(Number):[]).concat(Array(N).fill(-1)).slice(0,N);
       return{id:String(v.id),name:String(v.name||'—'),cls:String(v.cls||''),answers:a,score:scoreOf(a),dur:Number(v.dur)||0,at:String(v.at||'')}}).sort((x,y)=>y.at.localeCompare(x.at));
-    $('tState').textContent=rows.length?`آخر تحديث: ${new Date().toLocaleTimeString('ar-SA')}`:'لا توجد نتائج بعد. شاركي رابط الصفحة مع الطالبات.';
+    $('tState').textContent=rows.length?`آخر تحديث: ${new Date().toLocaleTimeString('ar-SA')}`:'لا توجد نتائج بعد. شاركي رابط الصفحة مع الطلاب والطالبات.';
     drawT();
   }catch{$('tState').textContent='تعذّر تحميل النتائج، حاولي مرة أخرى.'}
 }
@@ -329,7 +329,7 @@ function drawT(){
   const f=$('tSearch').value.trim();
   const list=f?rows.filter(r=>(r.name+' '+r.cls).includes(f)):rows;
   const n=rows.length,avg=n?rows.reduce((s,r)=>s+r.score,0)/n:0,best=n?Math.max(...rows.map(r=>r.score)):0,ok=rows.filter(r=>r.score/N>=.6).length;
-  $('stats').innerHTML=[[n,'عدد الطالبات'],[n?avg.toFixed(1)+' / '+N:'—','متوسط الدرجات'],[n?best+' / '+N:'—','أعلى درجة'],[n?Math.round(ok/n*100)+'%':'—','نسبة من حققن ٦٠٪ فأكثر']]
+  $('stats').innerHTML=[[n,'عدد المختبرين'],[n?avg.toFixed(1)+' / '+N:'—','متوسط الدرجات'],[n?best+' / '+N:'—','أعلى درجة'],[n?Math.round(ok/n*100)+'%':'—','نسبة من حقق ٦٠٪ فأكثر']]
     .map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
   $('tBody').innerHTML=list.length?list.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="n"><b>${r.score}</b> / ${N}</td><td class="n">${Math.round(r.score/N*100)}%</td><td class="n">${mmss(r.dur)}</td><td class="n">${esc(fmtDate(r.at))}</td><td><button data-del="${esc(r.id)}">حذف</button></td></tr>`).join('')
     :`<tr><td colspan="8" class="note">${f?'لا توجد نتائج مطابقة.':'لا توجد نتائج بعد.'}</td></tr>`;

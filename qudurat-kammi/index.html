@@ -60,7 +60,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <body>
 <header class="top">
   <h1>اختبارات القدرات — القسم الكمي</h1>
-  <p>نماذج تأسيس الحساب. اختاري النموذج، واكتبي اسمك، وتصل نتيجتك للمعلمة فور انتهائك.</p>
+  <p>نماذج تأسيس الحساب. اختيار النموذج ثم كتابة الاسم، وتصل النتيجة للمعلمة فور الانتهاء.</p>
   <div class="bar"><button id="bInstall" hidden>⬇ تثبيت التطبيق على الجهاز</button><small id="instHint"></small></div>
   <p style="margin:8px 0 0;font-weight:600;opacity:1">إعداد المعلمة: هند العديني</p>
 </header>
@@ -84,7 +84,7 @@ const O='https://mawhiba8.vercel.app';
 document.getElementById('grid').innerHTML=T.map((t,i)=>`<li class="card">
   <div class="hd"><span class="num">${t.n}</span><div><h2>نموذج ${t.n}: ${t.name}</h2><p>تأسيس حساب · ${t.sub}</p></div></div>
   <ul class="tops">${t.tops.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">ابدئي النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div>
+  <div class="act"><a class="go" href="/tasis-hisab-${i+1}/">بدء النموذج</a><a class="t" href="/tasis-hisab-${i+1}/#teacher">نتائج المعلمة</a></div>
   <div class="tools"><button data-copy="${O}/tasis-hisab-${i+1}/">نسخ الرابط</button></div></li>`).join('');
 const $=id=>document.getElementById(id);
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
