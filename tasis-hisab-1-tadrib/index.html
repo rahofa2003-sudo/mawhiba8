@@ -20,6 +20,7 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .top{background:var(--blue);color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px) clamp(54px,7vw,80px)}
 .kicker{margin:0 0 6px;font-size:14px;font-weight:600;opacity:.85;letter-spacing:0}
 .top h1{font-size:clamp(30px,5vw,46px)}
+.top .cnt{display:inline-block;margin-top:12px;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.18);font-size:15px;opacity:1}.top .cnt[hidden]{display:none}.top .cnt b{font-family:"Readex Pro",sans-serif;font-size:18px}
 .top p{margin:6px 0 0;opacity:.88}
 .wrap{max-width:760px;margin:-44px auto 40px;padding:0 max(4vw,12px)}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,34px);box-shadow:0 12px 32px -18px rgba(20,23,60,.35)}
@@ -97,6 +98,7 @@ td button{min-height:36px;padding:4px 12px;font-size:14px}
   <h1>تأسيس حساب — نموذج ١</h1>
   <p>قدرات عامة · القسم الكمي · ١٥ سؤالًا</p>
   <p style="margin:8px 0 0;font-weight:600;opacity:1">إعداد المعلمة: هند العديني</p>
+  <p class="cnt" id="cnt" hidden>👩‍🎓 عدد المختبرين حتى الآن: <b id="cntN"></b></p>
 </header>
 
 <main class="wrap">
@@ -279,7 +281,7 @@ async function finish(){
   const ss=$('saveStatus');ss.className='status';ss.textContent='جارٍ إرسال النتيجة للمعلمة…';$('codeBox').classList.add('hide');
   let saved=false;
   for(let t=0;t<3&&!saved;t++){try{await submit(rec);saved=true}catch{await new Promise(r=>setTimeout(r,900*(t+1)))}}
-  if(saved){ss.classList.add('good');ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
+  if(saved){loadCount();ss.classList.add('good');ss.textContent='✓ وصلت نتيجتك للمعلمة.'}
   else{ss.classList.add('warn');ss.textContent='تعذّر إرسال النتيجة (تحققي من الإنترنت). انسخي الرمز التالي وأرسليه لمعلمتك.';
     $('code').value=enc(rec);$('codeBox').classList.remove('hide')}
 }
@@ -338,6 +340,9 @@ $('bImp').addEventListener('click',async()=>{
   try{o=dec($('impCode').value);if(!Array.isArray(o.answers))throw 0}catch{m.textContent='الرمز غير صحيح أو ناقص.';return}
   try{const j=await submit(o);m.textContent=`أُضيفت نتيجة ${o.name}: ${j.score} / ${N}`;$('impCode').value='';load()}catch{m.textContent='تعذّر الحفظ.'}
 });
+/* عدّاد المختبرين */
+async function loadCount(){try{const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'count',model:'1t'})});if(!r.ok)return;const j=await r.json();if(typeof j.count==='number'){$('cntN').textContent=j.count;$('cnt').hidden=false}}catch{}}
+loadCount();
 route();
 /* أرقام عربية في كل نصوص الصفحة */
 const conv=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode?.nodeName||'')?2:1});let n;while(n=w.nextNode()){const v=arD(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};

@@ -54,6 +54,14 @@ module.exports = async (req, res) => {
       await redis(['HSET', HK, id, JSON.stringify(rec)]);
       return res.json({ ok: true, score });
     }
+    if (b.op === 'count') {
+      // Public: number of distinct students who took this test (by name).
+      const vals = (await redis(['HVALS', HK])) || [];
+      const names = new Set();
+      for (const v of vals) { try { names.add(String(JSON.parse(v).name || '').trim().replace(/\s+/g, ' ')); } catch (e) {} }
+      names.delete('');
+      return res.json({ count: names.size });
+    }
     const fails = Number(await redis(['GET', 'th1:fails'])) || 0;
     if (fails >= 20) return res.status(429).json({ error: 'locked' });
     if (!isTeacher(b.pass)) {
