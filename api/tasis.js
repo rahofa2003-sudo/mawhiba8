@@ -12,8 +12,11 @@ const KEYS = { '1': [1, 0, 2, 3, 1, 2, 1, 0, 3, 0, 2, 2, 1, 3, 2], '2': [0, 1, 3
 Object.assign(KEYS, {"m1": [2, 0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0], "m2": [0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0, 2], "m3": [3, 1, 1, 3, 0, 2, 3, 1, 2, 0, 2, 0], "m4": [1, 1, 3, 0, 2, 3, 1, 2, 0, 2, 0, 3], "m5": [1, 3, 0, 2, 3, 1, 2, 0, 2, 0, 3, 1], "m6": [3, 0, 2, 3, 1, 2, 0, 2, 0, 3, 1, 1], "m7": [0, 2, 3, 1, 2, 0, 2, 0, 3, 1, 1, 3], "m8": [2, 3, 1, 2, 0, 2, 0, 3, 1, 1, 3, 0]});
 // قدرات كمي ١–٤ (/qudurat-kammi-N/, 'mqN') ولفظي ١–٤ (/qudurat-lafzi-N/, 'mvN') لمنصة العب وتدرب.
 Object.assign(KEYS, {"mq1": [1, 0, 2, 3, 1, 3, 0, 1, 2, 2, 0, 1], "mq2": [0, 3, 2, 3, 0, 1, 3, 1, 1, 0, 2, 2], "mq3": [0, 1, 0, 2, 1, 3, 0, 3, 1, 3, 0, 1], "mq4": [1, 0, 2, 0, 1, 3, 2, 3, 0, 0, 2, 0], "mv1": [2, 3, 1, 0, 2, 1, 2, 3, 2, 3, 1, 2], "mv2": [0, 3, 2, 1, 0, 3, 3, 0, 3, 1, 0, 2], "mv3": [1, 2, 3, 1, 3, 0, 2, 3, 3, 2, 1, 3], "mv4": [1, 1, 0, 1, 1, 2, 3, 2, 3, 2, 0, 2]});
+// اختبار رياضيات ثاني ثانوي (math2: /ikhtibar-1/). The student is never told the score or the answers.
+Object.assign(KEYS, { r2a: [2, 1, 2, 0, 0, 2, 2, 1, 2, 1, 3, 1, 1, 2, 0, 3, 1, 0, 0] });
+const HIDE_SCORE = new Set(['r2a']);
 // Practice copies (/tasis-hisab-N-tadrib/) keep their own results under model 'Nt'.
-for (const k of Object.keys(KEYS)) if (!k.startsWith('m')) KEYS[k + 't'] = KEYS[k];
+for (const k of Object.keys(KEYS)) if (/^\d/.test(k)) KEYS[k + 't'] = KEYS[k];
 
 async function redis(cmd) {
   const r = await fetch(URL_, { method: 'POST', headers: { Authorization: 'Bearer ' + TOK }, body: JSON.stringify(cmd) });
@@ -52,7 +55,7 @@ module.exports = async (req, res) => {
       };
       const id = Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
       await redis(['HSET', HK, id, JSON.stringify(rec)]);
-      return res.json({ ok: true, score });
+      return res.json(HIDE_SCORE.has(model) ? { ok: true } : { ok: true, score });
     }
     if (b.op === 'count') {
       // Public: number of distinct students who took this test (by name).
@@ -73,7 +76,7 @@ module.exports = async (req, res) => {
       const arr = (await redis(['HGETALL', HK])) || [];
       const results = [];
       for (let i = 0; i < arr.length; i += 2) { try { results.push({ id: arr[i], ...JSON.parse(arr[i + 1]) }); } catch (e) {} }
-      return res.json({ results });
+      return res.json(HIDE_SCORE.has(model) ? { results, key: KEY } : { results });
     }
     if (b.op === 'delete') {
       if (!okId(b.id)) return res.status(400).json({ error: 'id' });
