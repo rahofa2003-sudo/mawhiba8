@@ -14,7 +14,9 @@ Object.assign(KEYS, {"m1": [2, 0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0], "m2": [0, 3, 1,
 Object.assign(KEYS, {"mq1": [1, 0, 2, 3, 1, 3, 0, 1, 2, 2, 0, 1], "mq2": [0, 3, 2, 3, 0, 1, 3, 1, 1, 0, 2, 2], "mq3": [0, 1, 0, 2, 1, 3, 0, 3, 1, 3, 0, 1], "mq4": [1, 0, 2, 0, 1, 3, 2, 3, 0, 0, 2, 0], "mv1": [2, 3, 1, 0, 2, 1, 2, 3, 2, 3, 1, 2], "mv2": [0, 3, 2, 1, 0, 3, 3, 0, 3, 1, 0, 2], "mv3": [1, 2, 3, 1, 3, 0, 2, 3, 3, 2, 1, 3], "mv4": [1, 1, 0, 1, 1, 2, 3, 2, 3, 2, 0, 2]});
 // اختبار رياضيات ثاني ثانوي (math2: /ikhtibar-1/). The student is never told the score or the answers.
 Object.assign(KEYS, { r2a: [2, 1, 2, 0, 0, 2, 2, 1, 2, 1, 3, 1, 1, 2, 0, 3, 1, 0, 0, 3] });
-const HIDE_SCORE = new Set(['r2a']);
+// اختبار رياضيات أول ثانوي (math1: /ikhtibar-1/). Same rule: the student never sees the score or the answers.
+Object.assign(KEYS, { r1a: [2, 0, 1, 3, 1, 2, 2, 3, 2, 0, 3, 3, 1, 2, 3, 1, 2, 0, 1] });
+const HIDE_SCORE = new Set(['r2a', 'r1a']);
 // Practice copies (/tasis-hisab-N-tadrib/) keep their own results under model 'Nt'.
 for (const k of Object.keys(KEYS)) if (/^\d/.test(k)) KEYS[k + 't'] = KEYS[k];
 
@@ -49,12 +51,13 @@ module.exports = async (req, res) => {
       const score = answers.reduce((n, v, i) => n + (v === KEY[i] ? 1 : 0), 0);
       const at = new Date(b.at);
       const rec = {
-        name, cls: String(b.cls || '').trim().slice(0, 30), answers, score, total: N,
+        name, cls: String(b.cls || '').trim().slice(0, 30), ...(b.sec ? { sec: String(b.sec).trim().slice(0, 20) } : {}), ...(b.auto ? { auto: true } : {}), answers, score, total: N,
         dur: Math.max(0, Math.min(86400, Math.round(Number(b.dur) || 0))),
         at: isNaN(at) ? new Date().toISOString() : at.toISOString(), receivedAt: new Date().toISOString()
       };
-      const id = Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
-      await redis(['HSET', HK, id, JSON.stringify(rec)]);
+      // An optional client-made id keeps a retried submission from being stored twice (first one wins).
+      const id = okId(b.sid) ? b.sid : Date.now().toString(36) + '-' + crypto.randomBytes(4).toString('hex');
+      await redis(['HSETNX', HK, id, JSON.stringify(rec)]);
       return res.json(HIDE_SCORE.has(model) ? { ok: true } : { ok: true, score });
     }
     if (b.op === 'count') {
