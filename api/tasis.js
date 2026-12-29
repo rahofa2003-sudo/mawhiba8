@@ -13,7 +13,7 @@ Object.assign(KEYS, {"m1": [2, 0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0], "m2": [0, 3, 1,
 // قدرات كمي ١–٤ (/qudurat-kammi-N/, 'mqN') ولفظي ١–٤ (/qudurat-lafzi-N/, 'mvN') لمنصة العب وتدرب.
 Object.assign(KEYS, {"mq1": [1, 0, 2, 3, 1, 3, 0, 1, 2, 2, 0, 1], "mq2": [0, 3, 2, 3, 0, 1, 3, 1, 1, 0, 2, 2], "mq3": [0, 1, 0, 2, 1, 3, 0, 3, 1, 3, 0, 1], "mq4": [1, 0, 2, 0, 1, 3, 2, 3, 0, 0, 2, 0], "mv1": [2, 3, 1, 0, 2, 1, 2, 3, 2, 3, 1, 2], "mv2": [0, 3, 2, 1, 0, 3, 3, 0, 3, 1, 0, 2], "mv3": [1, 2, 3, 1, 3, 0, 2, 3, 3, 2, 1, 3], "mv4": [1, 1, 0, 1, 1, 2, 3, 2, 3, 2, 0, 2]});
 // اختبار رياضيات ثاني ثانوي (math2: /ikhtibar-1/). The student is never told the score or the answers.
-Object.assign(KEYS, { r2a: [2, 1, 2, 0, 0, 2, 2, 1, 2, 1, 3, 1, 1, 2, 0, 3, 1, 0, 0] });
+Object.assign(KEYS, { r2a: [2, 1, 2, 0, 0, 2, 2, 1, 2, 1, 3, 1, 1, 2, 0, 3, 1, 0, 0, 3] });
 const HIDE_SCORE = new Set(['r2a']);
 // Practice copies (/tasis-hisab-N-tadrib/) keep their own results under model 'Nt'.
 for (const k of Object.keys(KEYS)) if (/^\d/.test(k)) KEYS[k + 't'] = KEYS[k];
