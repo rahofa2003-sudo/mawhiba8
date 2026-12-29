@@ -16,7 +16,9 @@ Object.assign(KEYS, {"mq1": [1, 0, 2, 3, 1, 3, 0, 1, 2, 2, 0, 1], "mq2": [0, 3, 
 Object.assign(KEYS, { r2a: [2, 1, 2, 0, 0, 2, 2, 1, 2, 1, 3, 1, 1, 2, 0, 3, 1, 0, 0, 3] });
 // اختبار رياضيات أول ثانوي (math1: /ikhtibar-1/). Same rule: the student never sees the score or the answers.
 Object.assign(KEYS, { r1a: [2, 0, 1, 3, 1, 2, 2, 3, 2, 0, 3, 3, 1, 2, 3, 1, 2, 0, 1] });
-const HIDE_SCORE = new Set(['r2a', 'r1a']);
+// النسخة المعدلة (20 سؤالًا مرتبة حسب الفصول)؛ نتائج r1a السابقة تبقى محفوظة وحدها.
+Object.assign(KEYS, { r1b: [2, 1, 0, 2, 2, 1, 3, 2, 0, 3, 0, 3, 1, 2, 0, 2, 2, 0, 3, 1] });
+const HIDE_SCORE = new Set(['r2a', 'r1a', 'r1b']);
 // Practice copies (/tasis-hisab-N-tadrib/) keep their own results under model 'Nt'.
 for (const k of Object.keys(KEYS)) if (/^\d/.test(k)) KEYS[k + 't'] = KEYS[k];
 
